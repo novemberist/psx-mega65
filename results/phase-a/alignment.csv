@@ -1,0 +1,5 @@
+one_beat_late,assume_bus_retains_d3,completion_clocks,word_hex
+0,0,9,0123456789abcdef
+0,1,9,0123456789abcdef
+1,0,9,zzzz0123456789ab
+1,1,9,01230123456789ab

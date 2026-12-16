@@ -1,0 +1,28 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.2 (lin64) Build 6713330 Sat Nov 07 07:29:37 UTC 2026
+| Date         : Wed Dec 16 21:17:23 2026
+| Command      : report_exceptions -file reports/route/exceptions.rpt
+| Design       : b1_gpu
+| Device       : 7a200t-fbg484
+| Speed File   : -2  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Exceptions Report
+
+Position  From                Through         To                                                                                Setup           Hold            Status           
+--------  ------------------  --------------  --------------------------------------------------------------------------------  --------------  --------------  -----------------
+18        *                   *               [get_pins -of_objects [get_cells -quiet -hier -filter {NAME =~ *clocks/* && ASYN  false           false           
+                                              C_REG == TRUE}] -filter {REF_PIN_NAME == CLR || REF_PIN_NAME == PRE}]                                             
+19        [get_clocks psx1]   *               [get_cells -quiet -hier -filter {NAME =~ */igpu_videoout_async/videoout_settings  max_dpo=8       -               
+                                              _s2_reg* && ASYNC_REG == TRUE}]                                                                                   
+21        [get_clocks pixel]  *               [get_cells -quiet -hier -filter {NAME =~ */igpu_videoout_async/videoout_request_  max_dpo=8       -               
+                                              s1_reg* && ASYNC_REG == TRUE}]                                                                                    
+23        [get_clocks pixel]  *               [get_cells -quiet -hier -filter {NAME =~ */igpu_videoout_async/videoout_reports_  max_dpo=8       -               
+                                              s1_reg* && ASYNC_REG == TRUE}]                                                                                    
+25        [get_clocks psx1]   *               [get_cells -quiet -hier -filter {NAME =~ */igpu_videoout_async/reset_s2_reg* &&   max_dpo=8       -               
+                                              ASYNC_REG == TRUE}]                                                                                               
+26        [get_clocks psx1]   *               [get_cells -quiet -hier -filter {NAME =~ */igpu_videoout_async/softReset_s2_reg*  max_dpo=8       -               
+                                               && ASYNC_REG == TRUE}]                                                                                           
+

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 932 360" role="img">
+<title>Zeichenzeiten bei 162 MHz SDRAM-Takt</title>
+<desc>Gemessene Zeiten im Modell mit getrennten Speichern und mit einem gemeinsamen SDRAM-Bus.</desc>
+<rect width="932" height="360" rx="8" fill="#f3f7fa"/>
+<text x="18.00" y="33" text-anchor="start" font-family="Inter, sans-serif" font-size="20" font-weight="700" fill="#17364b">Zeichenzeit in ms</text>
+<rect x="253" y="19" width="17" height="13" rx="2" fill="#12766d"/>
+<text x="277.00" y="32" text-anchor="start" font-family="Inter, sans-serif" font-size="16" font-weight="480" fill="#17364b">Getrennt</text>
+<rect x="393" y="19" width="17" height="13" rx="2" fill="#af591f"/>
+<text x="417.00" y="32" text-anchor="start" font-family="Inter, sans-serif" font-size="16" font-weight="480" fill="#17364b">Ein SDRAM</text>
+<text x="906.00" y="33" text-anchor="end" font-family="Inter, sans-serif" font-size="16" font-weight="650" fill="#405465">60 Hz  ·  16,67 ms</text>
+<path d="M715 26h31" stroke="#435467" stroke-width="2.5" stroke-dasharray="6 4"/>
+<path d="M253.00 50 V316" stroke="#ccdbe3" stroke-width="1"/>
+<text x="253.00" y="341" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="480" fill="#17364b">0</text>
+<path d="M343.57 50 V316" stroke="#ccdbe3" stroke-width="1"/>
+<text x="343.57" y="341" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="480" fill="#17364b">5</text>
+<path d="M434.14 50 V316" stroke="#ccdbe3" stroke-width="1"/>
+<text x="434.14" y="341" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="480" fill="#17364b">10</text>
+<path d="M524.71 50 V316" stroke="#ccdbe3" stroke-width="1"/>
+<text x="524.71" y="341" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="480" fill="#17364b">15</text>
+<path d="M615.29 50 V316" stroke="#ccdbe3" stroke-width="1"/>
+<text x="615.29" y="341" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="480" fill="#17364b">20</text>
+<path d="M705.86 50 V316" stroke="#ccdbe3" stroke-width="1"/>
+<text x="705.86" y="341" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="480" fill="#17364b">25</text>
+<path d="M796.43 50 V316" stroke="#ccdbe3" stroke-width="1"/>
+<text x="796.43" y="341" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="480" fill="#17364b">30</text>
+<path d="M887.00 50 V316" stroke="#ccdbe3" stroke-width="1"/>
+<text x="887.00" y="341" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="480" fill="#17364b">35</text>
+<text x="18.00" y="96" text-anchor="start" font-family="Inter, sans-serif" font-size="16" font-weight="620" fill="#17364b">Gemischt</text>
+<rect x="253" y="62" width="179.24" height="23" rx="3" fill="#12766d"/>
+<text x="439.24" y="79" text-anchor="start" font-family="Inter, sans-serif" font-size="16" font-weight="680" fill="#12766d">9,90</text>
+<rect x="253" y="93" width="200.72" height="23" rx="3" fill="#af591f"/>
+<text x="460.72" y="110" text-anchor="start" font-family="Inter, sans-serif" font-size="16" font-weight="680" fill="#af591f">11,08</text>
+<text x="18.00" y="186" text-anchor="start" font-family="Inter, sans-serif" font-size="16" font-weight="620" fill="#17364b">Interlace mit Zeilenauswahl</text>
+<rect x="253" y="152" width="201.71" height="23" rx="3" fill="#12766d"/>
+<text x="461.71" y="169" text-anchor="start" font-family="Inter, sans-serif" font-size="16" font-weight="680" fill="#12766d">11,14</text>
+<rect x="253" y="183" width="305.49" height="23" rx="3" fill="#af591f"/>
+<text x="565.49" y="200" text-anchor="start" font-family="Inter, sans-serif" font-size="16" font-weight="680" fill="#af591f">16,86</text>
+<text x="18.00" y="276" text-anchor="start" font-family="Inter, sans-serif" font-size="16" font-weight="620" fill="#17364b">Stress, alle Zeilen</text>
+<rect x="253" y="242" width="358.57" height="23" rx="3" fill="#12766d"/>
+<text x="618.57" y="259" text-anchor="start" font-family="Inter, sans-serif" font-size="16" font-weight="680" fill="#12766d">19,79</text>
+<rect x="253" y="273" width="539.92" height="23" rx="3" fill="#af591f"/>
+<text x="799.92" y="290" text-anchor="start" font-family="Inter, sans-serif" font-size="16" font-weight="680" fill="#af591f">29,81</text>
+<path d="M554.90 50 V316" stroke="#243e52" stroke-width="2.7" stroke-dasharray="6 4"/>
+</svg>

@@ -1,0 +1,25 @@
+{
+  "bitstream_sha256": "f2520a2899ae07e87332d96c8551d7b15e2c7f4d969dc2da4fdc70cde3bed30c",
+  "capture_files": {
+    "00-initial.frame": {
+      "file_mtime_utc": "2026-12-16T04:09:26.844294+00:00",
+      "uart_bytes": 2568,
+      "uart_sha256": "721d2bb4eafcfd0858bd022d961f3d37bb85a02502fcf0a4627663973e1b014a"
+    }
+  },
+  "commands": [
+    "build/phase-a/p100-v3",
+    "--program-r6",
+    "--commands",
+    "FIMS"
+  ],
+  "frame_sha256": {
+    "00-initial.frame": "721d2bb4eafcfd0858bd022d961f3d37bb85a02502fcf0a4627663973e1b014a"
+  },
+  "host_validation": "Timing and CDC still require engineering review",
+  "load_log_sha256": "a6da8657146f7f4fe3f4e02a6f191f04b686bdeb3f302e295f4bc68f2abf8ff1",
+  "origin": "board",
+  "programmed_this_session": true,
+  "revision": "R6",
+  "start_utc": "2026-12-16T04:09:19.046523+00:00"
+}

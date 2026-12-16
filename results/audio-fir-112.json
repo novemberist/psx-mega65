@@ -1,0 +1,63 @@
+{
+   "creator": "Yosys 0.72+2 (git sha1 3b0ab073e, Release, Clang /usr/bin/clang++ 21.1.8)",
+   "invocation": "stat -json -tech xilinx ",
+   "modules": {
+      "\\audio_fir": {
+         "num_wires":         654,
+         "num_wire_bits":     2601,
+         "num_pub_wires":     28,
+         "num_pub_wire_bits": 279,
+         "num_ports":         10,
+         "num_port_bits":     72,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         565,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "CARRY4": 34,
+            "DSP48E1": 1,
+            "FDRE": 166,
+            "FDSE": 8,
+            "INV": 16,
+            "LUT2": 26,
+            "LUT3": 97,
+            "LUT4": 27,
+            "LUT5": 14,
+            "LUT6": 166,
+            "RAMB18E1": 1,
+            "RAMB36E1": 9
+         },
+         "estimated_num_lc": 304
+      }
+   },
+      "design": {
+         "num_wires":         654,
+         "num_wire_bits":     2601,
+         "num_pub_wires":     28,
+         "num_pub_wire_bits": 279,
+         "num_ports":         10,
+         "num_port_bits":     72,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         565,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "CARRY4": 34,
+            "DSP48E1": 1,
+            "FDRE": 166,
+            "FDSE": 8,
+            "INV": 16,
+            "LUT2": 26,
+            "LUT3": 97,
+            "LUT4": 27,
+            "LUT5": 14,
+            "LUT6": 166,
+            "RAMB18E1": 1,
+            "RAMB36E1": 9
+         },
+         "estimated_num_lc": 304
+      }
+}
+

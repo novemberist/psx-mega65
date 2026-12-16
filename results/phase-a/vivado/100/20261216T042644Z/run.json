@@ -1,0 +1,49 @@
+{
+  "bitstream_sha256": "a9e38a75fded977173834f29436449fbfeae41ab457234161d8a1a2a393ad91d",
+  "capture_files": {
+    "00-initial.frame": {
+      "file_mtime_utc": "2026-12-16T04:26:52.956557+00:00",
+      "uart_bytes": 2568,
+      "uart_sha256": "e6c5d41e4893c95a7e29df4914590795f2b404bf3bf8077edc0cd2081ab7aa42"
+    },
+    "01-F.frame": {
+      "file_mtime_utc": "2026-12-16T04:26:55.258345+00:00",
+      "uart_bytes": 2568,
+      "uart_sha256": "34bcc801d83480715018c4b612ad8f46aa0b77b67a8dbb6e6a852b76d12368ba"
+    },
+    "02-I.frame": {
+      "file_mtime_utc": "2026-12-16T04:26:57.561221+00:00",
+      "uart_bytes": 2568,
+      "uart_sha256": "de2ec917fe7eab22632a70410213588740a89ec8d7cfe97e5b7222bc5a05ec29"
+    },
+    "03-M.frame": {
+      "file_mtime_utc": "2026-12-16T04:26:59.875279+00:00",
+      "uart_bytes": 2568,
+      "uart_sha256": "b41d3291e647824d5081bd5a84434115cb24874456ca6b8e686b987b9a97accb"
+    },
+    "04-S.frame": {
+      "file_mtime_utc": "2026-12-16T04:27:02.193208+00:00",
+      "uart_bytes": 2568,
+      "uart_sha256": "2813a591d89ab06ed1e247179120c772b059f30fa4cd9a8610fda34a412ed0eb"
+    }
+  },
+  "commands": [
+    "build/phase-a/p100-v4",
+    "--program-r6",
+    "--commands",
+    "FIMS"
+  ],
+  "frame_sha256": {
+    "00-initial.frame": "e6c5d41e4893c95a7e29df4914590795f2b404bf3bf8077edc0cd2081ab7aa42",
+    "01-F.frame": "34bcc801d83480715018c4b612ad8f46aa0b77b67a8dbb6e6a852b76d12368ba",
+    "02-I.frame": "de2ec917fe7eab22632a70410213588740a89ec8d7cfe97e5b7222bc5a05ec29",
+    "03-M.frame": "b41d3291e647824d5081bd5a84434115cb24874456ca6b8e686b987b9a97accb",
+    "04-S.frame": "2813a591d89ab06ed1e247179120c772b059f30fa4cd9a8610fda34a412ed0eb"
+  },
+  "host_validation": "Timing and CDC still require engineering review",
+  "load_log_sha256": "d639b24760997d9e079ef6a0ac81a2c94edb2c8c47c200846a1a8b243f851f2a",
+  "origin": "board",
+  "programmed_this_session": true,
+  "revision": "R6",
+  "start_utc": "2026-12-16T04:26:44.861695+00:00"
+}

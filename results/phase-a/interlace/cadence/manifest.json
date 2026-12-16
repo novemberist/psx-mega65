@@ -1,0 +1,57 @@
+{
+  "calendar_sha256": "b7e159181e196aed1e2e8d7c4e6727889441fa0e6749746d064a665fe55497fc",
+  "compiler": "g++ (GCC) 16.2.1 20261029 (Red Hat 16.2.1-3)",
+  "cpu_MBps": 48,
+  "fields": 6,
+  "group_size": 30,
+  "mhz": 110,
+  "model_sha256": {
+    "single": "9e1de9dd3e11b712e98593280a2930307a90d4e1260cca77de914d9f0ec18e45",
+    "stripes": "6951fdf467ece7c1d8f13f58c8ed00ff48ad030dc116048a038ee63111e4a7a3"
+  },
+  "observer_sha256": "18e7d3cbaeddc71ca39e2a2a3ec02b5e4fa96af5c6ad2fa419cd14628d842a73",
+  "origin": "synthetic traffic with GHDL fetch timing",
+  "reference_cycles": 1128101,
+  "requests": 72100,
+  "rtl_sha256": {
+    "single.bin": "aa6e522cf32ab69b9522655f1b1b11b889f9199beaef3c1069c9b1012d3da7d8",
+    "single.bin.groups": "cc36bb79bac97adbabe7da16dcf166fb0299beedf27ae1fcdf3f3ab789c8da31",
+    "stripes.bin": "d98709b5b602e5910871a46f87bf6ad9bd266d59f76890e9005c0b61c20d9f23",
+    "stripes.bin.groups": "27b141c6230042fe7081bc4bb910ec33eb4298f8e9e15eacb4ee8859afb5ada5"
+  },
+  "source_sha256": {
+    "single": {
+      "arrival_model.hpp": "92f55c144b126bf9fc41a367c146434363b16764cc6f59cd593fca78d02a6761",
+      "model.cpp": "1b8858affde7aec5c6c8d007de03d2ffb729edb0e11969482a5a408f33d84ffa",
+      "pattern.svh": "b77253c5c51a03cfc38378f009db8cf64d398834b84b6c250a614d74eff6a630",
+      "probe.cpp": "068bb586071204294376cb6bb397f3143368c51d8ff4f7b8d2570ae8d1faa3b3",
+      "probe_tb.sv": "9a2b88868f0e9670388994098a96fca4f43e7334d611455f225bd78b96ad04f6",
+      "sdram.hpp": "85589177d99e921f1ffaf245c16642beb276c5be89d291ad0895678a76cab63d",
+      "u44_bist.sv": "4231a4853f8a3179836ff90c4ddcaa06a6aae8bd8a62461fed3a0ed97a572e93",
+      "u44_controller.sv": "c9abb54c7d065f784dbc8279d622a3b386640ac69582af9db1d139149bfe58f2",
+      "u44_metrics.sv": "2892a702da85c367a3cce7d45af003b957f2cd4d8308dcd01b87fc8994b8a94c",
+      "u44_probe.sv": "4f1b5ef0c22599b6f53e9496410a7cdb27b78724426e26574d44601c19d4f02b",
+      "u44_serial.sv": "df26aef7bcb0f8f16c207e926a1ff63c0a824154bd0bb1d80f65e0c7e9dc949a",
+      "u44_source.sv": "3145e7825942b0b55fc4f5307a5f76d1c502bca210eea8d81d726c4679056f64"
+    },
+    "stripes": {
+      "arrival_model.hpp": "0502670bc2638b70ace4d20367194f89338b02b87f5f57008f2c47bc7b0124c1",
+      "model.cpp": "1b8858affde7aec5c6c8d007de03d2ffb729edb0e11969482a5a408f33d84ffa",
+      "pattern.svh": "b77253c5c51a03cfc38378f009db8cf64d398834b84b6c250a614d74eff6a630",
+      "probe.cpp": "ae8fb6f9d4219aac00944c30e55f15e14bbf607afee020a455a93386bafb65a5",
+      "probe_tb.sv": "9a2b88868f0e9670388994098a96fca4f43e7334d611455f225bd78b96ad04f6",
+      "sdram.hpp": "85589177d99e921f1ffaf245c16642beb276c5be89d291ad0895678a76cab63d",
+      "u44_bist.sv": "4231a4853f8a3179836ff90c4ddcaa06a6aae8bd8a62461fed3a0ed97a572e93",
+      "u44_controller.sv": "c9abb54c7d065f784dbc8279d622a3b386640ac69582af9db1d139149bfe58f2",
+      "u44_metrics.sv": "2892a702da85c367a3cce7d45af003b957f2cd4d8308dcd01b87fc8994b8a94c",
+      "u44_probe.sv": "cceb157cf43ea6dcec6c79d3cefd40e346efc46364f5ec2629c3c074c65a1ad5",
+      "u44_serial.sv": "df26aef7bcb0f8f16c207e926a1ff63c0a824154bd0bb1d80f65e0c7e9dc949a",
+      "u44_source.sv": "3145e7825942b0b55fc4f5307a5f76d1c502bca210eea8d81d726c4679056f64"
+    }
+  },
+  "stimulus_sha256": "c58b2b25c4a22e1375010ceb150f89ac81892ed76d0b2f6c4350cc0d5670872d",
+  "tick_fs": 14762850,
+  "trace_sha256": "281dcfb309dbf595e9897fee174bf546840bc26de1ee242ea89fe3b53c72665d",
+  "verilator": "Verilator 5.055 devel rev v5.054-633-gca416bdfe (mod)",
+  "window_ms": 100
+}

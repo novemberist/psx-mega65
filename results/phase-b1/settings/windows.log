@@ -1,0 +1,10 @@
+gp1_lost_tag_or_outside_window
+unsat
+gp1_reachable_earliest_margin
+sat
+gp1_reachable_latest_margin
+sat
+line_outside_window
+unsat
+line_reachable_latest
+sat

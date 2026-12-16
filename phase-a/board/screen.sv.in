@@ -1,0 +1,29 @@
+// Timing fixture only. Retain the real R6 input clock, memory I/O and controller.
+// The shift register keeps address and data bits distinct. No board image is made.
+@TOP@
+    wire sys_pad, sys_clk;
+    IBUF pad_i (.I(clk_i), .O(sys_pad));
+    BUFG base_i (.I(sys_pad), .O(sys_clk));
+    u44_r6 i_probe (.clk_i(sys_clk), .*);
+endmodule
+
+@PADS@
+    reg [63:0] prbs;
+    wire ready, read_done;
+    wire [63:0] rdata;
+    reg uart;
+    always @(posedge clk) begin
+        if (rst) prbs <= 64'h1925_57ce_a52c_9b6d;
+        else if (ready) prbs <= {prbs[62:0], prbs[63]^prbs[62]^prbs[60]^prbs[59]};
+        if (read_done) uart <= ^rdata;
+    end
+    assign uart_txd_o = uart;
+    u44_controller #(.MHZ(MHZ)) controller (
+        .clk(clk), .rst(rst), .addr(prbs[25:3]), .write(prbs[26]), .wdata(prbs),
+        .enables(prbs[49:42]), .valid(1'b1), .ready(ready), .read_done(read_done), .rdata(rdata),
+        .a(sdram_a_o), .ba(sdram_ba_o), .cke(sdram_cke_o), .cs_n(sdram_cs_n_o),
+        .command({sdram_ras_n_o, sdram_cas_n_o, sdram_we_n_o}),
+        .dqm({sdram_dqmh_o, sdram_dqml_o}),
+        .dq_out(dq_out), .dq_oe(dq_oe), .dq_in(dq_in)
+    );
+endmodule

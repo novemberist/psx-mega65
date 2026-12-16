@@ -1,0 +1,25 @@
+{
+  "bitstream_sha256": "a9e38a75fded977173834f29436449fbfeae41ab457234161d8a1a2a393ad91d",
+  "capture_files": {
+    "00-initial.frame": {
+      "file_mtime_utc": "2026-12-16T07:12:24.574946+00:00",
+      "uart_bytes": 2568,
+      "uart_sha256": "e6c5d41e4893c95a7e29df4914590795f2b404bf3bf8077edc0cd2081ab7aa42"
+    }
+  },
+  "commands": [
+    "build/phase-a/p100-v4",
+    "--program-r6",
+    "--expect-running",
+    "results/phase-a/interlace/board/20261216T071110Z/24-M.frame"
+  ],
+  "frame_sha256": {
+    "00-initial.frame": "e6c5d41e4893c95a7e29df4914590795f2b404bf3bf8077edc0cd2081ab7aa42"
+  },
+  "host_validation": "Timing and CDC still require engineering review",
+  "load_log_sha256": "d639b24760997d9e079ef6a0ac81a2c94edb2c8c47c200846a1a8b243f851f2a",
+  "origin": "board",
+  "programmed_this_session": true,
+  "revision": "R6",
+  "start_utc": "2026-12-16T07:12:15.322694+00:00"
+}

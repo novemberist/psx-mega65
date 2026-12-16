@@ -1,0 +1,94 @@
+{
+  "revision": "94c0dec69e6c062b0790851d1ea0e68974f80726",
+  "sources": {
+    "phase-b1/rtl/memories.vhd": "5b790760c0aaa6817d57f0615a22d6bf2352867cfb7028b16ac6f5797f3b0d82",
+    "phase-b1/rtl/fifos.vhd": "72a494d83f4a86932301ad72196999a33a263b092581fbdbdd8a8e821c2f3f81",
+    "phase-b1/sim/polygons.py": "075da8f96ce77d11a95d9636749ce948048391480472c3e120d97c22b3f20d60",
+    "phase-b1/specialize.py": "21511a23eb277c76cf9077ba23525a442171778eaf4c8db63cde5ea1d9b602c2",
+    "phase-b1/sim/transactions.py": "5351948a09f17ca678e42e75c98eadf56c94da15dd6b751b140195797f3d311d"
+  },
+  "cases": [
+    {
+      "timed": false,
+      "signed_reference": false,
+      "cycles": [
+        230,
+        232,
+        232,
+        232,
+        232,
+        232,
+        336,
+        276,
+        200,
+        346,
+        200,
+        200
+      ],
+      "writes": 295,
+      "trace_sha256": "66b16869435465dc04d8729c87e7eb901fbe984f1e37c72d190adcd72dfe464d"
+    },
+    {
+      "timed": true,
+      "signed_reference": false,
+      "cycles": [
+        950,
+        952,
+        952,
+        952,
+        952,
+        952,
+        1130,
+        984,
+        700,
+        1328,
+        988,
+        12850
+      ],
+      "writes": 295,
+      "trace_sha256": "cff2dd18070b2e7ff2f459bd8f25fee4c63f54cba50e3f860ddddd70d0f039b9"
+    },
+    {
+      "timed": false,
+      "signed_reference": true,
+      "cycles": [
+        230,
+        232,
+        232,
+        232,
+        232,
+        232,
+        336,
+        276,
+        200,
+        346,
+        200,
+        200,
+        200
+      ],
+      "writes": 306,
+      "trace_sha256": "0eb59934cf0945a4639fd9d2789711634518953ab9e0bfe07c980261b90cd1bf"
+    },
+    {
+      "timed": true,
+      "signed_reference": true,
+      "cycles": [
+        950,
+        952,
+        952,
+        952,
+        952,
+        952,
+        1130,
+        984,
+        700,
+        1328,
+        988,
+        12850,
+        788
+      ],
+      "writes": 306,
+      "trace_sha256": "437e9b260b1293915d6c6fa6d74d9e8011ee499dda939a6f61e0b0613e109eb2"
+    }
+  ]
+}

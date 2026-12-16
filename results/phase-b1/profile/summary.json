@@ -1,0 +1,128 @@
+{
+  "target": "profile",
+  "standard": "ntsc",
+  "part": "xc7a200tfbg484-2",
+  "revision": "94c0dec69e6c062b0790851d1ea0e68974f80726",
+  "version": [
+    "Vivado v2026.2 (64-bit)",
+    "SW Build 6713330 on Sat Nov 07 07:29:37 UTC 2026"
+  ],
+  "warnings": {
+    "DRC 23-814": 1,
+    "Synth 8-13373": 24,
+    "Synth 8-13374": 4,
+    "Synth 8-3332": 100,
+    "Synth 8-3917": 4,
+    "Synth 8-3936": 28,
+    "Synth 8-6014": 100,
+    "Synth 8-614": 2,
+    "Synth 8-7129": 100,
+    "Timing 38-127": 4,
+    "Timing 38-164": 1,
+    "Timing 38-242": 4
+  },
+  "critical": [],
+  "suppressed": [
+    "Synth 8-3332",
+    "Synth 8-3886",
+    "Synth 8-5546",
+    "Synth 8-6014",
+    "Synth 8-7052",
+    "Synth 8-7129"
+  ],
+  "hashes": {
+    "manifest.json": "4041e2ed4039382aaa9604963f7f3b51083512259b6b286a3358744b156cb92b",
+    "build.log": "312ada418f6c7edfc1d32855f9a913ddd374b308776767d8c16f7777cd31576d",
+    "reports/done.txt": "d87b47e29f58f8fe2d6fde65d5c8e5ee0f06c4b2966c86a30ecaea408d43aa77",
+    "reports/synth/clocks.rpt": "cf5e67f9261604b434acd9ff2886f73fd8f136b067928163ecbc813daff0b5c4",
+    "reports/synth/drc.rpt": "3f47eef57ac0b4ff802afbd6cbc72f287a0cc3372ed709e0d336ce411278b4bc",
+    "reports/synth/hierarchy.rpt": "fd848f1466ab6d074273c2136d7b5b2d12d1e3667c388c920bce6cbd9882a0ca",
+    "reports/synth/interaction.rpt": "9e1723f11315d53c4411660a84de8590adf1541eeb1e2fa3eec6bfc36ca7950f",
+    "reports/synth/memory.tsv": "819beea6cb6e0ec5433179a043f23e72181bd1faf3815be6d70596b65d0f22f7",
+    "reports/synth/paths.tsv": "46b08b3f77526cbd4fa711b83aa5214beafa5ee15f8e1bc1e9630e66b2ddc789",
+    "reports/synth/timing.rpt": "364a99abbaab121580ec5fa2718009b83dd03fad807cf943725c0a55b6046a89",
+    "reports/synth/utilization.rpt": "abd5688eb0747068774865c979209786648a03c82b418da413e0d7f7aab363e7",
+    "reports/version.txt": "54a387356044a49268215b03cfe9d59a1f06dca22e38b33c373bdb8b9cec1046",
+    "post_synth.dcp": "689b359c9845788462bde96fe5d9e45414e972753eeb5e6acc125f3192d4d021"
+  },
+  "synth": {
+    "resources": {
+      "lut": 38737,
+      "logic_lut": 37918,
+      "lutram": 736,
+      "srl": 83,
+      "ff": 25124,
+      "latch": 0,
+      "ramb36": 73,
+      "ramb18": 33,
+      "dsp": 100,
+      "bufg": 0,
+      "mmcm": 0,
+      "pll": 0,
+      "bram36_equivalent": 89.5
+    },
+    "timing": {
+      "wns_ns": -5.127,
+      "tns_ns": -1041.307,
+      "setup_failed": 420,
+      "setup_total": 71798,
+      "whs_ns": 0.153,
+      "ths_ns": 0.0,
+      "hold_failed": 0,
+      "hold_total": 71798,
+      "wpws_ns": 4.421,
+      "tpws_ns": 0.0,
+      "pulse_failed": 0,
+      "pulse_total": 26460
+    },
+    "checks": {
+      "no_clock": 0,
+      "constant_clock": 0,
+      "pulse_width_clock": 0,
+      "unconstrained_internal_endpoints": 0,
+      "no_input_delay": 316,
+      "no_output_delay": 433,
+      "multiple_clock": 0,
+      "generated_clocks": 0,
+      "loops": 0,
+      "partial_input_delay": 0,
+      "partial_output_delay": 0,
+      "latch_loops": 0
+    },
+    "drc": {
+      "CFGBVS-1": {
+        "severity": "Warning",
+        "description": "Missing CFGBVS and CONFIG_VOLTAGE Design Properties",
+        "count": 1
+      },
+      "DPIP-1": {
+        "severity": "Warning",
+        "description": "Input pipelining",
+        "count": 57
+      },
+      "DPOP-1": {
+        "severity": "Warning",
+        "description": "PREG Output pipelining",
+        "count": 87
+      },
+      "DPOP-2": {
+        "severity": "Warning",
+        "description": "MREG Output pipelining",
+        "count": 98
+      }
+    }
+  },
+  "portable": {
+    "manifest.json": "4041e2ed4039382aaa9604963f7f3b51083512259b6b286a3358744b156cb92b",
+    "ports.json": "3b788b8911023a4d3c5dae01c7974dfd32cf8c6e450074de5edbaec467e5359b",
+    "synth/clocks.rpt": "0522e5fd05eab4b269d35f8503c05e0a30def84d1be9ee400c4b142ea324a206",
+    "synth/drc.rpt": "4fc0ac37c9b098fd39eae953c890f45f3a829aaf2344e3c4a9e7af26e3e374f9",
+    "synth/hierarchy.csv": "e4c7667d56e9d914092675f9707e025182efb11ff5a0cf814f32ff7c4bc05a54",
+    "synth/hierarchy.rpt": "4149b1b03ca6ef10b0a64c6a8cd10feb002a1045c723193003af93314608806e",
+    "synth/interaction.rpt": "2a7948d2e33210867a5dfb1c9734da2bc32887207864d30cbc17b7408fcf51b2",
+    "synth/memory.tsv": "819beea6cb6e0ec5433179a043f23e72181bd1faf3815be6d70596b65d0f22f7",
+    "synth/paths.csv": "ea9aaca379694f97546bb2240319fd7a288989c9b60ad8000aed844b91b8d92b",
+    "synth/timing.rpt": "24f6e4f689821d1733a7a13d557e634fc9c4e5c0630e7a3c77af8efe0d8c039f",
+    "synth/utilization.rpt": "656008b7dbb7155c9ddc6a805ac996b207dee29b8ab744fe568330f3f4ac64d9"
+  }
+}

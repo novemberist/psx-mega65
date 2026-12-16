@@ -1,0 +1,14 @@
+cd_probe.vhd:165:5:@24078208350fs:(report note): TOC,400,EU
+cd_probe.vhd:73:7:@2247363418350fs:(report note): REQUEST,150,76115
+cd_probe.vhd:73:7:@15580726652850fs:(report note): REQUEST,151,527700
+cd_probe.vhd:195:9:@15884221323150fs:(report note): DATA,150,2048
+cd_probe.vhd:73:7:@22247393507250fs:(report note): REQUEST,152,753492
+cd_probe.vhd:195:9:@22550356714950fs:(report note): DATA,151,2048
+cd_probe.vhd:198:7:@22550474817750fs:(report note): PASS,ReadN,4096 bytes
+simulation finished @22550474817750fs
+cd_probe.vhd:165:5:@24078208350fs:(report note): TOC,400,EU
+cd_probe.vhd:73:7:@767417231550fs:(report note): REQUEST,308,25991
+cd_probe.vhd:73:7:@27434114174850fs:(report note): REQUEST,309,929160
+cd_probe.vhd:73:7:@40767447883650fs:(report note): REQUEST,310,1380744
+cd_probe.vhd:216:7:@54082062298650fs:(report note): PASS,Play,1176 stereo samples
+simulation finished @54082062298650fs

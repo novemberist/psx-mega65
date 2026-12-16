@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="728" viewBox="0 0 1160 728" role="img" aria-labelledby="title description">
+<title id="title">Zielarchitektur des PSX-Ports auf R6</title>
+<desc id="description">CPU und GPU teilen SDRAM. Die SPU nutzt lokalen Block-RAM. Ein SD-Leser versorgt den CD-Puffer. Die Bildausgabe nutzt HyperRAM und die Audioausgabe eine Abtastratenwandlung.</desc>
+<rect width="1160" height="728" rx="14" fill="#F2F6F8"/>
+<g font-family="Inter,DejaVu Sans,sans-serif">
+<text x="25" y="37" fill="#426272" font-size="17" font-weight="700">PSX-KERN</text>
+<text x="376" y="37" fill="#426272" font-size="17" font-weight="700">ANPASSUNGEN</text>
+<text x="815" y="37" fill="#426272" font-size="17" font-weight="700">MEGA65  ·  R6</text>
+<rect x="24" y="58" width="286" height="92" rx="7" fill="#173855" stroke="#173855" stroke-width="1.5"/>
+<text x="41" y="101.0" fill="#ffffff" font-size="22" font-weight="700">CPU · DMA · Karten</text>
+<text x="41" y="129.0" fill="#d3e2ea" font-size="18" font-weight="500">RAM, BIOS und Karten</text>
+<line x1="321" x2="362" y1="104" y2="104" stroke="#2a7f7d" stroke-width="3"/>
+<path d="M 317 104 l 12 -7 v14 Z" fill="#2a7f7d"/>
+<path d="M 366 104 l -12 -7 v14 Z" fill="#2a7f7d"/>
+<rect x="24" y="168" width="286" height="92" rx="7" fill="#173855" stroke="#173855" stroke-width="1.5"/>
+<text x="41" y="211.0" fill="#ffffff" font-size="22" font-weight="700">GPU</text>
+<text x="41" y="239.0" fill="#d3e2ea" font-size="18" font-weight="500">VRAM, 64-Bit-Wörter</text>
+<line x1="321" x2="362" y1="214" y2="214" stroke="#2a7f7d" stroke-width="3"/>
+<path d="M 317 214 l 12 -7 v14 Z" fill="#2a7f7d"/>
+<path d="M 366 214 l -12 -7 v14 Z" fill="#2a7f7d"/>
+<rect x="24" y="278" width="286" height="92" rx="7" fill="#173855" stroke="#173855" stroke-width="1.5"/>
+<text x="41" y="321.0" fill="#ffffff" font-size="22" font-weight="700">SPU-Speicher</text>
+<text x="41" y="349.0" fill="#d3e2ea" font-size="18" font-weight="500">16-Bit-Zugriffe</text>
+<line x1="321" x2="362" y1="324" y2="324" stroke="#2a7f7d" stroke-width="3"/>
+<path d="M 317 324 l 12 -7 v14 Z" fill="#2a7f7d"/>
+<path d="M 366 324 l -12 -7 v14 Z" fill="#2a7f7d"/>
+<rect x="24" y="388" width="286" height="92" rx="7" fill="#173855" stroke="#173855" stroke-width="1.5"/>
+<text x="41" y="431.0" fill="#ffffff" font-size="22" font-weight="700">CD-ROM</text>
+<text x="41" y="459.0" fill="#d3e2ea" font-size="18" font-weight="500">Anfrage und Sektordaten</text>
+<line x1="321" x2="362" y1="434" y2="434" stroke="#2a7f7d" stroke-width="3"/>
+<path d="M 317 434 l 12 -7 v14 Z" fill="#2a7f7d"/>
+<path d="M 366 434 l -12 -7 v14 Z" fill="#2a7f7d"/>
+<rect x="24" y="498" width="286" height="92" rx="7" fill="#173855" stroke="#173855" stroke-width="1.5"/>
+<text x="41" y="541.0" fill="#ffffff" font-size="22" font-weight="700">Bildausgabe</text>
+<text x="41" y="569.0" fill="#d3e2ea" font-size="18" font-weight="500">RGB888, Sync, Feld, CE</text>
+<line x1="321" x2="362" y1="544" y2="544" stroke="#2a7f7d" stroke-width="3"/>
+<path d="M 366 544 l -12 -7 v14 Z" fill="#2a7f7d"/>
+<rect x="24" y="608" width="286" height="92" rx="7" fill="#173855" stroke="#173855" stroke-width="1.5"/>
+<text x="41" y="651.0" fill="#ffffff" font-size="22" font-weight="700">SPU-Audio</text>
+<text x="41" y="679.0" fill="#d3e2ea" font-size="18" font-weight="500">L/R, nominal 44,1 kHz</text>
+<line x1="321" x2="362" y1="654" y2="654" stroke="#2a7f7d" stroke-width="3"/>
+<path d="M 366 654 l -12 -7 v14 Z" fill="#2a7f7d"/>
+<rect x="374" y="58" width="368" height="202" rx="7" fill="#173855" stroke="#173855" stroke-width="1.5"/>
+<text x="391" y="117.0" fill="#ffffff" font-size="22" font-weight="700">SDRAM-Controller</text>
+<text x="391" y="145.0" fill="#d3e2ea" font-size="18" font-weight="500">32- und 64-Bit-Adapter</text>
+<text x="391" y="171.0" fill="#d3e2ea" font-size="18" font-weight="500">Deadline für Zeilenabrufe</text>
+<text x="391" y="197.0" fill="#d3e2ea" font-size="18" font-weight="500">Puffer für Schreibzugriffe</text>
+<text x="391" y="223.0" fill="#d3e2ea" font-size="18" font-weight="500">Getrennte Bänke für CPU/GPU</text>
+<rect x="810" y="58" width="325" height="202" rx="7" fill="#d8f1ec" stroke="#d8f1ec" stroke-width="1.5"/>
+<text x="827" y="117.0" fill="#07574f" font-size="22" font-weight="700">64 MiB SDRAM</text>
+<text x="827" y="145.0" fill="#214f50" font-size="18" font-weight="500">16 Bit, SDR</text>
+<text x="827" y="171.0" fill="#214f50" font-size="18" font-weight="500">Start bei 100 MHz</text>
+<text x="827" y="197.0" fill="#214f50" font-size="18" font-weight="500">Ziel 133 bis 162 MHz</text>
+<text x="827" y="223.0" fill="#214f50" font-size="18" font-weight="500">Bank 3 für spätere States</text>
+<line x1="753" x2="799" y1="159" y2="159" stroke="#2a7f7d" stroke-width="3"/>
+<path d="M 749 159 l 12 -7 v14 Z" fill="#2a7f7d"/>
+<path d="M 803 159 l -12 -7 v14 Z" fill="#2a7f7d"/>
+<rect x="374" y="278" width="368" height="92" rx="7" fill="#173855" stroke="#173855" stroke-width="1.5"/>
+<text x="391" y="321.0" fill="#ffffff" font-size="22" font-weight="700">SPU-RAM-Adapter</text>
+<text x="391" y="349.0" fill="#d3e2ea" font-size="18" font-weight="500">Capture und Reverb bleiben lokal</text>
+<rect x="810" y="278" width="325" height="92" rx="7" fill="#d8f1ec" stroke="#d8f1ec" stroke-width="1.5"/>
+<text x="827" y="321.0" fill="#07574f" font-size="22" font-weight="700">112 RAMB36 zusätzlich</text>
+<text x="827" y="349.0" fill="#214f50" font-size="18" font-weight="500">Sieben Bänke zu 64 KiB</text>
+<line x1="753" x2="799" y1="324" y2="324" stroke="#2a7f7d" stroke-width="3"/>
+<path d="M 749 324 l 12 -7 v14 Z" fill="#2a7f7d"/>
+<path d="M 803 324 l -12 -7 v14 Z" fill="#2a7f7d"/>
+<rect x="374" y="388" width="368" height="92" rx="7" fill="#173855" stroke="#173855" stroke-width="1.5"/>
+<text x="391" y="431.0" fill="#ffffff" font-size="22" font-weight="700">Sektor-Ring in BRAM</text>
+<text x="391" y="459.0" fill="#d3e2ea" font-size="18" font-weight="500">32 Slots, 19 RAMB36</text>
+<rect x="810" y="388" width="325" height="92" rx="7" fill="#d8f1ec" stroke="#d8f1ec" stroke-width="1.5"/>
+<text x="827" y="431.0" fill="#07574f" font-size="22" font-weight="700">SD-Karte und QNICE</text>
+<text x="827" y="459.0" fill="#214f50" font-size="18" font-weight="500">FAT32 und Block-DMA</text>
+<line x1="753" x2="799" y1="434" y2="434" stroke="#2a7f7d" stroke-width="3"/>
+<path d="M 749 434 l 12 -7 v14 Z" fill="#2a7f7d"/>
+<path d="M 803 434 l -12 -7 v14 Z" fill="#2a7f7d"/>
+<rect x="374" y="498" width="368" height="92" rx="7" fill="#173855" stroke="#173855" stroke-width="1.5"/>
+<text x="391" y="541.0" fill="#ffffff" font-size="22" font-weight="700">Feldaufbereitung und ASCal</text>
+<text x="391" y="569.0" fill="#d3e2ea" font-size="18" font-weight="500">VGA separat über Scandoubler</text>
+<rect x="810" y="498" width="325" height="92" rx="7" fill="#d8f1ec" stroke="#d8f1ec" stroke-width="1.5"/>
+<text x="827" y="541.0" fill="#07574f" font-size="22" font-weight="700">HyperRAM und HDMI</text>
+<text x="827" y="569.0" fill="#214f50" font-size="18" font-weight="500">8 MiB, 100 MHz, 8 Bit DDR</text>
+<line x1="753" x2="799" y1="544" y2="544" stroke="#2a7f7d" stroke-width="3"/>
+<path d="M 749 544 l 12 -7 v14 Z" fill="#2a7f7d"/>
+<path d="M 803 544 l -12 -7 v14 Z" fill="#2a7f7d"/>
+<rect x="374" y="608" width="368" height="92" rx="7" fill="#173855" stroke="#173855" stroke-width="1.5"/>
+<text x="391" y="651.0" fill="#ffffff" font-size="22" font-weight="700">Stereo-FIFO und Filter</text>
+<text x="391" y="679.0" fill="#d3e2ea" font-size="18" font-weight="500">Abtastrate anpassen</text>
+<rect x="810" y="608" width="325" height="92" rx="7" fill="#d8f1ec" stroke="#d8f1ec" stroke-width="1.5"/>
+<text x="827" y="651.0" fill="#07574f" font-size="22" font-weight="700">HDMI und Audio-DAC</text>
+<text x="827" y="679.0" fill="#214f50" font-size="18" font-weight="500">48 kHz, je 16 Bit</text>
+<line x1="753" x2="799" y1="654" y2="654" stroke="#2a7f7d" stroke-width="3"/>
+<path d="M 803 654 l -12 -7 v14 Z" fill="#2a7f7d"/>
+</g></svg>

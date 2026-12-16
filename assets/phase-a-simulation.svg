@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="426" viewBox="0 0 1040 426" role="img">
+<title>Simulation des R6-Speicherpfads mit zwei Lastprofilen</title>
+<desc>Bei Mischlast besteht der Speicherpfad das mittlere Latenzziel bei allen drei Takten. Bei Stress erfüllt nur das 162-MHz-Modell die angeforderte Rate in allen vier Auftragsklassen.</desc>
+<rect width="1040" height="426" rx="10" fill="#f3f7fa"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#17344c">
+<text x="26" y="34" text-anchor="start" font-weight="700" font-size="16" fill="#17344c">R6  /  U44     ·     64 MiB im digitalen Modell     ·     10 ms je Lastprofil     ·     Gewichtete Zuteilung</text>
+<path d="M26 52 L1014 52" stroke="#cbd9e2" stroke-width="1.25"/>
+<text x="26" y="85" text-anchor="start" font-weight="700" font-size="18" fill="#17344c">M   Lesezeit für 8 Byte</text>
+<text x="544" y="85" text-anchor="start" font-weight="700" font-size="18" fill="#17344c">S   Anteil der bedienten Nutzbytes</text>
+<text x="26" y="111" text-anchor="start" font-weight="400" font-size="14" fill="#17344c">Mittelwert und 99. Perzentil in ns</text>
+<text x="544" y="111" text-anchor="start" font-weight="400" font-size="14" fill="#17344c">Pro Klasse, bezogen auf die jeweilige Sollrate</text>
+<path d="M522 69 L522 371" stroke="#cbd9e2" stroke-width="1.25"/>
+<path d="M119.0 152 L119.0 318" stroke="#cbd9e2" stroke-width="1.25"/>
+<text x="119.0" y="342" text-anchor="middle" font-weight="400" font-size="12" fill="#17344c">0</text>
+<path d="M234.0 152 L234.0 318" stroke="#cbd9e2" stroke-width="1.25"/>
+<text x="234.0" y="342" text-anchor="middle" font-weight="400" font-size="12" fill="#17344c">100</text>
+<path d="M349.0 152 L349.0 318" stroke="#cbd9e2" stroke-width="1.25"/>
+<text x="349.0" y="342" text-anchor="middle" font-weight="400" font-size="12" fill="#17344c">200</text>
+<path d="M464.0 152 L464.0 318" stroke="#cbd9e2" stroke-width="1.25"/>
+<text x="464.0" y="342" text-anchor="middle" font-weight="400" font-size="12" fill="#17344c">300</text>
+<path d="M390.63643235071805 145 L390.63643235071805 318" stroke="#a84d22" stroke-width="1.25" stroke-dasharray="4,4"/>
+<text x="390.63643235071805" y="139" text-anchor="middle" font-weight="700" font-size="12" fill="#a84d22">Ziel 236 ns im Mittel</text>
+<text x="684" y="145" text-anchor="middle" font-weight="700" font-size="11.5" fill="#17344c">CPU</text>
+<text x="776" y="145" text-anchor="middle" font-weight="700" font-size="11.5" fill="#17344c">8 B lesen</text>
+<text x="868" y="145" text-anchor="middle" font-weight="700" font-size="11.5" fill="#17344c">64 B lesen</text>
+<text x="960" y="145" text-anchor="middle" font-weight="700" font-size="11.5" fill="#17344c">64 B schreiben</text>
+<text x="27" y="184" text-anchor="start" font-weight="700" font-size="15" fill="#17344c">100 MHz</text>
+<path d="M324.61517000000003 179 L441.0 179" stroke="#6a8495" stroke-width="1.25"/>
+<circle cx="324.61517000000003" cy="179" r="6" fill="#12766d"/>
+<rect x="436.0" y="174" width="10" height="10" fill="#325987"/>
+<text x="312.61517000000003" y="184" text-anchor="end" font-weight="700" font-size="14" fill="#12766d">179</text>
+<text x="452.0" y="184" text-anchor="start" font-weight="700" font-size="14" fill="#325987">280</text>
+<text x="545" y="184" text-anchor="start" font-weight="700" font-size="15" fill="#17344c">100 MHz</text>
+<rect x="641" y="158" width="86" height="42" rx="4" fill="#f5e1d3"/>
+<text x="684" y="184" text-anchor="middle" font-weight="700" font-size="14" fill="#90411b">61,1 %</text>
+<rect x="733" y="158" width="86" height="42" rx="4" fill="#d5ebe7"/>
+<text x="776" y="184" text-anchor="middle" font-weight="700" font-size="14" fill="#0c6058">100 %</text>
+<rect x="825" y="158" width="86" height="42" rx="4" fill="#f5e1d3"/>
+<text x="868" y="184" text-anchor="middle" font-weight="700" font-size="14" fill="#90411b">53,1 %</text>
+<rect x="917" y="158" width="86" height="42" rx="4" fill="#f5e1d3"/>
+<text x="960" y="184" text-anchor="middle" font-weight="700" font-size="14" fill="#90411b">63,7 %</text>
+<text x="27" y="241" text-anchor="start" font-weight="700" font-size="15" fill="#17344c">133 MHz</text>
+<path d="M270.295955 236 L378.398485 236" stroke="#6a8495" stroke-width="1.25"/>
+<circle cx="270.295955" cy="236" r="6" fill="#12766d"/>
+<rect x="373.398485" y="231" width="10" height="10" fill="#325987"/>
+<text x="258.295955" y="241" text-anchor="end" font-weight="700" font-size="14" fill="#12766d">132</text>
+<text x="399.63643235071805" y="241" text-anchor="start" font-weight="700" font-size="14" fill="#325987">226</text>
+<text x="545" y="241" text-anchor="start" font-weight="700" font-size="15" fill="#17344c">133 MHz</text>
+<rect x="641" y="215" width="86" height="42" rx="4" fill="#f5e1d3"/>
+<text x="684" y="241" text-anchor="middle" font-weight="700" font-size="14" fill="#90411b">78,1 %</text>
+<rect x="733" y="215" width="86" height="42" rx="4" fill="#d5ebe7"/>
+<text x="776" y="241" text-anchor="middle" font-weight="700" font-size="14" fill="#0c6058">100 %</text>
+<rect x="825" y="215" width="86" height="42" rx="4" fill="#f5e1d3"/>
+<text x="868" y="241" text-anchor="middle" font-weight="700" font-size="14" fill="#90411b">67,8 %</text>
+<rect x="917" y="215" width="86" height="42" rx="4" fill="#f5e1d3"/>
+<text x="960" y="241" text-anchor="middle" font-weight="700" font-size="14" fill="#90411b">81,4 %</text>
+<text x="27" y="298" text-anchor="start" font-weight="700" font-size="15" fill="#17344c">162 MHz</text>
+<path d="M236.34806999999998 293 L317.76542499999994 293" stroke="#6a8495" stroke-width="1.25"/>
+<circle cx="236.34806999999998" cy="293" r="6" fill="#12766d"/>
+<rect x="312.76542499999994" y="288" width="10" height="10" fill="#325987"/>
+<text x="224.34806999999998" y="298" text-anchor="end" font-weight="700" font-size="14" fill="#12766d">102</text>
+<text x="328.76542499999994" y="298" text-anchor="start" font-weight="700" font-size="14" fill="#325987">173</text>
+<text x="545" y="298" text-anchor="start" font-weight="700" font-size="15" fill="#17344c">162 MHz</text>
+<rect x="641" y="272" width="86" height="42" rx="4" fill="#d5ebe7"/>
+<text x="684" y="298" text-anchor="middle" font-weight="700" font-size="14" fill="#0c6058">100 %</text>
+<rect x="733" y="272" width="86" height="42" rx="4" fill="#d5ebe7"/>
+<text x="776" y="298" text-anchor="middle" font-weight="700" font-size="14" fill="#0c6058">100 %</text>
+<rect x="825" y="272" width="86" height="42" rx="4" fill="#d5ebe7"/>
+<text x="868" y="298" text-anchor="middle" font-weight="700" font-size="14" fill="#0c6058">100 %</text>
+<rect x="917" y="272" width="86" height="42" rx="4" fill="#d5ebe7"/>
+<text x="960" y="298" text-anchor="middle" font-weight="700" font-size="14" fill="#0c6058">100 %</text>
+<text x="119" y="367" text-anchor="start" font-weight="700" font-size="14" fill="#12766d">● Mittelwert</text>
+<text x="273" y="367" text-anchor="start" font-weight="700" font-size="14" fill="#325987">■ p99</text>
+<text x="544" y="352" text-anchor="start" font-weight="400" font-size="14" fill="#17344c">M erreicht in allen Klassen jeweils 100 %.</text>
+<path d="M26 384 L1014 384" stroke="#cbd9e2" stroke-width="1.25"/>
+<text x="26" y="410" text-anchor="start" font-weight="400" font-size="14" fill="#17344c">Betrachtet werden vollständige Aufträge im Zeitfenster. Der Nachlauf zählt separat.</text>
+</g>
+</svg>

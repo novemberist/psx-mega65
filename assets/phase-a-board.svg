@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="368" viewBox="0 0 1040 368" role="img">
+<title>Messung am R6    /    100 MHz    /    CPU und VRAM teilen sich U44</title><desc>Verteilung kurzer Lesezeiten im Dauerlauf und Bedienraten je Klasse in zwei 10-ms-Fenstern.</desc>
+<rect width="1040" height="368" rx="14" fill="#F2F6F8"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="26.00" y="34.00" text-anchor="start" fill="#14334A" font-size="18" font-weight="700">Messung am R6    /    100 MHz    /    CPU und VRAM teilen sich U44</text>
+<path d="M26.00 52.00 L1014.00 52.00" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<text x="26.00" y="83.00" text-anchor="start" fill="#14334A" font-size="17" font-weight="700">Kurze Lesezugriffe  ·  30 Minuten M</text>
+<text x="548.00" y="83.00" text-anchor="start" fill="#14334A" font-size="17" font-weight="700">Anteil der Nutzbytes im Zeitfenster</text>
+<text x="26.00" y="107.00" text-anchor="start" fill="#14334A" font-size="14" font-weight="400">Häufigkeit je 10-ns-Klasse, in Prozent</text>
+<text x="548.00" y="107.00" text-anchor="start" fill="#14334A" font-size="14" font-weight="400">Je 10 ms    •    Ziel für M je Klasse mindestens 99 %</text>
+<path d="M521.00 70.00 L521.00 345.00" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<path d="M73.00 289.00 L501.00 289.00" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<text x="64.00" y="294.00" text-anchor="end" fill="#14334A" font-size="13" font-weight="400">0</text>
+<path d="M73.00 249.50 L501.00 249.50" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<text x="64.00" y="254.50" text-anchor="end" fill="#14334A" font-size="13" font-weight="400">5</text>
+<path d="M73.00 210.00 L501.00 210.00" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<text x="64.00" y="215.00" text-anchor="end" fill="#14334A" font-size="13" font-weight="400">10</text>
+<path d="M73.00 170.50 L501.00 170.50" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<text x="64.00" y="175.50" text-anchor="end" fill="#14334A" font-size="13" font-weight="400">15</text>
+<path d="M73.00 131.00 L501.00 131.00" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<text x="64.00" y="136.00" text-anchor="end" fill="#14334A" font-size="13" font-weight="400">20</text>
+<text x="82.00" y="312.00" text-anchor="middle" fill="#14334A" font-size="13" font-weight="400">0</text>
+<text x="174.00" y="312.00" text-anchor="middle" fill="#14334A" font-size="13" font-weight="400">100</text>
+<text x="266.00" y="312.00" text-anchor="middle" fill="#14334A" font-size="13" font-weight="400">200</text>
+<text x="358.00" y="312.00" text-anchor="middle" fill="#14334A" font-size="13" font-weight="400">300</text>
+<text x="450.00" y="312.00" text-anchor="middle" fill="#14334A" font-size="13" font-weight="400">400</text>
+<rect x="179.70" y="146.01823739583332" width="7.00" height="142.98176260416668" rx="1" fill="#006E63"/>
+<rect x="188.90" y="284.33680189814817" width="7.00" height="4.663198101851852" rx="1" fill="#006E63"/>
+<rect x="198.10" y="266.2326330979938" width="7.00" height="22.767366902006174" rx="1" fill="#006E63"/>
+<rect x="207.30" y="281.3194441396605" width="7.00" height="7.680555860339506" rx="1" fill="#006E63"/>
+<rect x="216.50" y="202.25087262731483" width="7.00" height="86.74912737268518" rx="1" fill="#006E63"/>
+<rect x="225.70" y="266.5069395679012" width="7.00" height="22.493060432098765" rx="1" fill="#006E63"/>
+<rect x="234.90" y="257.18056622299383" width="7.00" height="31.81943377700617" rx="1" fill="#006E63"/>
+<rect x="244.10" y="213.70312591435186" width="7.00" height="75.29687408564814" rx="1" fill="#006E63"/>
+<rect x="253.30" y="228.44703520061728" width="7.00" height="60.552964799382714" rx="1" fill="#006E63"/>
+<rect x="262.50" y="194.57032286265434" width="7.00" height="94.42967713734568" rx="1" fill="#006E63"/>
+<rect x="271.70" y="202.93664230709877" width="7.00" height="86.06335769290123" rx="1" fill="#006E63"/>
+<rect x="280.90" y="239.89928452546297" width="7.00" height="49.10071547453704" rx="1" fill="#006E63"/>
+<rect x="290.10" y="239.3506971875" width="7.00" height="49.6493028125" rx="1" fill="#006E63"/>
+<rect x="299.30" y="276.6562466473765" width="7.00" height="12.343753352623457" rx="1" fill="#375F88"/>
+<rect x="308.50" y="274.9418460686728" width="7.00" height="14.05815393132716" rx="1" fill="#375F88"/>
+<rect x="317.70" y="279.05642300154324" width="7.00" height="9.94357699845679" rx="1" fill="#375F88"/>
+<rect x="326.90" y="281.9366359066358" width="7.00" height="7.063364093364197" rx="1" fill="#375F88"/>
+<rect x="336.10" y="282.69097222222223" width="7.00" height="6.309027777777778" rx="1" fill="#375F88"/>
+<rect x="345.30" y="286.2569462731482" width="7.00" height="2.743053726851852" rx="1" fill="#375F88"/>
+<rect x="354.50" y="288.0" width="7.00" height="1.0" rx="1" fill="#375F88"/>
+<rect x="363.70" y="288.0" width="7.00" height="1.0" rx="1" fill="#375F88"/>
+<rect x="372.90" y="288.0" width="7.00" height="1.0" rx="1" fill="#375F88"/>
+<rect x="382.10" y="288.0" width="7.00" height="1.0" rx="1" fill="#375F88"/>
+<rect x="391.30" y="288.0" width="7.00" height="1.0" rx="1" fill="#375F88"/>
+<rect x="400.50" y="288.0" width="7.00" height="1.0" rx="1" fill="#375F88"/>
+<rect x="409.70" y="287.9027820447531" width="7.00" height="1.0972179552469137" rx="1" fill="#375F88"/>
+<rect x="474.10" y="288.0" width="7.00" height="1.0" rx="1" fill="#375F88"/>
+<path d="M299.31 127.00 L299.31 290.00" fill="none" stroke="#994219" stroke-width="1.8" stroke-dasharray="4 4"/>
+<text x="308.31" y="139.00" text-anchor="start" fill="#994219" font-size="13" font-weight="700">236 ns  ·  Mittelziel</text>
+<text x="26.00" y="345.00" text-anchor="start" fill="#14334A" font-size="15" font-weight="700">Ø 178,77 ns     Median 190 ns     p99 280 ns</text>
+<text x="490.00" y="312.00" text-anchor="end" fill="#14334A" font-size="13" font-weight="400">ns</text>
+<text x="796.00" y="139.00" text-anchor="middle" fill="#14334A" font-size="15" font-weight="700">Mischlast M</text>
+<text x="937.00" y="139.00" text-anchor="middle" fill="#14334A" font-size="15" font-weight="700">Stress S</text>
+<text x="548.00" y="172.00" text-anchor="start" fill="#14334A" font-size="14" font-weight="400">CPU</text>
+<rect x="735.00" y="152" width="122.00" height="31" rx="4" fill="#D5EBE6"/>
+<text x="796.00" y="172.00" text-anchor="middle" fill="#006E63" font-size="15" font-weight="700">100 %</text>
+<rect x="876.00" y="152" width="122.00" height="31" rx="4" fill="#F5E0D2"/>
+<text x="937.00" y="172.00" text-anchor="middle" fill="#994219" font-size="15" font-weight="700">60,0 %</text>
+<text x="548.00" y="211.00" text-anchor="start" fill="#14334A" font-size="14" font-weight="400">VRAM 8 B lesen</text>
+<rect x="735.00" y="191" width="122.00" height="31" rx="4" fill="#D5EBE6"/>
+<text x="796.00" y="211.00" text-anchor="middle" fill="#006E63" font-size="15" font-weight="700">100 %</text>
+<rect x="876.00" y="191" width="122.00" height="31" rx="4" fill="#D5EBE6"/>
+<text x="937.00" y="211.00" text-anchor="middle" fill="#006E63" font-size="15" font-weight="700">100 %</text>
+<text x="548.00" y="250.00" text-anchor="start" fill="#14334A" font-size="14" font-weight="400">VRAM 64 B lesen</text>
+<rect x="735.00" y="230" width="122.00" height="31" rx="4" fill="#D5EBE6"/>
+<text x="796.00" y="250.00" text-anchor="middle" fill="#006E63" font-size="15" font-weight="700">100 %</text>
+<rect x="876.00" y="230" width="122.00" height="31" rx="4" fill="#F5E0D2"/>
+<text x="937.00" y="250.00" text-anchor="middle" fill="#994219" font-size="15" font-weight="700">52,0 %</text>
+<text x="548.00" y="289.00" text-anchor="start" fill="#14334A" font-size="14" font-weight="400">VRAM 64 B schreiben</text>
+<rect x="735.00" y="269" width="122.00" height="31" rx="4" fill="#D5EBE6"/>
+<text x="796.00" y="289.00" text-anchor="middle" fill="#006E63" font-size="15" font-weight="700">100 %</text>
+<rect x="876.00" y="269" width="122.00" height="31" rx="4" fill="#F5E0D2"/>
+<text x="937.00" y="289.00" text-anchor="middle" fill="#994219" font-size="15" font-weight="700">62,4 %</text>
+<text x="548.00" y="332.00" text-anchor="start" fill="#14334A" font-size="15" font-weight="700">M  98,944 MB/s     S  107,071 MB/s</text>
+<text x="548.00" y="352.00" text-anchor="start" fill="#14334A" font-size="13" font-weight="400">Nachlauf separat erfasst</text>
+</g>
+</svg>

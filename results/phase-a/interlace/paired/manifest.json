@@ -1,0 +1,44 @@
+{
+  "clock_mhz": 110,
+  "fast": false,
+  "load11": {
+    "layouts": {
+      "D": "stripes",
+      "F": "stripes",
+      "I": "stripes",
+      "M": "stripes",
+      "S": "single"
+    },
+    "magic": "R6U44L11",
+    "rates": [
+      7500,
+      1297,
+      721,
+      432
+    ],
+    "stripe_bit": 11,
+    "swapped_mib": [
+      16,
+      33
+    ]
+  },
+  "origin": "simulation",
+  "raw_sha256": {
+    "single.bin": "8d24b4db6803c3b9e90839717668b59ec7253c26c863685648d25c39e3dfd21c",
+    "stripes.bin": "cc8c0485d97d2630ff821537858120a2f00a110704b5b5970b8007e277f9df2d"
+  },
+  "sources": {
+    "pattern.svh": "b77253c5c51a03cfc38378f009db8cf64d398834b84b6c250a614d74eff6a630",
+    "probe.cpp": "9f87b7ffdeacd0b753325ecd58d7019ed44b508f9dfdf2998fec318b8cc4583a",
+    "probe_tb.sv": "9a2b88868f0e9670388994098a96fca4f43e7334d611455f225bd78b96ad04f6",
+    "sdram.hpp": "85589177d99e921f1ffaf245c16642beb276c5be89d291ad0895678a76cab63d",
+    "u44_bist.sv": "4231a4853f8a3179836ff90c4ddcaa06a6aae8bd8a62461fed3a0ed97a572e93",
+    "u44_controller.sv": "c9abb54c7d065f784dbc8279d622a3b386640ac69582af9db1d139149bfe58f2",
+    "u44_metrics.sv": "2892a702da85c367a3cce7d45af003b957f2cd4d8308dcd01b87fc8994b8a94c",
+    "u44_probe.sv": "b2fc32ad6eefa266b46f00cdd885641afdbde713a10175c68ce2fbb79804c741",
+    "u44_serial.sv": "df26aef7bcb0f8f16c207e926a1ff63c0a824154bd0bb1d80f65e0c7e9dc949a",
+    "u44_source.sv": "7e34156d57da41781c06d4052948bc20527801371e385f8b891aad4e725b323b"
+  },
+  "verilator": "Verilator 5.055 devel rev v5.054-633-gca416bdfe (mod)",
+  "window_ms": 100
+}

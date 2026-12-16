@@ -1,0 +1,12 @@
+span_range_and_permutations
+unsat
+cover_span_limit
+sat
+fifo_pointer_and_count_step
+unsat
+fifo_valid_reads_cannot_collide
+unsat
+cover_hidden_overlap
+sat
+cover_pop_from_full
+sat

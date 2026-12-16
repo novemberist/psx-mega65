@@ -1,0 +1,2 @@
+mhz,requests,cycles,reads,writes,masked_bytes,refreshes,max_refresh_gap,max_inflight
+110,32112,304885,9090,23022,4096,350,836,3

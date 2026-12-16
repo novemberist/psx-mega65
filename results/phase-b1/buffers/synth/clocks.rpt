@@ -1,0 +1,48 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.2 (lin64) Build 6713330 Sat Nov 07 07:29:37 UTC 2026
+| Date         : Wed Dec 16 21:49:06 2026
+| Command      : report_clocks -file reports/synth/clocks.rpt
+| Design       : with_buffers
+| Device       : 7a200t-fbg484
+| Speed File   : -2  PRODUCTION 1.23 2018-06-13
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Clock Report
+
+
+Attributes
+  P: Propagated
+  G: Generated
+  A: Auto-derived
+  R: Renamed
+  V: Virtual
+  I: Inverted
+  S: Pin phase-shifted with Latency mode
+
+Clock    Period(ns)  Waveform(ns)    Attributes  Sources
+clk1x    29.526      {0.000 14.763}  P           {clk1x[0]}
+clk2x    14.763      {0.000 7.381}   P           {clk2x[0]}
+clk3x    9.842       {0.000 4.921}   P           {clk3x[0]}
+clkvid   18.624      {0.000 9.312}   P           {clkvid[0]}
+dma_clk  10.000      {0.000 5.000}   P           {dma_clk}
+
+
+====================================================
+Generated Clocks
+====================================================
+
+
+
+====================================================
+User Uncertainty
+====================================================
+
+
+
+====================================================
+User Jitter
+====================================================
+
+

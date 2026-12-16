@@ -1,0 +1,40 @@
+{
+  "iverilog": "Icarus Verilog version 14.0 (devel) (s20260301-1604-g5cbbda7f6-dirty)",
+  "log_sha256": {
+    "100/early.log": "a5d2e4215f72e4a505af1c818305c5251459c75ad3ffb8411eabfcab3778552c",
+    "100/late.log": "458a6d8e48240d856f483b1d96c976ff26e83c38778a5cedd1d5ef74e5827285",
+    "100/original.log": "974d4c54dead5d7cb7fa36dfa0aa288a9bfe5b93d556ccff465adf0cc0b366d6",
+    "100/proof.log": "fa65fb1fefce91935fc420ff6653e14602807687ed669e4cc24fa1023d34e5dc",
+    "110/early.log": "4657654c2e5bde4a386f0a7290953ba7d0d637213bacaecf24b14ead25d9c9a7",
+    "110/late.log": "37b3aa7bae1a5a350f48990135953ac4e98f45928ee41d2d17df3c4b4b31855e",
+    "110/original.log": "b608ed6801425e9993655ebce309d263c0bd27de821638a336d73f733e17c47b",
+    "110/proof.log": "d8dc637428df409d89715d94bc7f1b46be7982a4c2786ffb9b2c721521763700",
+    "133/early.log": "fbe521cf391c9cc9fabd141bfffc19f410daf92bf16a2f76046d6b0ba65ffec7",
+    "133/late.log": "34817356042b92d4cf7f7510fe52df4be9e74e0487f0bb90c9f0525b27cf37d9",
+    "133/original.log": "85d90db783847803167acc3e212b4efe76db4d143e2b364e70bfa595ed81a246",
+    "133/proof.log": "822ae69b2fd0cb0a8f44e539449f374879c2404b4e8715099be7d989c1d756e1",
+    "162/early.log": "a8a1151a14ecc7c428ffab71c3121f696efa473d9efd72bd8aae8c953f856a98",
+    "162/late.log": "865b1df1662a98d6fc7cfe95e303176b30525cfa1b234d19b40e52b0aa33423d",
+    "162/original.log": "b4291dbc29b71441bc247736fa7360a3782e7ac2e918a01c3a4e62d747b81e5b",
+    "162/proof.log": "591c7c092c98f02fcfc5fb12cfef7046649005b88c88a2b9b0e7b389e8568ad8"
+  },
+  "mutations": {
+    "early": [
+      "write_gap <= 8;",
+      "write_gap <= 7;"
+    ],
+    "late": [
+      "LIMIT - 32",
+      "LIMIT - 0"
+    ],
+    "original": null
+  },
+  "proof_command": "read_verilog -sv -formal monitor.sv; chparam -set MHZ {mhz} u44_controller; hierarchy -top u44_controller; proc; opt; memory; opt; chformal -lower; opt_clean; check -assert; sat -tempinduct -maxsteps 16 -timeout 120 -prove-asserts -verify -show rst,state,cmd,f_started,refresh_age,command_gap,pre_gap,f_read,f_write,write_gap,f_live,f_age,f_open,opened -dump_vcd fail.vcd",
+  "sources": {
+    "phase-a/rtl/u44_controller.sv": "c9abb54c7d065f784dbc8279d622a3b386640ac69582af9db1d139149bfe58f2",
+    "phase-a/sim/controller_assertions.svh": "f83cd4bc91e39d2764ed43599068047ccdf5deb48ddf1068878bf4e14fb2542f",
+    "phase-a/sim/formal.py": "0e81cda8f61f285dd876df6272834b50b907225846e3e56b7c12c4986c3f0280",
+    "phase-a/sim/formal_witness.sv": "bbf886cba47d42fa99af20199bc83cb460074b61d3f932778e1a3e0b5d497b08"
+  },
+  "yosys": "Yosys 0.72+2 (git sha1 3b0ab073e, Release, Clang /usr/bin/clang++ 21.1.8)"
+}

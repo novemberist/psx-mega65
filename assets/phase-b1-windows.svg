@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 284" width="1100" height="284" role="img" aria-labelledby="title description">
+<title id="title">Abtastung der beiden Datenbusse</title><desc id="description">Zeit ab dem Wechsel des Steuersignals. Die GP1-Bank ist spätestens nach 24 ns stabil und wird zwischen 35 und 63,5 ns übernommen. Bei der Zeilennummer sind es 8 ns und 27 bis 55,5 ns.</desc>
+<g font-family="Inter, DejaVu Sans, sans-serif">
+<rect x="0" y="0" width="1100" height="284" rx="16" fill="#f4f8fa"/>
+<text x="27" y="38" text-anchor="start" font-size="25" font-weight="700" fill="#14324b">Zeitfenster ab der markierenden Flanke</text>
+<text x="1071" y="37" text-anchor="end" font-size="19" font-weight="500" fill="#345568">Modell · Nanosekunden</text>
+<rect x="27" y="59" width="21" height="17" rx="3" fill="#285887"/>
+<text x="58" y="74" text-anchor="start" font-size="19" font-weight="500" fill="#345568">Daten spätestens stabil</text>
+<rect x="381" y="59" width="21" height="17" rx="3" fill="#006c64"/>
+<text x="412" y="74" text-anchor="start" font-size="19" font-weight="500" fill="#345568">Mögliche Abtastung</text>
+<rect x="703" y="59" width="21" height="17" rx="3" fill="#b96b1b"/>
+<text x="734" y="74" text-anchor="start" font-size="19" font-weight="500" fill="#345568">Nächste Änderung frühestens</text>
+<text x="27" y="129" text-anchor="start" font-size="21" font-weight="650" fill="#14324b">GP1-Bank</text>
+<rect x="204" y="104" width="852.0" height="34" rx="5" fill="#e6eef2"/>
+<rect x="204" y="104" width="255.60000000000002" height="34" rx="5" fill="#285887"/>
+<rect x="576.8" y="104" width="303.5" height="34" rx="5" fill="#006c64"/>
+<rect x="964.5" y="101" width="5" height="40" rx="2" fill="#b96b1b"/>
+<text x="204.0" y="164" text-anchor="middle" font-size="19" font-weight="550" fill="#14324b">0</text>
+<text x="459.6" y="164" text-anchor="middle" font-size="19" font-weight="550" fill="#14324b">24</text>
+<text x="576.8" y="164" text-anchor="middle" font-size="19" font-weight="550" fill="#14324b">35</text>
+<text x="880.3" y="164" text-anchor="middle" font-size="19" font-weight="550" fill="#14324b">63,5</text>
+<text x="966.5" y="164" text-anchor="middle" font-size="19" font-weight="550" fill="#14324b">71,6</text>
+<text x="27" y="215" text-anchor="start" font-size="21" font-weight="650" fill="#14324b">VRAM-Zeile</text>
+<rect x="204" y="190" width="852.0" height="34" rx="5" fill="#e6eef2"/>
+<rect x="204" y="190" width="85.19999999999999" height="34" rx="5" fill="#285887"/>
+<rect x="491.6" y="190" width="303.5" height="34" rx="5" fill="#006c64"/>
+<rect x="841.0" y="187" width="5" height="40" rx="2" fill="#b96b1b"/>
+<text x="204.0" y="250" text-anchor="middle" font-size="19" font-weight="550" fill="#14324b">0</text>
+<text x="289.2" y="250" text-anchor="middle" font-size="19" font-weight="550" fill="#14324b">8</text>
+<text x="491.6" y="250" text-anchor="middle" font-size="19" font-weight="550" fill="#14324b">27</text>
+<text x="795.1" y="250" text-anchor="middle" font-size="19" font-weight="550" fill="#14324b">55,5</text>
+<text x="843.0" y="250" text-anchor="middle" font-size="19" font-weight="550" fill="#14324b">60</text>
+</g>
+</svg>

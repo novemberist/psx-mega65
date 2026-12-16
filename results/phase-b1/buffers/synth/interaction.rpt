@@ -1,0 +1,33 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.2 (lin64) Build 6713330 Sat Nov 07 07:29:37 UTC 2026
+| Date         : Wed Dec 16 21:51:08 2026
+| Command      : report_clock_interaction -file reports/synth/interaction.rpt
+| Design       : with_buffers
+| Device       : 7a200t-fbg484
+| Speed File   : -2  PRODUCTION 1.23 2018-06-13
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Clock Interaction Report
+
+Clock Interaction Table
+-----------------------
+
+                            WNS                            TNS Failing  TNS Total    WNS Path         Clock-Pair           Inter-Clock     
+From Clock    To Clock      Clock Edges  WNS(ns)  TNS(ns)    Endpoints    Endpoints  Requirement(ns)  Classification       Constraints     
+------------  ------------  -----------  -------  -------  -----------  -----------  ---------------  -------------------  --------------  
+clk1x         clk1x         rise - rise    14.05     0.00            0        46886            29.53  Clean                Timed           
+clk1x         clk2x         rise - rise     8.73     0.00            0        14042            14.76  No Common Clock      Timed (unsafe)  
+clk1x         clk3x         rise - rise     5.82     0.00            0           93             9.84  No Common Clock      Timed (unsafe)  
+clk1x         clkvid        rise - rise    -3.53   -99.14          122          122       Unexpanded  No Common Clock      Timed (unsafe)  
+clk2x         clk1x         rise - rise     9.21     0.00            0         1650            14.76  No Common Clock      Timed (unsafe)  
+clk2x         clk2x         rise - rise    -2.94   -20.45           13        23313            14.76  Clean                Timed           
+clk2x         clkvid        rise - rise    -1.22    -1.22            1            1       Unexpanded  No Common Clock      Timed (unsafe)  
+clk3x         clk1x         rise - rise     8.82     0.00            0            4             9.84  No Common Clock      Timed (unsafe)  
+clk3x         clk3x         rise - rise     5.34     0.00            0           37             9.84  Clean                Timed           
+clkvid        clk1x         rise - rise    -4.60  -305.97          106          106       Unexpanded  No Common Clock      Timed (unsafe)  
+clkvid        clk2x         rise - rise    -5.13  -614.52          178          178       Unexpanded  No Common Clock      Timed (unsafe)  
+clkvid        clkvid        rise - rise    12.03     0.00            0         1110            18.62  Clean                Timed           
+
+

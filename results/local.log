@@ -1,0 +1,4 @@
+PASS: 32 sectors, 37632 payload words, acknowledge and miss handling
+PASS: replay after a synchronous reset
+PASS: 227328 SPU halfword writes and reads
+local_buffers_tb.sv:97: $finish called at 15331670760 (1ps)

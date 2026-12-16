@@ -1,0 +1,4 @@
+folder,steps,phase_deg,ck_ns,shift_ps,earlier_ps,later_ps,worst_ps,max_slack_deviation_ps,paths,checks_without_injection,runs_I,runs_F,runs_M,runs_S,runs_D
+100-p11,11,241.875,6.71875,-312.5,174,840,174,0.5,140,100667396,2,1,1,1,0
+100,13,253.125,7.03125,0.0,486,528,486,0.0,140,755005470,3,1,13,13,1
+100-p15,15,264.375,7.34375,312.5,799,215,215,0.5,140,100667396,2,1,1,1,0

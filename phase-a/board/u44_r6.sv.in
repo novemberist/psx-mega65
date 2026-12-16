@@ -1,0 +1,79 @@
+// Generated for a specific U44 speed test. clk_i is the 100 MHz R6 input.
+// No PSX data or memory cards are connected to the diagnostic engine.
+module u44_r6 (
+    input  wire clk_i, reference_i, reset_button_i, uart_rxd_i,
+    output wire uart_txd_o,
+    output wire sdram_clk_o, sdram_cke_o, sdram_ras_n_o,
+    output wire sdram_cas_n_o, sdram_we_n_o, sdram_cs_n_o,
+    output wire [1:0] sdram_ba_o,
+    output wire [12:0] sdram_a_o,
+    output wire sdram_dqml_o, sdram_dqmh_o,
+    inout  wire [15:0] sdram_dq_io
+);
+    localparam integer MHZ = @MHZ@;
+    wire clk, forward, clk_raw, forward_raw, feedback, fb_raw, locked;
+    MMCME2_BASE #(
+        .BANDWIDTH("OPTIMIZED"), .CLKIN1_PERIOD(10.0), .DIVCLK_DIVIDE(@DIV@),
+        .CLKFBOUT_MULT_F(@MULT@), .CLKOUT0_DIVIDE_F(@OUT@.0),
+        .CLKOUT1_DIVIDE(@OUT@), .CLKOUT1_PHASE(@PHASE@), .STARTUP_WAIT("FALSE")
+    ) u_mmcm (
+        .CLKIN1(clk_i), .CLKFBIN(feedback), .CLKFBOUT(fb_raw), .CLKFBOUTB(),
+        .CLKOUT0(clk_raw), .CLKOUT0B(), .CLKOUT1(forward_raw), .CLKOUT1B(),
+        .CLKOUT2(), .CLKOUT2B(), .CLKOUT3(), .CLKOUT3B(), .CLKOUT4(),
+        .CLKOUT5(), .CLKOUT6(), .LOCKED(locked), .PWRDWN(1'b0), .RST(1'b0)
+    );
+    BUFG feedback_buf (.I(fb_raw), .O(feedback));
+    BUFG data_buf (.I(clk_raw), .O(clk));
+    BUFG clock_buf (.I(forward_raw), .O(forward));
+    ODDR #(.DDR_CLK_EDGE("SAME_EDGE"), .INIT(1'b0), .SRTYPE("SYNC"))
+        u_ck (.C(forward), .CE(1'b1), .D1(1'b1), .D2(1'b0), .R(1'b0), .S(1'b0),
+              .Q(sdram_clk_o));
+
+    // Keep MMCM lock loss independent of the mechanical reset input. The
+    // final synchronous stage also protects the histogram RAM write enables.
+    (* ASYNC_REG = "TRUE" *) reg [3:0] sync_reset;
+    (* ASYNC_REG = "TRUE" *) reg [1:0] button_pipe;
+    (* DONT_TOUCH = "TRUE" *) reg rst;
+    initial begin
+        sync_reset = 4'hf;
+        button_pipe = 2'b11;
+        rst = 1'b1;
+    end
+    always @(posedge clk or negedge locked) begin
+        if (!locked) sync_reset <= 4'hf;
+        else sync_reset <= sync_reset >> 1;
+    end
+    always @(posedge clk) begin
+        button_pipe <= {button_pipe[0], reset_button_i};
+        rst <= sync_reset[0] || button_pipe[1];
+    end
+    wire [15:0] dq_out, dq_oe, dq_in;
+    genvar i;
+    generate for (i=0; i<16; i=i+1) begin : lane
+        IOBUF u_dq (.T(~dq_oe[i]), .I(dq_out[i]), .O(dq_in[i]), .IO(sdram_dq_io[i]));
+    end endgenerate
+
+    wire busy, finished, go;
+    wire [2:0] mode;
+    wire [8:0] select_word;
+    wire [63:0] result;
+    wire [31:0] measurement;
+    wire [63:0] telemetry = select_word == 1 ? {measurement, result[31:0]} : result;
+    u44_meter #(.MHZ(MHZ)) u_meter (
+        .reference_i(reference_i), .clk(clk), .clear(rst || go),
+        .run(busy), .measurement(measurement)
+    );
+    u44_serial #(.MHZ(MHZ)) link (
+        .clk(clk), .rst(rst), .rx(uart_rxd_i), .tx(uart_txd_o),
+        .go(go), .mode(mode), .busy(busy), .finished(finished),
+        .select_word(select_word), .result(telemetry)
+    );
+    u44_probe #(.MHZ(MHZ), .FAST(0), .PHASE_STEPS(@STEPS@)) engine (
+        .clk(clk), .rst(rst), .go(go), .mode(mode), .finished(finished), .busy(busy),
+        .select_word(select_word), .result(result),
+        .a(sdram_a_o), .ba(sdram_ba_o), .cke(sdram_cke_o), .cs_n(sdram_cs_n_o),
+        .command({sdram_ras_n_o, sdram_cas_n_o, sdram_we_n_o}),
+        .dqm({sdram_dqmh_o, sdram_dqml_o}),
+        .dq_out(dq_out), .dq_oe(dq_oe), .dq_in(dq_in)
+    );
+endmodule

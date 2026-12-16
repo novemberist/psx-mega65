@@ -1,0 +1,69 @@
+{
+  "first": {
+    "bitstream_sha256": "a9e38a75fded977173834f29436449fbfeae41ab457234161d8a1a2a393ad91d",
+    "header": {
+      "date": "2026/12/16",
+      "design": "mega65_r6;COMPRESS=TRUE;UserID=0XFFFFFFFF;Version=2026.2;SW_CRC=dc71b0da",
+      "part": "7a200tfbg484",
+      "time": "05:25:46"
+    },
+    "manifest_sha256": "0b76edeaaead681b4e18d4c58b639e17dae5f1e9cc26de85c505fd22b36dca1f",
+    "payload_bytes": 4159040,
+    "payload_sha256": "89f8ce0e20e9d147d83330d52ed0de96fa3c01722b9c47b9e9f8b97aaf2198e3",
+    "resources": {
+      "dsp": 61,
+      "ff": 17109,
+      "logic_lut": 18524,
+      "lut": 19482,
+      "lutram": 713,
+      "ramb18": 17,
+      "ramb36": 49,
+      "srl": 245
+    },
+    "timing_ns": {
+      "THS": 0.0,
+      "TNS": 0.0,
+      "WHS": 0.039778,
+      "WNS": 0.249253
+    },
+    "tools": [
+      "Vivado v2026.2 (64-bit)",
+      "SW Build 6713330 on Sat Nov 07 07:29:37 UTC 2026"
+    ]
+  },
+  "identical_except_date_time": true,
+  "identical_resources": true,
+  "identical_timing": true,
+  "second": {
+    "bitstream_sha256": "fa526d24f72dc88c2ecc02def194023435e09c009ada59f6194ff5eadb6f7856",
+    "header": {
+      "date": "2026/12/16",
+      "design": "mega65_r6;COMPRESS=TRUE;UserID=0XFFFFFFFF;Version=2026.2;SW_CRC=dc71b0da",
+      "part": "7a200tfbg484",
+      "time": "07:52:17"
+    },
+    "manifest_sha256": "0b76edeaaead681b4e18d4c58b639e17dae5f1e9cc26de85c505fd22b36dca1f",
+    "payload_bytes": 4159040,
+    "payload_sha256": "89f8ce0e20e9d147d83330d52ed0de96fa3c01722b9c47b9e9f8b97aaf2198e3",
+    "resources": {
+      "dsp": 61,
+      "ff": 17109,
+      "logic_lut": 18524,
+      "lut": 19482,
+      "lutram": 713,
+      "ramb18": 17,
+      "ramb36": 49,
+      "srl": 245
+    },
+    "timing_ns": {
+      "THS": 0.0,
+      "TNS": 0.0,
+      "WHS": 0.039778,
+      "WNS": 0.249253
+    },
+    "tools": [
+      "Vivado v2026.2 (64-bit)",
+      "SW Build 6713330 on Sat Nov 07 07:29:37 UTC 2026"
+    ]
+  }
+}

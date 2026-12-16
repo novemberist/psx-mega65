@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="274" viewBox="0 0 1040 274" role="img">
+<title>Ein einzelner BL4-Leseauftrag    /    längster nachgewiesener Ablauf bei 100 MHz</title><desc>Der aktuelle Zeilenwechsel wird durch einen Refresh unterbrochen. Die zweite Zeilenöffnung führt zum READ und zur Rückgabe des 64-Bit-Worts.</desc>
+<rect width="1040" height="274" rx="14" fill="#F2F6F8"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="26.00" y="34.00" text-anchor="start" fill="#14334A" font-size="18" font-weight="700">Ein einzelner BL4-Leseauftrag    /    längster nachgewiesener Ablauf bei 100 MHz</text>
+<path d="M26.00 52.00 L1014.00 52.00" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<path d="M82.00 144.00 L958.00 144.00" fill="none" stroke="#C5D6DE" stroke-width="5"/>
+<path d="M82.00 144.00 L82.00 112.00" fill="none" stroke="#14334A" stroke-width="1.8"/>
+<circle cx="82.00" cy="144" r="6" fill="#14334A"/>
+<text x="82.00" y="84.00" text-anchor="middle" fill="#14334A" font-size="17" font-weight="700">Angebot</text>
+<text x="82.00" y="104.00" text-anchor="middle" fill="#14334A" font-size="14" font-weight="400">Takt 0</text>
+<path d="M246.25 144.00 L246.25 112.00" fill="none" stroke="#375F88" stroke-width="1.8"/>
+<circle cx="246.25" cy="144" r="6" fill="#375F88"/>
+<text x="246.25" y="84.00" text-anchor="middle" fill="#375F88" font-size="17" font-weight="700">PRE</text>
+<text x="246.25" y="104.00" text-anchor="middle" fill="#375F88" font-size="14" font-weight="400">Takt 6</text>
+<path d="M301.00 144.00 L301.00 176.00" fill="none" stroke="#375F88" stroke-width="1.8"/>
+<circle cx="301.00" cy="144" r="6" fill="#375F88"/>
+<text x="301.00" y="198.00" text-anchor="middle" fill="#375F88" font-size="17" font-weight="700">ACT</text>
+<text x="301.00" y="218.00" text-anchor="middle" fill="#375F88" font-size="14" font-weight="400">Takt 8</text>
+<path d="M437.88 144.00 L437.88 112.00" fill="none" stroke="#994219" stroke-width="1.8"/>
+<circle cx="437.88" cy="144" r="6" fill="#994219"/>
+<text x="437.88" y="84.00" text-anchor="middle" fill="#994219" font-size="17" font-weight="700">PRE ALL</text>
+<text x="437.88" y="104.00" text-anchor="middle" fill="#994219" font-size="14" font-weight="400">Takt 13</text>
+<path d="M492.62 144.00 L492.62 176.00" fill="none" stroke="#994219" stroke-width="1.8"/>
+<circle cx="492.62" cy="144" r="6" fill="#994219"/>
+<text x="492.62" y="198.00" text-anchor="middle" fill="#994219" font-size="17" font-weight="700">REF</text>
+<text x="492.62" y="218.00" text-anchor="middle" fill="#994219" font-size="14" font-weight="400">Takt 15</text>
+<path d="M656.88 144.00 L656.88 112.00" fill="none" stroke="#006E63" stroke-width="1.8"/>
+<circle cx="656.88" cy="144" r="6" fill="#006E63"/>
+<text x="656.88" y="84.00" text-anchor="middle" fill="#006E63" font-size="17" font-weight="700">ACT</text>
+<text x="656.88" y="104.00" text-anchor="middle" fill="#006E63" font-size="14" font-weight="400">Takt 21</text>
+<path d="M711.62 144.00 L711.62 176.00" fill="none" stroke="#006E63" stroke-width="1.8"/>
+<circle cx="711.62" cy="144" r="6" fill="#006E63"/>
+<text x="711.62" y="198.00" text-anchor="middle" fill="#006E63" font-size="17" font-weight="700">READ</text>
+<text x="711.62" y="218.00" text-anchor="middle" fill="#006E63" font-size="14" font-weight="400">Takt 23</text>
+<path d="M958.00 144.00 L958.00 112.00" fill="none" stroke="#14334A" stroke-width="1.8"/>
+<circle cx="958.00" cy="144" r="6" fill="#14334A"/>
+<text x="958.00" y="84.00" text-anchor="middle" fill="#14334A" font-size="17" font-weight="700">Daten</text>
+<text x="958.00" y="104.00" text-anchor="middle" fill="#14334A" font-size="14" font-weight="400">Takt 32</text>
+<path d="M26.00 230.00 L1014.00 230.00" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<text x="26.00" y="256.00" text-anchor="start" fill="#14334A" font-size="15" font-weight="400">PRE schließt eine Zeile. ACT öffnet die Zielzeile. Vor dem Refresh (REF) schließen alle Bänke.</text>
+</g>
+</svg>

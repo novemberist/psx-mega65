@@ -1,0 +1,236 @@
+{
+  "bitstream_sha256": "c1b50af390a2b53531c738bf498c6d9a5a9a06d21160acf75bf071cad9673304",
+  "cdc_critical_by_rule": {
+    "CDC-1": 52,
+    "CDC-10": 3,
+    "CDC-13": 24,
+    "CDC-4": 2,
+    "CDC-7": 4
+  },
+  "cdc_critical_touching_probe": 0,
+  "check_timing": {
+    "constant_clock": 0,
+    "generated_clocks": 0,
+    "latch_loops": 0,
+    "loops": 0,
+    "multiple_clock": 0,
+    "no_clock": 0,
+    "no_input_delay": 21,
+    "no_output_delay": 52,
+    "partial_input_delay": 0,
+    "partial_output_delay": 0,
+    "pulse_width_clock": 0,
+    "unconstrained_internal_endpoints": 0
+  },
+  "clock": {
+    "div": 1,
+    "mhz": 110,
+    "mult": 11.0,
+    "out": 10,
+    "phase": 243.0,
+    "steps": 14
+  },
+  "drc": {
+    "DPIP-1": {
+      "count": 42,
+      "description": "Input pipelining",
+      "severity": "Warning"
+    },
+    "DPOP-1": {
+      "count": 18,
+      "description": "PREG Output pipelining",
+      "severity": "Warning"
+    },
+    "DPOP-2": {
+      "count": 42,
+      "description": "MREG Output pipelining",
+      "severity": "Warning"
+    },
+    "REQP-1580": {
+      "count": 8,
+      "description": "Phase alignment",
+      "severity": "Warning"
+    }
+  },
+  "origin": "Vivado",
+  "part": "xc7a200tfbg484-2",
+  "ports_without_delay": {
+    "input": {
+      "HIGH": [
+        "audio_scl_io",
+        "audio_sda_io",
+        "fa_fire_n_i",
+        "fa_left_n_i",
+        "fa_right_n_i",
+        "fb_fire_n_i",
+        "fb_left_n_i",
+        "fb_right_n_i",
+        "fpga_scl_io",
+        "fpga_sda_io",
+        "grove_scl_io",
+        "grove_sda_io",
+        "hdmi_scl_io",
+        "hdmi_sda_io",
+        "i2c_scl_io",
+        "i2c_sda_io",
+        "kb_io2_i",
+        "vga_scl_io",
+        "vga_sda_io"
+      ],
+      "MEDIUM": [
+        "reset_button_i",
+        "uart_rxd_i"
+      ]
+    },
+    "output": {
+      "HIGH": [
+        "audio_bick_o",
+        "audio_lrclk_o",
+        "audio_pdn_n_o",
+        "audio_scl_io",
+        "audio_sda_io",
+        "audio_sdti_o",
+        "fpga_scl_io",
+        "fpga_sda_io",
+        "grove_scl_io",
+        "grove_sda_io",
+        "hdmi_scl_io",
+        "hdmi_sda_io",
+        "i2c_scl_io",
+        "i2c_sda_io",
+        "kb_io0_o",
+        "kb_io1_o",
+        "paddle_drain_o",
+        "tmds_clk_p_o",
+        "tmds_data_p_o[0]",
+        "tmds_data_p_o[1]",
+        "tmds_data_p_o[2]",
+        "vga_blue_o[0]",
+        "vga_blue_o[1]",
+        "vga_blue_o[2]",
+        "vga_blue_o[3]",
+        "vga_blue_o[4]",
+        "vga_blue_o[5]",
+        "vga_blue_o[6]",
+        "vga_blue_o[7]",
+        "vga_green_o[0]",
+        "vga_green_o[1]",
+        "vga_green_o[2]",
+        "vga_green_o[3]",
+        "vga_green_o[4]",
+        "vga_green_o[5]",
+        "vga_green_o[6]",
+        "vga_green_o[7]",
+        "vga_hs_o",
+        "vga_red_o[0]",
+        "vga_red_o[1]",
+        "vga_red_o[2]",
+        "vga_red_o[3]",
+        "vga_red_o[4]",
+        "vga_red_o[5]",
+        "vga_red_o[6]",
+        "vga_red_o[7]",
+        "vga_scl_io",
+        "vga_sda_io",
+        "vga_vs_o"
+      ],
+      "LOW": [
+        "hr_clk_p_o",
+        "sdram_clk_o"
+      ],
+      "MEDIUM": [
+        "uart_txd_o"
+      ]
+    }
+  },
+  "routed": {
+    "CORE": {
+      "dsp": 3,
+      "ff": 540,
+      "logic_lut": 729,
+      "lut": 729,
+      "lutram": 0,
+      "ramb18": 0,
+      "ramb36": 0,
+      "srl": 0
+    },
+    "i_framework": {
+      "dsp": 58,
+      "ff": 11527,
+      "logic_lut": 13208,
+      "lut": 14085,
+      "lutram": 632,
+      "ramb18": 17,
+      "ramb36": 47,
+      "srl": 245
+    },
+    "i_probe": {
+      "dsp": 0,
+      "ff": 4984,
+      "logic_lut": 4542,
+      "lut": 4623,
+      "lutram": 81,
+      "ramb18": 0,
+      "ramb36": 2,
+      "srl": 0
+    },
+    "mega65_r6": {
+      "dsp": 61,
+      "ff": 17110,
+      "logic_lut": 18522,
+      "lut": 19480,
+      "lutram": 713,
+      "ramb18": 17,
+      "ramb36": 49,
+      "srl": 245
+    }
+  },
+  "routing": {
+    "fully_routed_nets": 37776,
+    "nets_with_routing_errors": 0,
+    "routable_nets": 37776
+  },
+  "source_sha256": {
+    "build.tcl": "d1d0b6b351e4c991519995476beee975128abcf62dd2da3eaa3d5916751604d8",
+    "m2m/CORE/CORE-R6.runs/impl_1/mega65_r6_route_status.rpt": "df56bdffc018be49bc823e5e16079a0558ccfef4466e91120e2d0226b44ed498",
+    "m2m/CORE/CORE-R6.runs/synth_1/mega65_r6_utilization_synth.rpt": "339a58b8158a3dbd2a5141e42ce2991347e1444eb8d55bad333ddc4313961eb8",
+    "manifest.json": "20362fe3e5a6755238631c6026c644636b6fdcb6f59b29a05377919480ce04df",
+    "reports/bus-skew.rpt": "630112d38855280ae7b1e3d541204f0f3971a58c9fe422c156590e63a238f6bf",
+    "reports/cdc.rpt": "7aa8e74d9ec4f8beca27dc6f9fe51da24dcdfa3a8cf9b67d44e92fac542c05ed",
+    "reports/check-timing.rpt": "44d295d71688b6242f740e0ebee0e312ea06c51fc225a538beeda6ad3ffc0f34",
+    "reports/clock-interaction.rpt": "06237e8c90c99166d870234dc10bdc003b381e428d59175edc750f32b095af03",
+    "reports/clocks.rpt": "f2d5dfd9d15190a62b9811caa6648a86baee7206c38f58c971390f14a92cae26",
+    "reports/dq-registers.tsv": "9eca2d15c1109be3b78e739081cfa5b51819037e49330d15742ebf3285e2cdde",
+    "reports/drc.rpt": "2d42be2963951ca82dc6828c99c26cac6d5559a19a9de2c384263292966f5c57",
+    "reports/input-max.rpt": "10252669d2c7a2b908842363d1465bc553d4a26cc071ba49734ecb47368eb883",
+    "reports/input-min.rpt": "7b18a32cad279f08df7c96b1a71ed4cf298f907086a98c909b99356f54aff446",
+    "reports/io.rpt": "8c14911584ac8a65aeb96872909b13b85cf01fcbca20e538e77ba8f4719b85a7",
+    "reports/output-max.rpt": "0dfbbaceaef8400371215bfeb0bfb79facfd7e955803e59882001c6e308b2bee",
+    "reports/output-min.rpt": "09f936067d31bf2df79cbc4d55cae943c2f0bdbb5abca736f2f420c6dd528dcb",
+    "reports/timing.rpt": "bfcfa502cc810ae8bfae26fe614bc376acd0049dd2c59679ce79e3e918fbf36c",
+    "reports/timing.tsv": "503d01b3c61fed26bf55b2c241fe959aab7e98d7b06eeef0bb7f21bf6b2d8f55",
+    "reports/utilization.rpt": "73ab5dadede493d981ad72d68e7202fe6a38456ef94dc890857db532cb99a44c",
+    "reports/vivado-version.txt": "54a387356044a49268215b03cfe9d59a1f06dca22e38b33c373bdb8b9cec1046"
+  },
+  "synthesis": {
+    "bufg": 14,
+    "dsp": 61,
+    "ff": 20575,
+    "lut": 20362,
+    "mmcm": 4,
+    "pll": 1,
+    "ramb18": 17,
+    "ramb36": 49
+  },
+  "target": "probe",
+  "timing_ns": {
+    "THS": 0.0,
+    "TNS": 0.0,
+    "WHS": 0.044436,
+    "WNS": 0.09333
+  },
+  "version": [
+    "Vivado v2026.2 (64-bit)",
+    "SW Build 6713330 on Sat Nov 07 07:29:37 UTC 2026"
+  ]
+}

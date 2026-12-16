@@ -1,0 +1,77 @@
+{
+   "creator": "Yosys 0.72+2 (git sha1 3b0ab073e, Release, Clang /usr/bin/clang++ 21.1.8)",
+   "invocation": "stat -json -tech xilinx ",
+   "modules": {
+      "\\profile": {
+         "num_wires":         66790,
+         "num_wire_bits":     195908,
+         "num_pub_wires":     2651,
+         "num_pub_wire_bits": 53357,
+         "num_ports":         108,
+         "num_port_bits":     843,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         77316,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$scopeinfo": 218,
+            "CARRY4": 2866,
+            "DSP48E1": 110,
+            "FDRE": 26203,
+            "FDSE": 586,
+            "INV": 2010,
+            "LUT2": 7925,
+            "LUT3": 6639,
+            "LUT4": 7402,
+            "LUT5": 14383,
+            "LUT6": 8210,
+            "MUXF7": 8,
+            "RAM128X1D": 55,
+            "RAM128X1S": 64,
+            "RAM32M": 86,
+            "RAM64M": 269,
+            "RAMB18E1": 47,
+            "RAMB36E1": 50,
+            "SRL16E": 185
+         },
+         "estimated_num_lc": 36634
+      }
+   },
+      "design": {
+         "num_wires":         66790,
+         "num_wire_bits":     195908,
+         "num_pub_wires":     2651,
+         "num_pub_wire_bits": 53357,
+         "num_ports":         108,
+         "num_port_bits":     843,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         77316,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$scopeinfo": 218,
+            "CARRY4": 2866,
+            "DSP48E1": 110,
+            "FDRE": 26203,
+            "FDSE": 586,
+            "INV": 2010,
+            "LUT2": 7925,
+            "LUT3": 6639,
+            "LUT4": 7402,
+            "LUT5": 14383,
+            "LUT6": 8210,
+            "MUXF7": 8,
+            "RAM128X1D": 55,
+            "RAM128X1S": 64,
+            "RAM32M": 86,
+            "RAM64M": 269,
+            "RAMB18E1": 47,
+            "RAMB36E1": 50,
+            "SRL16E": 185
+         },
+         "estimated_num_lc": 36634
+      }
+}
+

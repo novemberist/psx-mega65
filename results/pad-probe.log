@@ -1,0 +1,4 @@
+pad_probe.vhd:80:5:@780ns:(report note): Digital ports passed: Up/Start/Cross and Left/Circle
+pad_probe.vhd:92:5:@1720ns:(report note): DualShock 41 to 73, RX/RY/LX/LY = 00 FF 38 A4
+pad_probe.vhd:103:5:@5220ns:(report note): Configuration F3, analog lock and rumble B0FF to 0000 passed
+simulation finished @5220ns

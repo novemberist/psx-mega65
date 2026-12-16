@@ -1,0 +1,148 @@
+{
+  "revision": "94c0dec69e6c062b0790851d1ea0e68974f80726",
+  "sources": {
+    "phase-b1/rtl/memories.vhd": "5b790760c0aaa6817d57f0615a22d6bf2352867cfb7028b16ac6f5797f3b0d82",
+    "phase-b1/rtl/fifos.vhd": "72a494d83f4a86932301ad72196999a33a263b092581fbdbdd8a8e821c2f3f81",
+    "phase-b1/sim/transactions.py": "5351948a09f17ca678e42e75c98eadf56c94da15dd6b751b140195797f3d311d",
+    "experiments/gpu_probe.vhd": "c58b2b25c4a22e1375010ceb150f89ac81892ed76d0b2f6c4350cc0d5670872d",
+    "experiments/build_gpu.sh": "18e7d3cbaeddc71ca39e2a2a3ec02b5e4fa96af5c6ad2fa419cd14628d842a73"
+  },
+  "cases": [
+    {
+      "case": 0,
+      "interval": 1,
+      "accesses": 36,
+      "writes": 36,
+      "data_sha256": "35b6fe0218a40aa2e7e69f0651808d5edb2248883dff8b75e7771311254c276a",
+      "overlapping_reads": {}
+    },
+    {
+      "case": 0,
+      "interval": 3,
+      "accesses": 36,
+      "writes": 36,
+      "data_sha256": "4cb4ebbca0ed23ea5ccd35861e9d164c470fb4fc61061b04758ce0100d396fad",
+      "overlapping_reads": {}
+    },
+    {
+      "case": 1,
+      "interval": 1,
+      "accesses": 39,
+      "writes": 36,
+      "data_sha256": "2767e09442a1d385ee76768dac6d331fab560cf6f813de1ed63bcf02f0e96809",
+      "overlapping_reads": {
+        "ilineram": 3
+      }
+    },
+    {
+      "case": 1,
+      "interval": 3,
+      "accesses": 39,
+      "writes": 36,
+      "data_sha256": "90a29c1017c3a5bff911424a89e2445777f9a188c08ae4f6c58f4eaddc682c73",
+      "overlapping_reads": {
+        "ilineram": 3
+      }
+    },
+    {
+      "case": 2,
+      "interval": 1,
+      "accesses": 39,
+      "writes": 36,
+      "data_sha256": "6828c67437404af6e2a800efa870eeedc3bb84a5278129955aaa9db85cfafb47",
+      "overlapping_reads": {
+        "ilineram": 3
+      }
+    },
+    {
+      "case": 2,
+      "interval": 3,
+      "accesses": 39,
+      "writes": 36,
+      "data_sha256": "5ec6ba3ee5c036e0761f7edb3bf644a67eb817622125419e74bc8526a419f814",
+      "overlapping_reads": {
+        "ilineram": 3
+      }
+    },
+    {
+      "case": 3,
+      "interval": 1,
+      "accesses": 39,
+      "writes": 39,
+      "data_sha256": "237c23cc345808eddf454b30650c0457040a2b4113169b3cdb29b19c812d1789",
+      "overlapping_reads": {}
+    },
+    {
+      "case": 3,
+      "interval": 3,
+      "accesses": 39,
+      "writes": 39,
+      "data_sha256": "5639af458b27efeb443a047c13774ed9e654871b7f869a92f8dee9f8e6be551a",
+      "overlapping_reads": {}
+    },
+    {
+      "case": 7,
+      "interval": 1,
+      "accesses": 72,
+      "writes": 36,
+      "data_sha256": "82bb6bdefd0329f18f2ca257819b595c635bdeacfc18d1a27daab530ad49903c",
+      "overlapping_reads": {
+        "icache": 56,
+        "ilineram": 1
+      }
+    },
+    {
+      "case": 7,
+      "interval": 3,
+      "accesses": 72,
+      "writes": 36,
+      "data_sha256": "82bb6bdefd0329f18f2ca257819b595c635bdeacfc18d1a27daab530ad49903c",
+      "overlapping_reads": {
+        "icache": 56,
+        "ilineram": 1
+      }
+    },
+    {
+      "case": 8,
+      "interval": 1,
+      "accesses": 75,
+      "writes": 36,
+      "data_sha256": "896c6bd99923e0e16ded0373c8a1f0ee14e6deb6903b9fdf4931a432228cd401",
+      "overlapping_reads": {
+        "ilineram": 4,
+        "icache": 56
+      }
+    },
+    {
+      "case": 8,
+      "interval": 3,
+      "accesses": 75,
+      "writes": 36,
+      "data_sha256": "5133d599991fc2ab0728482399e1dfc01b5f3ce369dada931e77374f21bec981",
+      "overlapping_reads": {
+        "ilineram": 4,
+        "icache": 56
+      }
+    },
+    {
+      "case": 9,
+      "interval": 1,
+      "accesses": 46,
+      "writes": 36,
+      "data_sha256": "27e0a9e95b1c821f101cd67a044c89d5a80aca5cfd2989e17a66541a04bb8724",
+      "overlapping_reads": {
+        "icache": 16
+      }
+    },
+    {
+      "case": 9,
+      "interval": 3,
+      "accesses": 46,
+      "writes": 36,
+      "data_sha256": "f31264db274237a0840207f4758e4a159a34fce3553ba5360a4c65b7ab770ba5",
+      "overlapping_reads": {
+        "icache": 16
+      }
+    }
+  ]
+}

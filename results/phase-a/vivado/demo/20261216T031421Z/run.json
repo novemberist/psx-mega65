@@ -1,0 +1,17 @@
+{
+  "bitstream_sha256": "3a37308cbf59810fffa07d83e9a545158e93d49874d84e20048d969288646a27",
+  "commands": [
+    "build/phase-a/demo",
+    "--program-r6"
+  ],
+  "console_export": "Only firmware and core identity lines",
+  "display_confirmation": "VGA",
+  "host_validation": "Timing and CDC still require engineering review",
+  "load_log_sha256": "fafc94d27ad4c01da1b9db924dcf290481af76d4c7d3d0a76d92869391490ae2",
+  "origin": "board",
+  "original_uart_bytes": 397,
+  "original_uart_sha256": "e7e0175b5e348f74fed38f779fe500dee5b7993b830a6c3bc8c1209ea4ff7d98",
+  "programmed_this_session": true,
+  "revision": "R6",
+  "start_utc": "2026-12-16T03:14:21.619001+00:00"
+}

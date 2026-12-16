@@ -1,0 +1,116 @@
+/* Print layout for the Markdown study. */
+@page {
+  size: A4;
+  margin: 20mm 17mm 18mm;
+  @top-left {
+    content: "PSX_MiSTer   /   MEGA65";
+    font: 700 8.6pt "Inter", sans-serif;
+    color: #14324b;
+    letter-spacing: .45pt;
+    vertical-align: bottom;
+    padding-bottom: 4.5mm;
+  }
+  @top-right {
+    content: string(section);
+    text-transform: uppercase;
+    color: #096f67;
+    font: 700 8pt "Inter", sans-serif;
+    letter-spacing: .9pt;
+    vertical-align: bottom;
+    padding-bottom: 4.5mm;
+  }
+  @bottom-left {
+    width: 122mm;
+    border-top: 0.6pt solid #c7d7de;
+    white-space: nowrap;
+    content: "Technische Machbarkeitsstudie     /     16.12.2026";
+    font: 500 8pt "Inter", sans-serif;
+    color: #496574;
+    vertical-align: top;
+    padding-top: 4mm;
+  }
+  @bottom-right {
+    width: 54mm;
+    border-top: 0.6pt solid #c7d7de;
+    white-space: nowrap;
+    content: counter(page, decimal-leading-zero) "    /    " counter(pages, decimal-leading-zero);
+    font: 650 8.4pt "Inter", sans-serif;
+    color: #18374f;
+    vertical-align: top;
+    padding-top: 4mm;
+  }
+}
+@page:first {
+  @top-left { content: "INTEGRATIONSSTUDIE    /    FPGA"; color: #0a6e66; }
+  @top-right { content: "ARTIX-7    ·    XC7A200T"; color: #18374f; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: #1b3548; font: 400 10pt/1.43 "Inter", sans-serif; font-variant-numeric: tabular-nums; }
+section {
+  break-before: page;
+  string-set: section attr(data-section);
+  border-top: 1.8pt solid #198579;
+  padding-top: 4.8mm;
+}
+section:first-child { break-before: auto; padding-top: 0; border-top: none; }
+section:not(#s01):not(#s02a):not(#s09) { font-size: 10.35pt; }
+#s04, #s15, #s16, #s17, #s19 { line-height: 1.49; }
+#s04 table, #s17 table, #s19 table { font-size: .957em; line-height: 1.39; }
+#s15 li, #s16 li, #s18 li { margin-bottom: 2.4mm; }
+h1, h2, h3 { font-family: "Inter Display", "Inter", sans-serif; color: #12324b; break-after: avoid; }
+h1 { font-size: 30pt; letter-spacing: -.45pt; line-height: 1.1; color: white; margin: 0 0 4mm; }
+h2 { font-size: 20pt; line-height: 1.15; margin: 0 0 4.5mm; letter-spacing: -.22pt; }
+h3 { font-size: 13.2pt; line-height: 1.2; margin: 4.5mm 0 2mm; color: #096961; }
+p { margin: 0 0 2.85mm; }
+strong, b { font-weight: 690; color: #112e48; }
+ul,ol { margin: 1.6mm 0 3mm; padding-left: 5.2mm; }
+li { margin: 0 0 1.65mm; padding-left: .8mm; }
+li::marker { font-weight: 700; color: #13766c; }
+a { color: #086999; text-decoration: underline; text-decoration-thickness: .38pt; text-underline-offset: 1.1pt; }
+code { font: 500 .89em/1.32 "Fira Code", monospace; background: #edf2f5; color: #193e55; padding: 0 .11em; border-radius: 2pt; overflow-wrap: anywhere; }
+a code { background: transparent; padding: 0; color: inherit; }
+pre { background: #18374f; padding: 2.5mm 3.2mm; margin: 2.8mm 0; border-radius: 1.5mm; }
+pre code { color: #fff; background: none; font-size: .9em; }
+blockquote { border-left: 3pt solid #0d8c7c; margin: 2mm 0 3.8mm; padding: 3.1mm 4mm; background: #e7f5f2; color:#143f44; }
+blockquote p { margin: 0; }
+table { border-collapse: collapse; margin: 2.6mm 0 3.8mm; width: 100%; font-size: .913em; line-height: 1.34; }
+th,td { text-align: left; vertical-align: top; border: 0; padding: 1.88mm 2mm; }
+th { background: #183951; color: white; font-weight: 630; vertical-align: bottom; }
+th code, th a { color: white; background: none; }
+td { border-bottom: .45pt solid #d5e0e5; }
+tbody tr:nth-child(even) { background: #f0f5f7; }
+tr { break-inside: avoid; }
+td code { background: transparent; padding: 0; overflow-wrap: normal; }
+td:first-child { font-weight: 560; }
+img { width: 100%; max-height: 119mm; display: block; margin: 3mm 0 3.5mm; }
+.hero { background: #12324b; padding: 8mm 6.5mm 7mm; margin: 0 0 5mm; border-bottom: 2mm solid #13a092; }
+.hero p, .hero strong { color: #d3efea; font-size: 9.5pt; font-weight: 530; margin: 0; }
+#s01 h2 { font-size: 16.2pt; margin-bottom: 3mm; }
+#s01 blockquote { font-size: 1.045em; }
+#s01 td:first-child { width: 19%; }
+#s01 td:nth-child(2) { width: 27%; }
+#s02 td:first-child { width: 14%; }
+#s02 td:nth-child(2) { width: 48%; }
+#s02a td:first-child { width: 31%; }
+#s03 table:last-of-type { font-size: .89em; }
+#s04 td:first-child { width: 29%; }
+#s05 td:first-child { width: 21%; }
+#s06 td:first-child { width: 20%; }
+#s06 td:last-child { width: 25%; }
+#s07 table { font-size: .88em; }
+#s08 table:last-of-type { font-size: .83em; }
+#s08 table:last-of-type td { padding-left: 1.6mm; padding-right: 1.6mm; }
+#s09 table:first-of-type td:first-child { width: 26%; }
+#s09 table:last-of-type td:first-child { width: 27%; }
+#s10a table:first-of-type td:nth-child(3) { white-space: nowrap; width: 13%; }
+#s10a table:first-of-type td:first-child { width: 33%; }
+#s11 table { font-size: .88em; }
+#s12 td:first-child { width: 21%; }
+#s12 td:nth-child(2) { width: 38%; }
+#s13 td:nth-child(2) { width: 14%; }
+#s17 td:first-child { width: 21%; }
+#s19 td:first-child { width: 29%; }
+#s21 td:first-child { width: 24%; }
+#s21 td:nth-child(2) { white-space: nowrap; width: 8%; }
+#s22 td:nth-child(2) { width: 31%; }
+#s22 { break-after: auto; }

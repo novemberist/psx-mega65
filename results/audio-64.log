@@ -1,0 +1,10 @@
+Response,dB,1000,-0.000476,0.000474
+Response,dB,11000,-0.000366,0.000348
+Response,dB,18000,-0.001128,-0.000235
+Response,dB,19000,-0.151294,-0.150010
+Response,dB,20000,-3.486722,-3.485617
+Response,dB,21000,-17.539063,-17.514788
+Response,dB,22050,-96.329599,-56.867042
+Reference: 4410 -> 4800 pairs, 111 clipped values, output CRC32 eafe70cc
+PASS: 4410 input pairs, 4800 bit-exact output pairs, latency 130 clocks
+audio_fir_tb.sv:40: $finish called at 12288050000 (1ps)

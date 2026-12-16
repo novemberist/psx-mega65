@@ -1,0 +1,62 @@
+{
+  "compiler": "g++ (GCC) 16.2.1 20261029 (Red Hat 16.2.1-3)",
+  "origin": "simulation",
+  "profile": {
+    "draw_words": 57600,
+    "reference": "results/sdr-probe.csv",
+    "reference_cycles": 1128101,
+    "reference_mhz": 162,
+    "reference_ms": 16.65398537887377,
+    "reference_sha256": "91117a090729eff662dc5ebfdf510722f18e46494c877d884befd114ec2a49b4",
+    "single_words": 21600,
+    "stream_words": 96004,
+    "vram_MBps": 84.1619569198148,
+    "vram_requests_per_ms": [
+      1297,
+      721,
+      432
+    ]
+  },
+  "quota": 5,
+  "rates": {
+    "M": [
+      5000,
+      1297,
+      721,
+      432
+    ],
+    "S": [
+      7500,
+      1297,
+      721,
+      432
+    ]
+  },
+  "raw_sha256": {
+    "100-cpu32": "3c467e382ad126b3fb282777b7a0bab919b6041dc7333a917752b6393e4e918f",
+    "100-cpu48": "8bf312e8b06434780ad98e1615df6aa16406b692a2ee681fb0af699092419efa",
+    "110-cpu32": "1f0f275a46f7eb95f6525b6e0d6c2f0b76b2f0dd75e1efa88c7efe0658f4329f",
+    "110-cpu48": "228d116fd63dac2c2e45bfccf7a695e50ebc99dacd354e1ee23aec327de66655"
+  },
+  "schedule_sha256": {
+    "100-cpu32": "5ca00c6149cdac941c30153182257725f4a1bf18a9716b02bcee436b53a845d7",
+    "100-cpu48": "ac8fecddccd262fa5d54a5b19d324ba4b63009c055339ada18c83c9b7d62a72a",
+    "110-cpu32": "da2912a0ca07cf07f4b8c937e3b723a7c4872ff4a0a17cdafda72fcf8778262b",
+    "110-cpu48": "d3a226e5c3f3a1067917f984dd3447182e685943c625b67258cc90bf983167a4"
+  },
+  "sources_sha256": {
+    "pattern.svh": "b77253c5c51a03cfc38378f009db8cf64d398834b84b6c250a614d74eff6a630",
+    "probe.cpp": "f5bfedad53b34f133737f191175717405e0dbe4d0cba03692de53db54ad232b3",
+    "probe_tb.sv": "9a2b88868f0e9670388994098a96fca4f43e7334d611455f225bd78b96ad04f6",
+    "schedule.cpp": "4a259a52299db2112b40d80f5a912c2e1e5e5dc3d679190d28eb65b69744cb65",
+    "sdram.hpp": "85589177d99e921f1ffaf245c16642beb276c5be89d291ad0895678a76cab63d",
+    "u44_bist.sv": "4231a4853f8a3179836ff90c4ddcaa06a6aae8bd8a62461fed3a0ed97a572e93",
+    "u44_controller.sv": "c9abb54c7d065f784dbc8279d622a3b386640ac69582af9db1d139149bfe58f2",
+    "u44_metrics.sv": "2892a702da85c367a3cce7d45af003b957f2cd4d8308dcd01b87fc8994b8a94c",
+    "u44_probe.sv": "4f1b5ef0c22599b6f53e9496410a7cdb27b78724426e26574d44601c19d4f02b",
+    "u44_serial.sv": "df26aef7bcb0f8f16c207e926a1ff63c0a824154bd0bb1d80f65e0c7e9dc949a",
+    "u44_source.sv": "706323daaa1e7276abaf7f6df586202d012a89852f54480eae55bbdff23eb1dd"
+  },
+  "verilator": "Verilator 5.055 devel rev v5.054-633-gca416bdfe (mod)",
+  "window_ms": 100
+}

@@ -1,0 +1,100 @@
+{
+  "audio_muted": true,
+  "board_revision": "R6",
+  "board_test": false,
+  "build_tcl_sha256": "d1d0b6b351e4c991519995476beee975128abcf62dd2da3eaa3d5916751604d8",
+  "clock": {
+    "div": 5,
+    "mhz": 133,
+    "mult": 33.25,
+    "out": 5,
+    "phase": 180.0,
+    "steps": 0
+  },
+  "cpu_quota": 5,
+  "filesets": {
+    "constrs_1": 3,
+    "sim": 0,
+    "sources_1": 97,
+    "utils_1": 1
+  },
+  "long_ms": 1800000,
+  "m2m": "7096eea23c72f0538783e0c6087b0ca4a0f607bd",
+  "part": "xc7a200tfbg484-2",
+  "probe_files": {
+    "pattern.svh": "b77253c5c51a03cfc38378f009db8cf64d398834b84b6c250a614d74eff6a630",
+    "u44.xdc": "3c959a67cece5a2687823b0ec9749bf383c077764c1d14cea55ba60f755a6cb8",
+    "u44_bist.sv": "4231a4853f8a3179836ff90c4ddcaa06a6aae8bd8a62461fed3a0ed97a572e93",
+    "u44_controller.sv": "c9abb54c7d065f784dbc8279d622a3b386640ac69582af9db1d139149bfe58f2",
+    "u44_meter.sv": "f42a1febe748ebc9ea63083a410cb575e1c3bb29877bb413b4496a8f0508b657",
+    "u44_metrics.sv": "0f599914a1516736c896ce9cf5bd7b659d5a4f5b0704e477c5df72efbd184019",
+    "u44_probe.sv": "4f1b5ef0c22599b6f53e9496410a7cdb27b78724426e26574d44601c19d4f02b",
+    "u44_r6.sv": "6ca37d7d3943f99f648031fcf8ea29d929293448b372a49195be5f55629dda4c",
+    "u44_serial.sv": "df26aef7bcb0f8f16c207e926a1ff63c0a824154bd0bb1d80f65e0c7e9dc949a",
+    "u44_source.sv": "91367d7f8e032eb0c92d13c9334bf901f6de5d97f6f3d668013710a52097aa1e"
+  },
+  "project_top_sha256": "b3b6898e8af113430a5617b201eb978b2dcddc3b8739da8219edb7738111876d",
+  "qnice": "2eb27dd58967dd95ffdce15304eb5b7143f14d4d",
+  "reference_hashes": {
+    "CORE/CORE-R6.xpr": "4b462bf8cea371db5f5764fabb37b8d105d2270c6499dcc053b4c8d26de84084",
+    "M2M/MEGA65-R6.xdc": "89a6dbac7688c9630de1394fb6adf4052514a101e55ce2957566d73cb3b416e1",
+    "M2M/vhdl/top_mega65-r6.vhd": "6e5ab9f5c213e3a6f717ba1b9336858739a96bde0124ca3410dd4de383d8aba4"
+  },
+  "roms": {
+    "CORE/m2m-rom/m2m-rom.rom": {
+      "sha256": "27c8f2d7d68392b80bb4cf7265212590f58482eec9466057065ac0d2a01a8f47",
+      "words": 22911
+    },
+    "M2M/QNICE/monitor/monitor.rom": {
+      "sha256": "b5d095fe98ed303fea6bd48e919172707363c3e8510ddc08943dd9687b2c4d39",
+      "words": 6866
+    }
+  },
+  "seed": "65a15eed",
+  "short_ms": 10,
+  "target": "probe",
+  "top": "mega65_r6",
+  "u44_pins": {
+    "sdram_a_o[0]": "T4",
+    "sdram_a_o[10]": "R6",
+    "sdram_a_o[11]": "Y7",
+    "sdram_a_o[12]": "Y9",
+    "sdram_a_o[1]": "R2",
+    "sdram_a_o[2]": "R3",
+    "sdram_a_o[3]": "T3",
+    "sdram_a_o[4]": "Y4",
+    "sdram_a_o[5]": "W6",
+    "sdram_a_o[6]": "W4",
+    "sdram_a_o[7]": "U7",
+    "sdram_a_o[8]": "AA8",
+    "sdram_a_o[9]": "Y2",
+    "sdram_ba_o[0]": "U3",
+    "sdram_ba_o[1]": "R4",
+    "sdram_cas_n_o": "V3",
+    "sdram_cke_o": "U5",
+    "sdram_clk_o": "V8",
+    "sdram_cs_n_o": "G3",
+    "sdram_dq_io[0]": "V5",
+    "sdram_dq_io[10]": "AA4",
+    "sdram_dq_io[11]": "V7",
+    "sdram_dq_io[12]": "AA6",
+    "sdram_dq_io[13]": "W5",
+    "sdram_dq_io[14]": "AB6",
+    "sdram_dq_io[15]": "Y3",
+    "sdram_dq_io[1]": "T1",
+    "sdram_dq_io[2]": "V4",
+    "sdram_dq_io[3]": "U2",
+    "sdram_dq_io[4]": "V2",
+    "sdram_dq_io[5]": "U1",
+    "sdram_dq_io[6]": "U6",
+    "sdram_dq_io[7]": "T6",
+    "sdram_dq_io[8]": "W7",
+    "sdram_dq_io[9]": "AA3",
+    "sdram_dqmh_o": "Y6",
+    "sdram_dqml_o": "W2",
+    "sdram_ras_n_o": "T5",
+    "sdram_we_n_o": "G1"
+  },
+  "uart_baud": 115200,
+  "vivado_command": "vivado -mode batch -source build.tcl -tclargs probe"
+}

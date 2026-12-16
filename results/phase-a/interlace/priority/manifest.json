@@ -1,0 +1,136 @@
+{
+  "calibration": {
+    "q0-100-M": {
+      "matched_offsets": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "rtl_file": "full/raw/q0-100-M.bin",
+      "rtl_sha256": "55cbdf5568020d91219edd5446f33d2866c0d5ababc7aa383be2d94dca5eee31"
+    },
+    "q0-100-S": {
+      "matched_offsets": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "rtl_file": "full/raw/q0-100-S.bin",
+      "rtl_sha256": "a744f2d581c369ab9a2559b8955294635dfa5a8c710a2f46493ee6fe4139d764"
+    },
+    "q5-100-M": {
+      "matched_offsets": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "rtl_file": "full/raw/q5-100-M.bin",
+      "rtl_sha256": "d43e64193679d11eff87cbe59a066ef6570e5902eb17c8bdcc8d1f13bf9b5a0f"
+    },
+    "q5-100-S": {
+      "matched_offsets": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "rtl_file": "full/raw/q5-100-S.bin",
+      "rtl_sha256": "2818f0b721702067a85654b624d8109ae0823e6cc2282f8779c47a670f1712cd"
+    },
+    "q5-110-M": {
+      "matched_offsets": [
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221
+      ],
+      "rtl_file": "full-110/raw/q5-110-M.bin",
+      "rtl_sha256": "753be559984f8c2022ede26dbdb4a712d38d199b6ebe9cd83f9f9beadd4e7832"
+    },
+    "q5-110-S": {
+      "matched_offsets": [
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218
+      ],
+      "rtl_file": "full-110/raw/q5-110-S.bin",
+      "rtl_sha256": "0e095517ab5be3087aa9516aa9ce7accd9227019f89ff359459a04ee83a3c0e8"
+    }
+  },
+  "compiler": "g++ (GCC) 16.2.1 20261029 (Red Hat 16.2.1-3)",
+  "layout": "single",
+  "origin": "event simulation",
+  "profile": {
+    "draw_words": 57600,
+    "reference": "results/sdr-probe.csv",
+    "reference_cycles": 1128101,
+    "reference_mhz": 162,
+    "reference_ms": 16.65398537887377,
+    "reference_sha256": "91117a090729eff662dc5ebfdf510722f18e46494c877d884befd114ec2a49b4",
+    "single_words": 21600,
+    "stream_words": 96004,
+    "vram_MBps": 84.1619569198148,
+    "vram_requests_per_ms": [
+      1297,
+      721,
+      432
+    ]
+  },
+  "raw_sha256": {
+    "q0-100-M": "b6014a15b88c5bcbee92f905786e8bae9a54dabc4b1011f92992a24f5e37740a",
+    "q0-100-S": "956b2be799829e0b74d56c9d95a43a163d88e53713187afd2732766879befaaf",
+    "q0-100-interlace": "05b3bf5cee075b63986e822378ae8c40fe3b94205b2e8da0f4df9d670ffffe3f",
+    "q0-110-interlace": "f5a21dcee441a1b1c56501a7076965bf4604d0098529fe3517e6c7794b5ab2b9",
+    "q1-100-interlace": "e5c7f5a2da3f3e078188b33a8c6306d5eb91f9e7ed6268c5a42de335d9282f1b",
+    "q1-110-interlace": "8acd387ab91fff11f84bcf33a1b0fa28ed629ce2c3335cbd76563f3acc973483",
+    "q10-100-interlace": "594a95be5fbc8849a7f3a17318fa33b98e1cf2a2119758bb1aefbb114ccb4a22",
+    "q10-110-interlace": "a6bc6fa819f74958cb4e92fd2307e6e753fc318c2f1eb7cb3657f771231067c1",
+    "q11-100-interlace": "4426de9bff68b8fa6c4f32dda3551d1e1c76038ca0720fc1eb583faa84578cf1",
+    "q11-110-interlace": "4d01cc8819f6b40225f23021bdb39c2a081683216f00f95f84e9fa6b828d4200",
+    "q12-100-interlace": "d1d4a8915639137a412fc64e9c2ba35b7e4f0f2cb7da4e3c362f4fdc1f9c4c91",
+    "q12-110-interlace": "4d01cc8819f6b40225f23021bdb39c2a081683216f00f95f84e9fa6b828d4200",
+    "q13-100-interlace": "6e880843ee2822797ed91c1c4e80fcafa9c90e04b531d9e1798c748501937830",
+    "q13-110-interlace": "4d01cc8819f6b40225f23021bdb39c2a081683216f00f95f84e9fa6b828d4200",
+    "q14-100-interlace": "e7074a14eb49080313a4eb35e383f7a062aebf3d7805f9f87ab2b5db07fb506c",
+    "q14-110-interlace": "4d01cc8819f6b40225f23021bdb39c2a081683216f00f95f84e9fa6b828d4200",
+    "q15-100-interlace": "e157691a65cb1d55b4a82cf26afda01d866831c9ebe13fef89c2e758bc1c0ce0",
+    "q15-110-interlace": "4d01cc8819f6b40225f23021bdb39c2a081683216f00f95f84e9fa6b828d4200",
+    "q2-100-interlace": "7112d4b2f4d5d3ab5a8bc9f5cd13316f9130eccb1b85aaf81f5647311cb175b6",
+    "q2-110-interlace": "e64675a3af5cd350d62285d23fd35eabf8c3d04646601b8e480c46aceb04896b",
+    "q3-100-interlace": "30df63bb3535dff040508ea3fc254008a611a325bd0a1b1017e3cbc80f3c4d41",
+    "q3-110-interlace": "dd458d3c3b0d40ad4be8278a2a1c118ffc08d56e67261c35ec16418750791698",
+    "q4-100-interlace": "91e1cccc7817dcc642162eb04fbd68317b62e1685ac3fc0b57f051652ad09899",
+    "q4-110-interlace": "f3a7fbe7ee0e09abf5dd75dd5444535e1c3f8e8e3308e16e41f3223768af6f48",
+    "q5-100-M": "d8a01d054afb0904de131efd89b37e4e619b7a6fe620bb3c1e7e1f11a82f204d",
+    "q5-100-S": "a48b388b226c9b4aadc527b925263ad7ed7fd5a242659d8d4c9d54e66a55f628",
+    "q5-100-interlace": "8828fd189094f0d48bde6aa99d745285c1cae283c41cc64cda922a12692a7da7",
+    "q5-110-M": "36a4818156e91cd00e1dfbbabafcfef2eec9cc8a6447a03f379ec108b1b27f0c",
+    "q5-110-S": "c35a2b7958664ab193ccfe63cc6e0414d5404e56c86ce8b8c11f2920c130e233",
+    "q5-110-interlace": "c8eccbc2bc9125110e2e37dd04cc947d6500fb0224e0c84b825e6c6062cf2ef9",
+    "q6-100-interlace": "a3bee94b049a9aaa3867bb62673d490510297e7275d018898adffa9542d02ce2",
+    "q6-110-interlace": "50ef491ecf969c1c4d7357103f0f52735260c95225a86b2030dcf8ea7743fb9b",
+    "q7-100-interlace": "e4f3d3a1d79d0cccd5abe6b4682099bd879b171886072e33ae5ec71d2fc132fd",
+    "q7-110-interlace": "572b13705035b3ecf5cf2140c38efa5e6bd972d418eee3dde79770f6a5848bba",
+    "q8-100-interlace": "9d60dcb33b1061c40ff53dc8efa2032f176a78acde04fd7d11e85cec01fb7ccc",
+    "q8-110-interlace": "5cedf06083828f441f282239e5e70efdc11ee7488e0aacc2c3f0507217d054cb",
+    "q9-100-interlace": "844766c796584b7874e7570a9c3a22488dc7c443bfc50253fd95cfb524a549e5",
+    "q9-110-interlace": "83f2f31087e68dba6f81f5e853a5fb40111ca77528020ebaefc678b31f08cdb7"
+  },
+  "sources": {
+    "driver": "515ba02fa6b95d5768eca8741b189684c6435dfe086cf70ef726a168e0eb0a39",
+    "model": "989f200d55f0307b27d04aee1d018952c9867ccfaa577ac6019f367320a75695",
+    "rtl": "91367d7f8e032eb0c92d13c9334bf901f6de5d97f6f3d668013710a52097aa1e"
+  },
+  "window_ms": 10
+}

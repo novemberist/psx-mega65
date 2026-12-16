@@ -1,0 +1,32 @@
+{
+  "cdc_probe_entries": 3,
+  "clock": {
+    "div": 1,
+    "mhz": 100,
+    "mult": 8.0,
+    "out": 8,
+    "phase": 180.0,
+    "steps": 0
+  },
+  "issues": [
+    "input-min: expected one worst path per pin, found 32 paths",
+    "input-min: negative slack",
+    "input-max: expected one worst path per pin, found 32 paths",
+    "DQ placement table unavailable",
+    "DRC entry in the diagnostic module",
+    "Missing XPM bus skew report"
+  ],
+  "linear_estimate": {
+    "max_shift_ns": 0.148,
+    "min_shift_ns": 1.545,
+    "width_ns": -1.397
+  },
+  "paths": 140,
+  "pins": 39,
+  "worst_slack_ns": {
+    "input-max": 0.148,
+    "input-min": -1.545,
+    "output-max": 0.848,
+    "output-min": 3.095
+  }
+}

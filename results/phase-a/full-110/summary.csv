@@ -1,0 +1,4 @@
+variant,mhz,profile,fast,window_ms,commands,bist_reads,audit_reads,data_errors,total_refreshes,max_refresh_gap,useful_MBps,target_MBps,workload_physical_bytes,masked_write_bytes,drain_ms,mean_ns,median_ns,p99_ns,max_ns,mean_gpu_cycles,missed_targets,cpu_percent,short_read_percent,long_read_percent,long_write_percent
+q5,110,I,False,0,50334722,25166849,0,0,246965,836,,,0,0,0.0,,,,,,,,,,
+q5,110,M,False,10,50519362,25166849,40960,0,248497,836,98.944,98.944,1149440,80000,0.0,151.202,145.4545,245.4545,354.5455,10.24206,,100.0,100.0,100.0,100.0
+q5,110,S,False,10,50618322,25166849,40960,0,248930,836,119.5408,170.112,1360080,82336,3.29262727,192.668,190.9091,281.8182,390.9091,13.05087,cpu_rate|long_read_rate|long_write_rate|drain_over_1ms,68.61667,100.0,59.56019,71.47222

@@ -1,0 +1,7 @@
+group	registers	sources	clock
+videoout_settings_s2	80	70	psx1
+videoout_request_s1	39	39	pixel
+videoout_reports_s1	9	9	pixel
+reset_s2	1	1	psx1
+softReset_s2	1	1	psx1
+allowunpause_s1	1	1	pixel

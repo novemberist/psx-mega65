@@ -1,0 +1,38 @@
+{
+  "bus_skew_passed": true,
+  "bus_skew_slacks_ns": [
+    9.14,
+    9.427,
+    9.202,
+    9.387
+  ],
+  "cdc_probe_entries": 3,
+  "clock": {
+    "div": 5,
+    "mhz": 133,
+    "mult": 33.25,
+    "out": 5,
+    "phase": 180.0,
+    "steps": 0
+  },
+  "issues": [
+    "input-min: negative slack",
+    "input-max: negative slack"
+  ],
+  "linear_estimate": {
+    "max_shift_ns": -0.329,
+    "min_shift_ns": 0.389,
+    "width_ns": -0.718
+  },
+  "paths": 108,
+  "pins": 39,
+  "pulse_failing": 0,
+  "tpws_ns": 0.0,
+  "worst_slack_ns": {
+    "input-max": -0.329,
+    "input-min": -0.389,
+    "output-max": 1.063,
+    "output-min": 1.234
+  },
+  "wpws_ns": 0.264
+}

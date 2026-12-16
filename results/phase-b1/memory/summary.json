@@ -1,0 +1,46 @@
+{
+  "target": "memory",
+  "standard": "ntsc",
+  "part": "xc7a200tfbg484-2",
+  "revision": "94c0dec69e6c062b0790851d1ea0e68974f80726",
+  "version": [
+    "Vivado v2026.2 (64-bit)",
+    "SW Build 6713330 on Sat Nov 07 07:29:37 UTC 2026"
+  ],
+  "warnings": {
+    "Synth 8-6014": 4,
+    "Synth 8-7129": 4
+  },
+  "critical": [],
+  "suppressed": [],
+  "hashes": {
+    "manifest.json": "b8dbde5a3242611dd19fae3cdd97472aa406ea2370ba5d8bddfdfadba943aa35",
+    "build.log": "08d30f580aa155865a2928b37538220b2a09326afab6e742f58b8af1668219b5",
+    "reports/done.txt": "cbf3732c5e722bc785f50dc072698a2e6d2970407ea160a10e544c1830efa7f5",
+    "reports/utilization.rpt": "11e52f9ce48159afd8828630fff6957b9a8c38a131ceedff259977a98a74ce6c",
+    "reports/version.txt": "54a387356044a49268215b03cfe9d59a1f06dca22e38b33c373bdb8b9cec1046",
+    "post_synth.dcp": "e52331e5f7a9cd0a4aa34bb5e3e68498401f925d4d73e266bffe883d7661fd40",
+    "netlist.v": "5f5450f2c3d96a65fd4e269ede1ca0b941fa8742ef6973795574e6ed4f9a5a7f"
+  },
+  "synth": {
+    "resources": {
+      "lut": 847,
+      "logic_lut": 743,
+      "lutram": 104,
+      "srl": 0,
+      "ff": 145,
+      "latch": 0,
+      "ramb36": 19,
+      "ramb18": 3,
+      "dsp": 0,
+      "bufg": 0,
+      "mmcm": 0,
+      "pll": 0,
+      "bram36_equivalent": 20.5
+    }
+  },
+  "portable": {
+    "manifest.json": "b8dbde5a3242611dd19fae3cdd97472aa406ea2370ba5d8bddfdfadba943aa35",
+    "utilization.rpt": "b2522a187830f4f9be88bbf6fd3710cc49b45a6e85bec549e5650cf7f34205d7"
+  }
+}

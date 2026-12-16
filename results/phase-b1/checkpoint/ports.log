@@ -1,0 +1,2 @@
+port_probe.vhd:87:5:@5166ns:(report note): PASS,PORTS,256x64,256x10,CS,CE,WRITE_FIRST
+simulation finished @5166ns

@@ -1,0 +1,16 @@
+ram_probe.vhd:102:5:@9950ns:(report note): PASS,32x32,128x8
+simulation finished @9950ns
+ram_probe.vhd:102:5:@7878ns:(report note): PASS,64x32,64x32
+simulation finished @7878ns
+ram_probe.vhd:102:5:@17118ns:(report note): PASS,64x64,256x16
+simulation finished @17118ns
+ram_probe.vhd:102:5:@7528ns:(report note): PASS,128x8,16x64
+simulation finished @7528ns
+ram_probe.vhd:102:5:@31342ns:(report note): PASS,128x64,512x16
+simulation finished @31342ns
+ram_probe.vhd:102:5:@59846ns:(report note): PASS,256x64,1024x16
+simulation finished @59846ns
+ram_probe.vhd:102:5:@116826ns:(report note): PASS,512x64,2048x16
+simulation finished @116826ns
+ram_probe.vhd:102:5:@230758ns:(report note): PASS,1024x32,4096x8
+simulation finished @230758ns

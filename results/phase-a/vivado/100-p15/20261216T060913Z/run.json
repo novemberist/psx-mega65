@@ -1,0 +1,51 @@
+{
+  "bitstream_sha256": "bced432ba85b37b4dba43f42aba69a3441f4af2ee82e688c03d8fbbc1a70bd4f",
+  "capture_files": {
+    "00-initial.frame": {
+      "file_mtime_utc": "2026-12-16T06:09:23.614722+00:00",
+      "uart_bytes": 2568,
+      "uart_sha256": "a1a3ce719f50c49c75599bd1e5c4efee02c989834719053b55029d53f15fdbf7"
+    },
+    "01-F.frame": {
+      "file_mtime_utc": "2026-12-16T06:09:25.916609+00:00",
+      "uart_bytes": 2568,
+      "uart_sha256": "812bd9e35cee850525ef1a3d815a2c2ea45aaab1a3ca60598ebe98f2b5678696"
+    },
+    "02-I.frame": {
+      "file_mtime_utc": "2026-12-16T06:09:28.218621+00:00",
+      "uart_bytes": 2568,
+      "uart_sha256": "2504f600d151f777636b6d1475261aa1b67b30b560edaf22571b64dfa8504f57"
+    },
+    "03-M.frame": {
+      "file_mtime_utc": "2026-12-16T06:09:30.532827+00:00",
+      "uart_bytes": 2568,
+      "uart_sha256": "af8846ee41a18f25dade7be7c08e6b31f8f9afb503f1e6a517f4436794539b79"
+    },
+    "04-S.frame": {
+      "file_mtime_utc": "2026-12-16T06:09:32.851416+00:00",
+      "uart_bytes": 2568,
+      "uart_sha256": "0314f37e0990f3247c68a633d5a1abe4b60d7864b4a577aa283d1c681c92ed86"
+    }
+  },
+  "commands": [
+    "build/phase-a/p100-guard-15",
+    "--program-r6",
+    "--expect-running",
+    "results/phase-a/vivado/100-p11/20261216T054413Z/04-S.frame",
+    "--commands",
+    "FIMS"
+  ],
+  "frame_sha256": {
+    "00-initial.frame": "a1a3ce719f50c49c75599bd1e5c4efee02c989834719053b55029d53f15fdbf7",
+    "01-F.frame": "812bd9e35cee850525ef1a3d815a2c2ea45aaab1a3ca60598ebe98f2b5678696",
+    "02-I.frame": "2504f600d151f777636b6d1475261aa1b67b30b560edaf22571b64dfa8504f57",
+    "03-M.frame": "af8846ee41a18f25dade7be7c08e6b31f8f9afb503f1e6a517f4436794539b79",
+    "04-S.frame": "0314f37e0990f3247c68a633d5a1abe4b60d7864b4a577aa283d1c681c92ed86"
+  },
+  "host_validation": "Timing and CDC still require engineering review",
+  "load_log_sha256": "a065b01424123a08b18805f13de939977a8a32dd17ab125921b07e53cd03c699",
+  "origin": "board",
+  "programmed_this_session": true,
+  "revision": "R6",
+  "start_utc": "2026-12-16T06:09:14.861636+00:00"
+}

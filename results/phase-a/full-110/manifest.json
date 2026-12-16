@@ -1,0 +1,32 @@
+{
+  "captures": {
+    "q5-110-I": "a58ceddf43c58a31f052751d15721054cff99567044c14f729b0781806df6089",
+    "q5-110-M": "753be559984f8c2022ede26dbdb4a712d38d199b6ebe9cd83f9f9beadd4e7832",
+    "q5-110-S": "0e095517ab5be3087aa9516aa9ce7accd9227019f89ff359459a04ee83a3c0e8"
+  },
+  "clocks": [
+    110
+  ],
+  "compare": false,
+  "compiler": "g++ (GCC) 16.2.1 20261029 (Red Hat 16.2.1-3)",
+  "fast": false,
+  "faults": false,
+  "model": "CL3 driven after CK(n+2), digital capture at n+4",
+  "origin": "simulation",
+  "seed": "65a15eed",
+  "sources": {
+    "phase-a/rtl/pattern.svh": "b77253c5c51a03cfc38378f009db8cf64d398834b84b6c250a614d74eff6a630",
+    "phase-a/rtl/u44_bist.sv": "4231a4853f8a3179836ff90c4ddcaa06a6aae8bd8a62461fed3a0ed97a572e93",
+    "phase-a/rtl/u44_controller.sv": "c9abb54c7d065f784dbc8279d622a3b386640ac69582af9db1d139149bfe58f2",
+    "phase-a/rtl/u44_metrics.sv": "0f599914a1516736c896ce9cf5bd7b659d5a4f5b0704e477c5df72efbd184019",
+    "phase-a/rtl/u44_probe.sv": "4f1b5ef0c22599b6f53e9496410a7cdb27b78724426e26574d44601c19d4f02b",
+    "phase-a/rtl/u44_serial.sv": "df26aef7bcb0f8f16c207e926a1ff63c0a824154bd0bb1d80f65e0c7e9dc949a",
+    "phase-a/rtl/u44_source.sv": "91367d7f8e032eb0c92d13c9334bf901f6de5d97f6f3d668013710a52097aa1e",
+    "phase-a/sim/build.sh": "944b18d064507d4dc39b69fd430ffffa19cafeb1773eb09baddb725fc0713de1",
+    "phase-a/sim/probe.cpp": "aed0d28be8f3189b4258b6d9a25aade1d67a2035f9c58e6c654b73453c3ca258",
+    "phase-a/sim/probe_tb.sv": "9a2b88868f0e9670388994098a96fca4f43e7334d611455f225bd78b96ad04f6",
+    "phase-a/sim/sdram.hpp": "85589177d99e921f1ffaf245c16642beb276c5be89d291ad0895678a76cab63d"
+  },
+  "verilator": "Verilator 5.055 devel rev v5.054-633-gca416bdfe (mod)",
+  "window_ms": 10
+}

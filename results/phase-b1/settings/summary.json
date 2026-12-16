@@ -1,0 +1,16 @@
+{
+  "revision": "94c0dec69e6c062b0790851d1ea0e68974f80726",
+  "sources": {
+    "phase-b1/sim/settings_tb.vhd": "7e517a7c78b3aa5d6e62b6b1de0bd1f2c234c4c629098f44b81c76a38cc087ac",
+    "phase-b1/sim/crossing_windows.smt2": "4df1548e888f841625f98105528f43f331f183f8774ae7c3f5d25b08c8c33af1",
+    "phase-b1/settings_bridge.py": "992fe0463da02ba7f0e0ebb0f7d5d99f2712eee61e38f15f9c191a2c636ee439",
+    "phase-b1/sim/settings.py": "e4ca51e9534e107bcfa49a775f697ca2c222e04fe5debb7dbb67909332dadb36"
+  },
+  "upstream": {
+    "gpu_videoout_async.vhd": "47f9bd5dd2282d04ba983c53dd9623ee74a479a68fe148346c7ff347ee24f3e9",
+    "pGPU.vhd": "0ac89f49231daeef448d66f4458f76ad41ebf5c683a06695a4738b1b77b1f577"
+  },
+  "generated_sha256": "1865faeb29544456446a549c8d3924e8975a64f0b0acabdbb5bbbd03d2dce887",
+  "csv_sha256": "e2997e6dd9e489c114d8c46ba38c7990cff58779729c235dd6e4cc9633bd5838",
+  "proof_sha256": "85c09b5888b168fd2b668f637de47200eafa93ac08aec9f13fd6a2275a33694d"
+}

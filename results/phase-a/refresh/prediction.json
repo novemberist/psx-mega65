@@ -1,0 +1,44 @@
+{
+  "alignments": 754,
+  "bounds": {
+    "drain_ms": [
+      0.0,
+      0.0
+    ],
+    "max_ns": [
+      360.0,
+      430.0
+    ],
+    "mean_ns": [
+      178.76041633873456,
+      178.7656260455247
+    ],
+    "min_service_percent": [
+      100.0,
+      100.0
+    ],
+    "ms_peak": [
+      0,
+      0
+    ],
+    "p50_ns": [
+      190.0,
+      190.0
+    ],
+    "p99_ns": [
+      280.0,
+      280.0
+    ],
+    "useful_MBps": [
+      98.944,
+      98.944
+    ]
+  },
+  "issued_utc": "2026-12-16T04:37:34.906097+00:00",
+  "mhz": 100,
+  "profile": "D",
+  "raw_sha256": "d89091de40b6dae98a7685c88b97721e6d2927d6a4e50107c93037a7addd807c",
+  "source_sha256": "a5d83bb632cea351dc223440f8bf76eb185942a9cd4626a745f076def41bf043",
+  "subject_bitstream_sha256": "a9e38a75fded977173834f29436449fbfeae41ab457234161d8a1a2a393ad91d",
+  "window_ms": 1800000
+}

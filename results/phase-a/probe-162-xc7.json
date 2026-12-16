@@ -1,0 +1,27 @@
+{
+  "counts": {
+    "BUFG": 4,
+    "CARRY4": 1003,
+    "FDPE": 4,
+    "FDRE": 4964,
+    "FDSE": 75,
+    "INV": 225,
+    "IOBUF": 16,
+    "LUT2": 1009,
+    "LUT3": 513,
+    "LUT4": 760,
+    "LUT5": 1364,
+    "LUT6": 1199,
+    "MMCME2_BASE": 1,
+    "MUXF7": 3,
+    "MUXF8": 1,
+    "ODDR": 1,
+    "RAM32M": 19,
+    "RAMB36E1": 1
+  },
+  "estimated_num_lc": 3836,
+  "manifest_sha256": "6e99db6ca24b06f063ec50d4d58ff28812b55c80803d6318d48fc21a50981eff",
+  "scope": "u44_r6 only, no M2M, no place and route",
+  "target": "xc7",
+  "tool": "Yosys 0.72+2 (git sha1 3b0ab073e, Release, Clang /usr/bin/clang++ 21.1.8)"
+}

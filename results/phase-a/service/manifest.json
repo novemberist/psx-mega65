@@ -1,0 +1,31 @@
+{
+  "invariant": "sat -seq 2 -set-at 1 rst 1 -prove f_legal 1 -prove-skip 1 -verify; sat -seq 2 -set-at 1 f_legal 1 -prove f_legal 1 -prove-skip 1 -verify; ",
+  "log_sha256": {
+    "100-READ/proof.log": "7bd1b1496fecefae44b5021b3946ad390fb90f4158a27a4fdaa0dfbc35b48725",
+    "100-READ/witness.log": "8af4c1abce5d71cd15563f363c05c4f852f12b5b21fd6eb52de196475d121fb1",
+    "100-WRITE/proof.log": "f6d0ca7864a631fb63d396c4f0401e976cfb6d35d786fa53692aed04b7580083",
+    "100-WRITE/witness.log": "c2a849b4256d349e075b4564ee071a9f7ee19444ac1d4c25b14a9df229931a5e",
+    "110-READ/proof.log": "9f215363c7ff243142d463506772efc3be4747bedaf52684100e94e1c45557fc",
+    "110-READ/witness.log": "d0731855502155e02c2b81d9c923959953aead46006cb636c171dbb5116c95a2",
+    "110-WRITE/proof.log": "917b9c04ce2dc62e9f818c15a881be036d5fcf97ecbad05f3f103ebf79ce0204",
+    "110-WRITE/witness.log": "6137b1b0aed81e53873ff4627b05454a2d318ec55ef568fa1aafa033151970dc",
+    "133-READ/proof.log": "a81eb89282c9dec5e4f1d06a6606ba3f0f5d54efd39f99683d9a147d3c544d89",
+    "133-READ/witness.log": "e7c864b9e416d2bae6f8485be7c747b9f5428a76cc7f2c93bcb2a3aa919dc62b",
+    "133-WRITE/proof.log": "bd6125a4b0bc164bbac7d4b1c11e9f2f778fc7ffd9a114fd3e5cdaf600280578",
+    "133-WRITE/witness.log": "81c7e5592829d02150f03535c5c68e50ea535b06a7617a866d0436b329a1e491",
+    "162-READ/proof.log": "b5362da7a5187e1b340068b0bdd5c1632a48210602802cd5cb5e806e3a5e2688",
+    "162-READ/witness.log": "9c4814fa94d3a64404f2a3a0bcc3afa28b3a53c3b5ff25b95bc1e6f5661dbaac",
+    "162-WRITE/proof.log": "f36a483580ea62aed4008b49f2b3c9d2822b1021ca58c0806cb6c64e1bc4c47e",
+    "162-WRITE/witness.log": "8020aea53e99616e214eafc50bee8cf388539c2d383e524449065158c99263c3"
+  },
+  "prepare": "read_verilog -sv -formal monitor.sv; chparam -set MHZ {mhz} u44_controller; hierarchy -top u44_controller; proc; opt; memory; opt; delete -output o:*; opt_clean -purge; check -assert; ",
+  "query": "sat -seq {count} -set-at 1 f_entry 1 -set valid 1 -set rst 0 -set write {op} -set f_same 1 -set f_ready 0 -show f_cmd,f_ready; sat -seq {count} -set-at 1 f_entry 1 -set valid 1 -set rst 0 -set write {op} -set f_same 1 -set f_ready 0 -show f_cmd,f_ready -set-at {count} f_ready 1",
+  "sources": {
+    "phase-a/rtl/u44_controller.sv": "c9abb54c7d065f784dbc8279d622a3b386640ac69582af9db1d139149bfe58f2",
+    "phase-a/sim/formal.py": "0e81cda8f61f285dd876df6272834b50b907225846e3e56b7c12c4986c3f0280",
+    "phase-a/sim/service.py": "1da3fb2ec7c8a4b7ffb992c10c5756d8d592c8749879d31951745a72629e3024",
+    "phase-a/sim/service_assumptions.svh": "3617b5b6d0e193f49ec14799aa0385e8be5efae4da0d1aba74e21849b53080c1",
+    "phase-a/sim/service_witness.sv": "87234ed6b08aca4d062e8ab9e6faf99e61ffb34a8828a2b68d199d0df2b7df02"
+  },
+  "yosys": "Yosys 0.72+2 (git sha1 3b0ab073e, Release, Clang /usr/bin/clang++ 21.1.8)"
+}

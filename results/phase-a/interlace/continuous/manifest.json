@@ -1,0 +1,32 @@
+{
+  "clock_mhz": 110,
+  "compiler": "g++ (GCC) 16.2.1 20261029 (Red Hat 16.2.1-3)",
+  "cpp_sha256": "95537490d7a2dc8e14ee15aad84e9f70944281e3084fad094dcb9e5e822e2cc0",
+  "crosscheck_offsets": [
+    -4,
+    137,
+    827
+  ],
+  "issued_utc": "2026-12-16T06:13:27.031649+00:00",
+  "max_skipped_in_8192ms": 7168,
+  "model_sha256": "1c9d80219da49af93d4f3623ff4b999491111539b2ea83aeb97bcc83d2a4a40a",
+  "origin": "offline model of striped 110 MHz diagnostic",
+  "rates": [
+    7500,
+    1297,
+    721,
+    432
+  ],
+  "raw_sha256": {
+    "direct-100ms": "701af50ca5b41282f4e7cdebdd6aa0b54a16529ad18ee4a9805a8cdbea07a3ee",
+    "direct-8192ms": "9f4f56ba257b92c9cb5b2e099a15303851e53a526016f0ae60723c51fb4e8a2b",
+    "striped-30min": "c0312f5ee2776c15eb1af6b22ce03fe6afd53a53629b5484a3e20b17a734a94d"
+  },
+  "state_graph": {
+    "max_period_ms": 512,
+    "max_prefix_and_cycle_ms": 740,
+    "min_skipped_ms": 0,
+    "unique_edges": 1055
+  },
+  "window_ms": 1800000
+}

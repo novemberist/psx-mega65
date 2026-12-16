@@ -1,0 +1,236 @@
+{
+  "bitstream_sha256": null,
+  "cdc_critical_by_rule": {
+    "CDC-1": 52,
+    "CDC-10": 3,
+    "CDC-13": 24,
+    "CDC-4": 2,
+    "CDC-7": 4
+  },
+  "cdc_critical_touching_probe": 0,
+  "check_timing": {
+    "constant_clock": 0,
+    "generated_clocks": 0,
+    "latch_loops": 0,
+    "loops": 0,
+    "multiple_clock": 0,
+    "no_clock": 0,
+    "no_input_delay": 21,
+    "no_output_delay": 52,
+    "partial_input_delay": 0,
+    "partial_output_delay": 0,
+    "pulse_width_clock": 0,
+    "unconstrained_internal_endpoints": 0
+  },
+  "clock": {
+    "div": 5,
+    "mhz": 162,
+    "mult": 40.5,
+    "out": 5,
+    "phase": 180.0,
+    "steps": 0
+  },
+  "drc": {
+    "DPIP-1": {
+      "count": 42,
+      "description": "Input pipelining",
+      "severity": "Warning"
+    },
+    "DPOP-1": {
+      "count": 18,
+      "description": "PREG Output pipelining",
+      "severity": "Warning"
+    },
+    "DPOP-2": {
+      "count": 42,
+      "description": "MREG Output pipelining",
+      "severity": "Warning"
+    },
+    "REQP-1580": {
+      "count": 8,
+      "description": "Phase alignment",
+      "severity": "Warning"
+    }
+  },
+  "origin": "Vivado",
+  "part": "xc7a200tfbg484-2",
+  "ports_without_delay": {
+    "input": {
+      "HIGH": [
+        "audio_scl_io",
+        "audio_sda_io",
+        "fa_fire_n_i",
+        "fa_left_n_i",
+        "fa_right_n_i",
+        "fb_fire_n_i",
+        "fb_left_n_i",
+        "fb_right_n_i",
+        "fpga_scl_io",
+        "fpga_sda_io",
+        "grove_scl_io",
+        "grove_sda_io",
+        "hdmi_scl_io",
+        "hdmi_sda_io",
+        "i2c_scl_io",
+        "i2c_sda_io",
+        "kb_io2_i",
+        "vga_scl_io",
+        "vga_sda_io"
+      ],
+      "MEDIUM": [
+        "reset_button_i",
+        "uart_rxd_i"
+      ]
+    },
+    "output": {
+      "HIGH": [
+        "audio_bick_o",
+        "audio_lrclk_o",
+        "audio_pdn_n_o",
+        "audio_scl_io",
+        "audio_sda_io",
+        "audio_sdti_o",
+        "fpga_scl_io",
+        "fpga_sda_io",
+        "grove_scl_io",
+        "grove_sda_io",
+        "hdmi_scl_io",
+        "hdmi_sda_io",
+        "i2c_scl_io",
+        "i2c_sda_io",
+        "kb_io0_o",
+        "kb_io1_o",
+        "paddle_drain_o",
+        "tmds_clk_p_o",
+        "tmds_data_p_o[0]",
+        "tmds_data_p_o[1]",
+        "tmds_data_p_o[2]",
+        "vga_blue_o[0]",
+        "vga_blue_o[1]",
+        "vga_blue_o[2]",
+        "vga_blue_o[3]",
+        "vga_blue_o[4]",
+        "vga_blue_o[5]",
+        "vga_blue_o[6]",
+        "vga_blue_o[7]",
+        "vga_green_o[0]",
+        "vga_green_o[1]",
+        "vga_green_o[2]",
+        "vga_green_o[3]",
+        "vga_green_o[4]",
+        "vga_green_o[5]",
+        "vga_green_o[6]",
+        "vga_green_o[7]",
+        "vga_hs_o",
+        "vga_red_o[0]",
+        "vga_red_o[1]",
+        "vga_red_o[2]",
+        "vga_red_o[3]",
+        "vga_red_o[4]",
+        "vga_red_o[5]",
+        "vga_red_o[6]",
+        "vga_red_o[7]",
+        "vga_scl_io",
+        "vga_sda_io",
+        "vga_vs_o"
+      ],
+      "LOW": [
+        "hr_clk_p_o",
+        "sdram_clk_o"
+      ],
+      "MEDIUM": [
+        "uart_txd_o"
+      ]
+    }
+  },
+  "routed": {
+    "CORE": {
+      "dsp": 3,
+      "ff": 540,
+      "logic_lut": 729,
+      "lut": 729,
+      "lutram": 0,
+      "ramb18": 0,
+      "ramb36": 0,
+      "srl": 0
+    },
+    "i_framework": {
+      "dsp": 58,
+      "ff": 11527,
+      "logic_lut": 13220,
+      "lut": 14096,
+      "lutram": 632,
+      "ramb18": 17,
+      "ramb36": 47,
+      "srl": 244
+    },
+    "i_probe": {
+      "dsp": 0,
+      "ff": 4986,
+      "logic_lut": 4637,
+      "lut": 4718,
+      "lutram": 81,
+      "ramb18": 0,
+      "ramb36": 2,
+      "srl": 0
+    },
+    "mega65_r6": {
+      "dsp": 61,
+      "ff": 17112,
+      "logic_lut": 18631,
+      "lut": 19588,
+      "lutram": 713,
+      "ramb18": 17,
+      "ramb36": 49,
+      "srl": 244
+    }
+  },
+  "routing": {
+    "fully_routed_nets": 37785,
+    "nets_with_routing_errors": 0,
+    "routable_nets": 37785
+  },
+  "source_sha256": {
+    "build.tcl": "d1d0b6b351e4c991519995476beee975128abcf62dd2da3eaa3d5916751604d8",
+    "m2m/CORE/CORE-R6.runs/impl_1/mega65_r6_route_status.rpt": "ac7194b6839cb4a4db9430338474d2aea332e88c15e10bb95249aa7d20aa31bf",
+    "m2m/CORE/CORE-R6.runs/synth_1/mega65_r6_utilization_synth.rpt": "309cd844e17b081427b7541a62869191e64d6ef1e626c327fda725249c986481",
+    "manifest.json": "6e99db6ca24b06f063ec50d4d58ff28812b55c80803d6318d48fc21a50981eff",
+    "reports/bus-skew.rpt": "4ba893ae80c0a775f00a311cfd31bae987169554f8e10442933caab55a97b7c0",
+    "reports/cdc.rpt": "7d149c97b52b3a28571365848c8e0357ff0f58c33654d8b1dc9cb17788b98592",
+    "reports/check-timing.rpt": "91b1107be58f222d3d885c2df5ef2dea1b3422786d80ba5de05823260e65381e",
+    "reports/clock-interaction.rpt": "a50fcc505ac39b8f43c6a9123e80a7ea0776710a8b2e2b92db8e58425d7cce9b",
+    "reports/clocks.rpt": "74e4e693c08e5d2b70d427ab631d949895ed1a9f523fb379e5b98717e2f3b56a",
+    "reports/dq-registers.tsv": "9eca2d15c1109be3b78e739081cfa5b51819037e49330d15742ebf3285e2cdde",
+    "reports/drc.rpt": "917e16621ca79de06d0a84764c8d93631600c4f2eeff8b9a32e6cd1e0880ec53",
+    "reports/input-max.rpt": "eae55de7cb9af9d7ef9f899112f7be777fd06bddbf229f3162fddbeb5a63b056",
+    "reports/input-min.rpt": "74340e46fd2ec251651738b55ec8b7acd1fb90156976b39009120ff2e5f099ba",
+    "reports/io.rpt": "8c095c8aa9d2197f538b613ec7bc57f2d6c5aa5611a083ea4f9105f4d0d3557b",
+    "reports/output-max.rpt": "e16d0f222820ad3c8ed1c2fd23476626e2234179831485127807352a3e706304",
+    "reports/output-min.rpt": "8812acaf7c9a107037e13e67fb198b34d119ebba7a2a9a871882bca3ac1882fd",
+    "reports/timing.rpt": "181ff3063498f7aaab70112bbab6f735489a378fb0b2f594979a9ed71d9919cc",
+    "reports/timing.tsv": "e070e01a5122577a794f8643d4bb3d0c76b4a5301cfbb73640c8fafb299936ef",
+    "reports/utilization.rpt": "b148d530cfd8ee52533ce4280062a708ab2bb11e6c6cc336361cc010b3b21ccd",
+    "reports/vivado-version.txt": "54a387356044a49268215b03cfe9d59a1f06dca22e38b33c373bdb8b9cec1046"
+  },
+  "synthesis": {
+    "bufg": 14,
+    "dsp": 61,
+    "ff": 20577,
+    "lut": 20384,
+    "mmcm": 4,
+    "pll": 1,
+    "ramb18": 17,
+    "ramb36": 49
+  },
+  "target": "probe",
+  "timing_ns": {
+    "THS": 0.0,
+    "TNS": -4137.776367,
+    "WHS": 0.028982,
+    "WNS": -3.140512
+  },
+  "version": [
+    "Vivado v2026.2 (64-bit)",
+    "SW Build 6713330 on Sat Nov 07 07:29:37 UTC 2026"
+  ]
+}

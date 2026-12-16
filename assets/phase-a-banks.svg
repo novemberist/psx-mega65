@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="362" viewBox="0 0 1040 362" role="img">
+<title>Messung am R6    /    Anteil der bis zum jeweiligen Zeitpunkt abgeschlossenen kurzen Lesezugriffe</title><desc>Erste zwei 100-ms-Fenster bei 110 MHz mit identischer Last. Die Verteilung der Zeilen auf zwei Bänke verkürzt die meisten Lesezeiten. Das 99. Perzentil bleibt gleich.</desc>
+<rect width="1040" height="362" rx="14" fill="#F2F6F8"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="26.00" y="34.00" text-anchor="start" fill="#14334A" font-size="18" font-weight="700">Messung am R6    /    Anteil der bis zum jeweiligen Zeitpunkt abgeschlossenen kurzen Lesezugriffe</text>
+<path d="M26.00 52.00 L1014.00 52.00" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<path d="M28.00 78.00 L66.00 78.00" fill="none" stroke="#375F88" stroke-width="3" stroke-dasharray="4 4"/>
+<text x="77.00" y="83.00" text-anchor="start" fill="#375F88" font-size="16" font-weight="700">Eine VRAM-Bank</text>
+<path d="M247.00 78.00 L285.00 78.00" fill="none" stroke="#006E63" stroke-width="3"/>
+<text x="296.00" y="83.00" text-anchor="start" fill="#006E63" font-size="16" font-weight="700">Zeilen abwechselnd</text>
+<text x="1014.00" y="83.00" text-anchor="end" fill="#14334A" font-size="15" font-weight="400">110 MHz   ·   2 × 100 ms   ·   je 129.700 Zugriffe</text>
+<path d="M92.00 280.00 L986.00 280.00" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<text x="79.00" y="285.00" text-anchor="end" fill="#14334A" font-size="14" font-weight="400">0 %</text>
+<path d="M92.00 238.00 L986.00 238.00" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<text x="79.00" y="243.00" text-anchor="end" fill="#14334A" font-size="14" font-weight="400">25 %</text>
+<path d="M92.00 196.00 L986.00 196.00" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<text x="79.00" y="201.00" text-anchor="end" fill="#14334A" font-size="14" font-weight="400">50 %</text>
+<path d="M92.00 154.00 L986.00 154.00" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<text x="79.00" y="159.00" text-anchor="end" fill="#14334A" font-size="14" font-weight="400">75 %</text>
+<path d="M92.00 112.00 L986.00 112.00" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<text x="79.00" y="117.00" text-anchor="end" fill="#14334A" font-size="14" font-weight="400">100 %</text>
+<path d="M92.00 280.00 L92.00 112.00" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<text x="92.00" y="304.00" text-anchor="middle" fill="#14334A" font-size="14" font-weight="400">0 ns</text>
+<path d="M203.75 280.00 L203.75 112.00" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<text x="203.75" y="304.00" text-anchor="middle" fill="#14334A" font-size="14" font-weight="400">50 ns</text>
+<path d="M315.50 280.00 L315.50 112.00" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<text x="315.50" y="304.00" text-anchor="middle" fill="#14334A" font-size="14" font-weight="400">100 ns</text>
+<path d="M427.25 280.00 L427.25 112.00" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<text x="427.25" y="304.00" text-anchor="middle" fill="#14334A" font-size="14" font-weight="400">150 ns</text>
+<path d="M539.00 280.00 L539.00 112.00" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<text x="539.00" y="304.00" text-anchor="middle" fill="#14334A" font-size="14" font-weight="400">200 ns</text>
+<path d="M650.75 280.00 L650.75 112.00" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<text x="650.75" y="304.00" text-anchor="middle" fill="#14334A" font-size="14" font-weight="400">250 ns</text>
+<path d="M762.50 280.00 L762.50 112.00" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<text x="762.50" y="304.00" text-anchor="middle" fill="#14334A" font-size="14" font-weight="400">300 ns</text>
+<path d="M874.25 280.00 L874.25 112.00" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<text x="874.25" y="304.00" text-anchor="middle" fill="#14334A" font-size="14" font-weight="400">350 ns</text>
+<path d="M986.00 280.00 L986.00 112.00" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<text x="986.00" y="304.00" text-anchor="middle" fill="#14334A" font-size="14" font-weight="400">400 ns</text>
+<path d="M619.92 104.00 L619.92 282.00" fill="none" stroke="#994219" stroke-width="1.8" stroke-dasharray="4 4"/>
+<text x="633.92" y="222.88" text-anchor="start" fill="#994219" font-size="16" font-weight="700">16 GPU-Takte</text>
+<text x="633.92" y="244.72" text-anchor="start" fill="#994219" font-size="15" font-weight="400">236,2 ns</text>
+<path d="M92.00 280.00 H356.14 V279.46 H376.45 V279.07 H396.77 V278.27 H417.09 V277.58 H437.41 V276.86 H457.73 V266.82 H478.05 V257.03 H498.36 V227.22 H518.68 V196.60 H539.00 V173.02 H559.32 V148.86 H579.64 V141.22 H599.95 V133.38 H620.27 V125.29 H640.59 V121.42 H660.91 V117.35 H681.23 V115.52 H701.55 V113.65 H721.86 V113.42 H742.18 V113.12 H762.50 V112.87 H782.82 V112.63 H803.14 V112.44 H823.45 V112.30 H843.77 V112.13 H864.09 V112.11 H884.41 V112.08 H904.73 V112.06 H925.05 V112.04 H945.36 V112.01 H965.68 V112.01 H986.00 V112.00 H986.00" fill="none" stroke="#375F88" stroke-width="3.3" stroke-dasharray="8 4"/>
+<path d="M92.00 280.00 H315.50 V266.76 H335.82 V265.34 H356.14 V252.65 H376.45 V242.31 H396.77 V229.12 H417.09 V217.91 H437.41 V213.82 H457.73 V204.41 H478.05 V196.40 H498.36 V176.76 H518.68 V157.62 H539.00 V143.56 H559.32 V129.73 H579.64 V126.13 H599.95 V122.25 H620.27 V118.56 H640.59 V116.76 H660.91 V114.89 H681.23 V113.88 H701.55 V112.95 H721.86 V112.74 H742.18 V112.52 H762.50 V112.43 H782.82 V112.31 H803.14 V112.21 H823.45 V112.12 H843.77 V112.05 H864.09 V112.04 H884.41 V112.03 H904.73 V112.02 H925.05 V112.01 H945.36 V112.01 H965.68 V112.00 H986.00 V112.00 H986.00" fill="none" stroke="#006E63" stroke-width="3.3"/>
+<path d="M26.00 318.00 L1014.00 318.00" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<text x="26.00" y="344.00" text-anchor="start" fill="#14334A" font-size="15" font-weight="400">Nach 16 GPU-Takten waren mit einer Bank 87,27 % und mit zwei Bänken 93,90 % der Lesezugriffe abgeschlossen.</text>
+</g>
+</svg>

@@ -1,0 +1,133 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.2 (lin64) Build 6713330 Sat Nov 07 07:29:37 UTC 2026
+| Date         : Wed Dec 16 20:54:36 2026
+| Command      : report_utilization -hierarchical -hierarchical_depth 6 -file reports/synth/hierarchy.rpt
+| Design       : profile
+| Device       : xc7a200tfbg484-2
+| Speed File   : -2
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++------------------------------------------------+-------------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+|                    Instance                    |                Module               | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | DSP Blocks |
++------------------------------------------------+-------------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+| profile                                        |                               (top) |      38737 |      37918 |     736 |   83 | 25124 |     73 |     33 |        100 |
+|   (profile)                                    |                               (top) |          0 |          0 |       0 |    0 |     0 |      0 |      0 |          0 |
+|   dut                                          |                          psx_mister |      38737 |      37918 |     736 |   83 | 25124 |     73 |     33 |        100 |
+|     ipsx_top                                   |                             psx_top |      38737 |      37918 |     736 |   83 | 25124 |     73 |     33 |        100 |
+|       (ipsx_top)                               |                             psx_top |         13 |         13 |       0 |    0 |   124 |      0 |      0 |          0 |
+|       (idma)                                   |                                 dma |       1718 |       1718 |       0 |    0 |  1275 |      0 |      0 |          0 |
+|       (imemcard1)                              |                             memcard |         87 |         87 |       0 |    0 |   122 |      0 |      0 |          0 |
+|       (imemcard2)                              |                           memcard_0 |         57 |         57 |       0 |    0 |   108 |      0 |      0 |          0 |
+|       icd_top                                  |                              cd_top |       3865 |       3825 |      40 |    0 |  3002 |     18 |      0 |         10 |
+|         (icd_top)                              |                              cd_top |       2396 |       2396 |       0 |    0 |  2462 |      0 |      0 |          6 |
+|         icd_xa                                 |                               cd_xa |        629 |        605 |      24 |    0 |   454 |      6 |      0 |          4 |
+|           (icd_xa)                             |                               cd_xa |        373 |        349 |      24 |    0 |   325 |      0 |      0 |          4 |
+|           icd_xa_zigzag                        |                        cd_xa_zigzag |         66 |         66 |       0 |    0 |     0 |      0 |      0 |          0 |
+|           ififoOut                             | SyncFifoFallThrough__parameterized2 |         66 |         66 |       0 |    0 |    32 |      1 |      0 |          0 |
+|             queue                              |            b1_queue__parameterized5 |         66 |         66 |       0 |    0 |    32 |      1 |      0 |          0 |
+|         ififoParam                             | SyncFifoFallThrough__parameterized1 |        207 |        199 |       8 |    0 |    25 |      0 |      0 |          0 |
+|           queue                                |         b1_queue__parameterized3_29 |        207 |        199 |       8 |    0 |    25 |      0 |      0 |          0 |
+|         iramSectorBuffer                       |                               dpram |         68 |         68 |       0 |    0 |     0 |      1 |      0 |          0 |
+|         iramTrackInfos                         |               dpram__parameterized1 |        478 |        478 |       0 |    0 |     0 |      2 |      0 |          0 |
+|       icpu                                     |                                 cpu |       4538 |       4338 |     200 |    0 |  3285 |     16 |      8 |          8 |
+|         (icpu)                                 |                                 cpu |       3033 |       3033 |       0 |    0 |  3074 |      0 |      0 |          8 |
+|         gcache[3].icache                       |           dpram__parameterized13_22 |        150 |        150 |       0 |    0 |     0 |      0 |      1 |          0 |
+|         gscratchpad[1].icache                  |           dpram__parameterized17_23 |         76 |         76 |       0 |    0 |     0 |      0 |      1 |          0 |
+|         idatacache                             |                           datacache |         73 |         73 |       0 |    0 |     0 |     16 |      0 |          0 |
+|           iRamMemory                           |              dpram__parameterized21 |         73 |         73 |       0 |    0 |     0 |     16 |      0 |          0 |
+|         idivider                               |             divider__parameterized0 |        536 |        536 |       0 |    0 |   211 |      0 |      0 |          0 |
+|         iregisterfileSS                        |          RamMLAB__parameterized5_27 |         68 |         44 |      24 |    0 |     0 |      0 |      0 |          0 |
+|         itagram                                |             RamMLAB__parameterized6 |        339 |        211 |     128 |    0 |     0 |      0 |      0 |          0 |
+|       igpu                                     |                                 gpu |       9773 |       9655 |      56 |   62 |  7692 |     13 |      5 |         45 |
+|         (igpu)                                 |                                 gpu |        274 |        274 |       0 |    0 |  1172 |      0 |      0 |          0 |
+|         gdividers[0].idivider                  |                             divider |        232 |        232 |       0 |    0 |   203 |      0 |      0 |          0 |
+|         gdividers[1].idivider                  |                          divider_13 |        231 |        231 |       0 |    0 |   200 |      0 |      0 |          0 |
+|         gdividers[2].idivider                  |                          divider_14 |        208 |        208 |       0 |    0 |   199 |      0 |      0 |          0 |
+|         gdividers[3].idivider                  |                          divider_15 |        172 |        172 |       0 |    0 |   176 |      0 |      0 |          0 |
+|         gdividers[4].idivider                  |                          divider_16 |        172 |        172 |       0 |    0 |   176 |      0 |      0 |          0 |
+|         gdividers[5].idivider                  |                          divider_17 |        182 |        182 |       0 |    0 |   175 |      0 |      0 |          0 |
+|         iSyncFifo_IN                           |            SyncFifo__parameterized2 |        263 |        263 |       0 |    0 |    24 |      0 |      1 |          0 |
+|           queue                                |            b1_queue__parameterized6 |        263 |        263 |       0 |    0 |    24 |      0 |      1 |          0 |
+|         iSyncFifo_OUT                          | SyncFifoFallThrough__parameterized4 |        120 |        120 |       0 |    0 |    26 |      1 |      1 |          0 |
+|           queue                                |            b1_queue__parameterized9 |        120 |        120 |       0 |    0 |    26 |      1 |      1 |          0 |
+|         igpu_cpu2vram                          |                        gpu_cpu2vram |        146 |        146 |       0 |    0 |   118 |      0 |      0 |          0 |
+|         igpu_fillVram                          |                        gpu_fillVram |        137 |        137 |       0 |    0 |   102 |      0 |      0 |          0 |
+|         igpu_line                              |                            gpu_line |        926 |        926 |       0 |    0 |   759 |      1 |      1 |          0 |
+|           (igpu_line)                          |                            gpu_line |        793 |        793 |       0 |    0 |   741 |      0 |      0 |          0 |
+|           iFifoLines                           |            SyncFifo__parameterized3 |        133 |        133 |       0 |    0 |    18 |      1 |      1 |          0 |
+|             queue                              |            b1_queue__parameterized8 |        133 |        133 |       0 |    0 |    18 |      1 |      1 |          0 |
+|         igpu_pixelpipeline                     |                   gpu_pixelpipeline |       1190 |       1072 |      56 |   62 |   670 |      3 |      0 |          0 |
+|           (igpu_pixelpipeline)                 |                   gpu_pixelpipeline |       1036 |        974 |       0 |   62 |   670 |      0 |      0 |          0 |
+|           gfiltermemmult[0].itagram            |                             RamMLAB |        102 |         46 |      56 |    0 |     0 |      0 |      0 |          0 |
+|         igpu_poly                              |                            gpu_poly |       3425 |       3425 |       0 |    0 |  2193 |      0 |      0 |         44 |
+|           (igpu_poly)                          |                            gpu_poly |       3237 |       3237 |       0 |    0 |  2193 |      0 |      0 |         42 |
+|           imul32u                              |                              mul32u |        188 |        188 |       0 |    0 |     0 |      0 |      0 |          2 |
+|         igpu_rect                              |                            gpu_rect |        495 |        495 |       0 |    0 |   286 |      0 |      0 |          1 |
+|         igpu_videoout                          |                        gpu_videoout |       1054 |       1054 |       0 |    0 |   880 |      4 |      2 |          0 |
+|           (igpu_videoout)                      |                        gpu_videoout |        196 |        196 |       0 |    0 |    95 |      0 |      0 |          0 |
+|           igpu_videoout_async                  |                  gpu_videoout_async |        802 |        802 |       0 |    0 |   756 |      0 |      1 |          0 |
+|             (igpu_videoout_async)              |                  gpu_videoout_async |        755 |        755 |       0 |    0 |   702 |      0 |      0 |          0 |
+|             igpu_dither                        |                          gpu_dither |         47 |         47 |       0 |    0 |    54 |      0 |      1 |          0 |
+|         igpu_vram2cpu                          |                        gpu_vram2cpu |        389 |        389 |       0 |    0 |   160 |      1 |      0 |          0 |
+|           (igpu_vram2cpu)                      |                        gpu_vram2cpu |        177 |        177 |       0 |    0 |   128 |      0 |      0 |          0 |
+|           ififo                                | SyncFifoFallThrough__parameterized3 |        212 |        212 |       0 |    0 |    32 |      1 |      0 |          0 |
+|             queue                              |            b1_queue__parameterized7 |        212 |        212 |       0 |    0 |    32 |      1 |      0 |          0 |
+|         igpu_vram2vram                         |                       gpu_vram2vram |        171 |        171 |       0 |    0 |   149 |      0 |      0 |          0 |
+|       igte                                     |                                 gte |       6274 |       6253 |       0 |   21 |  2927 |      0 |      1 |         17 |
+|         (igte)                                 |                                 gte |       2052 |       2052 |       0 |    0 |  2416 |      0 |      0 |          0 |
+|         igte_UNRDivide                         |                       gte_UNRDivide |        174 |        153 |       0 |   21 |    79 |      0 |      1 |          4 |
+|         igte_mac0                              |                            gte_mac0 |        346 |        346 |       0 |    0 |    58 |      0 |      0 |          1 |
+|         igte_mac1                              |                          gte_mac123 |       1326 |       1326 |       0 |    0 |   122 |      0 |      0 |          4 |
+|         igte_mac2                              |                       gte_mac123_12 |       1128 |       1128 |       0 |    0 |   122 |      0 |      0 |          4 |
+|         igte_mac3                              |          gte_mac123__parameterized0 |       1248 |       1248 |       0 |    0 |   130 |      0 |      0 |          4 |
+|       iirq                                     |                                 irq |         44 |         44 |       0 |    0 |   160 |      0 |      0 |          0 |
+|       ijoypad                                  |                              joypad |        881 |        881 |       0 |    0 |   703 |      2 |      0 |          0 |
+|         (ijoypad)                              |                              joypad |        120 |        120 |       0 |    0 |   289 |      0 |      0 |          0 |
+|         ijoypad_mem1                           |                          joypad_mem |        214 |        214 |       0 |    0 |   178 |      2 |      0 |          0 |
+|           (ijoypad_mem1)                       |                          joypad_mem |        143 |        143 |       0 |    0 |   178 |      0 |      0 |          0 |
+|           iramSectorBuffer                     |                           dpram_dif |         71 |         71 |       0 |    0 |     0 |      2 |      0 |          0 |
+|             wide_b.mem                         |                         b1_wide_ram |         71 |         71 |       0 |    0 |     0 |      2 |      0 |          0 |
+|         ijoypad_pad                            |                          joypad_pad |        523 |        523 |       0 |    0 |   224 |      0 |      0 |          0 |
+|       imdec                                    |                                mdec |       1051 |       1051 |       0 |    0 |   755 |      2 |     10 |          7 |
+|         (imdec)                                |                                mdec |        577 |        577 |       0 |    0 |   672 |      0 |      0 |          7 |
+|         ififoIn                                | SyncFifoFallThrough__parameterized6 |        127 |        127 |       0 |    0 |    29 |      0 |      1 |          0 |
+|           queue                                |           b1_queue__parameterized11 |        127 |        127 |       0 |    0 |    29 |      0 |      1 |          0 |
+|         ififoOut                               | SyncFifoFallThrough__parameterized8 |         69 |         69 |       0 |    0 |    26 |      0 |      1 |          0 |
+|           queue                                |           b1_queue__parameterized13 |         69 |         69 |       0 |    0 |    26 |      0 |      1 |          0 |
+|         ififoRL                                | SyncFifoFallThrough__parameterized7 |         54 |         54 |       0 |    0 |    28 |      0 |      1 |          0 |
+|           queue                                |           b1_queue__parameterized12 |         54 |         54 |       0 |    0 |    28 |      0 |      1 |          0 |
+|         iramColorResult                        |               dpram__parameterized9 |         56 |         56 |       0 |    0 |     0 |      0 |      1 |          0 |
+|       imemctrl                                 |                             memctrl |        238 |        238 |       0 |    0 |   400 |      0 |      0 |          0 |
+|       imemorymux                               |                           memorymux |       1653 |       1607 |      46 |    0 |   516 |      0 |      0 |          0 |
+|         (imemorymux)                           |                           memorymux |       1336 |       1336 |       0 |    0 |   505 |      0 |      0 |          0 |
+|         iwritefifo                             |             SyncFifoFallThroughMLAB |        317 |        271 |      46 |    0 |    11 |      0 |      0 |          0 |
+|           iRamMLAB                             |             RamMLAB__parameterized4 |        299 |        253 |      46 |    0 |     0 |      0 |      0 |          0 |
+|       isavestates                              |                          savestates |       3526 |       3526 |       0 |    0 |   773 |      0 |      0 |          0 |
+|       isio                                     |                                 sio |         27 |         27 |       0 |    0 |   136 |      0 |      0 |          0 |
+|       ispu                                     |                                 spu |       4769 |       4375 |     394 |    0 |  2915 |     17 |      8 |         13 |
+|         (ispu)                                 |                                 spu |       3631 |       3631 |       0 |    0 |  2832 |      0 |      0 |         13 |
+|         gVOICERECORDS[0].itagramVOICECORDS     |             RamMLAB__parameterized2 |        188 |        118 |      70 |    0 |     0 |      0 |      0 |          0 |
+|         gVOICERECORDS[1].itagramVOICECORDS     |           RamMLAB__parameterized2_1 |         99 |         29 |      70 |    0 |     0 |      0 |      0 |          0 |
+|         gVOICEREGS[0].itagramVOICEREGS         |             RamMLAB__parameterized0 |        108 |         20 |      88 |    0 |     0 |      0 |      0 |          0 |
+|         gVOICEREGS[1].itagramVOICEREGS         |           RamMLAB__parameterized0_2 |        145 |         57 |      88 |    0 |     0 |      0 |      0 |          0 |
+|         gram_adpcmSamples[2].iram_adpcmSamples |            dpram__parameterized10_5 |         58 |         58 |       0 |    0 |     0 |      0 |      1 |          0 |
+|         iEnvCounterRam                         |             RamMLAB__parameterized3 |         70 |         36 |      34 |    0 |     0 |      0 |      0 |          0 |
+|         ififoIn                                | SyncFifoFallThrough__parameterized9 |         96 |         96 |       0 |    0 |    23 |      0 |      1 |          0 |
+|           queue                                |           b1_queue__parameterized14 |         96 |         96 |       0 |    0 |    23 |      0 |      1 |          0 |
+|         ispu_ram                               |                             spu_ram |        148 |        148 |       0 |    0 |    38 |     17 |      1 |          0 |
+|           (ispu_ram)                           |                             spu_ram |         83 |         83 |       0 |    0 |    22 |      0 |      0 |          0 |
+|       itimer                                   |                               timer |         90 |         90 |       0 |    0 |   189 |      0 |      0 |          0 |
++------------------------------------------------+-------------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+
+

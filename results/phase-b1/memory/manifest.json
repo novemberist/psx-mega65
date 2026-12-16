@@ -1,0 +1,33 @@
+{
+  "revision": "94c0dec69e6c062b0790851d1ea0e68974f80726",
+  "part": "xc7a200tfbg484-2",
+  "target": "memory",
+  "standard": "ntsc",
+  "sources": {
+    "rtl/psx.qip": "c2d212e942218524a299d8b5aa9f3996f2a4bed16a9be3c0cbe27a3e63e3840f",
+    "rtl/SyncFifoFallThroughMLAB.vhd": "bd41c83dc3294e1634520656fcb6055117a35a5b6eeea020ed81b16fb32a97b0"
+  },
+  "changes": {
+    "library_bindings": {},
+    "unused_imports_removed": {}
+  },
+  "inputs": {
+    "flow/build.tcl": "7b1480b8f9f4212cdc86f3d161c41becf533d77608fe92fa08f4a8787af0d817",
+    "flow/metrics.tcl": "bcb43b34b60c53b4105cac3c3dac825888455b7b228578c31001390593cba3ea",
+    "psx.lst": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rtl/SyncFifoFallThroughMLAB.vhd": "bd41c83dc3294e1634520656fcb6055117a35a5b6eeea020ed81b16fb32a97b0",
+    "rtl/fifos.vhd": "72a494d83f4a86932301ad72196999a33a263b092581fbdbdd8a8e821c2f3f81",
+    "rtl/memories.vhd": "5b790760c0aaa6817d57f0615a22d6bf2352867cfb7028b16ac6f5797f3b0d82",
+    "sim/storage.sv": "308e3f18d86483f9e1f8941c42f06ab5fd40badba44ae2e1e999d96d6f61cb7c",
+    "sim/storage_tb.sv": "5a87160b6bd8d59316bccba97fea6dbc5429f29c735b1cf82b322a7505254fc8"
+  },
+  "baseline": false,
+  "tools": {
+    "phase-b1/prepare.py": "dd9bc5d85a5b3b0b2ff941b6907dbd9f8dda9c8ef542d5d32fd8c5a9373cebe2",
+    "phase-b1/profile.py": "9df69a646c8d7de4c3f2cb87a2ce416c7a9c85b8392d9823547a3f43bc7eaf01",
+    "phase-b1/vivado.sh": "8c3cb39889d9f88f585e9accab93aecf53addb814fb43c8dacacadde52b5997b",
+    "phase-b1/specialize.py": "21511a23eb277c76cf9077ba23525a442171778eaf4c8db63cde5ea1d9b602c2",
+    "phase-b1/flow/environment.sh": "a23bebe3e671b187574b6402f231e8c51a0e290ae55e338b0746e4e570101165",
+    "experiments/make_profile.py": "e683f91d20542941cac4b1b2bf054cb62fd420b3c4f3fead64504ebed7e48b05"
+  }
+}

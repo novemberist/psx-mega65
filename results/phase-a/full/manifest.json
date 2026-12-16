@@ -1,0 +1,48 @@
+{
+  "captures": {
+    "q0-100-M": "55cbdf5568020d91219edd5446f33d2866c0d5ababc7aa383be2d94dca5eee31",
+    "q0-100-S": "a744f2d581c369ab9a2559b8955294635dfa5a8c710a2f46493ee6fe4139d764",
+    "q0-133-M": "784731bcc6fcd3523531323b579052282e94018ecafaed65689589f2f102326f",
+    "q0-133-S": "f0dc27dc63e9d3410ea30c6e7e856552aca61df38584a73dfeabf9655f615988",
+    "q0-162-M": "dce4dfe4d5cc50e3b1a47922bf5d4793f35a1b1e965e660bb7eeb2cece668f27",
+    "q0-162-S": "aecff0a0cdbc47bd85080c4fe16f6ffaef9f0a30611b2f793a6b1988afe620e1",
+    "q5-100-F": "6c9e8bb2535ff6ca2e8e3517d03a1a98ad8a5f9e51502cf3b2cac6763397e8c3",
+    "q5-100-I": "7067dd4e6e4c039be1adfe27ba9965566c0fdaf4dce552e0464ef7ebebd7fad9",
+    "q5-100-M": "d43e64193679d11eff87cbe59a066ef6570e5902eb17c8bdcc8d1f13bf9b5a0f",
+    "q5-100-S": "2818f0b721702067a85654b624d8109ae0823e6cc2282f8779c47a670f1712cd",
+    "q5-100-X": "526a371061f213c2859769d3238225d97f5058183e65ee3f75c7395c746bd2f9",
+    "q5-133-I": "e3ddcb936963590fd1a8c219a297d929b7f8ffe0d768d41f25ea2e2a23504f99",
+    "q5-133-M": "a3aafddd5a3e0ba46a0d60e77e9ace10d510c7c8659ada3649f5c66866d31923",
+    "q5-133-S": "1d44f07cfdb429839f07d100128000479975117ba32e74b76ff26376efb2ecff",
+    "q5-162-I": "90aeec696007b36df5e85487977f35097a1ae99a022cd53d53cd69713549da20",
+    "q5-162-M": "8e332bb399219ef7100ddbcf896ba8e3713ac1af45d03d441829c06dd6d351a8",
+    "q5-162-S": "a9f052f14377f304fb33b6f5572dfaca4ccb8a9c4daec7b37cd29ddb587b886f"
+  },
+  "clocks": [
+    100,
+    133,
+    162
+  ],
+  "compare": true,
+  "compiler": "g++ (GCC) 16.2.1 20261029 (Red Hat 16.2.1-3)",
+  "fast": false,
+  "faults": true,
+  "model": "CL3 driven after CK(n+2), digital capture at n+4",
+  "origin": "simulation",
+  "seed": "65a15eed",
+  "sources": {
+    "phase-a/rtl/pattern.svh": "b77253c5c51a03cfc38378f009db8cf64d398834b84b6c250a614d74eff6a630",
+    "phase-a/rtl/u44_bist.sv": "4231a4853f8a3179836ff90c4ddcaa06a6aae8bd8a62461fed3a0ed97a572e93",
+    "phase-a/rtl/u44_controller.sv": "c9abb54c7d065f784dbc8279d622a3b386640ac69582af9db1d139149bfe58f2",
+    "phase-a/rtl/u44_metrics.sv": "0f599914a1516736c896ce9cf5bd7b659d5a4f5b0704e477c5df72efbd184019",
+    "phase-a/rtl/u44_probe.sv": "4f1b5ef0c22599b6f53e9496410a7cdb27b78724426e26574d44601c19d4f02b",
+    "phase-a/rtl/u44_serial.sv": "df26aef7bcb0f8f16c207e926a1ff63c0a824154bd0bb1d80f65e0c7e9dc949a",
+    "phase-a/rtl/u44_source.sv": "91367d7f8e032eb0c92d13c9334bf901f6de5d97f6f3d668013710a52097aa1e",
+    "phase-a/sim/build.sh": "944b18d064507d4dc39b69fd430ffffa19cafeb1773eb09baddb725fc0713de1",
+    "phase-a/sim/probe.cpp": "aed0d28be8f3189b4258b6d9a25aade1d67a2035f9c58e6c654b73453c3ca258",
+    "phase-a/sim/probe_tb.sv": "9a2b88868f0e9670388994098a96fca4f43e7334d611455f225bd78b96ad04f6",
+    "phase-a/sim/sdram.hpp": "85589177d99e921f1ffaf245c16642beb276c5be89d291ad0895678a76cab63d"
+  },
+  "verilator": "Verilator 5.055 devel rev v5.054-633-gca416bdfe (mod)",
+  "window_ms": 10
+}

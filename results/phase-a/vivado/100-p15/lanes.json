@@ -1,0 +1,55 @@
+{
+  "checkpoint": {
+    "manifest.json": "023609d2200589fb024f2db6db90f042ab276aa7d5dd4c1fe1b087e641df3323",
+    "mega65_r6_routed.dcp": "38d4619e939e0b91581854ab250f5bc0502e205ccca62b6d02da0bb508f9ffe5",
+    "timing.tsv": "cd3dd8c7c1724af1ebebca4cfdc321f828521980a86368d9c341d43ebd21c484"
+  },
+  "drive_passed": true,
+  "endpoints": {
+    "all": {
+      "hold_fail": 0,
+      "hold_total": 47949,
+      "setup_fail": 0,
+      "setup_total": 48107
+    },
+    "internal": {
+      "hold_fail": 0,
+      "hold_total": 14911,
+      "setup_fail": 0,
+      "setup_total": 14911
+    },
+    "rx": {
+      "hold_fail": 0,
+      "hold_total": 16,
+      "setup_fail": 0,
+      "setup_total": 16
+    },
+    "tx": {
+      "hold_fail": 0,
+      "hold_total": 38,
+      "setup_fail": 0,
+      "setup_total": 38
+    }
+  },
+  "logic_passed": true,
+  "logic_whs_ns": 0.078,
+  "logic_wns_ns": 0.225,
+  "passed": true,
+  "paths": 64,
+  "report_sha256": {
+    "dq_out-max.rpt": "37484997f7fb2568273f54c588cfe7ca244f1249e94a533513fb414692070ed6",
+    "dq_out-min.rpt": "f03e4488076ff6ae1d93f11743b7383a96b31bd24a07cabc0f01b4b658c0b857",
+    "logic-max.rpt": "74a15836745feb0ddb5f990e704307ca4ce7cb5f71706d7c7505c1807c861406",
+    "logic-min.rpt": "11b4854c95997b4c72e48c4f8d41eb11c06b6fc42dac17b65a18dd93e09483d0",
+    "summary.rpt": "39f98a860db47ba527ff8d078545bdfef291ecfad5454e8adf2281781a434ccd",
+    "tristate-max.rpt": "7aca7ffcd609ca31d994c5a9d906ebec48c7730587e2430de7359352693dbec6",
+    "tristate-min.rpt": "acdfa6521f2934d414bc5bbb9b5abfaf6f0baa1bb292fe02b15a686160e6edbe"
+  },
+  "script_sha256": "9549cbc8eca5141be80cbbcc9078af7788286092ab5b9b82cf82f151b3843853",
+  "worst_slack_ns": {
+    "dq_out-max": 4.759,
+    "dq_out-min": 0.769,
+    "tristate-max": 4.732,
+    "tristate-min": 0.215
+  }
+}

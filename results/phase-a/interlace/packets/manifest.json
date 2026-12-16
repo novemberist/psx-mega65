@@ -1,0 +1,72 @@
+{
+  "calendar_sha256": {
+    "100-packet": "042cbd4a56da8693377788fa79b4dba236c55b8d1c78fdf06c437bac62a67a2c",
+    "100-uniform": "29a557db665bfa2cd23b45a7e4270ef376d946251e1613fefc0680e6f87e5d21",
+    "110-packet": "02e27c6ac68a8f3cb4a28638db5238e1a2fc2d502e8885933f14e5a4e868e6c8",
+    "110-uniform": "3d49f9bb3aae5c19cdc5c7c1d95d6d3d0770ca5ee5d04b45b9dc20fdf04e54a8"
+  },
+  "case": {
+    "draw_words": 57600,
+    "reference": "results/sdr-probe.csv",
+    "reference_cycles": 1128101,
+    "reference_mhz": 162,
+    "reference_ms": 16.65398537887377,
+    "reference_sha256": "91117a090729eff662dc5ebfdf510722f18e46494c877d884befd114ec2a49b4",
+    "single_words": 21600,
+    "stream_words": 96004,
+    "vram_MBps": 84.1619569198148,
+    "vram_requests_per_ms": [
+      1297,
+      721,
+      432
+    ]
+  },
+  "clock_mhz": [
+    100,
+    110
+  ],
+  "compiler": "g++ (GCC) 16.2.1 20261029 (Red Hat 16.2.1-3)",
+  "control_sha256": {
+    "single-100-cpu32": "5ca00c6149cdac941c30153182257725f4a1bf18a9716b02bcee436b53a845d7",
+    "single-100-cpu48": "ac8fecddccd262fa5d54a5b19d324ba4b63009c055339ada18c83c9b7d62a72a",
+    "single-110-cpu32": "da2912a0ca07cf07f4b8c937e3b723a7c4872ff4a0a17cdafda72fcf8778262b",
+    "single-110-cpu48": "d3a226e5c3f3a1067917f984dd3447182e685943c625b67258cc90bf983167a4",
+    "stripes-100-cpu32": "a146bcb6f5ab515e5eea94a91eb357480c9c851bf42c0b058b23e187d96a999e",
+    "stripes-100-cpu48": "d30ebc55fb963e7a4df1296dc21b9c03bac68d48819630beefbd1352a5370dcc",
+    "stripes-110-cpu32": "2c1fa7c6d9ee4ed729a57e8b5482c09de10e3c235b6818cc9f89b663343d7049",
+    "stripes-110-cpu48": "701af50ca5b41282f4e7cdebdd6aa0b54a16529ad18ee4a9805a8cdbea07a3ee"
+  },
+  "counter_words_1_to_7": [
+    "groups",
+    "group_ticks",
+    "p50_ticks",
+    "p99_ticks",
+    "max_ticks",
+    "at_or_after_next_group",
+    "at_or_after_end"
+  ],
+  "cpp_sha256": "878ecda9153b309d1961266ef3ad604fee0ffb80acf426033de492a138ec08fc",
+  "cpu_MBps": [
+    32,
+    48
+  ],
+  "group": 30,
+  "header_sha256": {
+    "single": "92f55c144b126bf9fc41a367c146434363b16764cc6f59cd593fca78d02a6761",
+    "stripes": "0502670bc2638b70ace4d20367194f89338b02b87f5f57008f2c47bc7b0124c1"
+  },
+  "lines": 1440,
+  "long_rate": 721,
+  "origin": "direct event model",
+  "raw_sha256": {
+    "single-100-cpu32": "8ad66666946f63da11266a869ab15971241b23b8a622e858a6748001e59cdb24",
+    "single-100-cpu48": "1d7fe7742c27e3c3d7b34163c7e0fca9d796896fd6caf81d682dab77d7f2d575",
+    "single-110-cpu32": "45150fd476f1ecb17a5d89a388827933094d5d74ca6b0ed620df7f56a52f2c25",
+    "single-110-cpu48": "eb8f62d15e1e6647fe4b225fab5b0c94bf7d72344cb6e07300bd16f5874b6a5f",
+    "stripes-100-cpu32": "6e6d93c14a56517449b85135cb64a2a420f86f01670d21eaa73c1b99e3da73bd",
+    "stripes-100-cpu48": "64f9fd988c242d1ae2a2baf4494229f6889312150860d79eae2bebf74d314ae7",
+    "stripes-110-cpu32": "4e398e2fa65e8549899ad608cd8fdf6f3f23dc57054ca83d5cba35a19a164c49",
+    "stripes-110-cpu48": "ef58b487906c35f960c32255529fc3259e3c85d080b1c17437801324be19506e"
+  },
+  "window_ms": 100
+}

@@ -1,0 +1,6 @@
+card_probe.vhd:216:5:@1648862ns:(report note): Imported 128 blocks, verified 16384 writes to the card copy
+card_probe.vhd:225:5:@2486060ns:(report note): Read, changed and re-read card sectors 0 and 1023 through 0x81
+card_probe.vhd:233:5:@2486090ns:(report note): changePending cleared before the first host block was exported
+card_probe.vhd:237:5:@3355222ns:(report note): Compared all 131072 exported bytes against the modified reference
+card_probe.vhd:245:5:@3355865ns:(report note): Unmodified card did not trigger a second save
+simulation finished @3355865ns

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="334" viewBox="0 0 1040 334" role="img">
+<title>Zeitreserven der Speicheranschlüsse    /    100 MHz nach dem Routing</title><desc>Die Punkte zeigen drei geroutete CK-Flanken. Die Balken zeigen den rechnerischen Spielraum bei fester Platzierung, getrennt für frühere und spätere Flanken.</desc>
+<rect width="1040" height="334" rx="14" fill="#F2F6F8"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="26.00" y="34.00" text-anchor="start" fill="#14334A" font-size="18" font-weight="700">Zeitreserven der Speicheranschlüsse    /    100 MHz nach dem Routing</text>
+<path d="M26.00 52.00 L1014.00 52.00" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<text x="26.00" y="83.00" text-anchor="start" fill="#14334A" font-size="15" font-weight="700">MMCM-Schritte</text>
+<text x="600.00" y="82.00" text-anchor="middle" fill="#14334A" font-size="15" font-weight="700">Steigende CK-Flanke nach der Logikflanke</text>
+<text x="277.40" y="109.00" text-anchor="middle" fill="#14334A" font-size="14" font-weight="400">6,50 ns</text>
+<path d="M277.40 117.00 L277.40 259.00" fill="none" stroke="#C5D6DE" stroke-width="1"/>
+<text x="423.40" y="109.00" text-anchor="middle" fill="#14334A" font-size="14" font-weight="400">6,75 ns</text>
+<path d="M423.40 117.00 L423.40 259.00" fill="none" stroke="#C5D6DE" stroke-width="1"/>
+<text x="569.40" y="109.00" text-anchor="middle" fill="#14334A" font-size="14" font-weight="400">7,00 ns</text>
+<path d="M569.40 117.00 L569.40 259.00" fill="none" stroke="#C5D6DE" stroke-width="1"/>
+<text x="715.40" y="109.00" text-anchor="middle" fill="#14334A" font-size="14" font-weight="400">7,25 ns</text>
+<path d="M715.40 117.00 L715.40 259.00" fill="none" stroke="#C5D6DE" stroke-width="1"/>
+<text x="861.40" y="109.00" text-anchor="middle" fill="#14334A" font-size="14" font-weight="400">7,50 ns</text>
+<path d="M861.40 117.00 L861.40 259.00" fill="none" stroke="#C5D6DE" stroke-width="1"/>
+<text x="26.00" y="149.00" text-anchor="start" fill="#14334A" font-size="17" font-weight="700">+11   ·   241,875°</text>
+<rect x="303.53" y="128" width="101.62" height="30" rx="0" fill="#D3E5F2"/>
+<rect x="405.15" y="128" width="490.56" height="30" rx="0" fill="#C5E7E1"/>
+<path d="M405.15 126.00 L405.15 160.00" fill="none" stroke="#14334A" stroke-width="2"/>
+<circle cx="405.15" cy="143" r="5" fill="#14334A"/>
+<text x="354.34" y="148.00" text-anchor="middle" fill="#375F88" font-size="15" font-weight="700">174 ps</text>
+<text x="650.43" y="148.00" text-anchor="middle" fill="#006E63" font-size="15" font-weight="700">840 ps</text>
+<text x="26.00" y="196.00" text-anchor="start" fill="#14334A" font-size="17" font-weight="700">+13   ·   253,125°</text>
+<rect x="303.83" y="175" width="283.82" height="30" rx="0" fill="#D3E5F2"/>
+<rect x="587.65" y="175" width="308.35" height="30" rx="0" fill="#C5E7E1"/>
+<path d="M587.65 173.00 L587.65 207.00" fill="none" stroke="#14334A" stroke-width="2"/>
+<circle cx="587.65" cy="190" r="5" fill="#14334A"/>
+<text x="445.74" y="195.00" text-anchor="middle" fill="#375F88" font-size="15" font-weight="700">486 ps</text>
+<text x="741.83" y="195.00" text-anchor="middle" fill="#006E63" font-size="15" font-weight="700">528 ps</text>
+<text x="26.00" y="243.00" text-anchor="start" fill="#14334A" font-size="17" font-weight="700">+15   ·   264,375°</text>
+<rect x="303.53" y="222" width="466.62" height="30" rx="0" fill="#D3E5F2"/>
+<rect x="770.15" y="222" width="125.56" height="30" rx="0" fill="#C5E7E1"/>
+<path d="M770.15 220.00 L770.15 254.00" fill="none" stroke="#14334A" stroke-width="2"/>
+<circle cx="770.15" cy="237" r="5" fill="#14334A"/>
+<text x="536.84" y="242.00" text-anchor="middle" fill="#375F88" font-size="15" font-weight="700">799 ps</text>
+<text x="832.93" y="242.00" text-anchor="middle" fill="#006E63" font-size="15" font-weight="700">215 ps</text>
+<path d="M26.00 273.00 L1014.00 273.00" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<circle cx="37.00" cy="303" r="6" fill="#14334A"/>
+<text x="53.00" y="309.00" text-anchor="start" fill="#14334A" font-size="16" font-weight="400">Geroutete Phasenlage</text>
+<rect x="322.00" y="295" width="23.00" height="17" rx="0" fill="#D3E5F2"/>
+<text x="358.00" y="309.00" text-anchor="start" fill="#375F88" font-size="16" font-weight="400">Reserve bei früherer Flanke</text>
+<rect x="677.00" y="295" width="23.00" height="17" rx="0" fill="#C5E7E1"/>
+<text x="713.00" y="309.00" text-anchor="start" fill="#006E63" font-size="16" font-weight="400">Reserve bei späterer Flanke</text>
+</g>
+</svg>

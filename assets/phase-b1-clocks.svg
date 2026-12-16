@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 392" width="1100" height="392" role="img" aria-labelledby="title description">
+<title id="title">Takte der isolierten GPU</title><desc id="description">Zwei kaskadierte MMCMs liefern die drei phasengekoppelten PSX-Takte. Ein dritter MMCM versorgt separat den Videopfad.</desc>
+<g font-family="Inter, DejaVu Sans, sans-serif">
+<rect x="0" y="0" width="1100" height="392" rx="16" fill="#f4f8fa"/>
+<text x="27" y="38" text-anchor="start" font-size="25" font-weight="700" fill="#14324b">Taktbaum ab dem R6-Referenztakt</text>
+<text x="1071" y="37" text-anchor="end" font-size="20" font-weight="500" fill="#345568">Nennwerte in MHz</text>
+<rect x="26" y="123" width="142" height="101" rx="11" fill="#14324b"/>
+<text x="97" y="159" text-anchor="middle" font-size="20" font-weight="550" fill="white">Eingang</text>
+<text x="97" y="199" text-anchor="middle" font-size="30" font-weight="700" fill="white">100</text>
+<rect x="168" y="171" width="37" height="4" rx="0" fill="#006c64"/>
+<rect x="201" y="125" width="4" height="176" rx="0" fill="#006c64"/>
+<rect x="201" y="125" width="36" height="4" rx="0" fill="#006c64"/>
+<path d="M 235 119 l 12 8 -12 8 Z" fill="#006c64"/>
+<rect x="201" y="297" width="36" height="4" rx="0" fill="#285887"/>
+<path d="M 235 291 l 12 8 -12 8 Z" fill="#285887"/>
+<rect x="247" y="78" width="196" height="98" rx="10" fill="#e0f3ef"/>
+<text x="345" y="113" text-anchor="middle" font-size="20" font-weight="700" fill="#006c64">MMCM A</text>
+<text x="345" y="150" text-anchor="middle" font-size="26" font-weight="700" fill="#14324b">80,64</text>
+<rect x="443" y="125" width="46" height="4" rx="0" fill="#006c64"/>
+<path d="M 487 119 l 12 8 -12 8 Z" fill="#006c64"/>
+<rect x="499" y="78" width="208" height="98" rx="10" fill="#e0f3ef"/>
+<text x="603" y="113" text-anchor="middle" font-size="20" font-weight="700" fill="#006c64">MMCM B</text>
+<text x="603" y="149" text-anchor="middle" font-size="22" font-weight="650" fill="#14324b">÷ 30  /  15  /  10</text>
+<rect x="707" y="125" width="45" height="4" rx="0" fill="#006c64"/>
+<path d="M 750 119 l 12 8 -12 8 Z" fill="#006c64"/>
+<rect x="762" y="60" width="310" height="134" rx="11" fill="#006c64"/>
+<text x="783" y="96" text-anchor="start" font-size="20" font-weight="550" fill="white">clk1x</text>
+<text x="1049" y="96" text-anchor="end" font-size="24" font-weight="700" fill="white">33,8688</text>
+<text x="783" y="135" text-anchor="start" font-size="20" font-weight="550" fill="white">clk2x</text>
+<text x="1049" y="135" text-anchor="end" font-size="24" font-weight="700" fill="white">67,7376</text>
+<text x="783" y="174" text-anchor="start" font-size="20" font-weight="550" fill="white">clk3x</text>
+<text x="1049" y="174" text-anchor="end" font-size="24" font-weight="700" fill="white">101,6064</text>
+<rect x="247" y="250" width="460" height="98" rx="10" fill="#e1ebf6"/>
+<text x="270" y="287" text-anchor="start" font-size="21" font-weight="700" fill="#285887">MMCM Video</text>
+<text x="270" y="323" text-anchor="start" font-size="21" font-weight="500" fill="#14324b">Je Build eine feste Fernsehnorm</text>
+<rect x="707" y="297" width="45" height="4" rx="0" fill="#285887"/>
+<path d="M 750 291 l 12 8 -12 8 Z" fill="#285887"/>
+<rect x="762" y="245" width="310" height="108" rx="11" fill="#285887"/>
+<text x="783" y="287" text-anchor="start" font-size="20" font-weight="550" fill="white">NTSC</text>
+<text x="1049" y="287" text-anchor="end" font-size="24" font-weight="700" fill="white">53,693182</text>
+<text x="783" y="330" text-anchor="start" font-size="20" font-weight="550" fill="white">PAL</text>
+<text x="1049" y="330" text-anchor="end" font-size="24" font-weight="700" fill="white">53,203883</text>
+</g>
+</svg>

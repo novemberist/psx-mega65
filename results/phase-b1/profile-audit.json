@@ -1,0 +1,25 @@
+{
+  "revision": "94c0dec69e6c062b0790851d1ea0e68974f80726",
+  "ports": 259,
+  "profile": {
+    "in": 57,
+    "out": 51,
+    "zero": 117,
+    "one": 8,
+    "open": 26
+  },
+  "array_bits": 1655,
+  "buffer_connections": 108,
+  "buffer_declarations": 112,
+  "upstream_import": {
+    "psx.il": "bbe99e7bd0bad2639bc654070f04fc1108ffb68d98aadc907cf3673354f7567a",
+    "profile.v": "48ed34c51a0632baab77be2113a4c8cf7b70aa3f5fab838b5b110597c24d7a06",
+    "with_buffers.v": "cc8cc68829a475e7bde420847a26761060d6775a06e1c04597aea30fc6360759"
+  },
+  "vivado_inputs": {
+    "rtl/psx_mister.vhd": "bb9b818dd2fb30091a62a2bbd4e7948951dca02c36d20188bb23d5879407b0ae",
+    "ports.json": "3b788b8911023a4d3c5dae01c7974dfd32cf8c6e450074de5edbaec467e5359b",
+    "profile.vhd": "efa49c45684fcf00254ff1e37912c313170dd1cbc1f62f9a167e71d8b30045fa",
+    "with_buffers.v": "2da93c054ea50a2121ff99d0fcfc8f71a238b413d7e9f02313732519e137fd0f"
+  }
+}

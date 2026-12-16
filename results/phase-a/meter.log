@@ -1,0 +1,6 @@
+frequency 100, good interval 1000000
+frequency 100, bad interval 1000020 detected
+frequency 133, good interval 1330000
+frequency 133, bad interval 1330027 detected
+frequency 162, good interval 1620000
+frequency 162, bad interval 1620032 detected

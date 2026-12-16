@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="340" viewBox="0 0 1040 340" role="img">
+<title>Erster READ bei 100 MHz    /    Wie ein Halbwort verloren ging</title><desc>Im Modell liegen D0 bis D3 bei n+4 bis n+7 an. Der alte Pfad begann bei n+5.</desc>
+<rect width="1040" height="340" rx="14" fill="#F2F6F8"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="26.00" y="34.00" text-anchor="start" fill="#14334A" font-size="18" font-weight="700">Erster READ bei 100 MHz    /    Wie ein Halbwort verloren ging</text>
+<path d="M26.00 52.00 L1014.00 52.00" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<text x="26.00" y="87.00" text-anchor="start" fill="#14334A" font-size="15" font-weight="700">Speichertakt CK</text>
+<path d="M206.00 97.00 L206.00 265.00" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<text x="206.00" y="85.00" text-anchor="middle" fill="#14334A" font-size="14" font-weight="400">+20 ns</text>
+<path d="M349.00 97.00 L349.00 265.00" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<text x="349.00" y="85.00" text-anchor="middle" fill="#14334A" font-size="14" font-weight="400">+30 ns</text>
+<path d="M492.00 97.00 L492.00 265.00" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<text x="492.00" y="85.00" text-anchor="middle" fill="#14334A" font-size="14" font-weight="400">+40 ns</text>
+<path d="M635.00 97.00 L635.00 265.00" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<text x="635.00" y="85.00" text-anchor="middle" fill="#14334A" font-size="14" font-weight="400">+50 ns</text>
+<path d="M778.00 97.00 L778.00 265.00" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<text x="778.00" y="85.00" text-anchor="middle" fill="#14334A" font-size="14" font-weight="400">+60 ns</text>
+<path d="M921.00 97.00 L921.00 265.00" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<text x="921.00" y="85.00" text-anchor="middle" fill="#14334A" font-size="14" font-weight="400">+70 ns</text>
+<text x="26.00" y="130.00" text-anchor="start" fill="#14334A" font-size="15" font-weight="700">DQ am Speicher</text>
+<rect x="283.22" y="106" width="101.53" height="37" rx="4" fill="#D5EBE6"/>
+<text x="334.02" y="130.00" text-anchor="middle" fill="#006E63" font-size="15" font-weight="700">D0  CDEF</text>
+<rect x="426.22" y="106" width="101.53" height="37" rx="4" fill="#D5EBE6"/>
+<text x="477.02" y="130.00" text-anchor="middle" fill="#006E63" font-size="15" font-weight="700">D1  89AB</text>
+<rect x="569.22" y="106" width="101.53" height="37" rx="4" fill="#D5EBE6"/>
+<text x="620.02" y="130.00" text-anchor="middle" fill="#006E63" font-size="15" font-weight="700">D2  4567</text>
+<rect x="712.22" y="106" width="101.53" height="37" rx="4" fill="#D5EBE6"/>
+<text x="763.02" y="130.00" text-anchor="middle" fill="#006E63" font-size="15" font-weight="700">D3  0123</text>
+<text x="905.27" y="130.00" text-anchor="middle" fill="#375F88" font-size="15" font-weight="400">frei</text>
+<text x="26.00" y="191.00" text-anchor="start" fill="#006E63" font-size="15" font-weight="700">Korrigiert</text>
+<path d="M348.56 144.00 L348.56 185.00" fill="none" stroke="#006E63" stroke-width="1.6" stroke-dasharray="4 4"/>
+<circle cx="348.56" cy="185" r="6" fill="#006E63"/>
+<text x="336.56" y="190.00" text-anchor="end" fill="#006E63" font-size="14" font-weight="700">n+4</text>
+<text x="360.56" y="190.00" text-anchor="start" fill="#006E63" font-size="14" font-weight="400">CDEF</text>
+<path d="M491.56 144.00 L491.56 185.00" fill="none" stroke="#006E63" stroke-width="1.6" stroke-dasharray="4 4"/>
+<circle cx="491.56" cy="185" r="6" fill="#006E63"/>
+<text x="479.56" y="190.00" text-anchor="end" fill="#006E63" font-size="14" font-weight="700">n+5</text>
+<text x="503.56" y="190.00" text-anchor="start" fill="#006E63" font-size="14" font-weight="400">89AB</text>
+<path d="M634.56 144.00 L634.56 185.00" fill="none" stroke="#006E63" stroke-width="1.6" stroke-dasharray="4 4"/>
+<circle cx="634.56" cy="185" r="6" fill="#006E63"/>
+<text x="622.56" y="190.00" text-anchor="end" fill="#006E63" font-size="14" font-weight="700">n+6</text>
+<text x="646.56" y="190.00" text-anchor="start" fill="#006E63" font-size="14" font-weight="400">4567</text>
+<path d="M777.56 144.00 L777.56 185.00" fill="none" stroke="#006E63" stroke-width="1.6" stroke-dasharray="4 4"/>
+<circle cx="777.56" cy="185" r="6" fill="#006E63"/>
+<text x="765.56" y="190.00" text-anchor="end" fill="#006E63" font-size="14" font-weight="700">n+7</text>
+<text x="789.56" y="190.00" text-anchor="start" fill="#006E63" font-size="14" font-weight="400">0123</text>
+<text x="26.00" y="253.00" text-anchor="start" fill="#994219" font-size="15" font-weight="700">Erster Versuch</text>
+<path d="M491.56 144.00 L491.56 247.00" fill="none" stroke="#994219" stroke-width="1.6" stroke-dasharray="4 4"/>
+<circle cx="491.56" cy="247" r="6" fill="#994219"/>
+<text x="479.56" y="252.00" text-anchor="end" fill="#994219" font-size="14" font-weight="700">n+5</text>
+<text x="503.56" y="252.00" text-anchor="start" fill="#994219" font-size="14" font-weight="400">89AB</text>
+<path d="M634.56 144.00 L634.56 247.00" fill="none" stroke="#994219" stroke-width="1.6" stroke-dasharray="4 4"/>
+<circle cx="634.56" cy="247" r="6" fill="#994219"/>
+<text x="622.56" y="252.00" text-anchor="end" fill="#994219" font-size="14" font-weight="700">n+6</text>
+<text x="646.56" y="252.00" text-anchor="start" fill="#994219" font-size="14" font-weight="400">4567</text>
+<path d="M777.56 144.00 L777.56 247.00" fill="none" stroke="#994219" stroke-width="1.6" stroke-dasharray="4 4"/>
+<circle cx="777.56" cy="247" r="6" fill="#994219"/>
+<text x="765.56" y="252.00" text-anchor="end" fill="#994219" font-size="14" font-weight="700">n+7</text>
+<text x="789.56" y="252.00" text-anchor="start" fill="#994219" font-size="14" font-weight="400">0123</text>
+<path d="M920.56 144.00 L920.56 247.00" fill="none" stroke="#994219" stroke-width="1.6" stroke-dasharray="4 4"/>
+<circle cx="920.56" cy="247" r="6" fill="#994219"/>
+<text x="908.56" y="252.00" text-anchor="end" fill="#994219" font-size="14" font-weight="700">n+8</text>
+<text x="932.56" y="252.00" text-anchor="start" fill="#994219" font-size="14" font-weight="400">0123</text>
+<path d="M26.00 277.00 L1014.00 277.00" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<text x="26.00" y="301.00" text-anchor="start" fill="#14334A" font-size="14" font-weight="400">Zeitmodell ab READ am SDRAM. Die grünen Felder zeigen die garantierten Gültigkeitsintervalle.</text>
+<text x="26.00" y="323.00" text-anchor="start" fill="#14334A" font-size="14" font-weight="400">Abtastpunkte mit 7,031 ns CK-Versatz und 3 ns Beispielverzögerung. Letztes 0123 unten am R6 beobachtet.</text>
+</g>
+</svg>

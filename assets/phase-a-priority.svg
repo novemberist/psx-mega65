@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="360" viewBox="0 0 1040 360" role="img">
+<title>CPU-Priorität im Zeitmodell    /    Beste Versorgung der schwächsten Klasse</title><desc>Alle 16 Einstellungen legen jeweils eine andere Priorität der CPU-Aufträge fest. Jeder Punkt berücksichtigt die günstigste anfängliche Refresh-Lage.</desc>
+<rect width="1040" height="360" rx="14" fill="#F2F6F8"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="26.00" y="34.00" text-anchor="start" fill="#14334A" font-size="18" font-weight="700">CPU-Priorität im Zeitmodell    /    Beste Versorgung der schwächsten Klasse</text>
+<path d="M26.00 52.00 L1014.00 52.00" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<path d="M30.00 77.00 L67.00 77.00" fill="none" stroke="#375F88" stroke-width="2.4"/>
+<circle cx="48.50" cy="77" r="4.2" fill="#375F88"/>
+<text x="79.00" y="82.00" text-anchor="start" fill="#375F88" font-size="15" font-weight="700">100 MHz</text>
+<path d="M201.00 77.00 L238.00 77.00" fill="none" stroke="#006E63" stroke-width="2.4"/>
+<circle cx="219.50" cy="77" r="4.2" fill="#006E63"/>
+<text x="250.00" y="82.00" text-anchor="start" fill="#006E63" font-size="15" font-weight="700">110 MHz</text>
+<path d="M383.00 77.00 L420.00 77.00" fill="none" stroke="#994219" stroke-width="2.4" stroke-dasharray="4 4"/>
+<text x="432.00" y="82.00" text-anchor="start" fill="#994219" font-size="15" font-weight="700">Ziel je Klasse</text>
+<text x="1014.00" y="82.00" text-anchor="end" fill="#14334A" font-size="15" font-weight="400">10 ms   ·   CPU 48 MB/s   ·   VRAM in einer Bank</text>
+<path d="M100.00 286.00 L981.00 286.00" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<text x="85.00" y="291.00" text-anchor="end" fill="#14334A" font-size="14" font-weight="400">50 %</text>
+<path d="M100.00 250.20 L981.00 250.20" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<text x="85.00" y="255.20" text-anchor="end" fill="#14334A" font-size="14" font-weight="400">60 %</text>
+<path d="M100.00 214.40 L981.00 214.40" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<text x="85.00" y="219.40" text-anchor="end" fill="#14334A" font-size="14" font-weight="400">70 %</text>
+<path d="M100.00 178.60 L981.00 178.60" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<text x="85.00" y="183.60" text-anchor="end" fill="#14334A" font-size="14" font-weight="400">80 %</text>
+<path d="M100.00 142.80 L981.00 142.80" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<text x="85.00" y="147.80" text-anchor="end" fill="#14334A" font-size="14" font-weight="400">90 %</text>
+<path d="M100.00 107.00 L981.00 107.00" fill="none" stroke="#C5D6DE" stroke-width="1.4"/>
+<text x="85.00" y="112.00" text-anchor="end" fill="#14334A" font-size="14" font-weight="400">100 %</text>
+<path d="M97.00 110.58 L983.00 110.58" fill="none" stroke="#994219" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="104.00" y="307.00" text-anchor="middle" fill="#14334A" font-size="15" font-weight="700">0</text>
+<text x="161.80" y="307.00" text-anchor="middle" fill="#14334A" font-size="15" font-weight="700">1</text>
+<text x="219.60" y="307.00" text-anchor="middle" fill="#14334A" font-size="15" font-weight="700">2</text>
+<text x="277.40" y="307.00" text-anchor="middle" fill="#14334A" font-size="15" font-weight="700">3</text>
+<text x="335.20" y="307.00" text-anchor="middle" fill="#14334A" font-size="15" font-weight="700">4</text>
+<text x="393.00" y="307.00" text-anchor="middle" fill="#14334A" font-size="15" font-weight="700">5</text>
+<text x="450.80" y="307.00" text-anchor="middle" fill="#14334A" font-size="15" font-weight="700">6</text>
+<text x="508.60" y="307.00" text-anchor="middle" fill="#14334A" font-size="15" font-weight="700">7</text>
+<text x="566.40" y="307.00" text-anchor="middle" fill="#14334A" font-size="15" font-weight="700">8</text>
+<text x="624.20" y="307.00" text-anchor="middle" fill="#14334A" font-size="15" font-weight="700">9</text>
+<text x="682.00" y="307.00" text-anchor="middle" fill="#14334A" font-size="15" font-weight="700">10</text>
+<text x="739.80" y="307.00" text-anchor="middle" fill="#14334A" font-size="15" font-weight="700">11</text>
+<text x="797.60" y="307.00" text-anchor="middle" fill="#14334A" font-size="15" font-weight="700">12</text>
+<text x="855.40" y="307.00" text-anchor="middle" fill="#14334A" font-size="15" font-weight="700">13</text>
+<text x="913.20" y="307.00" text-anchor="middle" fill="#14334A" font-size="15" font-weight="700">14</text>
+<text x="971.00" y="307.00" text-anchor="middle" fill="#14334A" font-size="15" font-weight="700">15</text>
+<circle cx="104.00" cy="191.65804999999997" r="5" fill="#375F88"/>
+<circle cx="161.80" cy="191.90268214000002" r="5" fill="#375F88"/>
+<path d="M161.80 191.90 L219.60 192.73" fill="none" stroke="#375F88" stroke-width="2.2"/>
+<circle cx="219.60" cy="192.72906786000001" r="5" fill="#375F88"/>
+<path d="M219.60 192.73 L277.40 194.16" fill="none" stroke="#375F88" stroke-width="2.2"/>
+<circle cx="277.40" cy="194.16106786" r="5" fill="#375F88"/>
+<path d="M277.40 194.16 L335.20 190.30" fill="none" stroke="#375F88" stroke-width="2.2"/>
+<circle cx="335.20" cy="190.30361785999997" r="5" fill="#375F88"/>
+<path d="M335.20 190.30 L393.00 190.09" fill="none" stroke="#375F88" stroke-width="2.2"/>
+<circle cx="393.00" cy="190.09179999999998" r="5" fill="#375F88"/>
+<path d="M393.00 190.09 L450.80 160.94" fill="none" stroke="#375F88" stroke-width="2.2"/>
+<circle cx="450.80" cy="160.94463213999998" r="5" fill="#375F88"/>
+<path d="M450.80 160.94 L508.60 194.39" fill="none" stroke="#375F88" stroke-width="2.2"/>
+<circle cx="508.60" cy="194.38973677999996" r="5" fill="#375F88"/>
+<path d="M508.60 194.39 L566.40 226.66" fill="none" stroke="#375F88" stroke-width="2.2"/>
+<circle cx="566.40" cy="226.66435684" r="5" fill="#375F88"/>
+<path d="M566.40 226.66 L624.20 246.67" fill="none" stroke="#375F88" stroke-width="2.2"/>
+<circle cx="624.20" cy="246.67462006" r="5" fill="#375F88"/>
+<path d="M624.20 246.67 L682.00 247.32" fill="none" stroke="#375F88" stroke-width="2.2"/>
+<circle cx="682.00" cy="247.32011196000002" r="5" fill="#375F88"/>
+<path d="M682.00 247.32 L739.80 248.46" fill="none" stroke="#375F88" stroke-width="2.2"/>
+<circle cx="739.80" cy="248.46213554000002" r="5" fill="#375F88"/>
+<path d="M739.80 248.46 L797.60 248.02" fill="none" stroke="#375F88" stroke-width="2.2"/>
+<circle cx="797.60" cy="248.01525488" r="5" fill="#375F88"/>
+<path d="M797.60 248.02 L855.40 248.61" fill="none" stroke="#375F88" stroke-width="2.2"/>
+<circle cx="855.40" cy="248.61109575999998" r="5" fill="#375F88"/>
+<path d="M855.40 248.61 L913.20 248.61" fill="none" stroke="#375F88" stroke-width="2.2"/>
+<circle cx="913.20" cy="248.61109575999998" r="5" fill="#375F88"/>
+<path d="M913.20 248.61 L971.00 248.61" fill="none" stroke="#375F88" stroke-width="2.2"/>
+<circle cx="971.00" cy="248.61109575999998" r="5" fill="#375F88"/>
+<circle cx="104.00" cy="117.50133214000002" r="5" fill="#006E63"/>
+<circle cx="161.80" cy="117.72210000000001" r="5" fill="#006E63"/>
+<path d="M161.80 117.72 L219.60 117.60" fill="none" stroke="#006E63" stroke-width="2.2"/>
+<circle cx="219.60" cy="117.59679999999997" r="5" fill="#006E63"/>
+<path d="M219.60 117.60 L277.40 118.15" fill="none" stroke="#006E63" stroke-width="2.2"/>
+<circle cx="277.40" cy="118.15169999999998" r="5" fill="#006E63"/>
+<path d="M277.40 118.15 L335.20 119.36" fill="none" stroke="#006E63" stroke-width="2.2"/>
+<circle cx="335.20" cy="119.36293214" r="5" fill="#006E63"/>
+<path d="M335.20 119.36 L393.00 120.75" fill="none" stroke="#006E63" stroke-width="2.2"/>
+<circle cx="393.00" cy="120.75018214000002" r="5" fill="#006E63"/>
+<path d="M393.00 120.75 L450.80 115.48" fill="none" stroke="#006E63" stroke-width="2.2"/>
+<circle cx="450.80" cy="115.47863214000003" r="5" fill="#006E63"/>
+<path d="M450.80 115.48 L508.60 124.88" fill="none" stroke="#006E63" stroke-width="2.2"/>
+<circle cx="508.60" cy="124.87517270000001" r="5" fill="#006E63"/>
+<path d="M508.60 124.88 L566.40 124.43" fill="none" stroke="#006E63" stroke-width="2.2"/>
+<circle cx="566.40" cy="124.42829562" r="5" fill="#006E63"/>
+<path d="M566.40 124.43 L624.20 124.83" fill="none" stroke="#006E63" stroke-width="2.2"/>
+<circle cx="624.20" cy="124.82552168000001" r="5" fill="#006E63"/>
+<path d="M624.20 124.83 L682.00 124.92" fill="none" stroke="#006E63" stroke-width="2.2"/>
+<circle cx="682.00" cy="124.9248273" r="5" fill="#006E63"/>
+<path d="M682.00 124.92 L739.80 124.97" fill="none" stroke="#006E63" stroke-width="2.2"/>
+<circle cx="739.80" cy="124.97447832" r="5" fill="#006E63"/>
+<path d="M739.80 124.97 L797.60 124.97" fill="none" stroke="#006E63" stroke-width="2.2"/>
+<circle cx="797.60" cy="124.97447832" r="5" fill="#006E63"/>
+<path d="M797.60 124.97 L855.40 124.97" fill="none" stroke="#006E63" stroke-width="2.2"/>
+<circle cx="855.40" cy="124.97447832" r="5" fill="#006E63"/>
+<path d="M855.40 124.97 L913.20 124.97" fill="none" stroke="#006E63" stroke-width="2.2"/>
+<circle cx="913.20" cy="124.97447832" r="5" fill="#006E63"/>
+<path d="M913.20 124.97 L971.00 124.97" fill="none" stroke="#006E63" stroke-width="2.2"/>
+<circle cx="971.00" cy="124.97447832" r="5" fill="#006E63"/>
+<text x="26.00" y="340.00" text-anchor="start" fill="#14334A" font-size="15" font-weight="400">0 steht für Rotation. Bei 1 bis 15 konkurrieren entsprechend viele CPU-Aufträge mit einem langen VRAM-Auftrag.</text>
+</g>
+</svg>

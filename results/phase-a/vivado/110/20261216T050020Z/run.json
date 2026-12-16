@@ -1,0 +1,41 @@
+{
+  "bitstream_sha256": "c1b50af390a2b53531c738bf498c6d9a5a9a06d21160acf75bf071cad9673304",
+  "capture_files": {
+    "00-initial.frame": {
+      "file_mtime_utc": "2026-12-16T05:00:22.193002+00:00",
+      "uart_bytes": 2568,
+      "uart_sha256": "84a1c6dfd5840dd45aef747504487d66fdf6e319fe2e13ce601b65df28c3d759"
+    },
+    "01-D.frame": {
+      "file_mtime_utc": "2026-12-16T05:30:24.311154+00:00",
+      "uart_bytes": 2568,
+      "uart_sha256": "cbc2371f2363d906d71062060126d81e850c2c65e805bf2a5dc35ee4c25ae327"
+    }
+  },
+  "commands": [
+    "build/phase-a/p110-v4",
+    "--expect-running",
+    "results/phase-a/vivado/110/20261216T045943Z/04-S.frame",
+    "--commands",
+    "D"
+  ],
+  "frame_sha256": {
+    "00-initial.frame": "84a1c6dfd5840dd45aef747504487d66fdf6e319fe2e13ce601b65df28c3d759",
+    "01-D.frame": "cbc2371f2363d906d71062060126d81e850c2c65e805bf2a5dc35ee4c25ae327"
+  },
+  "host_validation": "Timing and CDC still require engineering review",
+  "origin": "board",
+  "programmed_this_session": false,
+  "revision": "R6",
+  "start_utc": "2026-12-16T05:00:20.978210+00:00",
+  "uart_recovery": {
+    "capture_scope": "Complete recovered CRC frame only. No retransmitted command.",
+    "interrupted_utc": "2026-12-16T05:23:07.478600+00:00",
+    "listen_start_utc": "2026-12-16T05:28:22.639463+00:00",
+    "mode": "passive; no command or JTAG action during recovery",
+    "reason": "pySerial read returned no data; cause unknown",
+    "received_before_interruption": 0,
+    "received_bytes": 2568,
+    "received_utc": "2026-12-16T05:30:24.311513+00:00"
+  }
+}
