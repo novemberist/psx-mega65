@@ -1,0 +1,44 @@
+
+****** xsim v2026.2 (64-bit)
+  **** SW Build 6713330 on Sat Nov 07 07:29:37 UTC 2026
+  **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+  **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+  **** Start of session at: Sat Dec 19 09:36:48 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/scaler_switch_24bpp/xsim_script.tcl
+# xsim {scaler_switch_24bpp} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+HDMI_FRAME,scen=3,cnt=1,act_px=0,lines=0,nonblack=0,hdmax=0,vdmax=0,ih=0,iv=0,buf=0/0,i_inter=x,quads=0/0/0/0
+HDMI_FRAME,scen=3,cnt=2,act_px=925440,lines=723,nonblack=0,hdmax=319,vdmax=0,ih=0,iv=0,buf=0/0,i_inter=1,quads=0/0/0/0
+HDMI_FRAME,scen=3,cnt=3,act_px=921600,lines=720,nonblack=0,hdmax=319,vdmax=239,ih=0,iv=0,buf=0/0,i_inter=1,quads=0/0/0/0
+HDMI_FRAME,scen=3,cnt=4,act_px=921600,lines=720,nonblack=30,hdmax=319,vdmax=239,ih=320,iv=480,buf=1/0,i_inter=0,quads=0/0/0/0
+HDMI_FRAME,scen=3,cnt=5,act_px=921600,lines=720,nonblack=0,hdmax=319,vdmax=239,ih=320,iv=240,buf=0/2,i_inter=0,quads=0/0/0/0
+HDMI_FRAME,scen=3,cnt=6,act_px=921600,lines=720,nonblack=691200,hdmax=319,vdmax=239,ih=320,iv=240,buf=2/1,i_inter=0,quads=64000/64000/64000/64000
+HDMI_FRAME,scen=3,cnt=7,act_px=921600,lines=720,nonblack=691200,hdmax=319,vdmax=239,ih=320,iv=240,buf=1/0,i_inter=0,quads=64000/64000/64000/64000
+HDMI_FRAME,scen=3,cnt=8,act_px=921600,lines=720,nonblack=691200,hdmax=639,vdmax=239,ih=320,iv=240,buf=0/2,i_inter=0,quads=64000/64000/64000/64000
+HDMI_FRAME,scen=3,cnt=9,act_px=921600,lines=720,nonblack=540872,hdmax=639,vdmax=239,ih=640,iv=240,buf=0/1,i_inter=1,quads=8436/7523/4243/1832
+HDMI_FRAME,scen=3,cnt=10,act_px=921600,lines=720,nonblack=356970,hdmax=639,vdmax=239,ih=640,iv=480,buf=2/1,i_inter=1,quads=6679/19971/0/0
+HDMI_FRAME,scen=3,cnt=11,act_px=921600,lines=720,nonblack=345663,hdmax=639,vdmax=239,ih=640,iv=480,buf=2/0,i_inter=1,quads=0/31360/0/0
+HDMI_FRAME,scen=3,cnt=12,act_px=921600,lines=720,nonblack=691200,hdmax=639,vdmax=239,ih=640,iv=480,buf=1/0,i_inter=1,quads=21440/42560/21440/21440
+HDMI_FRAME,scen=3,cnt=13,act_px=921600,lines=720,nonblack=691200,hdmax=639,vdmax=239,ih=640,iv=480,buf=1/2,i_inter=1,quads=64000/64000/64000/64000
+HDMI_FRAME,scen=3,cnt=14,act_px=921600,lines=720,nonblack=691200,hdmax=639,vdmax=239,ih=640,iv=480,buf=0/2,i_inter=1,quads=64000/64000/64000/64000
+HDMI_FRAME,scen=3,cnt=15,act_px=921600,lines=720,nonblack=691200,hdmax=639,vdmax=239,ih=640,iv=480,buf=0/1,i_inter=1,quads=64000/64000/64000/64000
+HDMI_FRAME,scen=3,cnt=16,act_px=921600,lines=720,nonblack=691200,hdmax=319,vdmax=239,ih=640,iv=480,buf=2/1,i_inter=1,quads=64000/64000/64000/64000
+HDMI_FRAME,scen=3,cnt=17,act_px=921600,lines=720,nonblack=691200,hdmax=319,vdmax=239,ih=640,iv=480,buf=2/0,i_inter=1,quads=64000/64000/64000/64000
+HDMI_FRAME,scen=3,cnt=18,act_px=921600,lines=720,nonblack=691200,hdmax=319,vdmax=239,ih=320,iv=480,buf=1/0,i_inter=0,quads=16630/18548/18421/0
+HDMI_FRAME,scen=3,cnt=19,act_px=921600,lines=720,nonblack=691200,hdmax=319,vdmax=239,ih=320,iv=240,buf=0/2,i_inter=0,quads=28404/28012/3600/0
+HDMI_FRAME,scen=3,cnt=20,act_px=921600,lines=720,nonblack=691200,hdmax=319,vdmax=239,ih=320,iv=240,buf=2/1,i_inter=0,quads=64000/64000/64000/64000
+HDMI_FRAME,scen=3,cnt=21,act_px=921600,lines=720,nonblack=691200,hdmax=319,vdmax=239,ih=320,iv=240,buf=1/0,i_inter=0,quads=64000/64000/64000/64000
+HDMI_FRAME,scen=3,cnt=22,act_px=921600,lines=720,nonblack=691200,hdmax=319,vdmax=239,ih=320,iv=240,buf=0/2,i_inter=0,quads=64000/64000/64000/64000
+HDMI_FRAME,scen=3,cnt=23,act_px=921600,lines=720,nonblack=691200,hdmax=319,vdmax=239,ih=320,iv=240,buf=2/1,i_inter=0,quads=64000/64000/64000/64000
+HDMI_FRAME,scen=3,cnt=24,act_px=921600,lines=720,nonblack=691200,hdmax=319,vdmax=239,ih=320,iv=240,buf=1/0,i_inter=0,quads=64000/64000/64000/64000
+PASS_SCALER,scen=3,fmt=1,hdmax=319,vdmax=239,i_inter=0,nonblack=691200,hr_wr_MB_s=20.175,hr_rd_MB_s=33.397,hr_tot_MB_s=53.571,peak_wait=107,max_burst=64
+$finish called at time : 382863543062 ps : File "/home/alex/Projects/psx-mega65/phase-b3/sim/b3_scaler_tb.sv" Line 429
+run: Time (s): cpu = 00:00:00.12 ; elapsed = 00:22:10 . Memory (MB): peak = 1162.043 ; gain = 0.000 ; free physical = 8316 ; free virtual = 17628
+exit
+INFO: Simulation Memory Usage: 381756 KB (Peak: 447292 KB)
+INFO: Simulation CPU Usage: 1323580 ms
+INFO: [Common 17-206] Exiting xsim at Sat Dec 19 09:59:00 2026...

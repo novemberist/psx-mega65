@@ -1,0 +1,6 @@
+case,scen,ideal,mhz,bank_mode,cpu_rate,crc,crc_even,crc_odd,cpu_MB_s,peak_debt,scanout_lines,max_scanout_us
+golden_240p,0,1,110,3,0,373b6b2d,,,0.000,0,898,1.211
+sdram_240p,0,0,110,3,1,373b6b2d,,,32.003,4,847,4.872
+golden_480i,1,1,110,3,0,,1a5ffebc,1ee2271d,0.000,0,2274,1.919
+sdram_480i,1,0,110,3,2,,1a5ffebc,1ee2271d,48.005,5,2118,9.566
+sdram_switch,2,0,110,3,2,373b6b2d,,,48.005,5,3218,9.507

@@ -1,0 +1,25 @@
+
+****** xsim v2026.2 (64-bit)
+  **** SW Build 6713330 on Sat Nov 07 07:29:37 UTC 2026
+  **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+  **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+  **** Start of session at: Sat Dec 19 08:29:26 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sdram_480i/xsim_script.tcl
+# xsim {sdram_480i} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+FRAME,scen=1,ideal=0,cnt=1,crc=86de6bbd,px=100188,lines=242,minw=256,maxw=640,field=1,pal=0,vs_clks=835816,h_off=0
+FRAME,scen=1,ideal=0,cnt=2,crc=1a5ffebc,px=153600,lines=240,minw=640,maxw=640,field=0,pal=0,vs_clks=895913,h_off=1707
+FRAME,scen=1,ideal=0,cnt=3,crc=1ee2271d,px=153600,lines=240,minw=640,maxw=640,field=1,pal=0,vs_clks=895912,h_off=0
+FRAME,scen=1,ideal=0,cnt=4,crc=1a5ffebc,px=153600,lines=240,minw=640,maxw=640,field=0,pal=0,vs_clks=895913,h_off=1707
+FRAME,scen=1,ideal=0,cnt=5,crc=1ee2271d,px=153600,lines=240,minw=640,maxw=640,field=1,pal=0,vs_clks=895912,h_off=0
+PASS_RGB,scen=1,ideal=0,mhz=110,bank_mode=3,cpu_rate=2,crc_even=1a5ffebc,crc_odd=1ee2271d,cpu_MB_s=48.005,peak_debt=5,scanout_lines=2118,max_scanout_us=9.566
+$finish called at time : 82310498413 ps : File "/home/alex/Projects/psx-mega65/phase-b3/sim/b3_rgb_tb.sv" Line 672
+run: Time (s): cpu = 00:00:00.01 ; elapsed = 00:03:31 . Memory (MB): peak = 1162.043 ; gain = 0.000 ; free physical = 7563 ; free virtual = 18238
+exit
+INFO: Simulation Memory Usage: 359620 KB (Peak: 425156 KB)
+INFO: Simulation CPU Usage: 210630 ms
+INFO: [Common 17-206] Exiting xsim at Sat Dec 19 08:32:59 2026...

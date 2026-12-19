@@ -1,0 +1,57 @@
+group	mode	SLACK	REQUIREMENT	DATAPATH_DELAY	STARTPOINT_CLOCK	ENDPOINT_CLOCK	STARTPOINT_PIN	ENDPOINT_PIN
+registers	max	0.142	9.091	8.638	sdr	sdr	u_b2/u_arbiter/wr_wait_reg[3]/C	u_b2/u_bridge/u_cmd_fifo/r_bin_reg[3]/D
+reg_reference	max	6.276	10.000	3.125	reference	reference	u_b2/u_gpu/clocks/supervisor/m_a/synced_reg[1]/C	u_b2/u_gpu/clocks/supervisor/count_reg[16]/R
+reg_psx1	max	9.437	14.763	4.996	psx1	psx1	u_b2/u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_tag_reg/C	u_b2/u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[GPUSTAT_PalVideoMode]/CE
+reg_psx2	max	2.042	14.763	12.551	psx2	psx2	u_b2/u_gpu/core/vram_WE_reg/C	u_b2/u_gpu/core/reqVRAMremain2_reg[6]/D
+reg_pixel	max	5.592	8.000	1.795	pixel	pixel	u_scaler/i_ascal/i_wr_reg/C	u_scaler/i_ascal/i_dpram_reg_1/WEBWE[0]
+reg_sdr	max	0.142	9.091	8.638	sdr	sdr	u_b2/u_arbiter/wr_wait_reg[3]/C	u_b2/u_bridge/u_cmd_fifo/r_bin_reg[3]/D
+reg_hr_clk	max	2.552	10.000	6.848	hr_clk	hr_clk	u_scaler/i_ascal/avl_reset_na_reg/C	u_scaler/i_ascal/avl_wadrs_reg[10]/CLR
+reg_hdmi_clk	max	0.558	13.468	9.526	hdmi_clk	hdmi_clk	u_scaler/i_ascal/o_hpixq_reg[4][2][b][1]__0/C	u_scaler/i_ascal/o_h_bic_tt1_reg[b_cxx]/A[12]
+reg_psx2_sdr	max	4.901	6.000	1.070	psx2	sdr	u_b2/u_bridge/u_rsp_fifo/r_gray_reg[4]/C	u_b2/u_bridge/u_rsp_fifo/r_gray_w1_reg[4]/D
+reg_sdr_psx2	max	4.758	6.000	1.031	sdr	psx2	u_b2/u_bridge/u_rsp_fifo/w_gray_reg[3]/C	u_b2/u_bridge/u_rsp_fifo/w_gray_r1_reg[3]/D
+reg_pixel_hr_clk	max	5.592	8.000	1.795	pixel	pixel	u_scaler/i_ascal/i_wr_reg/C	u_scaler/i_ascal/i_dpram_reg_1/WEBWE[0]
+reg_hr_clk_pixel	max	5.023	8.000	2.487	hr_clk	hr_clk	u_scaler/i_ascal/avl_write_i_reg/C	u_scaler/i_ascal/i_dpram_reg_0/ADDRARDADDR[6]
+reg_pixel_hdmi_clk	max	6.315	8.000	1.652	pixel	hdmi_clk	u_scaler/i_ascal/i_hsize_reg[6]/C	u_scaler/i_ascal/o_ihsize_reg[6]/D
+reg_hdmi_clk_pixel	max	5.691	8.000	2.228	hdmi_clk	pixel	u_scaler/i_ascal/o_vsize_reg[0]/C	u_scaler/i_ascal/i_ovsize_reg[0]/D
+reg_hr_clk_hdmi_clk	max	2.516	8.000	5.452	hdmi_clk	hdmi_clk	u_scaler/i_ascal/o_dpram_reg_1/CLKARDCLK	u_scaler/i_ascal/o_shift_reg[17]/D
+reg_hdmi_clk_hr_clk	max	4.364	8.000	3.589	hdmi_clk	hr_clk	u_scaler/i_ascal/o_vsv_reg[0]/C	u_scaler/i_ascal/avl_o_vs_sync_reg/D
+launch_bus	max	5.965	14.763	10.020	psx1	psx2	bus_addr[2]	u_b2/u_gpu/core/igpu_vram2cpu/ififo/queue/early_empty_reg/D
+launch_cpu	max	6.003	9.091	1.606	sdr	sdr	cpu_req_valid	cpu_skid_m_last_reg/CE
+launch_sdr	max	3.470	9.091	4.367	sdr	sdr	rst_sdr	u_b2/u_bridge/cur_addr_reg[19]/D
+launch_hr	max	5.551	10.000	3.207	hr_clk	hr_clk	hr_waitrequest	u_scaler/i_avm_decrease/FSM_sequential_state_reg[0]/D
+launch_hdmi	max	9.644	13.468	2.158	hdmi_clk	hdmi_clk	hdmi_rst	u_hdmi/i_vga_to_hdmi/gen_tmds[2].ENCODER/cnt_reg[0]/R
+capture_bus	max	7.592	14.763	1.166	psx2	psx1	u_b2/u_gpu/core/irq_GPU_reg/C	irq_gpu
+capture_vram	max	4.233	14.763	4.722	psx2	psx2	u_b2/u_bridge/u_rsp_fifo/w_gray_r2_reg[1]/C	bridge_drained
+capture_cpu	max	2.673	9.091	3.569	sdr	sdr	u_b2/u_arbiter/rd_owner_ring_reg[0]/C	cpu_rsp_valid
+capture_sdr	max	3.775	9.091	2.468	sdr	sdr	u_b2/u_ctrl/state_reg[1]/C	ctrl_initialized
+capture_video	max	9.082	18.624	4.270	pixel	pixel	u_b2/u_gpu/core/igpu_videoout/igpu_videoout_async/vDisplayCnt_reg[1]/C	video_vblank
+capture_hr	max	3.268	10.000	3.883	hr_clk	hr_clk	u_scaler/i_avm_decrease/s_write_pos_reg[0]/C	hr_writedata[10]
+capture_hdmi	max	9.400	13.468	1.220	hdmi_clk	hdmi_clk	u_scaler/i_ascal/o_b_reg[0]/C	hdmi_b[0]
+registers	min	0.056	0.000	0.260	hdmi_clk	hdmi_clk	u_scaler/i_ascal/o_hpix3_reg[b][7]/C	u_scaler/i_ascal/o_hpixq_reg[3][0][b][7]_srl2/D
+reg_reference	min	0.161	0.000	0.251	reference	reference	u_b2/u_gpu/clocks/supervisor/m_b/present_reg[1]/C	u_b2/u_gpu/clocks/supervisor/m_b/synced_reg[0]/D
+reg_psx1	min	0.121	0.000	0.196	psx1	psx1	u_b2/u_gpu/clocks/release_core/release_pipe[3].chain_reg[0]/C	u_b2/u_gpu/clocks/release_core/release_pipe[3].chain_reg[1]/D
+reg_psx2	min	0.059	0.000	0.267	psx2	psx2	u_b2/u_gpu/core/igpu_vram2cpu/Fifo_Din_reg[17]/C	u_b2/u_gpu/core/igpu_vram2cpu/ififo/queue/ram_reg/DIADI[17]
+reg_pixel	min	0.066	0.000	0.196	pixel	pixel	u_scaler/i_ascal/i_ven_reg/C	u_scaler/i_ascal/i_ven4_reg_srl4/D
+reg_sdr	min	0.093	0.000	0.257	sdr	sdr	u_b2/u_ctrl/assembly_reg[18]/C	u_b2/u_bridge/u_rsp_fifo/mem_reg_0_31_30_35/RAMC/I
+reg_hr_clk	min	0.124	0.000	0.265	hr_clk	hr_clk	u_scaler/i_ascal/avl_radrs_reg[9]/C	u_scaler/i_ascal/avl_address_reg[5]/D
+reg_hdmi_clk	min	0.056	0.000	0.260	hdmi_clk	hdmi_clk	u_scaler/i_ascal/o_hpix3_reg[b][7]/C	u_scaler/i_ascal/o_hpixq_reg[3][0][b][7]_srl2/D
+reg_psx2_sdr	min			0.299	psx2	sdr	u_b2/u_bridge/u_rsp_fifo/r_gray_reg[2]/C	u_b2/u_bridge/u_rsp_fifo/r_gray_w1_reg[2]/D
+reg_sdr_psx2	min			0.301	sdr	psx2	u_b2/u_bridge/sdr_idle_reg_reg/C	u_b2/u_bridge/sdr_idle_s1_reg/D
+reg_pixel_hr_clk	min			0.245	pixel	pixel	u_scaler/i_ascal/i_dw_reg[24]/C	u_scaler/i_ascal/i_dpram_reg_0/DIADI[24]
+reg_hr_clk_pixel	min	0.511	0.000	0.714	hr_clk	hr_clk	u_scaler/i_avm_decrease/s_avm_write_reg/C	u_scaler/i_ascal/i_dpram_reg_1/ADDRARDADDR[6]
+reg_pixel_hdmi_clk	min			0.308	pixel	hdmi_clk	scaler_cfg_r_reg[3]/C	u_scaler/i_ascal/o_mode_reg[1]/D
+reg_hdmi_clk_pixel	min			1.012	hdmi_clk	pixel	u_scaler/i_ascal/o_vsize_reg[9]/C	u_scaler/i_ascal/i_ovsize_reg[9]/D
+reg_hr_clk_hdmi_clk	min			0.245	hr_clk	hr_clk	u_scaler/i_ascal/avl_dw_reg[115]/C	u_scaler/i_ascal/o_dpram_reg_1/DIBDI[11]
+reg_hdmi_clk_hr_clk	min			0.255	hdmi_clk	hr_clk	u_scaler/i_ascal/o_adrs_reg[10]/C	u_scaler/i_ascal/avl_radrs_reg[10]/D
+launch_bus	min	-3.308	0.000	0.748	psx1	psx2	bus_data_write[15]	u_b2/u_gpu/core/fifoIn_Din_reg[15]/D
+launch_cpu	min	-0.145	0.000	0.748	sdr	sdr	cpu_req_addr[21]	cpu_skid_s_addr_reg[21]/D
+launch_sdr	min	-0.093	0.000	0.748	sdr	sdr	sdr_dq_in[7]	u_b2/u_ctrl/sample_reg[7]/D
+launch_hr	min	-0.001	0.000	0.832	hr_clk	hr_clk	hr_rst	u_scaler/i_avm_decrease/FSM_sequential_state_reg[1]/D
+launch_hdmi	min	-2.657	0.000	0.748	pixel	pixel	scaler_mode[3]	scaler_cfg_r_reg[5]/D
+capture_bus	min	1.628	0.000	0.531	psx2	psx1	u_b2/u_gpu/core/irq_GPU_reg/C	irq_gpu
+capture_vram	min	1.723	0.000	0.531	psx2	psx2	u_b2/u_gpu/core/igpu_line/error_reg/C	errors[4]
+capture_cpu	min	0.747	0.000	0.518	sdr	sdr	u_b2/u_ctrl/read_payload_reg[13]/C	cpu_rsp_data[13]
+capture_sdr	min	0.747	0.000	0.518	sdr	sdr	u_b2/u_ctrl/max_refresh_gap_reg[2]/C	max_refresh_gap[2]
+capture_video	min	1.548	0.000	0.518	pixel	pixel	u_tap/frame_h_offset_reg[3]/C	tap_frame_h_offset[3]
+capture_hr	min	0.747	0.000	0.518	hr_clk	hr_clk	u_scaler/i_avm_decrease/s_avm_address_reg[8]/C	hr_address[11]
+capture_hdmi	min	0.760	0.000	0.531	hdmi_clk	hdmi_clk	u_scaler/i_ascal/o_g_reg[2]/C	hdmi_g[2]

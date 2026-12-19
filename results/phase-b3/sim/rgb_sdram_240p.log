@@ -1,0 +1,24 @@
+
+****** xsim v2026.2 (64-bit)
+  **** SW Build 6713330 on Sat Nov 07 07:29:37 UTC 2026
+  **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+  **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+  **** Start of session at: Sat Dec 19 08:24:18 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sdram_240p/xsim_script.tcl
+# xsim {sdram_240p} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+FRAME,scen=0,ideal=0,cnt=1,crc=0d156f18,px=70072,lines=242,minw=256,maxw=320,field=0,pal=0,vs_clks=835816,h_off=0
+FRAME,scen=0,ideal=0,cnt=2,crc=373b6b2d,px=76800,lines=240,minw=320,maxw=320,field=0,pal=0,vs_clks=897619,h_off=0
+FRAME,scen=0,ideal=0,cnt=3,crc=373b6b2d,px=76800,lines=240,minw=320,maxw=320,field=0,pal=0,vs_clks=897619,h_off=0
+FRAME,scen=0,ideal=0,cnt=4,crc=373b6b2d,px=76800,lines=240,minw=320,maxw=320,field=0,pal=0,vs_clks=897619,h_off=0
+PASS_RGB,scen=0,ideal=0,mhz=110,bank_mode=3,cpu_rate=1,crc=373b6b2d,cpu_MB_s=32.003,peak_debt=4,scanout_lines=847,max_scanout_us=4.872
+$finish called at time : 65720372333 ps : File "/home/alex/Projects/psx-mega65/phase-b3/sim/b3_rgb_tb.sv" Line 672
+run: Time (s): cpu = 00:00:00.01 ; elapsed = 00:02:36 . Memory (MB): peak = 1162.043 ; gain = 0.000 ; free physical = 7675 ; free virtual = 18230
+exit
+INFO: Simulation Memory Usage: 359616 KB (Peak: 425152 KB)
+INFO: Simulation CPU Usage: 156130 ms
+INFO: [Common 17-206] Exiting xsim at Sat Dec 19 08:26:56 2026...

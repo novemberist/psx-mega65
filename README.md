@@ -2,6 +2,16 @@
 
 Die [Machbarkeitsstudie als PDF](feasibility-study.pdf) und der [Markdown-Report](feasibility-study.md) beschreiben den vorgeschlagenen Port für den XC7A200T. Die Studie empfiehlt einen R6-Prototyp mit separaten Datenpfaden für SDRAM, HyperRAM und lokalen Block-RAM.
 
+## Abgeschlossene Phase B3
+
+**Phase B3 ist abgeschlossen und für die Systemintegration (Phase C) freigegeben.** Der komplette Videoausgabepfad vom nativen PSX-GPU-RGB-Signal ([`b3_video_tap`](phase-b3/rtl/b3_video_tap.sv)) über den unveränderten M2M-Scaler [`ascal`](build/phase-a/demo/m2m/M2M/vhdl/av_pipeline/ascal.vhd) + [`avm_decrease`](build/phase-a/demo/m2m/M2M/vhdl/memory/avm_decrease.vhd) ([`b3_scaler_wrapper`](phase-b3/rtl/b3_scaler_wrapper.vhd)) bis zum HDMI-TMDS-Encoder [`b3_hdmi_encoder`](phase-b3/rtl/b3_hdmi_encoder.vhd) schließt funktional und zeitlich am `110 MHz BANK_MODE=3`-SDRAM:
+
+- **Native-RGB-Co-Simulation (`ALL_B3_RGB_PASSED`):** `240p` (`320×240`, CRC `373b6b2d`, 32 MB/s CPU), `480i` Interlace inkl. Halbzeilen-VSync (`640×480i`, `1a5ffebc`/`1ee2271d`, `h_off=1707`/`0`, 48,005 MB/s CPU) und dynamischer Wechsel `240p → 480i → 240p` (Erholung auf `373b6b2d`) bitexakt zur `vram_ideal`-Referenz (`max_scanout_us <= 9,566 µs << 63,555 µs`).
+- **M2M `ascal` + HyperRAM (`ALL_B3_SCALER_PASSED`):** Alle 4 Szenarien (`240p 24bpp`, `480i 24bpp`, `480i 16bpp`, `switch 24bpp`) liefern `1280×720` (`720` Zeilen, `921 600` aktive Pixel, `691 200` Pillarbox-Pixel) bei maximal **`83,039 MB/s`** HyperRAM-Last (`44,76 %` der gemessenen `185,5 MB/s`-Decke; `55,360 MB/s` / `29,84 %` bei `16bpp`).
+- **Vivado-2026.2-OOC-Closure (`xc7a200tfbg484-2`):** Das kombinierte [`b3_subsystem`](phase-b3/rtl/b3_subsystem.sv) belegt **`14 592` LUTs (`10,91 %`)**, **`22,5` BRAMs (`6,16 %`)**, **`88` DSPs** und **`3/10` MMCMs** (Vollbudget `6/10` MMCMs + `1/10` PLLs) mit **`0` internen Setup-/Hold-Verletzungen** (`sdr` `+0,142 ns / +0,093 ns` dank Bank-0-Skid-Buffer), **`0` ignorierten Exceptions**, **`6/6` Bus-Skew-Checks MET** sowie **`0` `CDC-11`** und **`0` eigenen Critical-CDCs**. Alle 150 Unittests (`A` + `B1` + `B2` + `B3`) bestehen.
+
+[B3-Bericht](results/phase-b3/README.md) · [B3-Zusammenfassung](results/phase-b3/summary.json) · [RGB-Sim](results/phase-b3/rgb_sim.csv) · [Scaler-Sim](results/phase-b3/scaler_sim.csv)
+
 ## Abgeschlossene Phase B2
 
 **Phase B2 ist abgeschlossen und für die Systemintegration (Phase B3) freigegeben.** Die PSX-GPU (`b1_gpu`) wurde über [`b2_vram_bridge`](phase-b2/rtl/b2_vram_bridge.sv) (`b2_async_fifo` mit `REG_OUT=1`) und den Turnaround-bewussten Multi-Bank-Arbiter [`b2_arbiter`](phase-b2/rtl/b2_arbiter.sv) an den realen [`u44_controller`](phase-a/rtl/u44_controller.sv) gekoppelt (`b2_subsystem`). Bei **`110 MHz` + `BANK_MODE=3`** bestehen alle Echtzeit-Workloads bitexakt zur Ideal-Referenz und innerhalb ihrer Budgets (`Fall 7 = 5,19 ms`, `Fall 10 = 11,41 ms`, `Fall 11 = 14,65 ms` in einem Field mit `fields=0`, `Fall 13 = 25,47 ms`; CPU-Bank-0-Durchsatz `>= 99,99 %` bis `48 MB/s`, `max_scanout_us <= 12,56 µs`). Im gerouteten Vivado-2026.2-OOC-Design (`9.380` LUTs / `7,01 %`, `7.637` FFs, `12,5` BRAM, `45` DSPs; `+618` LUTs B2-Overhead ohne zusätzliches BRAM) liegen auf `100 MHz` und `110 MHz` jeweils **`0` interne Register-zu-Register-Timingverletzungen** und **`0` Critical CDCs** vor (`0` ignorierte Exceptions, `6/6` Bus-Skew-Checks erfüllt). Verilator-Pin-Level (8/8 + Negativkontrolle), XSim-Mode-0-Co-Sim (`ALL_COSIM_MODE0_PASSED`) sowie die Post-Synthese-Netzliste (`crc=c1e6f89e`, `48,019 MB/s`) liefen fehlerfrei.
@@ -47,6 +57,7 @@ Die Arbeitsmappe trennt Sollwerte, Simulation und Messungen auf dem Board. Sie e
 | [phase-a](phase-a/) | R6-Projektvorbereitung, RTL, Zeitvorgaben, Simulation und Messwerkzeuge für U44 |
 | [phase-b1](phase-b1/) | Isolierte PSX-GPU für Vivado (Block-RAM-Ersatz, Takte, CDC-Prüfung, OOC-Builds) |
 | [phase-b2](phase-b2/) | GPU-SDRAM-Brücke (`b2_vram_bridge`), Multi-Bank-Arbiter (`b2_arbiter`), OOC-Subsystem |
+| [phase-b3](phase-b3/) | Videoausgabepfad (Native-RGB-Tap, M2M-`ascal`/HyperRAM-Wrapper, HDMI-TMDS-Encoder, OOC-Subsystem) |
 | [tools](tools/) | PC-Konverter und Prüfer für P65CD, SDRAM-Adressmodell, Bandbreitenrechnung und PDF-Erzeugung |
 | [tests](tests/) | Unittests mit synthetischen Daten und Gegenproben zu den Messwerten |
 | [experiments](experiments/) | Isolierte RTL-Versuche, Testbenches und Syntheseskripte |
