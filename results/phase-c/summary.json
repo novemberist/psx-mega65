@@ -1,0 +1,357 @@
+{
+  "phase": "phase-c",
+  "part": "xc7a200tfbg484-2",
+  "psx_revision": "94c0dec69e6c062b0790851d1ea0e68974f80726",
+  "c2_bridge": {
+    "mhz": 110,
+    "bank_mode": 3,
+    "vram_checks": 344,
+    "idle": 1,
+    "negative_control": true,
+    "all_passed": true
+  },
+  "coldboot": {
+    "magic": "c01db007",
+    "flags": "7f",
+    "pad": "bfd7",
+    "gte": "1400",
+    "boot_cyc": 217205,
+    "icache": 8,
+    "spu_wr": 8,
+    "spu_rd": 40,
+    "dma_wr": 8,
+    "dma_rd": 32,
+    "px": 76800,
+    "lines": 240,
+    "crc": "010bbc33",
+    "nonblack": 76800,
+    "colors": 64,
+    "bg": "102131",
+    "red": "ff0000",
+    "grn": "00ff00",
+    "blu": "0000ff",
+    "yel": "ffff00",
+    "tri": "525252",
+    "max_gap": 836,
+    "error_lines": 0
+  },
+  "vivado": {
+    "done": "c_subsystem mhz=110 bank_mode=3 part=xc7a200tfbg484-2",
+    "utilization": {
+      "slice_luts": {
+        "used": 43301,
+        "avail": 133800,
+        "pct": 32.36
+      },
+      "slice_registers": {
+        "used": 29849,
+        "avail": 267600,
+        "pct": 11.15
+      },
+      "bram_tiles": {
+        "used": 206.5,
+        "avail": 365,
+        "pct": 56.58
+      },
+      "dsps": {
+        "used": 143,
+        "avail": 740,
+        "pct": 19.32
+      },
+      "mmcm": {
+        "used": 3,
+        "avail": 10,
+        "pct": 30.0
+      },
+      "bufg": {
+        "used": 9,
+        "avail": 32,
+        "pct": 28.13
+      }
+    },
+    "hierarchy": {
+      "u_psx": {
+        "luts": 36770,
+        "logic_luts": 35995,
+        "lutrams": 726,
+        "srls": 49,
+        "ffs": 24347,
+        "ramb36": 69,
+        "ramb18": 31,
+        "bram_tiles": 84.5,
+        "dsp48": 100
+      },
+      "u_spu_local": {
+        "luts": 68,
+        "logic_luts": 68,
+        "lutrams": 0,
+        "srls": 0,
+        "ffs": 4,
+        "ramb36": 112,
+        "ramb18": 0,
+        "bram_tiles": 112.0,
+        "dsp48": 0
+      },
+      "u_cpu_bridge": {
+        "luts": 627,
+        "logic_luts": 591,
+        "lutrams": 36,
+        "srls": 0,
+        "ffs": 649,
+        "ramb36": 0,
+        "ramb18": 0,
+        "bram_tiles": 0.0,
+        "dsp48": 0
+      },
+      "u_bridge": {
+        "luts": 296,
+        "logic_luts": 184,
+        "lutrams": 112,
+        "srls": 0,
+        "ffs": 295,
+        "ramb36": 0,
+        "ramb18": 0,
+        "bram_tiles": 0.0,
+        "dsp48": 0
+      },
+      "u_arbiter": {
+        "luts": 57,
+        "logic_luts": 55,
+        "lutrams": 0,
+        "srls": 2,
+        "ffs": 42,
+        "ramb36": 0,
+        "ramb18": 0,
+        "bram_tiles": 0.0,
+        "dsp48": 0
+      },
+      "u_ctrl": {
+        "luts": 242,
+        "logic_luts": 228,
+        "lutrams": 13,
+        "srls": 1,
+        "ffs": 259,
+        "ramb36": 0,
+        "ramb18": 0,
+        "bram_tiles": 0.0,
+        "dsp48": 0
+      },
+      "u_scaler": {
+        "luts": 4344,
+        "logic_luts": 4237,
+        "lutrams": 0,
+        "srls": 107,
+        "ffs": 2503,
+        "ramb36": 4,
+        "ramb18": 12,
+        "bram_tiles": 10.0,
+        "dsp48": 43
+      },
+      "u_hdmi": {
+        "luts": 637,
+        "logic_luts": 568,
+        "lutrams": 54,
+        "srls": 15,
+        "ffs": 1230,
+        "ramb36": 0,
+        "ramb18": 0,
+        "bram_tiles": 0.0,
+        "dsp48": 0
+      },
+      "u_tap": {
+        "luts": 130,
+        "logic_luts": 130,
+        "lutrams": 0,
+        "srls": 0,
+        "ffs": 218,
+        "ramb36": 0,
+        "ramb18": 0,
+        "bram_tiles": 0.0,
+        "dsp48": 0
+      },
+      "u_clocks": {
+        "luts": 23,
+        "logic_luts": 23,
+        "lutrams": 0,
+        "srls": 0,
+        "ffs": 81,
+        "ramb36": 0,
+        "ramb18": 0,
+        "bram_tiles": 0.0,
+        "dsp48": 0
+      }
+    },
+    "reg_violations": 0,
+    "endpoints": {
+      "registers:max": 0.092,
+      "reg_reference:max": 6.7,
+      "reg_psx1:max": 6.604,
+      "reg_psx2:max": 0.47,
+      "reg_psx3:max": 3.484,
+      "reg_pixel:max": 5.05,
+      "reg_sdr:max": 0.092,
+      "reg_hr_clk:max": 4.413,
+      "reg_hdmi_clk:max": 1.82,
+      "reg_psx1_psx2:max": 1.133,
+      "reg_psx2_psx1:max": 5.183,
+      "reg_psx1_psx3:max": 2.43,
+      "reg_psx3_psx1:max": 2.903,
+      "reg_psx3_psx2:max": 0.943,
+      "reg_psx2_sdr:max": 4.578,
+      "reg_sdr_psx2:max": 4.702,
+      "reg_psx3_sdr:max": 4.674,
+      "reg_sdr_psx3:max": 4.492,
+      "reg_pixel_hr_clk:max": 5.05,
+      "reg_hr_clk_pixel:max": 4.413,
+      "reg_pixel_hdmi_clk:max": 6.254,
+      "reg_hdmi_clk_pixel:max": 6.067,
+      "reg_hr_clk_hdmi_clk:max": 2.979,
+      "reg_hdmi_clk_hr_clk:max": 4.602,
+      "launch_psx:max": 28.33,
+      "launch_loader:max": 3.33,
+      "launch_sdr:max": 2.32,
+      "launch_hr:max": 5.193,
+      "launch_hdmi:max": 9.102,
+      "capture_psx:max": 0.891,
+      "capture_load:max": 2.779,
+      "capture_sdr:max": 4.211,
+      "capture_video:max": 8.794,
+      "capture_hr:max": 3.476,
+      "capture_hdmi:max": 9.4,
+      "registers:min": 0.056,
+      "reg_reference:min": 0.162,
+      "reg_psx1:min": 0.057,
+      "reg_psx2:min": 0.059,
+      "reg_psx3:min": 0.065,
+      "reg_pixel:min": 0.105,
+      "reg_sdr:min": 0.098,
+      "reg_hr_clk:min": 0.142,
+      "reg_hdmi_clk:min": 0.056,
+      "reg_psx1_psx2:min": 0.103,
+      "reg_psx2_psx1:min": 0.101,
+      "reg_psx1_psx3:min": 0.132,
+      "reg_psx3_psx1:min": 0.12,
+      "reg_psx3_psx2:min": 0.313,
+      "reg_hr_clk_pixel:min": 0.906,
+      "launch_psx:min": -3.213,
+      "launch_loader:min": 0.008,
+      "launch_sdr:min": -0.093,
+      "launch_hr:min": -0.001,
+      "launch_hdmi:min": -2.418,
+      "capture_psx:min": 1.635,
+      "capture_load:min": 0.747,
+      "capture_sdr:min": 0.747,
+      "capture_video:min": 1.473,
+      "capture_hr:min": 0.747,
+      "capture_hdmi:min": 0.76
+    },
+    "ignored_clean": true,
+    "skew_met_count": 12,
+    "skew_violated_count": 0,
+    "check_clean": true,
+    "cdc": {
+      "by_rule": {
+        "CDC-1": {
+          "severity": "Critical",
+          "count": 6
+        },
+        "CDC-3": {
+          "severity": "Info",
+          "count": 17
+        },
+        "CDC-6": {
+          "severity": "Warning",
+          "count": 8
+        },
+        "CDC-7": {
+          "severity": "Critical",
+          "count": 2
+        },
+        "CDC-9": {
+          "severity": "Info",
+          "count": 2
+        },
+        "CDC-15": {
+          "severity": "Warning",
+          "count": 588
+        },
+        "CDC-26": {
+          "severity": "Warning",
+          "count": 1
+        }
+      },
+      "critical_rows": [
+        {
+          "id": "CDC-1",
+          "depth": 0,
+          "exception": "Max Delay Datapath Only",
+          "from": "u_scaler/i_ascal/avl_readack_reg/C",
+          "to": "u_scaler/i_ascal/o_readack_sync_reg/D"
+        },
+        {
+          "id": "CDC-1",
+          "depth": 0,
+          "exception": "Max Delay Datapath Only",
+          "from": "u_scaler/i_ascal/avl_readdataack_reg/C",
+          "to": "u_scaler/i_ascal/o_readdataack_sync_reg/D"
+        },
+        {
+          "id": "CDC-7",
+          "depth": 0,
+          "exception": "False Path",
+          "from": "ascal_reset_n_reg/C",
+          "to": "u_scaler/i_ascal/o_reset_na_reg/CLR"
+        },
+        {
+          "id": "CDC-1",
+          "depth": 0,
+          "exception": "Max Delay Datapath Only",
+          "from": "u_scaler/i_ascal/o_ibuf0_reg[0]/C",
+          "to": "u_scaler/i_ascal/avl_i_offset0_reg[22]/D"
+        },
+        {
+          "id": "CDC-1",
+          "depth": 0,
+          "exception": "Max Delay Datapath Only",
+          "from": "u_scaler/i_ascal/o_ibuf1_reg[1]/C",
+          "to": "u_scaler/i_ascal/avl_i_offset1_reg[22]/D"
+        },
+        {
+          "id": "CDC-1",
+          "depth": 0,
+          "exception": "Max Delay Datapath Only",
+          "from": "u_scaler/i_ascal/o_read_reg/C",
+          "to": "u_scaler/i_ascal/avl_read_sync_reg/D"
+        },
+        {
+          "id": "CDC-1",
+          "depth": 0,
+          "exception": "Max Delay Datapath Only",
+          "from": "u_scaler/i_ascal/i_write_reg/C",
+          "to": "u_scaler/i_ascal/avl_write_sync_reg/D"
+        },
+        {
+          "id": "CDC-7",
+          "depth": 0,
+          "exception": "False Path",
+          "from": "ascal_reset_n_reg/C",
+          "to": "u_scaler/i_ascal/i_reset_na_reg/CLR"
+        }
+      ]
+    }
+  },
+  "xc7a200t_headroom": {
+    "luts_free": 90499,
+    "luts_free_pct": 67.64,
+    "ffs_free": 237751,
+    "ffs_free_pct": 88.85,
+    "bram_tiles_free": 158.5,
+    "bram_tiles_free_pct": 43.42,
+    "dsps_free": 597,
+    "dsps_free_pct": 80.68,
+    "mmcm_free": 7,
+    "planned_top_mmcm_used": 6,
+    "planned_top_pll_used": 1,
+    "usable_psx_core_realistic": true
+  }
+}

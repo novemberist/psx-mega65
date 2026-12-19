@@ -2,6 +2,16 @@
 
 Die [Machbarkeitsstudie als PDF](feasibility-study.pdf) und der [Markdown-Report](feasibility-study.md) beschreiben den vorgeschlagenen Port für den XC7A200T. Die Studie empfiehlt einen R6-Prototyp mit separaten Datenpfaden für SDRAM, HyperRAM und lokalen Block-RAM.
 
+## Abgeschlossene Phase C
+
+**Phase C ist abgeschlossen und für Phase D (Audio, CD-ROM, Memory Card, echtes BIOS & M2M) freigegeben.** Der vollständige `psx_mister`-Core (`94c0dec69e6c062b0790851d1ea0e68974f80726`) ist über [`stage_core.py`](phase-c/flow/stage_core.py), [`c_psx_core`](phase-c/rtl/c_psx_core.vhd), das lokale `448 KiB`-SPU-BRAM [`c_spu_local`](phase-c/rtl/c_spu_local.sv) und die Bank-0-CPU-/DMA-/BIOS-Bridge [`c2_cpu_bridge`](phase-c/rtl/c2_cpu_bridge.sv) mit den in B2/B3 verifizierten SDRAM-, HyperRAM-Scaler- und HDMI-Bausteinen verbunden ([`c_subsystem`](phase-c/rtl/c_subsystem.sv)):
+
+- **Bank-0-CPU-/DMA-Bridge (Verilator `ALL_C2_BRIDGE_PASSED`):** `PASS cpu_bridge_tb mhz=110 bank_mode=3 vram_checks=344 idle=1` inklusive Negativkontrolle.
+- **Cold-Boot ab Resetvektor `0xBFC00000` (XSim `ALL_C4_COLDBOOT_PASSED`):** Open-Source-MIPS-R3000A-Mini-BIOS ([`gen_mini_bios.py`](phase-c/sim/gen_mini_bios.py), `512` Wörter) verifiziert `boot_cyc=5`, RAM/Scratchpad, `8` I-Cache-Fills, GTE (`gte=1400`), SPU-BRAM (`spu_wr=8`, `spu_rd=40`), Joypad Port 1 (`pad=bfd7`), DMA6 OTC (`dma_wr=8`), GPU DMA2 Linked-List (`dma_rd=32`) bei `flags=7f` / `magic=c01db007` und `320×240`-Native-RGB-Ausgabe auf `b3_video_tap` (`px=76800`, `lines=240`, `crc=010bbc33`, `0` Fehler).
+- **Vivado-2026.2-OOC-Closure (`xc7a200tfbg484-2`):** `c_subsystem` belegt **`43 301` LUTs (`32,36 %`)**, **`29 849` FFs (`11,15 %`)**, **`206,5 / 365` BRAMs (`56,58 %`)**, **`143` DSPs (`19,32 %`)** und **`3 / 10` MMCMs** (verbleibende Reserve: `90 499` LUTs, `158,5` BRAM-Tiles, `597` DSPs, `7` MMCMs, `10` PLLs) mit **`0` internen `reg_violation`**, **`0` ignorierten Exceptions**, **`12 / 12` Bus-Skew-Checks MET**, **`0` `CDC-11` / `CDC-10` / `CDC-4`** sowie **`0` eigenen Critical-CDCs** (`8` bekannte `ascal`-Criticals). Alle `155` Unittests (`A`–`C`) bestehen.
+
+[C-Bericht](results/phase-c/README.md) · [C-Zusammenfassung](results/phase-c/summary.json) · [Cold-Boot-Log](results/phase-c/sim/coldboot.log)
+
 ## Abgeschlossene Phase B3
 
 **Phase B3 ist abgeschlossen und für die Systemintegration (Phase C) freigegeben.** Der komplette Videoausgabepfad vom nativen PSX-GPU-RGB-Signal ([`b3_video_tap`](phase-b3/rtl/b3_video_tap.sv)) über den unveränderten M2M-Scaler [`ascal`](build/phase-a/demo/m2m/M2M/vhdl/av_pipeline/ascal.vhd) + [`avm_decrease`](build/phase-a/demo/m2m/M2M/vhdl/memory/avm_decrease.vhd) ([`b3_scaler_wrapper`](phase-b3/rtl/b3_scaler_wrapper.vhd)) bis zum HDMI-TMDS-Encoder [`b3_hdmi_encoder`](phase-b3/rtl/b3_hdmi_encoder.vhd) schließt funktional und zeitlich am `110 MHz BANK_MODE=3`-SDRAM:
@@ -58,6 +68,7 @@ Die Arbeitsmappe trennt Sollwerte, Simulation und Messungen auf dem Board. Sie e
 | [phase-b1](phase-b1/) | Isolierte PSX-GPU für Vivado (Block-RAM-Ersatz, Takte, CDC-Prüfung, OOC-Builds) |
 | [phase-b2](phase-b2/) | GPU-SDRAM-Brücke (`b2_vram_bridge`), Multi-Bank-Arbiter (`b2_arbiter`), OOC-Subsystem |
 | [phase-b3](phase-b3/) | Videoausgabepfad (Native-RGB-Tap, M2M-`ascal`/HyperRAM-Wrapper, HDMI-TMDS-Encoder, OOC-Subsystem) |
+| [phase-c](phase-c/) | Vollständiger PSX-Core (`stage_core.py`, `c_spu_local`, `c2_cpu_bridge`, `c_psx_core`, `c_subsystem`, Cold-Boot-TB) |
 | [tools](tools/) | PC-Konverter und Prüfer für P65CD, SDRAM-Adressmodell, Bandbreitenrechnung und PDF-Erzeugung |
 | [tests](tests/) | Unittests mit synthetischen Daten und Gegenproben zu den Messwerten |
 | [experiments](experiments/) | Isolierte RTL-Versuche, Testbenches und Syntheseskripte |

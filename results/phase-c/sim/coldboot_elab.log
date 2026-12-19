@@ -1,0 +1,166 @@
+Vivado Simulator v2026.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /home/alex/Downloads/AMD/2026.2/Vivado/bin/unwrapped/lnx64.o/xelab -mt off -L unisims_ver -L unimacro_ver -L secureip work.c_coldboot_tb work.glbl -s coldboot_sim 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package std.standard
+Compiling package std.textio
+Compiling package ieee.std_logic_1164
+Compiling package ieee.numeric_std
+Compiling package work.pexport
+Compiling package work.pjoypad
+Compiling package work.pgpu
+Compiling package ieee.math_real
+Compiling package work.pgte
+Compiling architecture arch of entity work.memctrl [memctrl_default]
+Compiling architecture arch of entity work.joypad_pad [joypad_pad_default]
+Compiling architecture rtl of entity mem.b1_wide_ram [\b1_wide_ram(wide_addr=4,wide_bi...]
+Compiling architecture rtl of entity mem.dpram_dif [\dpram_dif(addr_width_a=7,addr_w...]
+Compiling architecture arch of entity work.joypad_mem [joypad_mem_default]
+Compiling architecture arch of entity work.joypad [joypad_default]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=32,bits=128,high...]
+Compiling architecture rtl of entity mem.SyncFifo [\SyncFifo(size=32,datawidth=128,...]
+Compiling architecture arch of entity work.cheats [cheats_default]
+Compiling architecture arch of entity work.sio [sio_default]
+Compiling architecture arch of entity work.irq [irq_default]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=64,bits=32,high_...]
+Compiling architecture rtl of entity mem.SyncFifo [\SyncFifo(size=64,datawidth=32,n...]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=64,bits=53,high_...]
+Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=64,dat...]
+Compiling architecture arch of entity work.dma [dma_default]
+Compiling architecture arch of entity work.timer [timer_default]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=4096,bits=8,high...]
+Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=4096,d...]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=32,bits=8,high_m...]
+Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=32,dat...]
+Compiling architecture rtl of entity mem.dpram [\dpram(addr_width=10,data_width=...]
+Compiling architecture rtl of entity mem.dpram [\dpram(addr_width=13,data_width=...]
+Compiling architecture rtl of entity mem.b1_wide_ram [\b1_wide_ram(wide_addr=10,wide_b...]
+Compiling architecture rtl of entity mem.dpram_dif [\dpram_dif(addr_width_a=10,data_...]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=4096,bits=16,hig...]
+Compiling architecture rtl of entity mem.SyncFifo [\SyncFifo(size=4096,datawidth=16...]
+Compiling architecture arch of entity work.cd_xa_zigzag [cd_xa_zigzag_default]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=1024,bits=32,hig...]
+Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=1024,d...]
+Compiling architecture arch of entity work.cd_xa [cd_xa_default]
+Compiling architecture rtl of entity mem.dpram [\dpram(addr_width=7,data_width=5...]
+Compiling architecture arch of entity work.cd_top [cd_top_default]
+Compiling architecture arch of entity work.divider [\divider(44,0)(24,0)(44,0)(24,0)...]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=256,bits=32,high...]
+Compiling architecture rtl of entity mem.SyncFifo [\SyncFifo(size=256,datawidth=32,...]
+Compiling architecture arch of entity work.gpu_fillVram [gpu_fillvram_default]
+Compiling architecture arch of entity work.gpu_cpu2vram [gpu_cpu2vram_default]
+Compiling architecture arch of entity work.gpu_vram2vram [gpu_vram2vram_default]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=1024,bits=32,hig...]
+Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=1024,d...]
+Compiling architecture arch of entity work.gpu_vram2cpu [gpu_vram2cpu_default]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=64,bits=98,high_...]
+Compiling architecture rtl of entity mem.SyncFifo [\SyncFifo(size=64,datawidth=98,n...]
+Compiling architecture arch of entity work.gpu_line [gpu_line_default]
+Compiling architecture arch of entity work.gpu_rect [gpu_rect_default]
+Compiling architecture arch of entity work.mul9s [mul9s_default]
+Compiling architecture arch of entity work.mul32u [mul32u_default]
+Compiling architecture arch of entity work.gpu_poly [gpu_poly_default]
+Compiling architecture rtl of entity mem.RamMLAB [\RamMLAB(width=10,widthad=8)\]
+Compiling architecture rtl of entity mem.dpram [\dpram(data_width=64)\]
+Compiling architecture rtl of entity mem.b1_wide_ram [\b1_wide_ram(wide_addr=6,wide_bi...]
+Compiling architecture rtl of entity mem.dpram_dif [\dpram_dif(addr_width_a=6,data_w...]
+Compiling architecture arch of entity work.gpu_pixelpipeline [gpu_pixelpipeline_default]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=256,bits=86,high...]
+Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=256,da...]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=256,bits=64,high...]
+Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=256,da...]
+Compiling architecture rtl of entity mem.b1_wide_ram [\b1_wide_ram(wide_addr=8,wide_bi...]
+Compiling architecture rtl of entity mem.dpram_dif [\dpram_dif(data_width_a=64,addr_...]
+Compiling architecture arch of entity work.gpu_videoout_sync [gpu_videoout_sync_default]
+Compiling architecture rtl of entity mem.dpram [\dpram(addr_width=10,data_width=...]
+Compiling architecture arch of entity work.gpu_dither [gpu_dither_default]
+Compiling architecture arch of entity work.gpu_videoout_async [gpu_videoout_async_default]
+Compiling architecture rtl of entity mem.b1_wide_ram [\b1_wide_ram(wide_addr=9,wide_bi...]
+Compiling architecture rtl of entity mem.dpram_dif [\dpram_dif(addr_width_a=9,data_w...]
+Compiling architecture arch of entity work.gpu_overlay [\gpu_overlay(cols=2,backgroundon...]
+Compiling architecture arch of entity work.gpu_overlay [\gpu_overlay(cols=2,backgroundon...]
+Compiling architecture arch of entity work.gpu_overlay [\gpu_overlay(cols=2,backgroundon...]
+Compiling architecture arch of entity work.gpu_overlay [\gpu_overlay(cols=5,backgroundon...]
+Compiling architecture arch of entity work.gpu_overlay [\gpu_overlay(cols=3,backgroundon...]
+Compiling architecture arch of entity work.gpu_crosshair [gpu_crosshair_default]
+Compiling architecture arch of entity work.justifier_sensor [justifier_sensor_default]
+Compiling architecture arch of entity work.gpu_videoout [gpu_videoout_default]
+Compiling architecture arch of entity work.gpu [gpu_default]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=512,bits=32,high...]
+Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=512,da...]
+Compiling architecture rtl of entity mem.b1_wide_ram [\b1_wide_ram(wide_addr=5,wide_bi...]
+Compiling architecture rtl of entity mem.dpram_dif [\dpram_dif(addr_width_a=5,data_w...]
+Compiling architecture rtl of entity mem.dpram [\dpram(addr_width=6,data_width=3...]
+Compiling architecture rtl of entity mem.dpram_dif [\dpram_dif(addr_width_a=6,data_w...]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=512,bits=22,high...]
+Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=512,da...]
+Compiling architecture rtl of entity mem.dpram [\dpram(addr_width=6,data_width=1...]
+Compiling architecture rtl of entity mem.dpram [\dpram(addr_width=6,data_width=1...]
+Compiling architecture rtl of entity mem.dpram [\dpram(addr_width=6,data_width=3...]
+Compiling architecture rtl of entity mem.dpram [\dpram(addr_width=10)\]
+Compiling architecture rtl of entity mem.dpram [\dpram(data_width=24)\]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=256,bits=32,high...]
+Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=256,da...]
+Compiling architecture arch of entity work.mdec [mdec_default]
+Compiling architecture rtl of entity mem.RamMLAB [\RamMLAB(width=16,widthad=8)\]
+Compiling architecture rtl of entity mem.RamMLAB [\RamMLAB(width=16,widthad=6)\]
+Compiling architecture rtl of entity mem.RamMLAB [\RamMLAB(width=103,widthad=5)\]
+Compiling architecture rtl of entity mem.dpram [\dpram(data_width=16)\]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=128,bits=16,high...]
+Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=128,da...]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=64,bits=16,high_...]
+Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=64,dat...]
+Compiling architecture arch of entity work.spu_gauss [spu_gauss_default]
+Compiling architecture rtl of entity mem.RamMLAB [\RamMLAB(width=25,widthad=6)\]
+Compiling architecture rtl of entity mem.dpram [\dpram(addr_width=11,data_width=...]
+Compiling architecture rtl of entity mem.dpram [\dpram(addr_width=15,data_width=...]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=32,bits=84,high_...]
+Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=32,dat...]
+Compiling architecture arch of entity work.spu_ram [spu_ram_default]
+Compiling architecture arch of entity work.spu [spu_default]
+Compiling architecture arch of entity work.exp2 [exp2_default]
+Compiling architecture rtl of entity mem.RamMLAB [\RamMLAB(width=70,widthad=3)\]
+Compiling architecture arch of entity mem.SyncFifoFallThroughMLAB [\SyncFifoFallThroughMLAB(size=8,...]
+Compiling architecture arch of entity work.memorymux [memorymux_default]
+Compiling architecture rtl of entity mem.dpram [\dpram(data_width=32)\]
+Compiling architecture rtl of entity mem.dpram [dpram_default]
+Compiling architecture rtl of entity mem.RamMLAB [\RamMLAB(width=32,widthad=5)\]
+Compiling architecture rtl of entity mem.RamMLAB [\RamMLAB(width=24,widthad=8)\]
+Compiling architecture rtl of entity mem.dpram [\dpram(addr_width=14,data_width=...]
+Compiling architecture rtl of entity mem.dpram [\dpram(addr_width=14,data_width=...]
+Compiling architecture arch of entity work.datacache [\datacache(size=16384,sizebasebi...]
+Compiling architecture arch of entity work.divider [\divider(32,0)(32,0)(32,0)(32,0)...]
+Compiling architecture arch of entity work.cpu [cpu_default]
+Compiling architecture arch of entity work.gte_mac0 [gte_mac0_default]
+Compiling architecture arch of entity work.gte_mac123 [gte_mac123_default]
+Compiling architecture arch of entity work.gte_UNRDivide [gte_unrdivide_default]
+Compiling architecture arch of entity work.gte [gte_default]
+Compiling architecture rtl of entity mem.b1_wide_ram [\b1_wide_ram(wide_addr=7,wide_bi...]
+Compiling architecture rtl of entity mem.dpram_dif [\dpram_dif(addr_width_a=7,data_w...]
+Compiling architecture arch of entity work.memcard [memcard_default]
+Compiling architecture arch of entity work.savestates [\savestates(fastsim='1',softmap_...]
+Compiling architecture arch of entity work.statemanager [\statemanager(softmap_savestate_...]
+Compiling architecture arch of entity work.psx_top [\psx_top(is_simu='1')\]
+Compiling architecture arch of entity work.psx_mister [\psx_mister(is_simu='1')\]
+Compiling architecture arch of entity work.c_psx_core [\c_psx_core(is_simu=1)\]
+Compiling module work.c_spu_local
+Compiling module work.b2_async_fifo(WIDTH=95,ALMOST_FU...
+Compiling module work.b2_async_fifo(DEPTH_LOG2=5,ALMOS...
+Compiling module work.c2_cpu_bridge_default
+Compiling module work.b2_async_fifo(WIDTH=99,REG_OUT=1...
+Compiling module work.b2_async_fifo(DEPTH_LOG2=5)
+Compiling module work.b2_vram_bridge_default
+Compiling module work.b2_arbiter(BANK_MODE=3)
+Compiling module work.u44_controller(MHZ=110)
+Compiling module work.c_sdram_model
+Compiling module work.b3_video_tap
+Compiling module work.c_coldboot_tb
+Compiling module work.glbl
+Built simulation snapshot coldboot_sim

@@ -1,0 +1,36 @@
+
+****** xsim v2026.2 (64-bit)
+  **** SW Build 6713330 on Sat Nov 07 07:29:37 UTC 2026
+  **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+  **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+  **** Start of session at: Sat Dec 19 12:05:12 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/coldboot_sim/xsim_script.tcl
+# xsim {coldboot_sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+[COLDBOOT t=134691000] BIOS preload & readback verified (512 words)
+[COLDBOOT t=135145000] First BIOS fetch @0xBFC00000 (boot_cyc=5)
+[HEARTBEAT t=3086997000] cyc=100000 bios_fetch=1 adr=0800358 icache=8 spu_wr=8 spu_rd=40 dma_wr=4 dma_rd=0
+[HEARTBEAT t=6038997000] cyc=200000 bios_fetch=1 adr=0800648 icache=8 spu_wr=8 spu_rd=40 dma_wr=8 dma_rd=24
+[COLDBOOT t=6546889000] Signature magic=c01db007 flags=7f pad=bfd7 gte=1400 boot_cyc=217205
+[HEARTBEAT t=8990997000] cyc=300000 bios_fetch=1 adr=0800680 icache=8 spu_wr=8 spu_rd=40 dma_wr=8 dma_rd=32
+[HEARTBEAT t=11942997000] cyc=400000 bios_fetch=1 adr=0800680 icache=8 spu_wr=8 spu_rd=40 dma_wr=8 dma_rd=32
+[HEARTBEAT t=14894997000] cyc=500000 bios_fetch=1 adr=0800684 icache=8 spu_wr=8 spu_rd=40 dma_wr=8 dma_rd=32
+[HEARTBEAT t=17846997000] cyc=600000 bios_fetch=1 adr=0800684 icache=8 spu_wr=8 spu_rd=40 dma_wr=8 dma_rd=32
+[FRAME t=20243385000] cnt=1 px=96168 lines=315 min_w=256 max_w=320 crc=5c7d9f63 nonblack=72640 colors=64
+[HEARTBEAT t=20798997000] cyc=700000 bios_fetch=1 adr=0800680 icache=8 spu_wr=8 spu_rd=40 dma_wr=8 dma_rd=32
+[HEARTBEAT t=23750997000] cyc=800000 bios_fetch=1 adr=0800684 icache=8 spu_wr=8 spu_rd=40 dma_wr=8 dma_rd=32
+[HEARTBEAT t=26702997000] cyc=900000 bios_fetch=1 adr=0800680 icache=8 spu_wr=8 spu_rd=40 dma_wr=8 dma_rd=32
+[HEARTBEAT t=29654997000] cyc=1000000 bios_fetch=1 adr=0800680 icache=8 spu_wr=8 spu_rd=40 dma_wr=8 dma_rd=32
+[HEARTBEAT t=32606997000] cyc=1100000 bios_fetch=1 adr=0800680 icache=8 spu_wr=8 spu_rd=40 dma_wr=8 dma_rd=32
+[HEARTBEAT t=35558997000] cyc=1200000 bios_fetch=1 adr=0800684 icache=8 spu_wr=8 spu_rd=40 dma_wr=8 dma_rd=32
+PASS_COLDBOOT,magic=c01db007,flags=7f,pad=bfd7,gte=1400,boot_cyc=217205,icache=8,spu_wr=8,spu_rd=40,dma_wr=8,dma_rd=32,px=76800,lines=240,crc=010bbc33,nonblack=76800,colors=64,bg=102131,red=ff0000,grn=00ff00,blu=0000ff,yel=ffff00,tri=525252,max_gap=836
+$finish called at time : 36960640992 ps : File "/home/alex/Projects/psx-mega65/phase-c/sim/c_coldboot_tb.sv" Line 685
+run: Time (s): cpu = 00:00:00.02 ; elapsed = 00:03:53 . Memory (MB): peak = 1162.043 ; gain = 0.000 ; free physical = 6997 ; free virtual = 16694
+exit
+INFO: Simulation Memory Usage: 371836 KB (Peak: 437372 KB)
+INFO: Simulation CPU Usage: 232330 ms
+INFO: [Common 17-206] Exiting xsim at Sat Dec 19 12:09:07 2026...
