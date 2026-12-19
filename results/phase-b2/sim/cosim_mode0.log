@@ -1,0 +1,606 @@
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-b2/gpu-stage/inputs/rtl/memories.vhd" into library mem
+INFO: [VRFC 10-3107] analyzing entity 'dpram'
+INFO: [VRFC 10-3107] analyzing entity 'b1_wide_ram'
+INFO: [VRFC 10-3107] analyzing entity 'dpram_dif'
+INFO: [VRFC 10-3107] analyzing entity 'RamMLAB'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-b2/gpu-stage/inputs/rtl/fifos.vhd" into library mem
+INFO: [VRFC 10-3107] analyzing entity 'b1_queue'
+INFO: [VRFC 10-3107] analyzing entity 'SyncFifo'
+INFO: [VRFC 10-3107] analyzing entity 'SyncFifoFallThrough'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-b2/gpu-stage/inputs/rtl/divider.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'divider'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-b2/gpu-stage/inputs/rtl/pGPU.vhd" into library work
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-b2/gpu-stage/inputs/rtl/mul32u.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'mul32u'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-b2/gpu-stage/inputs/rtl/mul9s.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'mul9s'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-b2/gpu-stage/inputs/rtl/gpu_fillVram.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gpu_fillVram'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-b2/gpu-stage/inputs/rtl/gpu_cpu2vram.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gpu_cpu2vram'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-b2/gpu-stage/inputs/rtl/gpu_vram2vram.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gpu_vram2vram'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-b2/gpu-stage/inputs/rtl/gpu_vram2cpu.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gpu_vram2cpu'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-b2/gpu-stage/inputs/rtl/gpu_line.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gpu_line'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-b2/gpu-stage/inputs/rtl/gpu_rect.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gpu_rect'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-b2/gpu-stage/inputs/rtl/gpu_poly.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gpu_poly'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-b2/gpu-stage/inputs/rtl/gpu_pixelpipeline.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gpu_pixelpipeline'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-b2/gpu-stage/inputs/rtl/gpu_overlay.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gpu_overlay'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-b2/gpu-stage/inputs/rtl/gpu_dither.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gpu_dither'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-b2/gpu-stage/inputs/rtl/gpu_videoout_async.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gpu_videoout_async'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-b2/gpu-stage/inputs/rtl/gpu_videoout_sync.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gpu_videoout_sync'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-b2/gpu-stage/inputs/rtl/gpu_crosshair.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gpu_crosshair'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-b2/gpu-stage/inputs/rtl/justifier_sensor.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'justifier_sensor'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-b2/gpu-stage/inputs/rtl/gpu_videoout.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gpu_videoout'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-b2/gpu-stage/inputs/rtl/gpu.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gpu'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-b2/gpu-stage/inputs/rtl/graphics.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'b1_gpu'
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/build/phase-b2/gpu-stage/inputs/rtl/clocks.sv" into library work
+INFO: [VRFC 10-311] analyzing module b1_clocks
+INFO: [VRFC 10-311] analyzing module b1_lock_monitor
+INFO: [VRFC 10-311] analyzing module b1_supervisor
+INFO: [VRFC 10-311] analyzing module b1_release
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-b2/rtl/b2_async_fifo.sv" into library work
+INFO: [VRFC 10-311] analyzing module b2_async_fifo
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-b2/rtl/b2_vram_bridge.sv" into library work
+INFO: [VRFC 10-311] analyzing module b2_vram_bridge
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-b2/rtl/b2_arbiter.sv" into library work
+INFO: [VRFC 10-311] analyzing module b2_arbiter
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-b2/rtl/b2_cpu_load.sv" into library work
+INFO: [VRFC 10-311] analyzing module b2_cpu_load
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-b2/rtl/b2_sequencer.sv" into library work
+INFO: [VRFC 10-311] analyzing module b2_sequencer
+WARNING: [VRFC 10-10675] select on function call is only allowed in SystemVerilog 1800-2023 dialect [/home/alex/Projects/psx-mega65/phase-b2/rtl/b2_sequencer.sv:336]
+WARNING: [VRFC 10-10675] select on function call is only allowed in SystemVerilog 1800-2023 dialect [/home/alex/Projects/psx-mega65/phase-b2/rtl/b2_sequencer.sv:337]
+WARNING: [VRFC 10-10675] select on function call is only allowed in SystemVerilog 1800-2023 dialect [/home/alex/Projects/psx-mega65/phase-b2/rtl/b2_sequencer.sv:464]
+WARNING: [VRFC 10-10675] select on function call is only allowed in SystemVerilog 1800-2023 dialect [/home/alex/Projects/psx-mega65/phase-b2/rtl/b2_sequencer.sv:465]
+WARNING: [VRFC 10-10675] select on function call is only allowed in SystemVerilog 1800-2023 dialect [/home/alex/Projects/psx-mega65/phase-b2/rtl/b2_sequencer.sv:476]
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-a/rtl/u44_controller.sv" into library work
+INFO: [VRFC 10-311] analyzing module u44_controller
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-b2/sim/vram_ideal.sv" into library work
+INFO: [VRFC 10-311] analyzing module vram_ideal
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-b2/sim/sdram_model.sv" into library work
+INFO: [VRFC 10-311] analyzing module sdram_model
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-b2/sim/gpu_golden_tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module gpu_golden_tb
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-b2/sim/gpu_sdram_tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module gpu_sdram_tb
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Downloads/AMD/2026.2/data/verilog/src/glbl.v" into library work
+INFO: [VRFC 10-311] analyzing module glbl
+Vivado Simulator v2026.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /home/alex/Downloads/AMD/2026.2/Vivado/bin/unwrapped/lnx64.o/xelab -mt off -L unisims_ver -L unimacro_ver -L secureip -generic_top MODE=0 work.gpu_golden_tb work.glbl -s sim_golden_0 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+WARNING: [VRFC 10-3532] module 'glbl' does not have a parameter named 'MODE' to override [/home/alex/Downloads/AMD/2026.2/data/verilog/src/glbl.v:6]
+WARNING: [VRFC 10-3645] port 'CLKFBOUTB' remains unconnected for this instance [/home/alex/Projects/psx-mega65/build/phase-b2/gpu-stage/inputs/rtl/clocks.sv:30]
+WARNING: [VRFC 10-3645] port 'CLKFBOUTB' remains unconnected for this instance [/home/alex/Projects/psx-mega65/build/phase-b2/gpu-stage/inputs/rtl/clocks.sv:41]
+WARNING: [VRFC 10-3645] port 'CLKFBOUTB' remains unconnected for this instance [/home/alex/Projects/psx-mega65/build/phase-b2/gpu-stage/inputs/rtl/clocks.sv:55]
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package std.standard
+Compiling package std.textio
+Compiling package ieee.std_logic_1164
+Compiling package ieee.numeric_std
+Compiling package work.pgpu
+Compiling module unisims_ver.BUFG
+Compiling module work.b1_lock_monitor
+Compiling module work.b1_supervisor
+Compiling module unisims_ver.MMCME2_ADV(CLKFBOUT_MULT_F=63.0,...
+Compiling module unisims_ver.MMCME2_BASE(CLKFBOUT_MULT_F=63.0...
+Compiling module unisims_ver.MMCME2_ADV(CLKFBOUT_MULT_F=63.0,...
+Compiling module unisims_ver.MMCME2_BASE(CLKFBOUT_MULT_F=63.0...
+Compiling module unisims_ver.MMCME2_ADV(CLKFBOUT_MULT_F=23.62...
+Compiling module unisims_ver.MMCME2_BASE(CLKFBOUT_MULT_F=23.6...
+Compiling module work.b1_release
+Compiling module work.b1_clocks(PAL=0,BUFFER_INPUT=1)
+Compiling architecture arch of entity work.divider [\divider(44,0)(24,0)(44,0)(24,0)...]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=256,bits=32,high...]
+Compiling architecture rtl of entity mem.SyncFifo [\SyncFifo(size=256,datawidth=32,...]
+Compiling architecture arch of entity work.gpu_fillVram [gpu_fillvram_default]
+Compiling architecture arch of entity work.gpu_cpu2vram [gpu_cpu2vram_default]
+Compiling architecture arch of entity work.gpu_vram2vram [gpu_vram2vram_default]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=1024,bits=32,hig...]
+Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=1024,d...]
+Compiling architecture arch of entity work.gpu_vram2cpu [gpu_vram2cpu_default]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=64,bits=98,high_...]
+Compiling architecture rtl of entity mem.SyncFifo [\SyncFifo(size=64,datawidth=98,n...]
+Compiling architecture arch of entity work.gpu_line [gpu_line_default]
+Compiling architecture arch of entity work.gpu_rect [gpu_rect_default]
+Compiling architecture arch of entity work.mul9s [mul9s_default]
+Compiling architecture arch of entity work.mul32u [mul32u_default]
+Compiling architecture arch of entity work.gpu_poly [gpu_poly_default]
+Compiling architecture rtl of entity mem.RamMLAB [\RamMLAB(width=10,widthad=8)\]
+Compiling architecture rtl of entity mem.dpram [\dpram(data_width=64)\]
+Compiling architecture rtl of entity mem.b1_wide_ram [\b1_wide_ram(wide_addr=6,wide_bi...]
+Compiling architecture rtl of entity mem.dpram_dif [\dpram_dif(addr_width_a=6,data_w...]
+Compiling architecture arch of entity work.gpu_pixelpipeline [gpu_pixelpipeline_default]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=256,bits=86,high...]
+Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=256,da...]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=256,bits=64,high...]
+Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=256,da...]
+Compiling architecture rtl of entity mem.b1_wide_ram [\b1_wide_ram(wide_addr=8,wide_bi...]
+Compiling architecture rtl of entity mem.dpram_dif [\dpram_dif(data_width_a=64,addr_...]
+Compiling architecture arch of entity work.gpu_videoout_sync [gpu_videoout_sync_default]
+Compiling architecture rtl of entity mem.dpram [\dpram(addr_width=10,data_width=...]
+Compiling architecture arch of entity work.gpu_dither [gpu_dither_default]
+Compiling architecture arch of entity work.gpu_videoout_async [gpu_videoout_async_default]
+Compiling architecture rtl of entity mem.b1_wide_ram [\b1_wide_ram(wide_addr=9,wide_bi...]
+Compiling architecture rtl of entity mem.dpram_dif [\dpram_dif(addr_width_a=9,data_w...]
+Compiling architecture arch of entity work.gpu_overlay [\gpu_overlay(cols=2,backgroundon...]
+Compiling architecture arch of entity work.gpu_overlay [\gpu_overlay(cols=2,backgroundon...]
+Compiling architecture arch of entity work.gpu_overlay [\gpu_overlay(cols=2,backgroundon...]
+Compiling architecture arch of entity work.gpu_overlay [\gpu_overlay(cols=5,backgroundon...]
+Compiling architecture arch of entity work.gpu_overlay [\gpu_overlay(cols=3,backgroundon...]
+Compiling architecture arch of entity work.gpu_crosshair [gpu_crosshair_default]
+Compiling architecture arch of entity work.justifier_sensor [justifier_sensor_default]
+Compiling architecture arch of entity work.gpu_videoout [gpu_videoout_default]
+Compiling architecture arch of entity work.gpu [gpu_default]
+Compiling architecture rtl of entity work.b1_gpu [b1_gpu_default]
+Compiling module work.vram_ideal
+Compiling module work.b2_sequencer
+Compiling module work.gpu_golden_tb(MODE=0)
+Compiling module work.glbl
+Built simulation snapshot sim_golden_0
+
+****** xsim v2026.2 (64-bit)
+  **** SW Build 6713330 on Sat Nov 07 07:29:37 UTC 2026
+  **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+  **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+  **** Start of session at: Sat Dec 19 07:41:59 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim_golden_0/xsim_script.tcl
+# xsim {sim_golden_0} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS,golden,mode=0,crc=c1e6f89e,w0=0a020a02,w1=0a020a02,w2=0a020a02,draw_cycles=0,fields=0
+$finish called at time : 182498238 ps : File "/home/alex/Projects/psx-mega65/phase-b2/sim/gpu_golden_tb.sv" Line 145
+exit
+INFO: Simulation Memory Usage: 288516 KB (Peak: 345852 KB)
+INFO: Simulation CPU Usage: 4710 ms
+INFO: [Common 17-206] Exiting xsim at Sat Dec 19 07:42:04 2026...
+Golden Mode 0 signature: c1e6f89e,w0=0a020a02,w1=0a020a02,w2=0a020a02
+Vivado Simulator v2026.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /home/alex/Downloads/AMD/2026.2/Vivado/bin/unwrapped/lnx64.o/xelab -mt off -L unisims_ver -L unimacro_ver -L secureip -generic_top MHZ=100 -generic_top BANK_MODE=0 -generic_top MODE=0 -generic_top CPU_RATE=2 work.gpu_sdram_tb work.glbl -s sim_sdram_0_bm0 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+WARNING: [VRFC 10-3532] module 'glbl' does not have a parameter named 'MHZ' to override [/home/alex/Downloads/AMD/2026.2/data/verilog/src/glbl.v:6]
+WARNING: [VRFC 10-3645] port 'CLKFBOUTB' remains unconnected for this instance [/home/alex/Projects/psx-mega65/build/phase-b2/gpu-stage/inputs/rtl/clocks.sv:30]
+WARNING: [VRFC 10-3645] port 'CLKFBOUTB' remains unconnected for this instance [/home/alex/Projects/psx-mega65/build/phase-b2/gpu-stage/inputs/rtl/clocks.sv:41]
+WARNING: [VRFC 10-3645] port 'CLKFBOUTB' remains unconnected for this instance [/home/alex/Projects/psx-mega65/build/phase-b2/gpu-stage/inputs/rtl/clocks.sv:55]
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package std.standard
+Compiling package std.textio
+Compiling package ieee.std_logic_1164
+Compiling package ieee.numeric_std
+Compiling package work.pgpu
+Compiling module unisims_ver.BUFG
+Compiling module work.b1_lock_monitor
+Compiling module work.b1_supervisor
+Compiling module unisims_ver.MMCME2_ADV(CLKFBOUT_MULT_F=63.0,...
+Compiling module unisims_ver.MMCME2_BASE(CLKFBOUT_MULT_F=63.0...
+Compiling module unisims_ver.MMCME2_ADV(CLKFBOUT_MULT_F=63.0,...
+Compiling module unisims_ver.MMCME2_BASE(CLKFBOUT_MULT_F=63.0...
+Compiling module unisims_ver.MMCME2_ADV(CLKFBOUT_MULT_F=23.62...
+Compiling module unisims_ver.MMCME2_BASE(CLKFBOUT_MULT_F=23.6...
+Compiling module work.b1_release
+Compiling module work.b1_clocks(PAL=0,BUFFER_INPUT=1)
+Compiling architecture arch of entity work.divider [\divider(44,0)(24,0)(44,0)(24,0)...]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=256,bits=32,high...]
+Compiling architecture rtl of entity mem.SyncFifo [\SyncFifo(size=256,datawidth=32,...]
+Compiling architecture arch of entity work.gpu_fillVram [gpu_fillvram_default]
+Compiling architecture arch of entity work.gpu_cpu2vram [gpu_cpu2vram_default]
+Compiling architecture arch of entity work.gpu_vram2vram [gpu_vram2vram_default]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=1024,bits=32,hig...]
+Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=1024,d...]
+Compiling architecture arch of entity work.gpu_vram2cpu [gpu_vram2cpu_default]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=64,bits=98,high_...]
+Compiling architecture rtl of entity mem.SyncFifo [\SyncFifo(size=64,datawidth=98,n...]
+Compiling architecture arch of entity work.gpu_line [gpu_line_default]
+Compiling architecture arch of entity work.gpu_rect [gpu_rect_default]
+Compiling architecture arch of entity work.mul9s [mul9s_default]
+Compiling architecture arch of entity work.mul32u [mul32u_default]
+Compiling architecture arch of entity work.gpu_poly [gpu_poly_default]
+Compiling architecture rtl of entity mem.RamMLAB [\RamMLAB(width=10,widthad=8)\]
+Compiling architecture rtl of entity mem.dpram [\dpram(data_width=64)\]
+Compiling architecture rtl of entity mem.b1_wide_ram [\b1_wide_ram(wide_addr=6,wide_bi...]
+Compiling architecture rtl of entity mem.dpram_dif [\dpram_dif(addr_width_a=6,data_w...]
+Compiling architecture arch of entity work.gpu_pixelpipeline [gpu_pixelpipeline_default]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=256,bits=86,high...]
+Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=256,da...]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=256,bits=64,high...]
+Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=256,da...]
+Compiling architecture rtl of entity mem.b1_wide_ram [\b1_wide_ram(wide_addr=8,wide_bi...]
+Compiling architecture rtl of entity mem.dpram_dif [\dpram_dif(data_width_a=64,addr_...]
+Compiling architecture arch of entity work.gpu_videoout_sync [gpu_videoout_sync_default]
+Compiling architecture rtl of entity mem.dpram [\dpram(addr_width=10,data_width=...]
+Compiling architecture arch of entity work.gpu_dither [gpu_dither_default]
+Compiling architecture arch of entity work.gpu_videoout_async [gpu_videoout_async_default]
+Compiling architecture rtl of entity mem.b1_wide_ram [\b1_wide_ram(wide_addr=9,wide_bi...]
+Compiling architecture rtl of entity mem.dpram_dif [\dpram_dif(addr_width_a=9,data_w...]
+Compiling architecture arch of entity work.gpu_overlay [\gpu_overlay(cols=2,backgroundon...]
+Compiling architecture arch of entity work.gpu_overlay [\gpu_overlay(cols=2,backgroundon...]
+Compiling architecture arch of entity work.gpu_overlay [\gpu_overlay(cols=2,backgroundon...]
+Compiling architecture arch of entity work.gpu_overlay [\gpu_overlay(cols=5,backgroundon...]
+Compiling architecture arch of entity work.gpu_overlay [\gpu_overlay(cols=3,backgroundon...]
+Compiling architecture arch of entity work.gpu_crosshair [gpu_crosshair_default]
+Compiling architecture arch of entity work.justifier_sensor [justifier_sensor_default]
+Compiling architecture arch of entity work.gpu_videoout [gpu_videoout_default]
+Compiling architecture arch of entity work.gpu [gpu_default]
+Compiling architecture rtl of entity work.b1_gpu [b1_gpu_default]
+Compiling module work.b2_async_fifo(WIDTH=99,REG_OUT=1...
+Compiling module work.b2_async_fifo(DEPTH_LOG2=5)
+Compiling module work.b2_vram_bridge_default
+Compiling module work.b2_cpu_load_default
+Compiling module work.b2_arbiter
+Compiling module work.u44_controller_default
+Compiling module work.sdram_model
+Compiling module work.b2_sequencer
+Compiling module work.gpu_sdram_tb(MHZ=100,BANK_MODE=0...
+Compiling module work.glbl
+Built simulation snapshot sim_sdram_0_bm0
+
+****** xsim v2026.2 (64-bit)
+  **** SW Build 6713330 on Sat Nov 07 07:29:37 UTC 2026
+  **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+  **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+  **** Start of session at: Sat Dec 19 07:42:14 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim_sdram_0_bm0/xsim_script.tcl
+# xsim {sim_sdram_0_bm0} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS,sdram,mhz=100,bank_mode=0,mode=0,cpu_rate=2,crc=c1e6f89e,w0=0a020a02,w1=0a020a02,w2=0a020a02,draw_cycles=0,fields=0,cpu_MB_s=48.009
+$finish called at time : 1292605473 ps : File "/home/alex/Projects/psx-mega65/phase-b2/sim/gpu_sdram_tb.sv" Line 335
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:31 . Memory (MB): peak = 1162.047 ; gain = 0.000 ; free physical = 7835 ; free virtual = 16993
+exit
+INFO: Simulation Memory Usage: 297128 KB (Peak: 354464 KB)
+INFO: Simulation CPU Usage: 31500 ms
+INFO: [Common 17-206] Exiting xsim at Sat Dec 19 07:42:46 2026...
+Matched golden CRC & GPUREAD for BANK_MODE=0!
+Vivado Simulator v2026.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /home/alex/Downloads/AMD/2026.2/Vivado/bin/unwrapped/lnx64.o/xelab -mt off -L unisims_ver -L unimacro_ver -L secureip -generic_top MHZ=100 -generic_top BANK_MODE=1 -generic_top MODE=0 -generic_top CPU_RATE=2 work.gpu_sdram_tb work.glbl -s sim_sdram_0_bm1 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+WARNING: [VRFC 10-3532] module 'glbl' does not have a parameter named 'MHZ' to override [/home/alex/Downloads/AMD/2026.2/data/verilog/src/glbl.v:6]
+WARNING: [VRFC 10-3645] port 'CLKFBOUTB' remains unconnected for this instance [/home/alex/Projects/psx-mega65/build/phase-b2/gpu-stage/inputs/rtl/clocks.sv:30]
+WARNING: [VRFC 10-3645] port 'CLKFBOUTB' remains unconnected for this instance [/home/alex/Projects/psx-mega65/build/phase-b2/gpu-stage/inputs/rtl/clocks.sv:41]
+WARNING: [VRFC 10-3645] port 'CLKFBOUTB' remains unconnected for this instance [/home/alex/Projects/psx-mega65/build/phase-b2/gpu-stage/inputs/rtl/clocks.sv:55]
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package std.standard
+Compiling package std.textio
+Compiling package ieee.std_logic_1164
+Compiling package ieee.numeric_std
+Compiling package work.pgpu
+Compiling module unisims_ver.BUFG
+Compiling module work.b1_lock_monitor
+Compiling module work.b1_supervisor
+Compiling module unisims_ver.MMCME2_ADV(CLKFBOUT_MULT_F=63.0,...
+Compiling module unisims_ver.MMCME2_BASE(CLKFBOUT_MULT_F=63.0...
+Compiling module unisims_ver.MMCME2_ADV(CLKFBOUT_MULT_F=63.0,...
+Compiling module unisims_ver.MMCME2_BASE(CLKFBOUT_MULT_F=63.0...
+Compiling module unisims_ver.MMCME2_ADV(CLKFBOUT_MULT_F=23.62...
+Compiling module unisims_ver.MMCME2_BASE(CLKFBOUT_MULT_F=23.6...
+Compiling module work.b1_release
+Compiling module work.b1_clocks(PAL=0,BUFFER_INPUT=1)
+Compiling architecture arch of entity work.divider [\divider(44,0)(24,0)(44,0)(24,0)...]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=256,bits=32,high...]
+Compiling architecture rtl of entity mem.SyncFifo [\SyncFifo(size=256,datawidth=32,...]
+Compiling architecture arch of entity work.gpu_fillVram [gpu_fillvram_default]
+Compiling architecture arch of entity work.gpu_cpu2vram [gpu_cpu2vram_default]
+Compiling architecture arch of entity work.gpu_vram2vram [gpu_vram2vram_default]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=1024,bits=32,hig...]
+Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=1024,d...]
+Compiling architecture arch of entity work.gpu_vram2cpu [gpu_vram2cpu_default]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=64,bits=98,high_...]
+Compiling architecture rtl of entity mem.SyncFifo [\SyncFifo(size=64,datawidth=98,n...]
+Compiling architecture arch of entity work.gpu_line [gpu_line_default]
+Compiling architecture arch of entity work.gpu_rect [gpu_rect_default]
+Compiling architecture arch of entity work.mul9s [mul9s_default]
+Compiling architecture arch of entity work.mul32u [mul32u_default]
+Compiling architecture arch of entity work.gpu_poly [gpu_poly_default]
+Compiling architecture rtl of entity mem.RamMLAB [\RamMLAB(width=10,widthad=8)\]
+Compiling architecture rtl of entity mem.dpram [\dpram(data_width=64)\]
+Compiling architecture rtl of entity mem.b1_wide_ram [\b1_wide_ram(wide_addr=6,wide_bi...]
+Compiling architecture rtl of entity mem.dpram_dif [\dpram_dif(addr_width_a=6,data_w...]
+Compiling architecture arch of entity work.gpu_pixelpipeline [gpu_pixelpipeline_default]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=256,bits=86,high...]
+Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=256,da...]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=256,bits=64,high...]
+Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=256,da...]
+Compiling architecture rtl of entity mem.b1_wide_ram [\b1_wide_ram(wide_addr=8,wide_bi...]
+Compiling architecture rtl of entity mem.dpram_dif [\dpram_dif(data_width_a=64,addr_...]
+Compiling architecture arch of entity work.gpu_videoout_sync [gpu_videoout_sync_default]
+Compiling architecture rtl of entity mem.dpram [\dpram(addr_width=10,data_width=...]
+Compiling architecture arch of entity work.gpu_dither [gpu_dither_default]
+Compiling architecture arch of entity work.gpu_videoout_async [gpu_videoout_async_default]
+Compiling architecture rtl of entity mem.b1_wide_ram [\b1_wide_ram(wide_addr=9,wide_bi...]
+Compiling architecture rtl of entity mem.dpram_dif [\dpram_dif(addr_width_a=9,data_w...]
+Compiling architecture arch of entity work.gpu_overlay [\gpu_overlay(cols=2,backgroundon...]
+Compiling architecture arch of entity work.gpu_overlay [\gpu_overlay(cols=2,backgroundon...]
+Compiling architecture arch of entity work.gpu_overlay [\gpu_overlay(cols=2,backgroundon...]
+Compiling architecture arch of entity work.gpu_overlay [\gpu_overlay(cols=5,backgroundon...]
+Compiling architecture arch of entity work.gpu_overlay [\gpu_overlay(cols=3,backgroundon...]
+Compiling architecture arch of entity work.gpu_crosshair [gpu_crosshair_default]
+Compiling architecture arch of entity work.justifier_sensor [justifier_sensor_default]
+Compiling architecture arch of entity work.gpu_videoout [gpu_videoout_default]
+Compiling architecture arch of entity work.gpu [gpu_default]
+Compiling architecture rtl of entity work.b1_gpu [b1_gpu_default]
+Compiling module work.b2_async_fifo(WIDTH=99,REG_OUT=1...
+Compiling module work.b2_async_fifo(DEPTH_LOG2=5)
+Compiling module work.b2_vram_bridge_default
+Compiling module work.b2_cpu_load_default
+Compiling module work.b2_arbiter(BANK_MODE=1)
+Compiling module work.u44_controller_default
+Compiling module work.sdram_model
+Compiling module work.b2_sequencer
+Compiling module work.gpu_sdram_tb(MHZ=100,BANK_MODE=1...
+Compiling module work.glbl
+Built simulation snapshot sim_sdram_0_bm1
+
+****** xsim v2026.2 (64-bit)
+  **** SW Build 6713330 on Sat Nov 07 07:29:37 UTC 2026
+  **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+  **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+  **** Start of session at: Sat Dec 19 07:42:55 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim_sdram_0_bm1/xsim_script.tcl
+# xsim {sim_sdram_0_bm1} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS,sdram,mhz=100,bank_mode=1,mode=0,cpu_rate=2,crc=c1e6f89e,w0=0a020a02,w1=0a020a02,w2=0a020a02,draw_cycles=0,fields=0,cpu_MB_s=48.012
+$finish called at time : 1286080299 ps : File "/home/alex/Projects/psx-mega65/phase-b2/sim/gpu_sdram_tb.sv" Line 335
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:31 . Memory (MB): peak = 1162.047 ; gain = 0.000 ; free physical = 7818 ; free virtual = 16995
+exit
+INFO: Simulation Memory Usage: 297128 KB (Peak: 354464 KB)
+INFO: Simulation CPU Usage: 31160 ms
+INFO: [Common 17-206] Exiting xsim at Sat Dec 19 07:43:28 2026...
+Matched golden CRC & GPUREAD for BANK_MODE=1!
+Vivado Simulator v2026.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /home/alex/Downloads/AMD/2026.2/Vivado/bin/unwrapped/lnx64.o/xelab -mt off -L unisims_ver -L unimacro_ver -L secureip -generic_top MHZ=100 -generic_top BANK_MODE=2 -generic_top MODE=0 -generic_top CPU_RATE=2 work.gpu_sdram_tb work.glbl -s sim_sdram_0_bm2 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+WARNING: [VRFC 10-3532] module 'glbl' does not have a parameter named 'MHZ' to override [/home/alex/Downloads/AMD/2026.2/data/verilog/src/glbl.v:6]
+WARNING: [VRFC 10-3645] port 'CLKFBOUTB' remains unconnected for this instance [/home/alex/Projects/psx-mega65/build/phase-b2/gpu-stage/inputs/rtl/clocks.sv:30]
+WARNING: [VRFC 10-3645] port 'CLKFBOUTB' remains unconnected for this instance [/home/alex/Projects/psx-mega65/build/phase-b2/gpu-stage/inputs/rtl/clocks.sv:41]
+WARNING: [VRFC 10-3645] port 'CLKFBOUTB' remains unconnected for this instance [/home/alex/Projects/psx-mega65/build/phase-b2/gpu-stage/inputs/rtl/clocks.sv:55]
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package std.standard
+Compiling package std.textio
+Compiling package ieee.std_logic_1164
+Compiling package ieee.numeric_std
+Compiling package work.pgpu
+Compiling module unisims_ver.BUFG
+Compiling module work.b1_lock_monitor
+Compiling module work.b1_supervisor
+Compiling module unisims_ver.MMCME2_ADV(CLKFBOUT_MULT_F=63.0,...
+Compiling module unisims_ver.MMCME2_BASE(CLKFBOUT_MULT_F=63.0...
+Compiling module unisims_ver.MMCME2_ADV(CLKFBOUT_MULT_F=63.0,...
+Compiling module unisims_ver.MMCME2_BASE(CLKFBOUT_MULT_F=63.0...
+Compiling module unisims_ver.MMCME2_ADV(CLKFBOUT_MULT_F=23.62...
+Compiling module unisims_ver.MMCME2_BASE(CLKFBOUT_MULT_F=23.6...
+Compiling module work.b1_release
+Compiling module work.b1_clocks(PAL=0,BUFFER_INPUT=1)
+Compiling architecture arch of entity work.divider [\divider(44,0)(24,0)(44,0)(24,0)...]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=256,bits=32,high...]
+Compiling architecture rtl of entity mem.SyncFifo [\SyncFifo(size=256,datawidth=32,...]
+Compiling architecture arch of entity work.gpu_fillVram [gpu_fillvram_default]
+Compiling architecture arch of entity work.gpu_cpu2vram [gpu_cpu2vram_default]
+Compiling architecture arch of entity work.gpu_vram2vram [gpu_vram2vram_default]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=1024,bits=32,hig...]
+Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=1024,d...]
+Compiling architecture arch of entity work.gpu_vram2cpu [gpu_vram2cpu_default]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=64,bits=98,high_...]
+Compiling architecture rtl of entity mem.SyncFifo [\SyncFifo(size=64,datawidth=98,n...]
+Compiling architecture arch of entity work.gpu_line [gpu_line_default]
+Compiling architecture arch of entity work.gpu_rect [gpu_rect_default]
+Compiling architecture arch of entity work.mul9s [mul9s_default]
+Compiling architecture arch of entity work.mul32u [mul32u_default]
+Compiling architecture arch of entity work.gpu_poly [gpu_poly_default]
+Compiling architecture rtl of entity mem.RamMLAB [\RamMLAB(width=10,widthad=8)\]
+Compiling architecture rtl of entity mem.dpram [\dpram(data_width=64)\]
+Compiling architecture rtl of entity mem.b1_wide_ram [\b1_wide_ram(wide_addr=6,wide_bi...]
+Compiling architecture rtl of entity mem.dpram_dif [\dpram_dif(addr_width_a=6,data_w...]
+Compiling architecture arch of entity work.gpu_pixelpipeline [gpu_pixelpipeline_default]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=256,bits=86,high...]
+Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=256,da...]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=256,bits=64,high...]
+Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=256,da...]
+Compiling architecture rtl of entity mem.b1_wide_ram [\b1_wide_ram(wide_addr=8,wide_bi...]
+Compiling architecture rtl of entity mem.dpram_dif [\dpram_dif(data_width_a=64,addr_...]
+Compiling architecture arch of entity work.gpu_videoout_sync [gpu_videoout_sync_default]
+Compiling architecture rtl of entity mem.dpram [\dpram(addr_width=10,data_width=...]
+Compiling architecture arch of entity work.gpu_dither [gpu_dither_default]
+Compiling architecture arch of entity work.gpu_videoout_async [gpu_videoout_async_default]
+Compiling architecture rtl of entity mem.b1_wide_ram [\b1_wide_ram(wide_addr=9,wide_bi...]
+Compiling architecture rtl of entity mem.dpram_dif [\dpram_dif(addr_width_a=9,data_w...]
+Compiling architecture arch of entity work.gpu_overlay [\gpu_overlay(cols=2,backgroundon...]
+Compiling architecture arch of entity work.gpu_overlay [\gpu_overlay(cols=2,backgroundon...]
+Compiling architecture arch of entity work.gpu_overlay [\gpu_overlay(cols=2,backgroundon...]
+Compiling architecture arch of entity work.gpu_overlay [\gpu_overlay(cols=5,backgroundon...]
+Compiling architecture arch of entity work.gpu_overlay [\gpu_overlay(cols=3,backgroundon...]
+Compiling architecture arch of entity work.gpu_crosshair [gpu_crosshair_default]
+Compiling architecture arch of entity work.justifier_sensor [justifier_sensor_default]
+Compiling architecture arch of entity work.gpu_videoout [gpu_videoout_default]
+Compiling architecture arch of entity work.gpu [gpu_default]
+Compiling architecture rtl of entity work.b1_gpu [b1_gpu_default]
+Compiling module work.b2_async_fifo(WIDTH=99,REG_OUT=1...
+Compiling module work.b2_async_fifo(DEPTH_LOG2=5)
+Compiling module work.b2_vram_bridge_default
+Compiling module work.b2_cpu_load_default
+Compiling module work.b2_arbiter(BANK_MODE=2)
+Compiling module work.u44_controller_default
+Compiling module work.sdram_model
+Compiling module work.b2_sequencer
+Compiling module work.gpu_sdram_tb(MHZ=100,BANK_MODE=2...
+Compiling module work.glbl
+Built simulation snapshot sim_sdram_0_bm2
+
+****** xsim v2026.2 (64-bit)
+  **** SW Build 6713330 on Sat Nov 07 07:29:37 UTC 2026
+  **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+  **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+  **** Start of session at: Sat Dec 19 07:43:37 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim_sdram_0_bm2/xsim_script.tcl
+# xsim {sim_sdram_0_bm2} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS,sdram,mhz=100,bank_mode=2,mode=0,cpu_rate=2,crc=c1e6f89e,w0=0a020a02,w1=0a020a02,w2=0a020a02,draw_cycles=0,fields=0,cpu_MB_s=48.003
+$finish called at time : 1289416707 ps : File "/home/alex/Projects/psx-mega65/phase-b2/sim/gpu_sdram_tb.sv" Line 335
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:31 . Memory (MB): peak = 1162.047 ; gain = 0.000 ; free physical = 7662 ; free virtual = 16910
+exit
+INFO: Simulation Memory Usage: 297128 KB (Peak: 354464 KB)
+INFO: Simulation CPU Usage: 31360 ms
+INFO: [Common 17-206] Exiting xsim at Sat Dec 19 07:44:09 2026...
+Matched golden CRC & GPUREAD for BANK_MODE=2!
+Vivado Simulator v2026.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /home/alex/Downloads/AMD/2026.2/Vivado/bin/unwrapped/lnx64.o/xelab -mt off -L unisims_ver -L unimacro_ver -L secureip -generic_top MHZ=100 -generic_top BANK_MODE=3 -generic_top MODE=0 -generic_top CPU_RATE=2 work.gpu_sdram_tb work.glbl -s sim_sdram_0_bm3 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+WARNING: [VRFC 10-3532] module 'glbl' does not have a parameter named 'MHZ' to override [/home/alex/Downloads/AMD/2026.2/data/verilog/src/glbl.v:6]
+WARNING: [VRFC 10-3645] port 'CLKFBOUTB' remains unconnected for this instance [/home/alex/Projects/psx-mega65/build/phase-b2/gpu-stage/inputs/rtl/clocks.sv:30]
+WARNING: [VRFC 10-3645] port 'CLKFBOUTB' remains unconnected for this instance [/home/alex/Projects/psx-mega65/build/phase-b2/gpu-stage/inputs/rtl/clocks.sv:41]
+WARNING: [VRFC 10-3645] port 'CLKFBOUTB' remains unconnected for this instance [/home/alex/Projects/psx-mega65/build/phase-b2/gpu-stage/inputs/rtl/clocks.sv:55]
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package std.standard
+Compiling package std.textio
+Compiling package ieee.std_logic_1164
+Compiling package ieee.numeric_std
+Compiling package work.pgpu
+Compiling module unisims_ver.BUFG
+Compiling module work.b1_lock_monitor
+Compiling module work.b1_supervisor
+Compiling module unisims_ver.MMCME2_ADV(CLKFBOUT_MULT_F=63.0,...
+Compiling module unisims_ver.MMCME2_BASE(CLKFBOUT_MULT_F=63.0...
+Compiling module unisims_ver.MMCME2_ADV(CLKFBOUT_MULT_F=63.0,...
+Compiling module unisims_ver.MMCME2_BASE(CLKFBOUT_MULT_F=63.0...
+Compiling module unisims_ver.MMCME2_ADV(CLKFBOUT_MULT_F=23.62...
+Compiling module unisims_ver.MMCME2_BASE(CLKFBOUT_MULT_F=23.6...
+Compiling module work.b1_release
+Compiling module work.b1_clocks(PAL=0,BUFFER_INPUT=1)
+Compiling architecture arch of entity work.divider [\divider(44,0)(24,0)(44,0)(24,0)...]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=256,bits=32,high...]
+Compiling architecture rtl of entity mem.SyncFifo [\SyncFifo(size=256,datawidth=32,...]
+Compiling architecture arch of entity work.gpu_fillVram [gpu_fillvram_default]
+Compiling architecture arch of entity work.gpu_cpu2vram [gpu_cpu2vram_default]
+Compiling architecture arch of entity work.gpu_vram2vram [gpu_vram2vram_default]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=1024,bits=32,hig...]
+Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=1024,d...]
+Compiling architecture arch of entity work.gpu_vram2cpu [gpu_vram2cpu_default]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=64,bits=98,high_...]
+Compiling architecture rtl of entity mem.SyncFifo [\SyncFifo(size=64,datawidth=98,n...]
+Compiling architecture arch of entity work.gpu_line [gpu_line_default]
+Compiling architecture arch of entity work.gpu_rect [gpu_rect_default]
+Compiling architecture arch of entity work.mul9s [mul9s_default]
+Compiling architecture arch of entity work.mul32u [mul32u_default]
+Compiling architecture arch of entity work.gpu_poly [gpu_poly_default]
+Compiling architecture rtl of entity mem.RamMLAB [\RamMLAB(width=10,widthad=8)\]
+Compiling architecture rtl of entity mem.dpram [\dpram(data_width=64)\]
+Compiling architecture rtl of entity mem.b1_wide_ram [\b1_wide_ram(wide_addr=6,wide_bi...]
+Compiling architecture rtl of entity mem.dpram_dif [\dpram_dif(addr_width_a=6,data_w...]
+Compiling architecture arch of entity work.gpu_pixelpipeline [gpu_pixelpipeline_default]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=256,bits=86,high...]
+Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=256,da...]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=256,bits=64,high...]
+Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=256,da...]
+Compiling architecture rtl of entity mem.b1_wide_ram [\b1_wide_ram(wide_addr=8,wide_bi...]
+Compiling architecture rtl of entity mem.dpram_dif [\dpram_dif(data_width_a=64,addr_...]
+Compiling architecture arch of entity work.gpu_videoout_sync [gpu_videoout_sync_default]
+Compiling architecture rtl of entity mem.dpram [\dpram(addr_width=10,data_width=...]
+Compiling architecture arch of entity work.gpu_dither [gpu_dither_default]
+Compiling architecture arch of entity work.gpu_videoout_async [gpu_videoout_async_default]
+Compiling architecture rtl of entity mem.b1_wide_ram [\b1_wide_ram(wide_addr=9,wide_bi...]
+Compiling architecture rtl of entity mem.dpram_dif [\dpram_dif(addr_width_a=9,data_w...]
+Compiling architecture arch of entity work.gpu_overlay [\gpu_overlay(cols=2,backgroundon...]
+Compiling architecture arch of entity work.gpu_overlay [\gpu_overlay(cols=2,backgroundon...]
+Compiling architecture arch of entity work.gpu_overlay [\gpu_overlay(cols=2,backgroundon...]
+Compiling architecture arch of entity work.gpu_overlay [\gpu_overlay(cols=5,backgroundon...]
+Compiling architecture arch of entity work.gpu_overlay [\gpu_overlay(cols=3,backgroundon...]
+Compiling architecture arch of entity work.gpu_crosshair [gpu_crosshair_default]
+Compiling architecture arch of entity work.justifier_sensor [justifier_sensor_default]
+Compiling architecture arch of entity work.gpu_videoout [gpu_videoout_default]
+Compiling architecture arch of entity work.gpu [gpu_default]
+Compiling architecture rtl of entity work.b1_gpu [b1_gpu_default]
+Compiling module work.b2_async_fifo(WIDTH=99,REG_OUT=1...
+Compiling module work.b2_async_fifo(DEPTH_LOG2=5)
+Compiling module work.b2_vram_bridge_default
+Compiling module work.b2_cpu_load_default
+Compiling module work.b2_arbiter(BANK_MODE=3)
+Compiling module work.u44_controller_default
+Compiling module work.sdram_model
+Compiling module work.b2_sequencer
+Compiling module work.gpu_sdram_tb(MHZ=100,BANK_MODE=3...
+Compiling module work.glbl
+Built simulation snapshot sim_sdram_0_bm3
+
+****** xsim v2026.2 (64-bit)
+  **** SW Build 6713330 on Sat Nov 07 07:29:37 UTC 2026
+  **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+  **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+  **** Start of session at: Sat Dec 19 07:44:20 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim_sdram_0_bm3/xsim_script.tcl
+# xsim {sim_sdram_0_bm3} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS,sdram,mhz=100,bank_mode=3,mode=0,cpu_rate=2,crc=c1e6f89e,w0=0a020a02,w1=0a020a02,w2=0a020a02,draw_cycles=0,fields=0,cpu_MB_s=48.012
+$finish called at time : 1286080299 ps : File "/home/alex/Projects/psx-mega65/phase-b2/sim/gpu_sdram_tb.sv" Line 335
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:32 . Memory (MB): peak = 1162.047 ; gain = 0.000 ; free physical = 7636 ; free virtual = 16907
+exit
+INFO: Simulation Memory Usage: 296744 KB (Peak: 354080 KB)
+INFO: Simulation CPU Usage: 32150 ms
+INFO: [Common 17-206] Exiting xsim at Sat Dec 19 07:44:53 2026...
+Matched golden CRC & GPUREAD for BANK_MODE=3!
+ALL_COSIM_MODE0_PASSED

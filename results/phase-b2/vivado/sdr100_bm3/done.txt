@@ -1,0 +1,1 @@
+b2_subsystem mhz=100 bank_mode=3 part=xc7a200tfbg484-2

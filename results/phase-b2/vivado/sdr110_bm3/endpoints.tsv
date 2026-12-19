@@ -1,0 +1,33 @@
+group	mode	SLACK	REQUIREMENT	DATAPATH_DELAY	STARTPOINT_CLOCK	ENDPOINT_CLOCK	STARTPOINT_PIN	ENDPOINT_PIN
+registers	max	0.220	9.091	8.830	sdr	sdr	u_arbiter/wr_wait_reg[2]/C	u_bridge/cur_addr_reg[19]/D
+reg_reference	max	6.964	10.000	2.507	reference	reference	u_gpu/clocks/supervisor/m_a/synced_reg[1]/C	u_gpu/clocks/supervisor/count_reg[16]/R
+reg_psx1	max	10.563	14.763	3.907	psx1	psx1	u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_tag_reg/C	u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[GPUSTAT_ColorDepth24]/CE
+reg_psx2	max	0.719	14.763	13.648	psx2	psx2	u_gpu/core/igpu_pixelpipeline/state_reg[1]/C	u_gpu/core/reqVRAMremain2_reg[6]/D
+reg_pixel	max	10.564	18.624	7.966	pixel	pixel	u_gpu/core/igpu_videoout/igpu_videoout_async/vdisp_reg[3]/C	u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_request_reg[fetch]/D
+reg_sdr	max	0.220	9.091	8.830	sdr	sdr	u_arbiter/wr_wait_reg[2]/C	u_bridge/cur_addr_reg[19]/D
+reg_psx2_sdr	max	4.842	6.000	1.085	psx2	sdr	u_bridge/u_cmd_fifo/w_gray_reg[4]/C	u_bridge/u_cmd_fifo/w_gray_r1_reg[4]/D
+reg_sdr_psx2	max	4.706	6.000	1.219	sdr	psx2	u_bridge/u_cmd_fifo/r_gray_reg[3]/C	u_bridge/u_cmd_fifo/r_gray_w1_reg[3]/D
+launch_bus	max	6.163	14.763	10.136	psx1	psx2	bus_addr[2]	u_gpu/core/igpu_vram2cpu/ififo/queue/early_empty_reg/D
+launch_cpu	max	-2.045	9.091	7.074	sdr	sdr	cpu_req_write	cpu_req_ready
+launch_sdr	max	1.414	9.091	3.615	sdr	sdr	rst_sdr	cpu_req_ready
+capture_bus	max	7.414	14.763	1.166	psx2	psx1	u_gpu/core/irq_GPU_reg/C	irq_gpu
+capture_vram	max	4.484	14.763	4.396	psx2	psx2	u_bridge/u_rsp_fifo/w_gray_r2_reg[4]/C	bridge_drained
+capture_cpu	max	-2.045	9.091	7.074	sdr	sdr	cpu_req_write	cpu_req_ready
+capture_sdr	max	4.138	9.091	2.105	sdr	sdr	u_ctrl/state_reg[2]/C	ctrl_initialized
+capture_video	max	9.786	18.624	3.565	pixel	pixel	u_gpu/core/igpu_videoout/igpu_videoout_async/vDisplayCnt_reg[4]/C	video_vblank
+registers	min	0.058	0.000	0.267	psx2	psx2	u_gpu/core/fifoIn_Din_reg[22]/C	u_gpu/core/iSyncFifo_IN/queue/ram_reg/DIBDI[6]
+reg_reference	min	0.133	0.000	0.582	reference	reference	u_gpu/clocks/supervisor/m_v/synced_reg[1]/C	u_gpu/clocks/supervisor/running_reg/D
+reg_psx1	min	0.121	0.000	0.196	psx1	psx1	u_gpu/clocks/release_core/release_pipe[1].chain_reg[0]/C	u_gpu/clocks/release_core/release_pipe[1].chain_reg[1]/D
+reg_psx2	min	0.058	0.000	0.267	psx2	psx2	u_gpu/core/fifoIn_Din_reg[22]/C	u_gpu/core/iSyncFifo_IN/queue/ram_reg/DIBDI[6]
+reg_pixel	min	0.139	0.000	0.272	pixel	pixel	u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[vDisplayRange][4]/C	u_gpu/core/igpu_videoout/igpu_videoout_async/vDisplayStart_reg[4]/D
+reg_sdr	min	0.085	0.000	0.249	sdr	sdr	u_ctrl/read_payload_reg[10]/C	u_bridge/u_rsp_fifo/mem_reg_0_31_6_11/RAMC/I
+reg_psx2_sdr	min			0.299	psx2	sdr	u_bridge/u_rsp_fifo/r_gray_reg[1]/C	u_bridge/u_rsp_fifo/r_gray_w1_reg[1]/D
+reg_sdr_psx2	min			0.248	sdr	psx2	u_bridge/u_rsp_fifo/w_gray_reg[0]/C	u_bridge/u_rsp_fifo/w_gray_r1_reg[0]/D
+launch_bus	min	-3.389	0.000	0.748	psx1	psx2	bus_data_write[15]	u_gpu/core/fifoIn_Din_reg[15]/D
+launch_cpu	min	0.008	0.000	0.832	sdr	sdr	cpu_req_wdata[31]	u_ctrl/tail_reg[15]/D
+launch_sdr	min	-0.005	0.000	0.748	sdr	sdr	sdr_dq_in[13]	u_ctrl/sample_reg[13]/D
+capture_bus	min	1.716	0.000	0.531	psx2	psx1	u_gpu/core/irq_GPU_reg/C	irq_gpu
+capture_vram	min	1.752	0.000	0.531	psx2	psx2	u_gpu/core/errorGPU_reg/C	errors[1]
+capture_cpu	min	0.747	0.000	0.518	sdr	sdr	u_ctrl/read_payload_reg[12]/C	cpu_rsp_data[12]
+capture_sdr	min	0.747	0.000	0.518	sdr	sdr	u_ctrl/max_refresh_gap_reg[9]/C	max_refresh_gap[9]
+capture_video	min	1.552	0.000	0.518	pixel	pixel	u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_out_reg[hsync]/C	video_hsync

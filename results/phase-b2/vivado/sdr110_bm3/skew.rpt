@@ -1,0 +1,699 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.2 (lin64) Build 6713330 Sat Nov 07 07:29:37 UTC 2026
+| Date         : Sat Dec 19 07:36:48 2026
+| Host         : fedora running 64-bit Arch Linux
+| Command      : report_bus_skew -file /home/alex/Projects/psx-mega65/build/phase-b2/ooc/sdr110_bm3/reports/route/skew.rpt
+| Design       : b2_subsystem
+| Device       : 7a200t-fbg484
+| Speed File   : -2  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Bus Skew Report
+
+Table of Contents
+-----------------
+1. Bus Skew Report Summary
+2. Bus Skew Report Per Constraint
+
+1. Bus Skew Report Summary
+--------------------------
+
+Id  Position  From                            To                              Corner  Requirement(ns)  Actual(ns)  Slack(ns)
+--  --------  ------------------------------  ------------------------------  ------  ---------------  ----------  ---------
+1   26        [filter [all_fanin -flat -startpoints_only -only_cells -to [get_pins -of_objects [get_cells -quiet -hier -filter {NAME =~ */igpu_videoout_async/videoout_reports_s1_reg* && ASYNC_REG == TRUE}] -filter {REF_PIN_NAME == D}]] {REF_NAME =~ FD*}]
+                                              [get_cells -quiet -hier -filter {NAME =~ */igpu_videoout_async/videoout_reports_s1_reg* && ASYNC_REG == TRUE}]
+                                                                              Slow              2.500       0.833      1.667
+2   33        [filter [all_fanin -flat -startpoints_only -only_cells -to [get_pins -of_objects [get_cells -quiet -hier -filter {NAME =~ */igpu_videoout_async/b1_line_capture_reg*}] -filter {REF_PIN_NAME == D}]] {REF_NAME =~ FD*}]
+                                              [get_cells -quiet -hier -filter {NAME =~ */igpu_videoout_async/b1_line_capture_reg*}]
+                                                                              Slow              2.500       0.898      1.602
+3   35        [filter [all_fanin -flat -startpoints_only -only_cells -to [get_pins -of_objects [get_cells -quiet -hier -filter {NAME =~ u_bridge/u_cmd_fifo/w_gray_r1_reg* && REF_NAME =~ FD* && ASYNC_REG == TRUE}] -filter {REF_PIN_NAME == D}]] {REF_NAME =~ FD*}]
+                                              [get_cells -quiet -hier -filter {NAME =~ u_bridge/u_cmd_fifo/w_gray_r1_reg* && REF_NAME =~ FD* && ASYNC_REG == TRUE}]
+                                                                              Slow              2.500       0.759      1.741
+4   37        [filter [all_fanin -flat -startpoints_only -only_cells -to [get_pins -of_objects [get_cells -quiet -hier -filter {NAME =~ u_bridge/u_cmd_fifo/r_gray_w1_reg* && REF_NAME =~ FD* && ASYNC_REG == TRUE}] -filter {REF_PIN_NAME == D}]] {REF_NAME =~ FD*}]
+                                              [get_cells -quiet -hier -filter {NAME =~ u_bridge/u_cmd_fifo/r_gray_w1_reg* && REF_NAME =~ FD* && ASYNC_REG == TRUE}]
+                                                                              Slow              2.500       0.722      1.778
+5   39        [filter [all_fanin -flat -startpoints_only -only_cells -to [get_pins -of_objects [get_cells -quiet -hier -filter {NAME =~ u_bridge/u_rsp_fifo/w_gray_r1_reg* && REF_NAME =~ FD* && ASYNC_REG == TRUE}] -filter {REF_PIN_NAME == D}]] {REF_NAME =~ FD*}]
+                                              [get_cells -quiet -hier -filter {NAME =~ u_bridge/u_rsp_fifo/w_gray_r1_reg* && REF_NAME =~ FD* && ASYNC_REG == TRUE}]
+                                                                              Slow              2.500       0.925      1.575
+6   41        [filter [all_fanin -flat -startpoints_only -only_cells -to [get_pins -of_objects [get_cells -quiet -hier -filter {NAME =~ u_bridge/u_rsp_fifo/r_gray_w1_reg* && REF_NAME =~ FD* && ASYNC_REG == TRUE}] -filter {REF_PIN_NAME == D}]] {REF_NAME =~ FD*}]
+                                              [get_cells -quiet -hier -filter {NAME =~ u_bridge/u_rsp_fifo/r_gray_w1_reg* && REF_NAME =~ FD* && ASYNC_REG == TRUE}]
+                                                                              Slow              2.500       0.610      1.890
+
+
+2. Bus Skew Report Per Constraint
+---------------------------------
+
+Id: 1
+set_bus_skew -from [filter [all_fanin -flat -startpoints_only -only_cells -to [get_pins -of_objects [get_cells -quiet -hier -filter {NAME =~ */igpu_videoout_async/videoout_reports_s1_reg* && ASYNC_REG == TRUE}] -filter {REF_PIN_NAME == D}]] {REF_NAME =~ FD*}] -to [get_cells -quiet -hier -filter {NAME =~ */igpu_videoout_async/videoout_reports_s1_reg* && ASYNC_REG == TRUE}] 2.500
+Requirement: 2.500ns
+Endpoints: 4
+
+From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
+--------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
+pixel                 psx1                  u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_reports_s1_reg[GPUSTAT_DrawingOddline]/D
+                                                                            u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_reports_s1_reg[irq_VBLANK]/D
+                                                                                                            Slow         0.833      1.667
+
+
+Slack (MET) :             1.667ns  (requirement - actual skew)
+  Endpoint Source:        u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_reports_reg[GPUSTAT_DrawingOddline]/C
+                            (rising edge-triggered cell FDRE clocked by pixel)
+  Endpoint Destination:   u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_reports_s1_reg[GPUSTAT_DrawingOddline]/D
+                            (rising edge-triggered cell FDRE clocked by psx1)
+  Reference Source:       u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_reports_reg[irq_VBLANK]/C
+                            (rising edge-triggered cell FDRE clocked by pixel)
+  Reference Destination:  u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_reports_s1_reg[irq_VBLANK]/D
+                            (rising edge-triggered cell FDRE clocked by psx1)
+  Path Type:              Bus Skew (Max at Slow Process Corner)
+  Requirement:            2.500ns
+  Endpoint Relative Delay:    1.463ns
+  Reference Relative Delay:   0.482ns
+  Relative CRPR:              0.148ns
+  Actual Bus Skew:            0.833ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+
+Endpoint path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock pixel rise edge)      0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.787     0.787    u_gpu/clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_gpu/clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.500     2.368    u_gpu/clocks/refclk
+    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.140    -0.772 r  u_gpu/clocks/stage_v/CLKOUT0
+                         net (fo=1, routed)           1.559     0.787    u_gpu/clocks/video_raw
+    BUFGCTRL_X0Y24       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_gpu/clocks/video_clock/O
+                         net (fo=369, routed)         1.554     2.422    u_gpu/core/igpu_videoout/igpu_videoout_async/lc
+    SLICE_X54Y62         FDRE                                         r  u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_reports_reg[GPUSTAT_DrawingOddline]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X54Y62         FDRE (Prop_fdre_C_Q)         0.379     2.801 r  u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_reports_reg[GPUSTAT_DrawingOddline]/Q
+                         net (fo=5, routed)           0.894     3.695    u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_reports[GPUSTAT_DrawingOddline]
+    SLICE_X43Y60         FDRE                                         r  u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_reports_s1_reg[GPUSTAT_DrawingOddline]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock psx1 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.748     0.748    u_gpu/clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_gpu/clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.565     2.390    u_gpu/clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.606    -1.217 r  u_gpu/clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           1.964     0.748    u_gpu/clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_gpu/clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.552     2.377    u_gpu/clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.549    -1.173 r  u_gpu/clocks/stage_b/CLKOUT0
+                         net (fo=1, routed)           1.920     0.748    u_gpu/clocks/one_raw
+    BUFGCTRL_X0Y17       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_gpu/clocks/core_clock/O
+                         net (fo=312, routed)         1.439     2.264    u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[GPUSTAT_DisplayDisable]_0
+    SLICE_X43Y60         FDRE                                         r  u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_reports_s1_reg[GPUSTAT_DrawingOddline]/C
+                         clock pessimism              0.043     2.307    
+    SLICE_X43Y60         FDRE (Setup_fdre_C_D)       -0.075     2.232    u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_reports_s1_reg[GPUSTAT_DrawingOddline]
+  -------------------------------------------------------------------
+                         data arrival                           3.695    
+                         clock arrival                          2.232    
+  -------------------------------------------------------------------
+                         relative delay                         1.463    
+
+Reference path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock pixel rise edge)      0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.748     0.748    u_gpu/clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_gpu/clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.399     2.224    u_gpu/clocks/refclk
+    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.964    -0.740 r  u_gpu/clocks/stage_v/CLKOUT0
+                         net (fo=1, routed)           1.488     0.748    u_gpu/clocks/video_raw
+    BUFGCTRL_X0Y24       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_gpu/clocks/video_clock/O
+                         net (fo=369, routed)         1.432     2.257    u_gpu/core/igpu_videoout/igpu_videoout_async/lc
+    SLICE_X59Y65         FDRE                                         r  u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_reports_reg[irq_VBLANK]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X59Y65         FDRE (Prop_fdre_C_Q)         0.304     2.561 r  u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_reports_reg[irq_VBLANK]/Q
+                         net (fo=2, routed)           0.482     3.043    u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_reports[irq_VBLANK]
+    SLICE_X60Y65         FDRE                                         r  u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_reports_s1_reg[irq_VBLANK]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock psx1 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.787     0.787    u_gpu/clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_gpu/clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.674     2.542    u_gpu/clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.816    -1.274 r  u_gpu/clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           2.061     0.787    u_gpu/clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_gpu/clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.662     2.530    u_gpu/clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.760    -1.230 r  u_gpu/clocks/stage_b/CLKOUT0
+                         net (fo=1, routed)           2.017     0.787    u_gpu/clocks/one_raw
+    BUFGCTRL_X0Y17       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_gpu/clocks/core_clock/O
+                         net (fo=312, routed)         1.549     2.417    u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[GPUSTAT_DisplayDisable]_0
+    SLICE_X60Y65         FDRE                                         r  u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_reports_s1_reg[irq_VBLANK]/C
+                         clock pessimism             -0.043     2.374    
+    SLICE_X60Y65         FDRE (Hold_fdre_C_D)         0.187     2.561    u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_reports_s1_reg[irq_VBLANK]
+  -------------------------------------------------------------------
+                         data arrival                           3.043    
+                         clock arrival                          2.561    
+  -------------------------------------------------------------------
+                         relative delay                         0.482    
+
+
+
+Id: 2
+set_bus_skew -from [filter [all_fanin -flat -startpoints_only -only_cells -to [get_pins -of_objects [get_cells -quiet -hier -filter {NAME =~ */igpu_videoout_async/b1_line_capture_reg*}] -filter {REF_PIN_NAME == D}]] {REF_NAME =~ FD*}] -to [get_cells -quiet -hier -filter {NAME =~ */igpu_videoout_async/b1_line_capture_reg*}] 2.500
+Requirement: 2.500ns
+Endpoints: 20
+
+From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
+--------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
+pixel                 psx2                  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_capture_reg[11]/D
+                                                                            u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_capture_reg[2]/D
+                                                                                                            Slow         0.898      1.602
+
+
+Slack (MET) :             1.602ns  (requirement - actual skew)
+  Endpoint Source:        u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_width_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by pixel)
+  Endpoint Destination:   u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_capture_reg[11]/D
+                            (rising edge-triggered cell FDRE clocked by psx2)
+  Reference Source:       u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_request_reg[lineInNext][2]/C
+                            (rising edge-triggered cell FDRE clocked by pixel)
+  Reference Destination:  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_capture_reg[2]/D
+                            (rising edge-triggered cell FDRE clocked by psx2)
+  Path Type:              Bus Skew (Max at Slow Process Corner)
+  Requirement:            2.500ns
+  Endpoint Relative Delay:    1.458ns
+  Reference Relative Delay:   0.412ns
+  Relative CRPR:              0.148ns
+  Actual Bus Skew:            0.898ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+
+Endpoint path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock pixel rise edge)      0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.787     0.787    u_gpu/clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_gpu/clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.500     2.368    u_gpu/clocks/refclk
+    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.140    -0.772 r  u_gpu/clocks/stage_v/CLKOUT0
+                         net (fo=1, routed)           1.559     0.787    u_gpu/clocks/video_raw
+    BUFGCTRL_X0Y24       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_gpu/clocks/video_clock/O
+                         net (fo=369, routed)         1.634     2.502    u_gpu/core/igpu_videoout/igpu_videoout_async/lc
+    SLICE_X35Y61         FDRE                                         r  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_width_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X35Y61         FDRE (Prop_fdre_C_Q)         0.379     2.881 r  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_width_reg[2]/Q
+                         net (fo=1, routed)           0.896     3.777    u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_width[2]
+    SLICE_X29Y59         FDRE                                         r  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_capture_reg[11]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock psx2 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.748     0.748    u_gpu/clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_gpu/clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.565     2.390    u_gpu/clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.606    -1.217 r  u_gpu/clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           1.964     0.748    u_gpu/clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_gpu/clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.552     2.377    u_gpu/clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.549    -1.173 r  u_gpu/clocks/stage_b/CLKOUT1
+                         net (fo=1, routed)           1.920     0.748    u_gpu/clocks/two_raw
+    BUFGCTRL_X0Y22       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_gpu/clocks/gpu_clock/O
+                         net (fo=6767, routed)        1.521     2.346    u_gpu/core/igpu_videoout/igpu_videoout_async/CLK
+    SLICE_X29Y59         FDRE                                         r  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_capture_reg[11]/C
+                         clock pessimism              0.043     2.389    
+    SLICE_X29Y59         FDRE (Setup_fdre_C_D)       -0.070     2.319    u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_capture_reg[11]
+  -------------------------------------------------------------------
+                         data arrival                           3.777    
+                         clock arrival                          2.319    
+  -------------------------------------------------------------------
+                         relative delay                         1.458    
+
+Reference path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock pixel rise edge)      0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.748     0.748    u_gpu/clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_gpu/clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.399     2.224    u_gpu/clocks/refclk
+    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.964    -0.740 r  u_gpu/clocks/stage_v/CLKOUT0
+                         net (fo=1, routed)           1.488     0.748    u_gpu/clocks/video_raw
+    BUFGCTRL_X0Y24       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_gpu/clocks/video_clock/O
+                         net (fo=369, routed)         1.437     2.262    u_gpu/core/igpu_videoout/igpu_videoout_async/lc
+    SLICE_X49Y63         FDRE                                         r  u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_request_reg[lineInNext][2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X49Y63         FDRE (Prop_fdre_C_Q)         0.304     2.566 r  u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_request_reg[lineInNext][2]/Q
+                         net (fo=2, routed)           0.417     2.983    u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_request_reg[lineInNext_n_0_][2]
+    SLICE_X48Y61         FDRE                                         r  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_capture_reg[2]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock psx2 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.787     0.787    u_gpu/clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_gpu/clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.674     2.542    u_gpu/clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.816    -1.274 r  u_gpu/clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           2.061     0.787    u_gpu/clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_gpu/clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.662     2.530    u_gpu/clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.760    -1.230 r  u_gpu/clocks/stage_b/CLKOUT1
+                         net (fo=1, routed)           2.017     0.787    u_gpu/clocks/two_raw
+    BUFGCTRL_X0Y22       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_gpu/clocks/gpu_clock/O
+                         net (fo=6767, routed)        1.555     2.423    u_gpu/core/igpu_videoout/igpu_videoout_async/CLK
+    SLICE_X48Y61         FDRE                                         r  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_capture_reg[2]/C
+                         clock pessimism             -0.043     2.380    
+    SLICE_X48Y61         FDRE (Hold_fdre_C_D)         0.191     2.571    u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_capture_reg[2]
+  -------------------------------------------------------------------
+                         data arrival                           2.983    
+                         clock arrival                          2.571    
+  -------------------------------------------------------------------
+                         relative delay                         0.412    
+
+
+
+Id: 3
+set_bus_skew -from [filter [all_fanin -flat -startpoints_only -only_cells -to [get_pins -of_objects [get_cells -quiet -hier -filter {NAME =~ u_bridge/u_cmd_fifo/w_gray_r1_reg* && REF_NAME =~ FD* && ASYNC_REG == TRUE}] -filter {REF_PIN_NAME == D}]] {REF_NAME =~ FD*}] -to [get_cells -quiet -hier -filter {NAME =~ u_bridge/u_cmd_fifo/w_gray_r1_reg* && REF_NAME =~ FD* && ASYNC_REG == TRUE}] 2.500
+Requirement: 2.500ns
+Endpoints: 5
+
+From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
+--------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
+psx2                  sdr                   u_bridge/u_cmd_fifo/w_gray_r1_reg[4]/D
+                                                                            u_bridge/u_cmd_fifo/w_gray_r1_reg[2]/D
+                                                                                                            Slow         0.759      1.741
+
+
+Slack (MET) :             1.741ns  (requirement - actual skew)
+  Endpoint Source:        u_bridge/u_cmd_fifo/w_gray_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by psx2)
+  Endpoint Destination:   u_bridge/u_cmd_fifo/w_gray_r1_reg[4]/D
+                            (rising edge-triggered cell FDRE clocked by sdr)
+  Reference Source:       u_bridge/u_cmd_fifo/w_gray_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by psx2)
+  Reference Destination:  u_bridge/u_cmd_fifo/w_gray_r1_reg[2]/D
+                            (rising edge-triggered cell FDRE clocked by sdr)
+  Path Type:              Bus Skew (Max at Slow Process Corner)
+  Requirement:            2.500ns
+  Endpoint Relative Delay:    2.900ns
+  Reference Relative Delay:   2.008ns
+  Relative CRPR:              0.133ns
+  Actual Bus Skew:            0.759ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+
+Endpoint path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock psx2 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.787     0.787    u_gpu/clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_gpu/clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.674     2.542    u_gpu/clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.816    -1.274 r  u_gpu/clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           2.061     0.787    u_gpu/clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_gpu/clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.662     2.530    u_gpu/clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.760    -1.230 r  u_gpu/clocks/stage_b/CLKOUT1
+                         net (fo=1, routed)           2.017     0.787    u_gpu/clocks/two_raw
+    BUFGCTRL_X0Y22       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_gpu/clocks/gpu_clock/O
+                         net (fo=6767, routed)        1.622     2.490    u_bridge/u_cmd_fifo/w_almost_full_reg_0
+    SLICE_X38Y68         FDRE                                         r  u_bridge/u_cmd_fifo/w_gray_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X38Y68         FDRE (Prop_fdre_C_Q)         0.379     2.869 r  u_bridge/u_cmd_fifo/w_gray_reg[4]/Q
+                         net (fo=3, routed)           0.706     3.575    u_bridge/u_cmd_fifo/w_gray[4]
+    SLICE_X41Y74         FDRE                                         r  u_bridge/u_cmd_fifo/w_gray_r1_reg[4]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sdr rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk_sdr (IN)
+                         net (fo=584, unset)          0.748     0.748    u_bridge/u_cmd_fifo/clk_sdr
+    SLICE_X41Y74         FDRE                                         r  u_bridge/u_cmd_fifo/w_gray_r1_reg[4]/C
+                         clock pessimism              0.000     0.748    
+    SLICE_X41Y74         FDRE (Setup_fdre_C_D)       -0.073     0.675    u_bridge/u_cmd_fifo/w_gray_r1_reg[4]
+  -------------------------------------------------------------------
+                         data arrival                           3.575    
+                         clock arrival                          0.675    
+  -------------------------------------------------------------------
+                         relative delay                         2.900    
+
+Reference path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock psx2 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.748     0.748    u_gpu/clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_gpu/clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.565     2.390    u_gpu/clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.606    -1.217 r  u_gpu/clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           1.964     0.748    u_gpu/clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_gpu/clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.552     2.377    u_gpu/clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.549    -1.173 r  u_gpu/clocks/stage_b/CLKOUT1
+                         net (fo=1, routed)           1.920     0.748    u_gpu/clocks/two_raw
+    BUFGCTRL_X0Y22       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_gpu/clocks/gpu_clock/O
+                         net (fo=6767, routed)        1.505     2.330    u_bridge/u_cmd_fifo/w_almost_full_reg_0
+    SLICE_X40Y70         FDRE                                         r  u_bridge/u_cmd_fifo/w_gray_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X40Y70         FDRE (Prop_fdre_C_Q)         0.347     2.677 r  u_bridge/u_cmd_fifo/w_gray_reg[2]/Q
+                         net (fo=2, routed)           0.307     2.984    u_bridge/u_cmd_fifo/w_gray[2]
+    SLICE_X40Y73         FDRE                                         r  u_bridge/u_cmd_fifo/w_gray_r1_reg[2]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sdr rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk_sdr (IN)
+                         net (fo=584, unset)          0.787     0.787    u_bridge/u_cmd_fifo/clk_sdr
+    SLICE_X40Y73         FDRE                                         r  u_bridge/u_cmd_fifo/w_gray_r1_reg[2]/C
+                         clock pessimism              0.000     0.787    
+    SLICE_X40Y73         FDRE (Hold_fdre_C_D)         0.189     0.976    u_bridge/u_cmd_fifo/w_gray_r1_reg[2]
+  -------------------------------------------------------------------
+                         data arrival                           2.984    
+                         clock arrival                          0.976    
+  -------------------------------------------------------------------
+                         relative delay                         2.008    
+
+
+
+Id: 4
+set_bus_skew -from [filter [all_fanin -flat -startpoints_only -only_cells -to [get_pins -of_objects [get_cells -quiet -hier -filter {NAME =~ u_bridge/u_cmd_fifo/r_gray_w1_reg* && REF_NAME =~ FD* && ASYNC_REG == TRUE}] -filter {REF_PIN_NAME == D}]] {REF_NAME =~ FD*}] -to [get_cells -quiet -hier -filter {NAME =~ u_bridge/u_cmd_fifo/r_gray_w1_reg* && REF_NAME =~ FD* && ASYNC_REG == TRUE}] 2.500
+Requirement: 2.500ns
+Endpoints: 5
+
+From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
+--------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
+sdr                   psx2                  u_bridge/u_cmd_fifo/r_gray_w1_reg[3]/D
+                                                                            u_bridge/u_cmd_fifo/r_gray_w1_reg[4]/D
+                                                                                                            Slow         0.722      1.778
+
+
+Slack (MET) :             1.778ns  (requirement - actual skew)
+  Endpoint Source:        u_bridge/u_cmd_fifo/r_gray_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by sdr)
+  Endpoint Destination:   u_bridge/u_cmd_fifo/r_gray_w1_reg[3]/D
+                            (rising edge-triggered cell FDRE clocked by psx2)
+  Reference Source:       u_bridge/u_cmd_fifo/r_gray_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by sdr)
+  Reference Destination:  u_bridge/u_cmd_fifo/r_gray_w1_reg[4]/D
+                            (rising edge-triggered cell FDRE clocked by psx2)
+  Path Type:              Bus Skew (Max at Slow Process Corner)
+  Requirement:            2.500ns
+  Endpoint Relative Delay:   -0.246ns
+  Reference Relative Delay:  -1.102ns
+  Relative CRPR:              0.133ns
+  Actual Bus Skew:            0.722ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+
+Endpoint path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sdr rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk_sdr (IN)
+                         net (fo=584, unset)          0.787     0.787    u_bridge/u_cmd_fifo/clk_sdr
+    SLICE_X50Y74         FDRE                                         r  u_bridge/u_cmd_fifo/r_gray_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X50Y74         FDRE (Prop_fdre_C_Q)         0.379     1.166 r  u_bridge/u_cmd_fifo/r_gray_reg[3]/Q
+                         net (fo=2, routed)           0.840     2.006    u_bridge/u_cmd_fifo/r_gray[3]
+    SLICE_X39Y71         FDRE                                         r  u_bridge/u_cmd_fifo/r_gray_w1_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock psx2 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.748     0.748    u_gpu/clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_gpu/clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.565     2.390    u_gpu/clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.606    -1.217 r  u_gpu/clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           1.964     0.748    u_gpu/clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_gpu/clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.552     2.377    u_gpu/clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.549    -1.173 r  u_gpu/clocks/stage_b/CLKOUT1
+                         net (fo=1, routed)           1.920     0.748    u_gpu/clocks/two_raw
+    BUFGCTRL_X0Y22       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_gpu/clocks/gpu_clock/O
+                         net (fo=6767, routed)        1.503     2.328    u_bridge/u_cmd_fifo/w_almost_full_reg_0
+    SLICE_X39Y71         FDRE                                         r  u_bridge/u_cmd_fifo/r_gray_w1_reg[3]/C
+                         clock pessimism              0.000     2.328    
+    SLICE_X39Y71         FDRE (Setup_fdre_C_D)       -0.075     2.253    u_bridge/u_cmd_fifo/r_gray_w1_reg[3]
+  -------------------------------------------------------------------
+                         data arrival                           2.006    
+                         clock arrival                          2.253    
+  -------------------------------------------------------------------
+                         relative delay                        -0.246    
+
+Reference path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sdr rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk_sdr (IN)
+                         net (fo=584, unset)          0.748     0.748    u_bridge/u_cmd_fifo/clk_sdr
+    SLICE_X49Y73         FDRE                                         r  u_bridge/u_cmd_fifo/r_gray_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X49Y73         FDRE (Prop_fdre_C_Q)         0.304     1.052 r  u_bridge/u_cmd_fifo/r_gray_reg[4]/Q
+                         net (fo=2, routed)           0.523     1.574    u_bridge/u_cmd_fifo/r_gray[4]
+    SLICE_X40Y72         FDRE                                         r  u_bridge/u_cmd_fifo/r_gray_w1_reg[4]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock psx2 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.787     0.787    u_gpu/clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_gpu/clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.674     2.542    u_gpu/clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.816    -1.274 r  u_gpu/clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           2.061     0.787    u_gpu/clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_gpu/clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.662     2.530    u_gpu/clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.760    -1.230 r  u_gpu/clocks/stage_b/CLKOUT1
+                         net (fo=1, routed)           2.017     0.787    u_gpu/clocks/two_raw
+    BUFGCTRL_X0Y22       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_gpu/clocks/gpu_clock/O
+                         net (fo=6767, routed)        1.617     2.485    u_bridge/u_cmd_fifo/w_almost_full_reg_0
+    SLICE_X40Y72         FDRE                                         r  u_bridge/u_cmd_fifo/r_gray_w1_reg[4]/C
+                         clock pessimism              0.000     2.485    
+    SLICE_X40Y72         FDRE (Hold_fdre_C_D)         0.191     2.676    u_bridge/u_cmd_fifo/r_gray_w1_reg[4]
+  -------------------------------------------------------------------
+                         data arrival                           1.574    
+                         clock arrival                          2.676    
+  -------------------------------------------------------------------
+                         relative delay                        -1.102    
+
+
+
+Id: 5
+set_bus_skew -from [filter [all_fanin -flat -startpoints_only -only_cells -to [get_pins -of_objects [get_cells -quiet -hier -filter {NAME =~ u_bridge/u_rsp_fifo/w_gray_r1_reg* && REF_NAME =~ FD* && ASYNC_REG == TRUE}] -filter {REF_PIN_NAME == D}]] {REF_NAME =~ FD*}] -to [get_cells -quiet -hier -filter {NAME =~ u_bridge/u_rsp_fifo/w_gray_r1_reg* && REF_NAME =~ FD* && ASYNC_REG == TRUE}] 2.500
+Requirement: 2.500ns
+Endpoints: 6
+
+From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
+--------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
+sdr                   psx2                  u_bridge/u_rsp_fifo/w_gray_r1_reg[1]/D
+                                                                            u_bridge/u_rsp_fifo/w_gray_r1_reg[0]/D
+                                                                                                            Slow         0.925      1.575
+
+
+Slack (MET) :             1.575ns  (requirement - actual skew)
+  Endpoint Source:        u_bridge/u_rsp_fifo/w_gray_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by sdr)
+  Endpoint Destination:   u_bridge/u_rsp_fifo/w_gray_r1_reg[1]/D
+                            (rising edge-triggered cell FDRE clocked by psx2)
+  Reference Source:       u_bridge/u_rsp_fifo/w_gray_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by sdr)
+  Reference Destination:  u_bridge/u_rsp_fifo/w_gray_r1_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by psx2)
+  Path Type:              Bus Skew (Max at Slow Process Corner)
+  Requirement:            2.500ns
+  Endpoint Relative Delay:   -0.309ns
+  Reference Relative Delay:  -1.366ns
+  Relative CRPR:              0.132ns
+  Actual Bus Skew:            0.925ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+
+Endpoint path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sdr rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk_sdr (IN)
+                         net (fo=584, unset)          0.787     0.787    u_bridge/u_rsp_fifo/clk_sdr
+    SLICE_X30Y69         FDRE                                         r  u_bridge/u_rsp_fifo/w_gray_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X30Y69         FDRE (Prop_fdre_C_Q)         0.348     1.135 r  u_bridge/u_rsp_fifo/w_gray_reg[1]/Q
+                         net (fo=2, routed)           0.683     1.818    u_bridge/u_rsp_fifo/w_gray[1]
+    SLICE_X29Y68         FDRE                                         r  u_bridge/u_rsp_fifo/w_gray_r1_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock psx2 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.748     0.748    u_gpu/clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_gpu/clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.565     2.390    u_gpu/clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.606    -1.217 r  u_gpu/clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           1.964     0.748    u_gpu/clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_gpu/clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.552     2.377    u_gpu/clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.549    -1.173 r  u_gpu/clocks/stage_b/CLKOUT1
+                         net (fo=1, routed)           1.920     0.748    u_gpu/clocks/two_raw
+    BUFGCTRL_X0Y22       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_gpu/clocks/gpu_clock/O
+                         net (fo=6767, routed)        1.514     2.339    u_bridge/u_rsp_fifo/w_gray_r2_reg[5]_0
+    SLICE_X29Y68         FDRE                                         r  u_bridge/u_rsp_fifo/w_gray_r1_reg[1]/C
+                         clock pessimism              0.000     2.339    
+    SLICE_X29Y68         FDRE (Setup_fdre_C_D)       -0.211     2.128    u_bridge/u_rsp_fifo/w_gray_r1_reg[1]
+  -------------------------------------------------------------------
+                         data arrival                           1.818    
+                         clock arrival                          2.128    
+  -------------------------------------------------------------------
+                         relative delay                        -0.309    
+
+Reference path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sdr rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk_sdr (IN)
+                         net (fo=584, unset)          0.748     0.748    u_bridge/u_rsp_fifo/clk_sdr
+    SLICE_X30Y70         FDRE                                         r  u_bridge/u_rsp_fifo/w_gray_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X30Y70         FDRE (Prop_fdre_C_Q)         0.304     1.052 r  u_bridge/u_rsp_fifo/w_gray_reg[0]/Q
+                         net (fo=2, routed)           0.213     1.265    u_bridge/u_rsp_fifo/w_gray[0]
+    SLICE_X29Y69         FDRE                                         r  u_bridge/u_rsp_fifo/w_gray_r1_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock psx2 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.787     0.787    u_gpu/clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_gpu/clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.674     2.542    u_gpu/clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.816    -1.274 r  u_gpu/clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           2.061     0.787    u_gpu/clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_gpu/clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.662     2.530    u_gpu/clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.760    -1.230 r  u_gpu/clocks/stage_b/CLKOUT1
+                         net (fo=1, routed)           2.017     0.787    u_gpu/clocks/two_raw
+    BUFGCTRL_X0Y22       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_gpu/clocks/gpu_clock/O
+                         net (fo=6767, routed)        1.627     2.495    u_bridge/u_rsp_fifo/w_gray_r2_reg[5]_0
+    SLICE_X29Y69         FDRE                                         r  u_bridge/u_rsp_fifo/w_gray_r1_reg[0]/C
+                         clock pessimism              0.000     2.495    
+    SLICE_X29Y69         FDRE (Hold_fdre_C_D)         0.136     2.631    u_bridge/u_rsp_fifo/w_gray_r1_reg[0]
+  -------------------------------------------------------------------
+                         data arrival                           1.265    
+                         clock arrival                          2.631    
+  -------------------------------------------------------------------
+                         relative delay                        -1.366    
+
+
+
+Id: 6
+set_bus_skew -from [filter [all_fanin -flat -startpoints_only -only_cells -to [get_pins -of_objects [get_cells -quiet -hier -filter {NAME =~ u_bridge/u_rsp_fifo/r_gray_w1_reg* && REF_NAME =~ FD* && ASYNC_REG == TRUE}] -filter {REF_PIN_NAME == D}]] {REF_NAME =~ FD*}] -to [get_cells -quiet -hier -filter {NAME =~ u_bridge/u_rsp_fifo/r_gray_w1_reg* && REF_NAME =~ FD* && ASYNC_REG == TRUE}] 2.500
+Requirement: 2.500ns
+Endpoints: 6
+
+From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
+--------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
+psx2                  sdr                   u_bridge/u_rsp_fifo/r_gray_w1_reg[0]/D
+                                                                            u_bridge/u_rsp_fifo/r_gray_w1_reg[3]/D
+                                                                                                            Slow         0.610      1.890
+
+
+Slack (MET) :             1.890ns  (requirement - actual skew)
+  Endpoint Source:        u_bridge/u_rsp_fifo/r_gray_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by psx2)
+  Endpoint Destination:   u_bridge/u_rsp_fifo/r_gray_w1_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by sdr)
+  Reference Source:       u_bridge/u_rsp_fifo/r_gray_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by psx2)
+  Reference Destination:  u_bridge/u_rsp_fifo/r_gray_w1_reg[3]/D
+                            (rising edge-triggered cell FDRE clocked by sdr)
+  Path Type:              Bus Skew (Max at Slow Process Corner)
+  Requirement:            2.500ns
+  Endpoint Relative Delay:    2.795ns
+  Reference Relative Delay:   2.028ns
+  Relative CRPR:              0.157ns
+  Actual Bus Skew:            0.610ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+
+Endpoint path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock psx2 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.787     0.787    u_gpu/clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_gpu/clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.674     2.542    u_gpu/clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.816    -1.274 r  u_gpu/clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           2.061     0.787    u_gpu/clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_gpu/clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.662     2.530    u_gpu/clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.760    -1.230 r  u_gpu/clocks/stage_b/CLKOUT1
+                         net (fo=1, routed)           2.017     0.787    u_gpu/clocks/two_raw
+    BUFGCTRL_X0Y22       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_gpu/clocks/gpu_clock/O
+                         net (fo=6767, routed)        1.628     2.496    u_bridge/u_rsp_fifo/w_gray_r2_reg[5]_0
+    SLICE_X28Y68         FDRE                                         r  u_bridge/u_rsp_fifo/r_gray_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X28Y68         FDRE (Prop_fdre_C_Q)         0.348     2.844 r  u_bridge/u_rsp_fifo/r_gray_reg[0]/Q
+                         net (fo=2, routed)           0.481     3.325    u_bridge/u_rsp_fifo/r_gray[0]
+    SLICE_X30Y68         FDRE                                         r  u_bridge/u_rsp_fifo/r_gray_w1_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sdr rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk_sdr (IN)
+                         net (fo=584, unset)          0.748     0.748    u_bridge/u_rsp_fifo/clk_sdr
+    SLICE_X30Y68         FDRE                                         r  u_bridge/u_rsp_fifo/r_gray_w1_reg[0]/C
+                         clock pessimism              0.000     0.748    
+    SLICE_X30Y68         FDRE (Setup_fdre_C_D)       -0.218     0.530    u_bridge/u_rsp_fifo/r_gray_w1_reg[0]
+  -------------------------------------------------------------------
+                         data arrival                           3.325    
+                         clock arrival                          0.530    
+  -------------------------------------------------------------------
+                         relative delay                         2.795    
+
+Reference path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock psx2 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.748     0.748    u_gpu/clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_gpu/clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.565     2.390    u_gpu/clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.606    -1.217 r  u_gpu/clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           1.964     0.748    u_gpu/clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_gpu/clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.552     2.377    u_gpu/clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.549    -1.173 r  u_gpu/clocks/stage_b/CLKOUT1
+                         net (fo=1, routed)           1.920     0.748    u_gpu/clocks/two_raw
+    BUFGCTRL_X0Y22       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_gpu/clocks/gpu_clock/O
+                         net (fo=6767, routed)        1.514     2.339    u_bridge/u_rsp_fifo/w_gray_r2_reg[5]_0
+    SLICE_X28Y68         FDRE                                         r  u_bridge/u_rsp_fifo/r_gray_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X28Y68         FDRE (Prop_fdre_C_Q)         0.304     2.643 r  u_bridge/u_rsp_fifo/r_gray_reg[3]/Q
+                         net (fo=2, routed)           0.308     2.951    u_bridge/u_rsp_fifo/r_gray[3]
+    SLICE_X32Y69         FDRE                                         r  u_bridge/u_rsp_fifo/r_gray_w1_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sdr rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk_sdr (IN)
+                         net (fo=584, unset)          0.787     0.787    u_bridge/u_rsp_fifo/clk_sdr
+    SLICE_X32Y69         FDRE                                         r  u_bridge/u_rsp_fifo/r_gray_w1_reg[3]/C
+                         clock pessimism              0.000     0.787    
+    SLICE_X32Y69         FDRE (Hold_fdre_C_D)         0.136     0.923    u_bridge/u_rsp_fifo/r_gray_w1_reg[3]
+  -------------------------------------------------------------------
+                         data arrival                           2.951    
+                         clock arrival                          0.923    
+  -------------------------------------------------------------------
+                         relative delay                         2.028    
+
+
+

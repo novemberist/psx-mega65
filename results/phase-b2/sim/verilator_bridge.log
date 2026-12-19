@@ -1,0 +1,10 @@
+PASS bridge_tb mhz=100 bank_mode=0 writes=1675 reads=11169 cpu_MB_s=48.003 elapsed_ms=1.029
+PASS bridge_tb mhz=100 bank_mode=1 writes=1675 reads=11169 cpu_MB_s=48.005 elapsed_ms=1.021
+PASS bridge_tb mhz=100 bank_mode=2 writes=1675 reads=11169 cpu_MB_s=48.005 elapsed_ms=1.023
+PASS bridge_tb mhz=100 bank_mode=3 writes=1675 reads=11169 cpu_MB_s=48.005 elapsed_ms=1.013
+PASS bridge_tb mhz=110 bank_mode=0 writes=1675 reads=11169 cpu_MB_s=48.008 elapsed_ms=0.879
+PASS bridge_tb mhz=110 bank_mode=1 writes=1675 reads=11169 cpu_MB_s=48.006 elapsed_ms=0.870
+PASS bridge_tb mhz=110 bank_mode=2 writes=1675 reads=11169 cpu_MB_s=48.005 elapsed_ms=0.875
+PASS bridge_tb mhz=110 bank_mode=3 writes=1675 reads=11169 cpu_MB_s=48.009 elapsed_ms=0.862
+Running negative control...
+PASS negative control caught injected mismatch

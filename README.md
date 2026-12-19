@@ -2,6 +2,12 @@
 
 Die [Machbarkeitsstudie als PDF](feasibility-study.pdf) und der [Markdown-Report](feasibility-study.md) beschreiben den vorgeschlagenen Port für den XC7A200T. Die Studie empfiehlt einen R6-Prototyp mit separaten Datenpfaden für SDRAM, HyperRAM und lokalen Block-RAM.
 
+## Abgeschlossene Phase B2
+
+**Phase B2 ist abgeschlossen und für die Systemintegration (Phase B3) freigegeben.** Die PSX-GPU (`b1_gpu`) wurde über [`b2_vram_bridge`](phase-b2/rtl/b2_vram_bridge.sv) (`b2_async_fifo` mit `REG_OUT=1`) und den Turnaround-bewussten Multi-Bank-Arbiter [`b2_arbiter`](phase-b2/rtl/b2_arbiter.sv) an den realen [`u44_controller`](phase-a/rtl/u44_controller.sv) gekoppelt (`b2_subsystem`). Bei **`110 MHz` + `BANK_MODE=3`** bestehen alle Echtzeit-Workloads bitexakt zur Ideal-Referenz und innerhalb ihrer Budgets (`Fall 7 = 5,19 ms`, `Fall 10 = 11,41 ms`, `Fall 11 = 14,65 ms` in einem Field mit `fields=0`, `Fall 13 = 25,47 ms`; CPU-Bank-0-Durchsatz `>= 99,99 %` bis `48 MB/s`, `max_scanout_us <= 12,56 µs`). Im gerouteten Vivado-2026.2-OOC-Design (`9.380` LUTs / `7,01 %`, `7.637` FFs, `12,5` BRAM, `45` DSPs; `+618` LUTs B2-Overhead ohne zusätzliches BRAM) liegen auf `100 MHz` und `110 MHz` jeweils **`0` interne Register-zu-Register-Timingverletzungen** und **`0` Critical CDCs** vor (`0` ignorierte Exceptions, `6/6` Bus-Skew-Checks erfüllt). Verilator-Pin-Level (8/8 + Negativkontrolle), XSim-Mode-0-Co-Sim (`ALL_COSIM_MODE0_PASSED`) sowie die Post-Synthese-Netzliste (`crc=c1e6f89e`, `48,019 MB/s`) liefen fehlerfrei.
+
+[B2-Bericht](results/phase-b2/README.md) · [B2-Zusammenfassung](results/phase-b2/summary.json) · [Final-Matrix B2](results/phase-b2/perf_final_bm3.csv)
+
 ## Abgeschlossene Phase B1
 
 **Phase B1 ist abgeschlossen und für B2 freigegeben.** Die angepasste PSX-GPU synthetisiert und routet auf dem `XC7A200T` mit `8.797` LUTs, `7.032` FFs, `45` DSPs und `12,5` BRAM36 (`+1,505 ns` Setup / `+0,057 ns` Hold bei NTSC und `+0,710 ns` / `+0,048 ns` bei PAL mit registrierten Gegenstellen; im offenen OOC-Aufbau ohne Gegenstellen `−0,349 ns` Setup auf dem 20-stufigen `vram_WE -> vram_BURSTCNT`-Pfad). Die BRAM-Lesesperre (`port_guard.py`) beseitigt alle gleichzeitigen Lese-/Schreibkollisionen über 14 Lastfälle, 64 GPUREAD-Fälle und XSim-Netzlisten. Im additiven Ressourcenbudget bleiben nach Kern, SPU-/CD-Puffern und Audiofilter rechnerisch `77,5` BRAM36 frei; das blockierende 1-Bank-SDRAM-Modell zeigt bei Interlace/Stress unter 100–110 MHz die Notwendigkeit des 2-Bank-SDRAM-Pfads in B2.
@@ -39,6 +45,8 @@ Die Arbeitsmappe trennt Sollwerte, Simulation und Messungen auf dem Board. Sie e
 | Verzeichnis | Was dort liegt |
 |---|---|
 | [phase-a](phase-a/) | R6-Projektvorbereitung, RTL, Zeitvorgaben, Simulation und Messwerkzeuge für U44 |
+| [phase-b1](phase-b1/) | Isolierte PSX-GPU für Vivado (Block-RAM-Ersatz, Takte, CDC-Prüfung, OOC-Builds) |
+| [phase-b2](phase-b2/) | GPU-SDRAM-Brücke (`b2_vram_bridge`), Multi-Bank-Arbiter (`b2_arbiter`), OOC-Subsystem |
 | [tools](tools/) | PC-Konverter und Prüfer für P65CD, SDRAM-Adressmodell, Bandbreitenrechnung und PDF-Erzeugung |
 | [tests](tests/) | Unittests mit synthetischen Daten und Gegenproben zu den Messwerten |
 | [experiments](experiments/) | Isolierte RTL-Versuche, Testbenches und Syntheseskripte |

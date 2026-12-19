@@ -1,0 +1,374 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.2 (lin64) Build 6713330 Sat Nov 07 07:29:37 UTC 2026
+| Date         : Sat Dec 19 07:36:47 2026
+| Host         : fedora running 64-bit Arch Linux
+| Command      : report_cdc -details -file /home/alex/Projects/psx-mega65/build/phase-b2/ooc/sdr110_bm3/reports/route/cdc.rpt
+| Design       : b2_subsystem
+| Device       : 7a200t-fbg484
+| Speed File   : -2  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+CDC Report
+
+ID      Severity  Count  Description
+------  --------  -----  -------------------------------------------------------
+CDC-3   Info          9  1-bit synchronized with ASYNC_REG property
+CDC-6   Warning       4  Multi-bit synchronized with ASYNC_REG property
+CDC-9   Info          2  Asynchronous reset synchronized with ASYNC_REG property
+CDC-15  Warning     287  Clock enable controlled CDC structure detected
+CDC-26  Warning       1  LUTRAM read/write potential collision
+
+Source Clock: psx1
+Destination Clock: pixel
+CDC Type: No Common Period
+
+Row  ID      Severity  Description                                     Depth  Exception                Source (From)                                                                        Destination (To)
+---  ------  --------  ----------------------------------------------  -----  -----------------------  -----------------------------------------------------------------------------------  -------------------------------------------------------------------------------------
+  1  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[GPUSTAT_ColorDepth24]/C    u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[GPUSTAT_ColorDepth24]/D
+  2  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[GPUSTAT_DisplayDisable]/C  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[GPUSTAT_DisplayDisable]/D
+  3  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[GPUSTAT_HorRes1][0]/C      u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[GPUSTAT_HorRes1][0]/D
+  4  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[GPUSTAT_HorRes1][1]/C      u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[GPUSTAT_HorRes1][1]/D
+  5  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[GPUSTAT_HorRes2]/C         u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[GPUSTAT_HorRes2]/D
+  6  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[GPUSTAT_PalVideoMode]/C    u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[GPUSTAT_PalVideoMode]/D
+  7  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[GPUSTAT_VerRes]/C          u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[GPUSTAT_VerRes]/D
+  8  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[GPUSTAT_VertInterlace]/C   u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[GPUSTAT_VertInterlace]/D
+  9  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[hDisplayRange][0]/C        u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[hDisplayRange][0]/D
+ 10  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[hDisplayRange][1]/C        u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[hDisplayRange][1]/D
+ 11  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[hDisplayRange][2]/C        u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[hDisplayRange][2]/D
+ 12  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[hDisplayRange][3]/C        u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[hDisplayRange][3]/D
+ 13  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[hDisplayRange][4]/C        u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[hDisplayRange][4]/D
+ 14  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[hDisplayRange][5]/C        u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[hDisplayRange][5]/D
+ 15  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[hDisplayRange][6]/C        u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[hDisplayRange][6]/D
+ 16  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[hDisplayRange][7]/C        u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[hDisplayRange][7]/D
+ 17  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[hDisplayRange][8]/C        u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[hDisplayRange][8]/D
+ 18  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[hDisplayRange][9]/C        u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[hDisplayRange][9]/D
+ 19  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[hDisplayRange][10]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[hDisplayRange][10]/D
+ 20  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[hDisplayRange][11]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[hDisplayRange][11]/D
+ 21  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[hDisplayRange][12]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[hDisplayRange][12]/D
+ 22  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[hDisplayRange][13]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[hDisplayRange][13]/D
+ 23  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[hDisplayRange][14]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[hDisplayRange][14]/D
+ 24  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[hDisplayRange][15]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[hDisplayRange][15]/D
+ 25  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[hDisplayRange][16]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[hDisplayRange][16]/D
+ 26  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[hDisplayRange][17]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[hDisplayRange][17]/D
+ 27  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[hDisplayRange][18]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[hDisplayRange][18]/D
+ 28  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[hDisplayRange][19]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[hDisplayRange][19]/D
+ 29  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[hDisplayRange][20]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[hDisplayRange][20]/D
+ 30  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[hDisplayRange][21]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[hDisplayRange][21]/D
+ 31  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[hDisplayRange][22]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[hDisplayRange][22]/D
+ 32  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[hDisplayRange][23]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[hDisplayRange][23]/D
+ 33  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[vDisplayRange][0]/C        u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[vDisplayRange][0]/D
+ 34  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[vDisplayRange][1]/C        u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[vDisplayRange][1]/D
+ 35  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[vDisplayRange][2]/C        u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[vDisplayRange][2]/D
+ 36  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[vDisplayRange][3]/C        u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[vDisplayRange][3]/D
+ 37  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[vDisplayRange][4]/C        u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[vDisplayRange][4]/D
+ 38  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[vDisplayRange][5]/C        u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[vDisplayRange][5]/D
+ 39  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[vDisplayRange][6]/C        u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[vDisplayRange][6]/D
+ 40  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[vDisplayRange][7]/C        u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[vDisplayRange][7]/D
+ 41  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[vDisplayRange][8]/C        u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[vDisplayRange][8]/D
+ 42  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[vDisplayRange][10]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[vDisplayRange][10]/D
+ 43  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[vDisplayRange][11]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[vDisplayRange][11]/D
+ 44  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[vDisplayRange][12]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[vDisplayRange][12]/D
+ 45  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[vDisplayRange][13]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[vDisplayRange][13]/D
+ 46  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[vDisplayRange][14]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[vDisplayRange][14]/D
+ 47  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[vDisplayRange][15]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[vDisplayRange][15]/D
+ 48  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[vDisplayRange][16]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[vDisplayRange][16]/D
+ 49  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[vDisplayRange][17]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[vDisplayRange][17]/D
+ 50  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[vDisplayRange][18]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[vDisplayRange][18]/D
+ 51  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[vramRange][1]/C            u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[vramRange][1]/D
+ 52  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_a_reg[vramRange][10]/C           u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_a_reg[vramRange][10]/D
+ 53  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[GPUSTAT_ColorDepth24]/C    u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[GPUSTAT_ColorDepth24]/D
+ 54  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[GPUSTAT_DisplayDisable]/C  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[GPUSTAT_DisplayDisable]/D
+ 55  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[GPUSTAT_HorRes1][0]/C      u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[GPUSTAT_HorRes1][0]/D
+ 56  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[GPUSTAT_HorRes1][1]/C      u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[GPUSTAT_HorRes1][1]/D
+ 57  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[GPUSTAT_HorRes2]/C         u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[GPUSTAT_HorRes2]/D
+ 58  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[GPUSTAT_PalVideoMode]/C    u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[GPUSTAT_PalVideoMode]/D
+ 59  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[GPUSTAT_VerRes]/C          u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[GPUSTAT_VerRes]/D
+ 60  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[GPUSTAT_VertInterlace]/C   u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[GPUSTAT_VertInterlace]/D
+ 61  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[hDisplayRange][0]/C        u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[hDisplayRange][0]/D
+ 62  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[hDisplayRange][1]/C        u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[hDisplayRange][1]/D
+ 63  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[hDisplayRange][2]/C        u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[hDisplayRange][2]/D
+ 64  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[hDisplayRange][3]/C        u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[hDisplayRange][3]/D
+ 65  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[hDisplayRange][4]/C        u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[hDisplayRange][4]/D
+ 66  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[hDisplayRange][5]/C        u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[hDisplayRange][5]/D
+ 67  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[hDisplayRange][6]/C        u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[hDisplayRange][6]/D
+ 68  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[hDisplayRange][7]/C        u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[hDisplayRange][7]/D
+ 69  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[hDisplayRange][8]/C        u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[hDisplayRange][8]/D
+ 70  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[hDisplayRange][9]/C        u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[hDisplayRange][9]/D
+ 71  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[hDisplayRange][10]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[hDisplayRange][10]/D
+ 72  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[hDisplayRange][11]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[hDisplayRange][11]/D
+ 73  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[hDisplayRange][12]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[hDisplayRange][12]/D
+ 74  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[hDisplayRange][13]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[hDisplayRange][13]/D
+ 75  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[hDisplayRange][14]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[hDisplayRange][14]/D
+ 76  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[hDisplayRange][15]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[hDisplayRange][15]/D
+ 77  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[hDisplayRange][16]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[hDisplayRange][16]/D
+ 78  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[hDisplayRange][17]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[hDisplayRange][17]/D
+ 79  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[hDisplayRange][18]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[hDisplayRange][18]/D
+ 80  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[hDisplayRange][19]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[hDisplayRange][19]/D
+ 81  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[hDisplayRange][20]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[hDisplayRange][20]/D
+ 82  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[hDisplayRange][21]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[hDisplayRange][21]/D
+ 83  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[hDisplayRange][22]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[hDisplayRange][22]/D
+ 84  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[hDisplayRange][23]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[hDisplayRange][23]/D
+ 85  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[vDisplayRange][0]/C        u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[vDisplayRange][0]/D
+ 86  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[vDisplayRange][1]/C        u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[vDisplayRange][1]/D
+ 87  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[vDisplayRange][2]/C        u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[vDisplayRange][2]/D
+ 88  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[vDisplayRange][3]/C        u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[vDisplayRange][3]/D
+ 89  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[vDisplayRange][4]/C        u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[vDisplayRange][4]/D
+ 90  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[vDisplayRange][5]/C        u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[vDisplayRange][5]/D
+ 91  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[vDisplayRange][6]/C        u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[vDisplayRange][6]/D
+ 92  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[vDisplayRange][7]/C        u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[vDisplayRange][7]/D
+ 93  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[vDisplayRange][8]/C        u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[vDisplayRange][8]/D
+ 94  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[vDisplayRange][10]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[vDisplayRange][10]/D
+ 95  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[vDisplayRange][11]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[vDisplayRange][11]/D
+ 96  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[vDisplayRange][12]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[vDisplayRange][12]/D
+ 97  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[vDisplayRange][13]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[vDisplayRange][13]/D
+ 98  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[vDisplayRange][14]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[vDisplayRange][14]/D
+ 99  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[vDisplayRange][15]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[vDisplayRange][15]/D
+100  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[vDisplayRange][16]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[vDisplayRange][16]/D
+101  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[vDisplayRange][17]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[vDisplayRange][17]/D
+102  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[vDisplayRange][18]/C       u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[vDisplayRange][18]/D
+103  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[vramRange][1]/C            u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[vramRange][1]/D
+104  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_b_reg[vramRange][10]/C           u_gpu/core/igpu_videoout/igpu_videoout_async/b1_taken_b_reg[vramRange][10]/D
+105  CDC-3   Info      1-bit synchronized with ASYNC_REG property          3  Max Delay Datapath Only  u_gpu/clocks/release_core/reset_reg/C                                                u_gpu/core/igpu_videoout/igpu_videoout_async/reset_s2_reg/D
+106  CDC-3   Info      1-bit synchronized with ASYNC_REG property          3  Max Delay Datapath Only  u_gpu/core/softReset_reg/C                                                           u_gpu/core/igpu_videoout/igpu_videoout_async/softReset_s2_reg/D
+107  CDC-3   Info      1-bit synchronized with ASYNC_REG property          2  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_cfg_tag_reg/C                        u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_settings_s2_reg/D
+
+Source Clock: input port clock
+Destination Clock: psx1
+CDC Type: No Common Primary Clock
+
+Row  ID      Severity  Description                            Depth  Exception   Source (From)  Destination (To)
+---  ------  --------  -------------------------------------  -----  ----------  -------------  ----------------------------------------------------------
+  1  CDC-26  Warning   LUTRAM read/write potential collision      0  False Path  reset_request  u_gpu/clocks/release_core/release_pipe[5].chain_reg[0]/CLR
+
+Source Clock: pixel
+Destination Clock: psx1
+CDC Type: No Common Period
+
+Row  ID     Severity  Description                                 Depth  Exception                Source (From)                                                                                Destination (To)
+---  -----  --------  ------------------------------------------  -----  -----------------------  -------------------------------------------------------------------------------------------  ----------------------------------------------------------------------------------------------
+  1  CDC-3  Info      1-bit synchronized with ASYNC_REG property      3  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_reports_reg[GPUSTAT_DrawingOddline]/C  u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_reports_s1_reg[GPUSTAT_DrawingOddline]/D
+  2  CDC-3  Info      1-bit synchronized with ASYNC_REG property      3  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_reports_reg[GPUSTAT_InterlaceField]/C  u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_reports_s1_reg[GPUSTAT_InterlaceField]/D
+  3  CDC-3  Info      1-bit synchronized with ASYNC_REG property      3  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_reports_reg[activeLineLSB]/C           u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_reports_s1_reg[activeLineLSB]/D
+  4  CDC-3  Info      1-bit synchronized with ASYNC_REG property      3  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_reports_reg[irq_VBLANK]/C              u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_reports_s1_reg[irq_VBLANK]/D
+
+Source Clock: reference
+Destination Clock: psx1
+CDC Type: No Common Period
+
+Row  ID     Severity  Description                                              Depth  Exception   Source (From)                          Destination (To)
+---  -----  --------  -------------------------------------------------------  -----  ----------  -------------------------------------  ----------------------------------------------------------
+  1  CDC-9  Info      Asynchronous reset synchronized with ASYNC_REG property      8  False Path  u_gpu/clocks/supervisor/reset_b_reg/C  u_gpu/clocks/release_core/release_pipe[3].chain_reg[0]/CLR
+  2  CDC-9  Info      Asynchronous reset synchronized with ASYNC_REG property      8  False Path  u_gpu/clocks/supervisor/reset_a_reg/C  u_gpu/clocks/release_core/release_pipe[4].chain_reg[0]/CLR
+
+Source Clock: pixel
+Destination Clock: psx2
+CDC Type: No Common Period
+
+Row  ID      Severity  Description                                     Depth  Exception                Source (From)                                                                       Destination (To)
+---  ------  --------  ----------------------------------------------  -----  -----------------------  ----------------------------------------------------------------------------------  ----------------------------------------------------------------------
+  1  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_request_reg[lineInNext][0]/C  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_capture_reg[0]/D
+  2  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_request_reg[lineInNext][1]/C  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_capture_reg[1]/D
+  3  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_request_reg[lineInNext][2]/C  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_capture_reg[2]/D
+  4  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_request_reg[lineInNext][3]/C  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_capture_reg[3]/D
+  5  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_request_reg[lineInNext][4]/C  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_capture_reg[4]/D
+  6  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_request_reg[lineInNext][5]/C  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_capture_reg[5]/D
+  7  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_request_reg[lineInNext][6]/C  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_capture_reg[6]/D
+  8  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_request_reg[lineInNext][7]/C  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_capture_reg[7]/D
+  9  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_request_reg[lineInNext][8]/C  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_capture_reg[8]/D
+ 10  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_width_reg[0]/C                 u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_capture_reg[9]/D
+ 11  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_width_reg[1]/C                 u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_capture_reg[10]/D
+ 12  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_width_reg[2]/C                 u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_capture_reg[11]/D
+ 13  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_width_reg[3]/C                 u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_capture_reg[12]/D
+ 14  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_width_reg[4]/C                 u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_capture_reg[13]/D
+ 15  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_width_reg[5]/C                 u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_capture_reg[14]/D
+ 16  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_width_reg[6]/C                 u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_capture_reg[15]/D
+ 17  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_width_reg[7]/C                 u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_capture_reg[16]/D
+ 18  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_width_reg[8]/C                 u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_capture_reg[17]/D
+ 19  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_width_reg[9]/C                 u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_capture_reg[18]/D
+ 20  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_request_reg[fetch]/C          u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_capture_reg[19]/D
+ 21  CDC-3   Info      1-bit synchronized with ASYNC_REG property          2  Max Delay Datapath Only  u_gpu/core/igpu_videoout/igpu_videoout_async/b1_line_tag_reg/C                      u_gpu/core/igpu_videoout/igpu_videoout_async/videoout_request_s1_reg/D
+
+Source Clock: sdr
+Destination Clock: psx2
+CDC Type: No Common Primary Clock
+
+Row  ID      Severity  Description                                     Depth  Exception                Source (From)                                       Destination (To)
+---  ------  --------  ----------------------------------------------  -----  -----------------------  --------------------------------------------------  ----------------------------------------
+  1  CDC-3   Info      1-bit synchronized with ASYNC_REG property          2  Max Delay Datapath Only  u_bridge/sdr_idle_reg_reg/C                         u_bridge/sdr_idle_s1_reg/D
+  2  CDC-6   Warning   Multi-bit synchronized with ASYNC_REG property      2  Max Delay Datapath Only  u_bridge/u_cmd_fifo/r_gray_reg[4:0]/C               u_bridge/u_cmd_fifo/r_gray_w1_reg[4:0]/D
+  3  CDC-6   Warning   Multi-bit synchronized with ASYNC_REG property      2  Max Delay Datapath Only  u_bridge/u_rsp_fifo/w_gray_reg[5:0]/C               u_bridge/u_rsp_fifo/w_gray_r1_reg[5:0]/D
+  4  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_0_5/RAMA/CLK       u_bridge/vram_dout_reg[0]/D
+  5  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_0_5/RAMA_D1/CLK    u_bridge/vram_dout_reg[1]/D
+  6  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_0_5/RAMB/CLK       u_bridge/vram_dout_reg[2]/D
+  7  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_0_5/RAMB_D1/CLK    u_bridge/vram_dout_reg[3]/D
+  8  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_0_5/RAMC/CLK       u_bridge/vram_dout_reg[4]/D
+  9  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_0_5/RAMC_D1/CLK    u_bridge/vram_dout_reg[5]/D
+ 10  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_6_11/RAMA/CLK      u_bridge/vram_dout_reg[6]/D
+ 11  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_6_11/RAMA_D1/CLK   u_bridge/vram_dout_reg[7]/D
+ 12  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_6_11/RAMB/CLK      u_bridge/vram_dout_reg[8]/D
+ 13  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_6_11/RAMB_D1/CLK   u_bridge/vram_dout_reg[9]/D
+ 14  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_6_11/RAMC/CLK      u_bridge/vram_dout_reg[10]/D
+ 15  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_6_11/RAMC_D1/CLK   u_bridge/vram_dout_reg[11]/D
+ 16  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_12_17/RAMA/CLK     u_bridge/vram_dout_reg[12]/D
+ 17  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_12_17/RAMA_D1/CLK  u_bridge/vram_dout_reg[13]/D
+ 18  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_12_17/RAMB/CLK     u_bridge/vram_dout_reg[14]/D
+ 19  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_12_17/RAMB_D1/CLK  u_bridge/vram_dout_reg[15]/D
+ 20  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_12_17/RAMC/CLK     u_bridge/vram_dout_reg[16]/D
+ 21  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_12_17/RAMC_D1/CLK  u_bridge/vram_dout_reg[17]/D
+ 22  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_18_23/RAMA/CLK     u_bridge/vram_dout_reg[18]/D
+ 23  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_18_23/RAMA_D1/CLK  u_bridge/vram_dout_reg[19]/D
+ 24  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_18_23/RAMB/CLK     u_bridge/vram_dout_reg[20]/D
+ 25  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_18_23/RAMB_D1/CLK  u_bridge/vram_dout_reg[21]/D
+ 26  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_18_23/RAMC/CLK     u_bridge/vram_dout_reg[22]/D
+ 27  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_18_23/RAMC_D1/CLK  u_bridge/vram_dout_reg[23]/D
+ 28  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_24_29/RAMA/CLK     u_bridge/vram_dout_reg[24]/D
+ 29  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_24_29/RAMA_D1/CLK  u_bridge/vram_dout_reg[25]/D
+ 30  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_24_29/RAMB/CLK     u_bridge/vram_dout_reg[26]/D
+ 31  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_24_29/RAMB_D1/CLK  u_bridge/vram_dout_reg[27]/D
+ 32  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_24_29/RAMC/CLK     u_bridge/vram_dout_reg[28]/D
+ 33  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_24_29/RAMC_D1/CLK  u_bridge/vram_dout_reg[29]/D
+ 34  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_30_35/RAMA/CLK     u_bridge/vram_dout_reg[30]/D
+ 35  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_30_35/RAMA_D1/CLK  u_bridge/vram_dout_reg[31]/D
+ 36  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_30_35/RAMB/CLK     u_bridge/vram_dout_reg[32]/D
+ 37  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_30_35/RAMB_D1/CLK  u_bridge/vram_dout_reg[33]/D
+ 38  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_30_35/RAMC/CLK     u_bridge/vram_dout_reg[34]/D
+ 39  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_30_35/RAMC_D1/CLK  u_bridge/vram_dout_reg[35]/D
+ 40  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_36_41/RAMA/CLK     u_bridge/vram_dout_reg[36]/D
+ 41  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_36_41/RAMA_D1/CLK  u_bridge/vram_dout_reg[37]/D
+ 42  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_36_41/RAMB/CLK     u_bridge/vram_dout_reg[38]/D
+ 43  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_36_41/RAMB_D1/CLK  u_bridge/vram_dout_reg[39]/D
+ 44  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_36_41/RAMC/CLK     u_bridge/vram_dout_reg[40]/D
+ 45  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_36_41/RAMC_D1/CLK  u_bridge/vram_dout_reg[41]/D
+ 46  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_42_47/RAMA/CLK     u_bridge/vram_dout_reg[42]/D
+ 47  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_42_47/RAMA_D1/CLK  u_bridge/vram_dout_reg[43]/D
+ 48  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_42_47/RAMB/CLK     u_bridge/vram_dout_reg[44]/D
+ 49  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_42_47/RAMB_D1/CLK  u_bridge/vram_dout_reg[45]/D
+ 50  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_42_47/RAMC/CLK     u_bridge/vram_dout_reg[46]/D
+ 51  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_42_47/RAMC_D1/CLK  u_bridge/vram_dout_reg[47]/D
+ 52  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_48_53/RAMA/CLK     u_bridge/vram_dout_reg[48]/D
+ 53  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_48_53/RAMA_D1/CLK  u_bridge/vram_dout_reg[49]/D
+ 54  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_48_53/RAMB/CLK     u_bridge/vram_dout_reg[50]/D
+ 55  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_48_53/RAMB_D1/CLK  u_bridge/vram_dout_reg[51]/D
+ 56  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_48_53/RAMC/CLK     u_bridge/vram_dout_reg[52]/D
+ 57  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_48_53/RAMC_D1/CLK  u_bridge/vram_dout_reg[53]/D
+ 58  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_54_59/RAMA/CLK     u_bridge/vram_dout_reg[54]/D
+ 59  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_54_59/RAMA_D1/CLK  u_bridge/vram_dout_reg[55]/D
+ 60  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_54_59/RAMB/CLK     u_bridge/vram_dout_reg[56]/D
+ 61  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_54_59/RAMB_D1/CLK  u_bridge/vram_dout_reg[57]/D
+ 62  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_54_59/RAMC/CLK     u_bridge/vram_dout_reg[58]/D
+ 63  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_54_59/RAMC_D1/CLK  u_bridge/vram_dout_reg[59]/D
+ 64  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_60_63/RAMA/CLK     u_bridge/vram_dout_reg[60]/D
+ 65  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_60_63/RAMA_D1/CLK  u_bridge/vram_dout_reg[61]/D
+ 66  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_60_63/RAMB/CLK     u_bridge/vram_dout_reg[62]/D
+ 67  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_rsp_fifo/mem_reg_0_31_60_63/RAMB_D1/CLK  u_bridge/vram_dout_reg[63]/D
+
+Source Clock: psx2
+Destination Clock: sdr
+CDC Type: No Common Primary Clock
+
+Row  ID      Severity  Description                                     Depth  Exception                Source (From)                                       Destination (To)
+---  ------  --------  ----------------------------------------------  -----  -----------------------  --------------------------------------------------  --------------------------------------------------
+  1  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_0_5/RAMA/CLK       u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[0]/D
+  2  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_0_5/RAMA_D1/CLK    u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[1]/D
+  3  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_0_5/RAMB/CLK       u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[2]/D
+  4  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_0_5/RAMB_D1/CLK    u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[3]/D
+  5  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_0_5/RAMC/CLK       u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[4]/D
+  6  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_0_5/RAMC_D1/CLK    u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[5]/D
+  7  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_6_11/RAMA/CLK      u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[6]/D
+  8  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_6_11/RAMA_D1/CLK   u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[7]/D
+  9  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_6_11/RAMB/CLK      u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[8]/D
+ 10  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_6_11/RAMB_D1/CLK   u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[9]/D
+ 11  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_6_11/RAMC/CLK      u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[10]/D
+ 12  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_6_11/RAMC_D1/CLK   u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[11]/D
+ 13  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_12_17/RAMA/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[12]/D
+ 14  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_12_17/RAMA_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[13]/D
+ 15  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_12_17/RAMB/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[14]/D
+ 16  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_12_17/RAMB_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[15]/D
+ 17  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_12_17/RAMC/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[16]/D
+ 18  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_12_17/RAMC_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[17]/D
+ 19  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_18_23/RAMA/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[18]/D
+ 20  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_18_23/RAMA_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[19]/D
+ 21  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_18_23/RAMB/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[20]/D
+ 22  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_18_23/RAMB_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[21]/D
+ 23  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_18_23/RAMC/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[22]/D
+ 24  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_18_23/RAMC_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[23]/D
+ 25  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_24_29/RAMA/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[24]/D
+ 26  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_24_29/RAMA_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[25]/D
+ 27  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_24_29/RAMB/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[26]/D
+ 28  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_24_29/RAMB_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[27]/D
+ 29  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_24_29/RAMC/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[28]/D
+ 30  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_24_29/RAMC_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[29]/D
+ 31  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_30_35/RAMA/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[30]/D
+ 32  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_30_35/RAMA_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[31]/D
+ 33  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_30_35/RAMB/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[32]/D
+ 34  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_30_35/RAMB_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[33]/D
+ 35  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_30_35/RAMC/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[34]/D
+ 36  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_30_35/RAMC_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[35]/D
+ 37  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_36_41/RAMA/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[36]/D
+ 38  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_36_41/RAMA_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[37]/D
+ 39  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_36_41/RAMB/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[38]/D
+ 40  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_36_41/RAMB_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[39]/D
+ 41  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_36_41/RAMC/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[40]/D
+ 42  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_36_41/RAMC_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[41]/D
+ 43  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_42_47/RAMA/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[42]/D
+ 44  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_42_47/RAMA_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[43]/D
+ 45  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_42_47/RAMB/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[44]/D
+ 46  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_42_47/RAMB_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[45]/D
+ 47  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_42_47/RAMC/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[46]/D
+ 48  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_42_47/RAMC_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[47]/D
+ 49  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_48_53/RAMA/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[48]/D
+ 50  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_48_53/RAMA_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[49]/D
+ 51  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_48_53/RAMB/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[50]/D
+ 52  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_48_53/RAMB_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[51]/D
+ 53  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_48_53/RAMC/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[52]/D
+ 54  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_48_53/RAMC_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[53]/D
+ 55  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_54_59/RAMA/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[54]/D
+ 56  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_54_59/RAMA_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[55]/D
+ 57  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_54_59/RAMB/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[56]/D
+ 58  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_54_59/RAMB_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[57]/D
+ 59  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_54_59/RAMC/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[58]/D
+ 60  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_54_59/RAMC_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[59]/D
+ 61  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_60_65/RAMA/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[60]/D
+ 62  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_60_65/RAMA_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[61]/D
+ 63  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_60_65/RAMB/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[62]/D
+ 64  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_60_65/RAMB_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[63]/D
+ 65  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_60_65/RAMC/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[64]/D
+ 66  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_60_65/RAMC_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[65]/D
+ 67  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_66_71/RAMA/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[66]/D
+ 68  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_66_71/RAMA_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[67]/D
+ 69  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_66_71/RAMB/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[68]/D
+ 70  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_66_71/RAMB_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[69]/D
+ 71  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_66_71/RAMC/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[70]/D
+ 72  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_66_71/RAMC_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[71]/D
+ 73  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_72_77/RAMA/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[72]/D
+ 74  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_72_77/RAMA_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[73]/D
+ 75  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_72_77/RAMB/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[74]/D
+ 76  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_72_77/RAMB_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[75]/D
+ 77  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_72_77/RAMC/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[76]/D
+ 78  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_72_77/RAMC_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[77]/D
+ 79  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_78_83/RAMA/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[78]/D
+ 80  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_78_83/RAMA_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[79]/D
+ 81  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_78_83/RAMB/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[80]/D
+ 82  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_78_83/RAMB_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[81]/D
+ 83  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_78_83/RAMC/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[82]/D
+ 84  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_78_83/RAMC_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[83]/D
+ 85  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_84_89/RAMA/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[84]/D
+ 86  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_84_89/RAMA_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[85]/D
+ 87  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_84_89/RAMB/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[86]/D
+ 88  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_84_89/RAMB_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[87]/D
+ 89  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_84_89/RAMC/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[88]/D
+ 90  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_84_89/RAMC_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[89]/D
+ 91  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_90_95/RAMA/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[90]/D
+ 92  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_90_95/RAMA_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[91]/D
+ 93  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_90_95/RAMB/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[92]/D
+ 94  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_90_95/RAMB_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[93]/D
+ 95  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_90_95/RAMC/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[94]/D
+ 96  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_90_95/RAMC_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[95]/D
+ 97  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_96_98/RAMA/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[96]/D
+ 98  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_96_98/RAMA_D1/CLK  u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[97]/D
+ 99  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  u_bridge/u_cmd_fifo/mem_reg_0_15_96_98/RAMB/CLK     u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[98]/D
+100  CDC-6   Warning   Multi-bit synchronized with ASYNC_REG property      2  Max Delay Datapath Only  u_bridge/u_cmd_fifo/w_gray_reg[4:0]/C               u_bridge/u_cmd_fifo/w_gray_r1_reg[4:0]/D
+101  CDC-6   Warning   Multi-bit synchronized with ASYNC_REG property      2  Max Delay Datapath Only  u_bridge/u_rsp_fifo/r_gray_reg[5:0]/C               u_bridge/u_rsp_fifo/r_gray_w1_reg[5:0]/D
+
