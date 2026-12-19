@@ -1,6 +1,0 @@
-    162 :gpu_probe:dut:igpu_pixelpipeline:gfiltermemmult(0):icache:q_b
-     54 :gpu_probe:dut:igpu_pixelpipeline:gfiltermemmult(1):icache:q_b
-     30 :gpu_probe:dut:igpu_pixelpipeline:gfiltermemmult(2):icache:q_b
-     10 :gpu_probe:dut:igpu_pixelpipeline:gfiltermemmult(3):icache:q_b
-      4 :gpu_probe:dut:igpu_videoout:igpu_videoout_async:igpu_dither:ilineram:q_b
-     18 :gpu_probe:dut:ilineram:wide_a:mem:lq

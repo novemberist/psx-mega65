@@ -1,0 +1,68 @@
+[
+  {
+    "case": 7,
+    "model_mhz": 100,
+    "cpu_MBps": 32,
+    "name": "7-100-32-8-true.log",
+    "records": 5,
+    "trace_sha256": "dcad558eab740e7abc0c46653656406b1b5d095025d9f6fa56ad805723b53249",
+    "reference_sha256": "1d04cae8a989336ff0bb3ca391c663e15891fb97f52b96580193a787df07c810",
+    "draw_cycles": 434804,
+    "line_fetches": 0
+  },
+  {
+    "case": 10,
+    "model_mhz": 100,
+    "cpu_MBps": 32,
+    "name": "10-100-32-8-true.log",
+    "records": 715,
+    "trace_sha256": "2afe82e04d18b3ba5c14826a2b9e54fd441fbca19a2c23f87d0b7907914c10ed",
+    "reference_sha256": "fb249bde0a950b763226ac5131ed8ff9b7f73922a5adf532388b5b697fbf2bd5",
+    "draw_cycles": 993112,
+    "line_fetches": 240
+  },
+  {
+    "case": 11,
+    "model_mhz": 162,
+    "cpu_MBps": 48,
+    "name": "11-162-48-8-true.log",
+    "records": 717,
+    "trace_sha256": "7be9013f0f2322c87bd9f1c62aa22d251de5df740e3deb7cc4ee1015fc33635c",
+    "reference_sha256": "281dcfb309dbf595e9897fee174bf546840bc26de1ee242ea89fe3b53c72665d",
+    "draw_cycles": 754278,
+    "line_fetches": 240
+  },
+  {
+    "case": 13,
+    "model_mhz": 162,
+    "cpu_MBps": 48,
+    "name": "13-162-48-8-true.log",
+    "records": 745,
+    "trace_sha256": "e729c3090de267fd2007305bde64cb540f26d6539ed269cd81329c360cce3239",
+    "reference_sha256": "57a7cecd81a7ffab83245dca4800a257c6eb8f3df288e0cc38ed2ea619a4f61d",
+    "draw_cycles": 1340852,
+    "line_fetches": 268
+  },
+  {
+    "case": 7,
+    "model_mhz": 162,
+    "cpu_MBps": 32,
+    "name": "7-162-32-8-true.log",
+    "records": 5,
+    "trace_sha256": "48c0776d75920d4ead1e9efed5615a5a8653bfb917f949a138e556dd30040b69",
+    "reference_sha256": "2c6e54dd15c77bc9263b4a9282d635033073222a88c8acb0c08a7c9af67dd236",
+    "draw_cycles": 317450,
+    "line_fetches": 0
+  },
+  {
+    "case": 10,
+    "model_mhz": 162,
+    "cpu_MBps": 32,
+    "name": "10-162-32-8-true.log",
+    "records": 715,
+    "trace_sha256": "292f2e671f5a0666540684a06c6648b5d4ae5cccf9729cbac3358d559c336b48",
+    "reference_sha256": "29d31be3b024b83fe61e16a448b2f85fbbf699bcc02d38617107b5a86ea53603",
+    "draw_cycles": 670280,
+    "line_fetches": 240
+  }
+]

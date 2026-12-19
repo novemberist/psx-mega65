@@ -1,0 +1,39 @@
+{
+  "revision": "94c0dec69e6c062b0790851d1ea0e68974f80726",
+  "sources": {
+    "phase-b1/rtl/memories.vhd": "5b790760c0aaa6817d57f0615a22d6bf2352867cfb7028b16ac6f5797f3b0d82",
+    "phase-b1/rtl/fifos.vhd": "72a494d83f4a86932301ad72196999a33a263b092581fbdbdd8a8e821c2f3f81",
+    "phase-b1/sim/replay.py": "0320f9ffcd00cb217a2155d50edfe09b5011a395d38c5c198f106e7492a80836",
+    "experiments/build_gpu.sh": "18e7d3cbaeddc71ca39e2a2a3ec02b5e4fa96af5c6ad2fa419cd14628d842a73",
+    "experiments/gpu_probe.vhd": "c58b2b25c4a22e1375010ceb150f89ac81892ed76d0b2f6c4350cc0d5670872d",
+    "experiments/sdr_service.vhd": "698421ab6198ab42a694f0e6ae6bfe02e2b11c6e7fda930d27dd8cd6728528ac",
+    "experiments/run_sdr.py": "9f67835bdcf6de6c0e9324af89c6f62a317bbb8ed159c392188181d389261045"
+  },
+  "version": "GHDL 7.0.0-dev (6.0.0.r839.g0a56e7112.dirty) [Dunoon edition]",
+  "executable_sha256": "eba8faabe438d8f221246c70d9721c1f8d15af61867e451a90ca11b55fd6ecaa",
+  "stage_manifest_sha256": "6f506d97ba050756d2c5c408301b2298fc477105148b99f28ee2ea51a8ba8fc1",
+  "staged_rtl": {
+    "rtl/divider.vhd": "871222d1f880e867361817af7b08866dc26ced60abf9dbd7f39b23a2b4978f42",
+    "rtl/fifos.vhd": "72a494d83f4a86932301ad72196999a33a263b092581fbdbdd8a8e821c2f3f81",
+    "rtl/gpu.vhd": "142ac67828e69baf2463cf37c1dea6ce4d978df2d2f00985b436de2d4c8200f4",
+    "rtl/gpu_cpu2vram.vhd": "1e38e72015c431077dd9dcbbd344fc01565fede286d19a98022fec57993362f8",
+    "rtl/gpu_crosshair.vhd": "76d89789323e7dc9b890eaa0e4d3593867281240a5fde57b44d0d81516a0f4a3",
+    "rtl/gpu_dither.vhd": "6a74b25082ba3be37fd780bb25084de881bedf498129937aff83e9a9a6d200eb",
+    "rtl/gpu_fillVram.vhd": "0161b0b4a55f4d0f8b01169cc911fea5d929f4ac7fc90ad1172bc1a52da92bb4",
+    "rtl/gpu_line.vhd": "6fa930bcab86d9dd3e01d9f8c397568750b909bbda1ab14173d8ac94ffc874be",
+    "rtl/gpu_overlay.vhd": "83578a7a39e674ea4f27a99d3e54a94d8d6e6da968e3ff038eeb0d4cd69799ad",
+    "rtl/gpu_pixelpipeline.vhd": "59a67ae1ebc80fe20b67816a8df0d462bc6b371c0a3d94b52f1cb4813c4f72a0",
+    "rtl/gpu_poly.vhd": "ce8a2c214cee3334b5e85d9edc14e9709dd953be29354490523bef9f270fc34e",
+    "rtl/gpu_rect.vhd": "367e1efc756594176fa3122fac12b34c244c24e8bb77fbbd348baad06c660087",
+    "rtl/gpu_videoout.vhd": "d0a31c19d462cc0be41401a44ef26877b886f4b5bf223ad078c8d227b6da7f57",
+    "rtl/gpu_videoout_async.vhd": "65f6ba63e0bd826d7c5769627d5e2ecf96f1f0d1e616696a3b0956ea646f4e12",
+    "rtl/gpu_videoout_sync.vhd": "c58b5c98a294109dbda1eaa8303749d5b07b8704dc1af5bb0892d6147be45f9a",
+    "rtl/gpu_vram2cpu.vhd": "af9f2f9641b4ec9d6880b56aa838d22687665b4d046cbd08cccf11a6f94c2ac4",
+    "rtl/gpu_vram2vram.vhd": "9166a7da32da3f69aba947ece269b32d0a7678c9dfcbfe400fd9152171547f49",
+    "rtl/justifier_sensor.vhd": "88a6a7340e6af444a076007e53e3772517710c0363191657412f5772485b67e6",
+    "rtl/memories.vhd": "5b790760c0aaa6817d57f0615a22d6bf2352867cfb7028b16ac6f5797f3b0d82",
+    "rtl/mul32u.vhd": "bcd72f1e3a9d444d115740f67bb8b7845a0df8acec4e2dccc8e3f937946cd67e",
+    "rtl/mul9s.vhd": "acdb97c04cc606d06ee1b02a42c3fa11e47ce12ddc5ef483392a1bced902573f",
+    "rtl/pGPU.vhd": "0ac89f49231daeef448d66f4458f76ad41ebf5c683a06695a4738b1b77b1f577"
+  }
+}

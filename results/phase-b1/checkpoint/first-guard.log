@@ -1,2 +1,0 @@
-ValueError: GPU memory collision with read enables: {'ilineram': 1}
-memories.vhd:58:11:@13521270840fs:(report note): B1,OVERLAP,:gpu_probe:dut:igpu_videoout:igpu_videoout_async:igpu_dither:ilineram:q_b

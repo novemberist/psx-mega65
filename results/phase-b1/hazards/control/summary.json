@@ -1,0 +1,39 @@
+{
+  "revision": "94c0dec69e6c062b0790851d1ea0e68974f80726",
+  "inputs": {
+    "post_synth.dcp": "337ea7f297649fe333b84bee47884e8e8e8dbc00096737f42b6e168c02eea495",
+    "manifest.json": "7b8106e34408cac83201c3d11350f5caae98e57d4851b50946c11609dc75e2d2",
+    "netlist.v": "20dce65b553af362cb3d157797344f3451547ac3a672f90beb6d68659a2c5ce2",
+    "graphics_tb.sv": "7717a493459282abe589b0b50ce7ff446ce584ee5cb9c1837b0bbb0ad92c8649",
+    "netlist.sh": "9b831b42bb64d07e29d1fe14c5e462ac056c46bbca97e8a2d01b062988f10af6"
+  },
+  "script_sha256": "adfe2af892cda26edc2a9733e6262a54e5e16362f0f5ab1ce4cc2cdec2c74b99",
+  "hdl": {
+    "rtl/clocks.sv": "c2784d9665872d8141f414d8d5525758bf9765e8230cab507d2496d50b5cd9f1",
+    "rtl/divider.vhd": "871222d1f880e867361817af7b08866dc26ced60abf9dbd7f39b23a2b4978f42",
+    "rtl/fifos.vhd": "72a494d83f4a86932301ad72196999a33a263b092581fbdbdd8a8e821c2f3f81",
+    "rtl/gpu.vhd": "e0290d2564cde019f17f0398a61786041cff722cfa5f289f682455b591851179",
+    "rtl/gpu_cpu2vram.vhd": "1e38e72015c431077dd9dcbbd344fc01565fede286d19a98022fec57993362f8",
+    "rtl/gpu_crosshair.vhd": "76d89789323e7dc9b890eaa0e4d3593867281240a5fde57b44d0d81516a0f4a3",
+    "rtl/gpu_dither.vhd": "6a74b25082ba3be37fd780bb25084de881bedf498129937aff83e9a9a6d200eb",
+    "rtl/gpu_fillVram.vhd": "0161b0b4a55f4d0f8b01169cc911fea5d929f4ac7fc90ad1172bc1a52da92bb4",
+    "rtl/gpu_line.vhd": "6fa930bcab86d9dd3e01d9f8c397568750b909bbda1ab14173d8ac94ffc874be",
+    "rtl/gpu_overlay.vhd": "83578a7a39e674ea4f27a99d3e54a94d8d6e6da968e3ff038eeb0d4cd69799ad",
+    "rtl/gpu_pixelpipeline.vhd": "a868063b876823fc89802ba63c464b8043d26f9290f7b39162a5e91f5c198382",
+    "rtl/gpu_poly.vhd": "ce8a2c214cee3334b5e85d9edc14e9709dd953be29354490523bef9f270fc34e",
+    "rtl/gpu_rect.vhd": "367e1efc756594176fa3122fac12b34c244c24e8bb77fbbd348baad06c660087",
+    "rtl/gpu_videoout.vhd": "d0a31c19d462cc0be41401a44ef26877b886f4b5bf223ad078c8d227b6da7f57",
+    "rtl/gpu_videoout_async.vhd": "25cceee30c4608548ed8d0ff31d91148155a972610924a52a09773ed4cbf4892",
+    "rtl/gpu_videoout_sync.vhd": "c58b5c98a294109dbda1eaa8303749d5b07b8704dc1af5bb0892d6147be45f9a",
+    "rtl/gpu_vram2cpu.vhd": "af9f2f9641b4ec9d6880b56aa838d22687665b4d046cbd08cccf11a6f94c2ac4",
+    "rtl/gpu_vram2vram.vhd": "9166a7da32da3f69aba947ece269b32d0a7678c9dfcbfe400fd9152171547f49",
+    "rtl/graphics.vhd": "deae54861d8d91d7b5e6eb81cc8c00419e8694fe001d69784c4b21de74c4944c",
+    "rtl/justifier_sensor.vhd": "88a6a7340e6af444a076007e53e3772517710c0363191657412f5772485b67e6",
+    "rtl/memories.vhd": "5b790760c0aaa6817d57f0615a22d6bf2352867cfb7028b16ac6f5797f3b0d82",
+    "rtl/mul32u.vhd": "bcd72f1e3a9d444d115740f67bb8b7845a0df8acec4e2dccc8e3f937946cd67e",
+    "rtl/mul9s.vhd": "acdb97c04cc606d06ee1b02a42c3fa11e47ce12ddc5ef483392a1bced902573f",
+    "rtl/pGPU.vhd": "0ac89f49231daeef448d66f4458f76ad41ebf5c683a06695a4738b1b77b1f577"
+  },
+  "errors_at_readback": 2,
+  "log_sha256": "cdb13284d92f5c6d23990da9fb3c12db43d173ded3be5b67899dd9ab8a122c82"
+}

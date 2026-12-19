@@ -1,0 +1,20 @@
+STATUS,0,1,14800000
+STATUS,0,0,14000000
+STATUS,0,1,14800000
+FILL,0,32,001f,0000000
+STATUS,1,1,14800000
+STATUS,1,0,14000000
+STATUS,1,1,14800000
+FILL,1,32,7c00,0001820
+CLIP,11,30,0103070f1f3f3f07
+Memory Collision Error on RAMB36E1 : graphics_tb.dut.core.ilineram.\wide_a.mem .ram_reg.gen_tdp.INT_RAMB_TDP.chk_for_col_msg at simulation time 46514.298 ns.
+A read was performed on address 8008 (hex) of port B while a write was requested to the same address on port A.  The write will be successful however the read value on port B is unknown until the next CLKB cycle.
+Memory Collision Error on RAMB36E1 : graphics_tb.dut.core.ilineram.\wide_a.mem .ram_reg__0.gen_tdp.INT_RAMB_TDP.chk_for_col_msg at simulation time 46514.298 ns.
+A read was performed on address 8008 (hex) of port B while a write was requested to the same address on port A.  The write will be successful however the read value on port B is unknown until the next CLKB cycle.
+GPUREAD,33332222
+GPUREAD,55554444
+GPUREAD,77776666
+READBACK,1,3,11
+SCANOUT,1,0000800,80
+SCANOUT,2,0001000,80
+PASS,graphics

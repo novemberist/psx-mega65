@@ -1,0 +1,310 @@
+{
+  "target": "fixture",
+  "standard": "ntsc",
+  "part": "xc7a200tfbg484-2",
+  "revision": "94c0dec69e6c062b0790851d1ea0e68974f80726",
+  "version": [
+    "Vivado v2026.2 (64-bit)",
+    "SW Build 6713330 on Sat Nov 07 07:29:37 UTC 2026"
+  ],
+  "warnings": {
+    "Constraints 18-8777": 1,
+    "DRC 23-814": 5,
+    "Route 35-198": 2,
+    "Synth 8-13373": 36,
+    "Synth 8-13374": 6,
+    "Synth 8-3332": 100,
+    "Synth 8-3936": 18,
+    "Synth 8-6014": 13,
+    "Synth 8-7023": 3,
+    "Synth 8-7071": 31,
+    "Synth 8-7129": 100,
+    "Timing 38-436": 2
+  },
+  "critical": [],
+  "baseline": false,
+  "suppressed": [
+    "Synth 8-3332",
+    "Synth 8-7129"
+  ],
+  "hashes": {
+    "manifest.json": "5c421aeaff3d3f4bffb87be9687e8fe2ae9ff979c53228576a6618f49bba782e",
+    "build.log": "1efd2273d340658b2eebc45f83aa4312b31be5bbd50e5ce0c154ca29b3b001be",
+    "reports/done.txt": "f1b9b6ef695869eeeee99a3f9b85cd8cf3995450f772cf74fa063ad89e85dd6c",
+    "reports/receivers.tsv": "fbe39a53222b4d6713456cbd95842d11cb6373111f76d70bd70530392ebce665",
+    "reports/route/cdc.rpt": "e4ee9989f33fa08f9db33b2076b6f397f2181c3539555e006d4d0a24de926345",
+    "reports/route/check.rpt": "8fc6ab54ec65e058b7048679eca3830adef2e3d27c95f3086051de372b462dc4",
+    "reports/route/clock-utilization.rpt": "7d64ef3a57b23c187f98663c937d5976f3a2251a2f0e3a3dbc8ba7f8b079883b",
+    "reports/route/clocks.rpt": "b0ec64e0238cb1b1fd0d5cd1a2638d2434da9a78df206e67f82d40f19367f392",
+    "reports/route/drc.rpt": "751da175e714dae3a1a64d3fc336fb09b4c36203e5acd550b4bc0f92a4eb3156",
+    "reports/route/exceptions.rpt": "6a4cdaa3ce1f06590b072451673c6e26e86bf4bc6219977ccb13a661e7457225",
+    "reports/route/hierarchy.rpt": "1a45b1d90db400f47b583c7b2f19bd70a1233b9068889de59ab702dc352ebd75",
+    "reports/route/hold.rpt": "dd72659c5b127d8750f5fc3c6a44d927213933f506cb4034c468fdfeca78cbd2",
+    "reports/route/ignored.rpt": "322f23b9bca54d1e0f6912d856b0be9a8f1be697ac60989490239f6fa12b8347",
+    "reports/route/interaction.rpt": "1977cf645391e481492b6e5c1884a253c3fe0269a24357a5198ac0b93f5f99c1",
+    "reports/route/memory.tsv": "86294c16b0c05c8726df2cb1b4d39fedf97ae9b5f8833afc212f44c5a1ecd9f9",
+    "reports/route/methodology.rpt": "c3268a8d237238f3ae5e06a1fc2ff6f45aa124135bba3d7d8931ea799a059f95",
+    "reports/route/paths.tsv": "97e840c1532d04c3c08a9ef8d0513cc3c171e5e9158cb344f9ede3587a3d890a",
+    "reports/route/route.rpt": "630b721ea93ef0d2fd9a9544a79836f8017069a5e33b0e0f56ba8ce422b810a7",
+    "reports/route/setup.rpt": "530ab40b6efda78c16a4b19d2e7c25301f27bc925e08daf246362644af184514",
+    "reports/route/skew.rpt": "248dbb0fa4d5c672b2d5e49521c1038ef33f928bd855ea28f9843d44df0376e9",
+    "reports/route/timing.rpt": "c79aa6a8da8002325604313e4fe32709fdf2c7f021dfd0147221004b7698f244",
+    "reports/route/utilization.rpt": "bc5432e113348404cb629e49d5b82fa79a3d62274fd28e409910a9981e15afee",
+    "reports/synth/clocks.rpt": "f32d91be2c4b863074869474f8207b0852500eb929ba5cedd1f507d37e6654f0",
+    "reports/synth/drc.rpt": "871b9070b3d824f80e393b797280cd022be65d31490e86cf85ebd294a66ef6ee",
+    "reports/synth/hierarchy.rpt": "425a79518ccd248a27c03053e9a2341271e7b3d2572c49d079cfe7b19e2960b7",
+    "reports/synth/interaction.rpt": "f050342b38d32a0dfaafa8a15ff32815347011c034523212abb25bf8c8f48f25",
+    "reports/synth/memory.tsv": "2d5413725f0c04cffb66b8d23b1810cfda4209a67964c10b009c49f8600be8c0",
+    "reports/synth/paths.tsv": "391fcdb2879249c5c048445d77010b188219cd775fdb97a788660aab550f1682",
+    "reports/synth/timing.rpt": "7474919608b1ee78819dd0f1edf9421516e95d85302b22c82cf8f0cc261da5d0",
+    "reports/synth/utilization.rpt": "f421bf3c348d3c5cf0d41757f91a2b2d977b1d7ce4816f4b2de23069bd177b08",
+    "reports/version.txt": "54a387356044a49268215b03cfe9d59a1f06dca22e38b33c373bdb8b9cec1046",
+    "post_synth.dcp": "3936c80b54fdc8dc5188154d19354f96cff7abbd5b06cfc16f278da557879262",
+    "routed.dcp": "a9ff1eca834028857a9b27e80254d749a5baeceeb68c6e0b523f47fbf51fae66"
+  },
+  "synth": {
+    "resources": {
+      "lut": 9071,
+      "logic_lut": 8953,
+      "lutram": 56,
+      "srl": 62,
+      "ff": 7378,
+      "latch": 0,
+      "ramb36": 11,
+      "ramb18": 3,
+      "dsp": 45,
+      "bufg": 9,
+      "mmcm": 3,
+      "pll": 0,
+      "bram36_equivalent": 12.5
+    },
+    "timing": {
+      "wns_ns": 3.123,
+      "tns_ns": 0.0,
+      "setup_failed": 0,
+      "setup_total": 17553,
+      "whs_ns": -0.161,
+      "ths_ns": -28.919,
+      "hold_failed": 359,
+      "hold_total": 17415,
+      "wpws_ns": 3.0,
+      "tpws_ns": 0.0,
+      "pulse_failed": 0,
+      "pulse_total": 7586
+    },
+    "checks": {
+      "no_clock": 0,
+      "constant_clock": 0,
+      "pulse_width_clock": 0,
+      "unconstrained_internal_endpoints": 0,
+      "no_input_delay": 1,
+      "no_output_delay": 0,
+      "multiple_clock": 0,
+      "generated_clocks": 0,
+      "loops": 0,
+      "partial_input_delay": 0,
+      "partial_output_delay": 0,
+      "latch_loops": 0
+    },
+    "drc": {
+      "CFGBVS-1": {
+        "severity": "Warning",
+        "description": "Missing CFGBVS and CONFIG_VOLTAGE Design Properties",
+        "count": 1
+      },
+      "DPIP-1": {
+        "severity": "Warning",
+        "description": "Input pipelining",
+        "count": 36
+      },
+      "DPOP-1": {
+        "severity": "Warning",
+        "description": "PREG Output pipelining",
+        "count": 42
+      },
+      "DPOP-2": {
+        "severity": "Warning",
+        "description": "MREG Output pipelining",
+        "count": 44
+      }
+    }
+  },
+  "route": {
+    "resources": {
+      "lut": 8835,
+      "logic_lut": 8743,
+      "lutram": 56,
+      "srl": 36,
+      "ff": 7324,
+      "latch": 0,
+      "ramb36": 11,
+      "ramb18": 3,
+      "dsp": 45,
+      "bufg": 9,
+      "mmcm": 3,
+      "pll": 0,
+      "bram36_equivalent": 12.5
+    },
+    "timing": {
+      "wns_ns": 1.505,
+      "tns_ns": 0.0,
+      "setup_failed": 0,
+      "setup_total": 17429,
+      "whs_ns": 0.057,
+      "ths_ns": 0.0,
+      "hold_failed": 0,
+      "hold_total": 17297,
+      "wpws_ns": 3.0,
+      "tpws_ns": 0.0,
+      "pulse_failed": 0,
+      "pulse_total": 7532
+    },
+    "checks": {
+      "no_clock": 0,
+      "constant_clock": 0,
+      "pulse_width_clock": 0,
+      "unconstrained_internal_endpoints": 0,
+      "no_input_delay": 1,
+      "no_output_delay": 0,
+      "multiple_clock": 0,
+      "generated_clocks": 0,
+      "loops": 0,
+      "partial_input_delay": 0,
+      "partial_output_delay": 0,
+      "latch_loops": 0
+    },
+    "drc": {
+      "CFGBVS-1": {
+        "severity": "Warning",
+        "description": "Missing CFGBVS and CONFIG_VOLTAGE Design Properties",
+        "count": 1
+      },
+      "DPIP-1": {
+        "severity": "Warning",
+        "description": "Input pipelining",
+        "count": 36
+      },
+      "DPOP-1": {
+        "severity": "Warning",
+        "description": "PREG Output pipelining",
+        "count": 42
+      },
+      "DPOP-2": {
+        "severity": "Warning",
+        "description": "MREG Output pipelining",
+        "count": 43
+      },
+      "RTSTAT-10": {
+        "severity": "Warning",
+        "description": "No routable loads",
+        "count": 1
+      }
+    }
+  },
+  "cdc": {
+    "CDC-3": {
+      "severity": "Info",
+      "count": 8
+    },
+    "CDC-9": {
+      "severity": "Info",
+      "count": 2
+    },
+    "CDC-15": {
+      "severity": "Warning",
+      "count": 124
+    },
+    "CDC-26": {
+      "severity": "Warning",
+      "count": 1
+    }
+  },
+  "check_timing": {
+    "no_clock": 0,
+    "constant_clock": 0,
+    "pulse_width_clock": 0,
+    "unconstrained_internal_endpoints": 0,
+    "no_input_delay": 1,
+    "no_output_delay": 0,
+    "multiple_clock": 0,
+    "generated_clocks": 0,
+    "loops": 0,
+    "partial_input_delay": 0,
+    "partial_output_delay": 0,
+    "latch_loops": 0
+  },
+  "bus_skew": {
+    "slacks_ns": [
+      1.375,
+      1.478
+    ],
+    "passed": true
+  },
+  "methodology": {
+    "PDRC-190": {
+      "severity": "Warning",
+      "description": "Suboptimally placed synchronized register chain",
+      "count": 3
+    },
+    "SYNTH-6": {
+      "severity": "Warning",
+      "description": "Timing of a RAM block might be sub-optimal",
+      "count": 13
+    },
+    "SYNTH-10": {
+      "severity": "Warning",
+      "description": "Wide multiplier",
+      "count": 39
+    },
+    "SYNTH-14": {
+      "severity": "Warning",
+      "description": "DSP cannot absorb non-zero init register",
+      "count": 17
+    },
+    "TIMING-34": {
+      "severity": "Warning",
+      "description": "Bus skew constraint with unrealistic value",
+      "count": 2
+    },
+    "XDCB-5": {
+      "severity": "Warning",
+      "description": "Runtime inefficient way to find pin objects",
+      "count": 5
+    }
+  },
+  "nets": {
+    "routable_nets": 15518,
+    "fully_routed_nets": 15518,
+    "nets_with_routing_errors": 0
+  },
+  "portable": {
+    "manifest.json": "5c421aeaff3d3f4bffb87be9687e8fe2ae9ff979c53228576a6618f49bba782e",
+    "receivers.tsv": "fbe39a53222b4d6713456cbd95842d11cb6373111f76d70bd70530392ebce665",
+    "route/cdc.csv": "a49d8dc94c0c79e7ff503de4b61087683580a2cb443a06e15a00c0417d11b935",
+    "route/cdc.rpt": "9046dc861fd874bb3ae4dd681955b0f49cfdf75a8f88bbb3c8f0aba5352a2cea",
+    "route/check.rpt": "86bab8c5a8b79ca3a348315db0c491c500dd771470d02cc185c32bf4e4d37695",
+    "route/clocks.rpt": "a0aae523f86c6a488ecfef87e3a08ddbdaa086aef8c3109b69978d8385a1c541",
+    "route/drc.rpt": "a401ee679f833c988ae2acac019a535b025ef07ad0bf9ee6d0717addffc75c6e",
+    "route/exceptions.rpt": "eda47353bf283168c13af6e0ad6601b5317c0ad7c42df2d6bab64ca394bc0cdd",
+    "route/hierarchy.csv": "390d2e20fcd86379fc641c5542ec95416f6a84ca87391a85b4d424e36394638c",
+    "route/hierarchy.rpt": "638ecdc139017e742ab90ebbfc1a3356e596378e66320ea6947d1b82a8400223",
+    "route/ignored.rpt": "fa043e5061b9dd11f50549efaeef0fbbe71eda7f6ec340ac0b2aac63d45b27f4",
+    "route/interaction.rpt": "5de4c9e88f92177116133526d80fea21f5f86b768508e7fe5504002ae6563e0e",
+    "route/memory.tsv": "86294c16b0c05c8726df2cb1b4d39fedf97ae9b5f8833afc212f44c5a1ecd9f9",
+    "route/methodology.rpt": "cfe102595442d88eaa01be1c2ef4a63efe754d115b32c07e2d8c66a9054562bf",
+    "route/paths.csv": "cf0ad0c0d85d1717a51b8cf7eaf4cbcb7af3259e46a9fec2ae0348dc226ad1dc",
+    "route/route.rpt": "630b721ea93ef0d2fd9a9544a79836f8017069a5e33b0e0f56ba8ce422b810a7",
+    "route/skew.rpt": "478a2e90828545e905beabaa49eee15854971497042bf534cdf3de9aeb1c589f",
+    "route/timing.rpt": "c3259f11301b07ab35e0cb77b35ae32d1a11589f3ae263e7f2076d71191efd71",
+    "route/utilization.rpt": "db0cbd8376df14f0a9f146b44e9fff238a0e0f762287d7cac37c406e8a0759eb",
+    "synth/clocks.rpt": "c990363ca7a3388d7893cee76e0a7b5692ac32d075a842a5d75de1104b3c00fd",
+    "synth/drc.rpt": "8afa90f7c7d7a379b64a7475afc61454e2bce5546d203f4fea14c56d1e335166",
+    "synth/hierarchy.csv": "9f179a3d994b989266a6b263c30baf35e4969058d8128b97bdd6712676ec0e02",
+    "synth/hierarchy.rpt": "193737fb03fe1f79fda21c721e5daa6f930abfc03ae6c0df119aa547d15cf2f2",
+    "synth/interaction.rpt": "b1d72adbab5fcbed4ca63ae86b23e95c28d93315de1c688491afd6b423e75689",
+    "synth/memory.tsv": "2d5413725f0c04cffb66b8d23b1810cfda4209a67964c10b009c49f8600be8c0",
+    "synth/paths.csv": "d2e69a9c9abd63495950a0d314a30d67f00d4e9fc7a5824888e76ba9a8574200",
+    "synth/timing.rpt": "bfdd02b558d2edb568d43c9293af0a6f489d82f967e3bff22effc61a12f6d733",
+    "synth/utilization.rpt": "692cf580843c78c7eaf69b591782b921c20d3b094db8c489777bf6d3b7693af6"
+  }
+}

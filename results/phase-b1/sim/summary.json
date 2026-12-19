@@ -1,0 +1,117 @@
+{
+  "revision": "94c0dec69e6c062b0790851d1ea0e68974f80726",
+  "rtl": {
+    "rams": 8,
+    "fifos": 19,
+    "clients": 21,
+    "cycles": 193302,
+    "checked": 190430,
+    "wraps": 710,
+    "simultaneous": 57940
+  },
+  "transactions": {
+    "cases": 14,
+    "transfers": 692,
+    "writes": 510,
+    "injected": {
+      "ilineram": 22,
+      "icache": 256
+    }
+  },
+  "polygons": {
+    "cases": 4,
+    "commands": [
+      12,
+      12,
+      13,
+      13
+    ],
+    "writes": [
+      295,
+      295,
+      306,
+      306
+    ]
+  },
+  "periods_ps": {
+    "ntsc": {
+      "clk3x": 9841.7656,
+      "clk2x": 14762.6641,
+      "clkvid": 18624.3359,
+      "clk1x": 29525.5547
+    },
+    "pal": {
+      "clk3x": 9841.7656,
+      "clk2x": 14762.6641,
+      "clkvid": 18795.6172,
+      "clk1x": 29525.5547
+    }
+  },
+  "netlists": {
+    "rams": 9,
+    "fifos": 6,
+    "cycles": 23586,
+    "checked": 23009,
+    "netlist_sha256": "6e781805161ed03450cfc6b52963f020ab22c2867b47f2ad6cb2fbd7744a5dc3"
+  },
+  "readback": {
+    "cases": 64,
+    "requested": 204,
+    "extra_beats": 20,
+    "cpu_words": 288
+  },
+  "comparison": {
+    "pairs": 4194304,
+    "original_negative_errors": 2097152,
+    "original_nonnegative_errors": 0,
+    "revised_errors": 0,
+    "source_sha256": "884f079f152e1d916b85d5bda05ea2b4ec8b84db14caa38155cadc1b699090ec",
+    "netlist_sha256": "4f3a24ee320271287d20b0057d88946ea89e0e58f3af07f25157de5619d5eff9"
+  },
+  "replay": {
+    "cases": 6,
+    "events": 2902
+  },
+  "sources": {
+    "phase-b1/rtl/clocks.sv": "c2784d9665872d8141f414d8d5525758bf9765e8230cab507d2496d50b5cd9f1",
+    "phase-b1/sim/guard_tb.sv": "2c8ddf60e446882559adc2c36d69a2ed063909127ad0ed835f2524302eebe991",
+    "phase-b1/sim/invariants.smt2": "7e0c61c9ca73873670a70e400d2fa77675fa5962644287bf7927133a087f87a7",
+    "phase-b1/sim/clocks_tb.sv": "00c2f61b40b156b4032f3f306784429f2a4a25675fe47a463dd4d58f1aef17a1",
+    "phase-b1/sim/graphics_tb.sv": "7717a493459282abe589b0b50ce7ff446ce584ee5cb9c1837b0bbb0ad92c8649",
+    "phase-b1/sim/storage_tb.sv": "5a87160b6bd8d59316bccba97fea6dbc5429f29c735b1cf82b322a7505254fc8",
+    "phase-b1/sim/netlist.sh": "9b831b42bb64d07e29d1fe14c5e462ac056c46bbca97e8a2d01b062988f10af6",
+    "phase-b1/sim/clocks.sh": "f1cd96f77071ec37a42759afabb4fca1a8672105902910b116e21cc0acd8eb44",
+    "phase-b1/sim/guards.sh": "9104d17b66e9cb1db9ef7eb1ca862e6a6d84ecc63bed6113c0189fe74f59dbe3",
+    "phase-b1/sim/evidence.py": "083802f611cf03976c5952e0914110eb244f28553e46ac80e2662dcca47dbc8d",
+    "phase-b1/sim/readback.py": "35fce35e82e36d39d5b7128744114d210a984ff1e9e3aabb1c03bc0d6e1e22c4",
+    "phase-b1/sim/readback.vhd": "479d4692cb4c0bc4083ff9584aa67d9d8212f9595af4ddfe0118bf5790f635a0",
+    "phase-b1/sim/clipping.py": "bd081491f541d3ba24f4ee917653818980a7db49194e8256139819e43f2f7935",
+    "phase-b1/sim/clipping.sh": "a858aff3b5928d9be92a617110887c6eed6ad779a3cf261efc6495b2c4f0c494",
+    "phase-b1/sim/clipping_tb.sv": "9f43d698dfa9f5b0dab03c2bf5eb006a3406b47858da77d3963c7161e3fd1650"
+  },
+  "files": {
+    "clipping.log": "5abd2aa5871fa019bcb5260009b217e11e59ff0c96fe0af6cd261c8eee1e60c2",
+    "clocks-ntsc.log": "fea6283d541a550f8f89571b2900d7e8fa33add54b674ff6670449ccedf4df80",
+    "clocks-pal.log": "437cc531041c329427d3d1c131e035945700d9115ecb57a7d33a87c6fa6e4517",
+    "fifo.csv": "f0889de14b022c4d56528805c3752d5dcba30076b82f29c7189ec48d7657aa5a",
+    "graphics-inputs.json": "7576a9739d9c050ee9966cc55b94f54f60d9fd2b46b5beab9ce52ffc4cc49dc7",
+    "graphics.log": "0bc5a8e1d7beec3f6d23b55d4fe4be9334bd0ce1bad984b5fb4c968ccd5e7652",
+    "guard.log": "752ee48db96929c1ecc321fd0352262ef4fbedd2f223244d1d5427a53bba4703",
+    "model.log": "8aa2c98e84266c61997ce2010a0ffeb932cb1094df19e604ee58e8fe700f7ae5",
+    "polygons-traces.json": "b193387758eb4b09926bfa727f28912155d1452e6efba2489bedd25345750dbb",
+    "polygons.json": "34d05fc1c6c688454920f72a29408c5bb648701961d9f7d47ed2d64edce5ee4a",
+    "ports.log": "4c1b1d2265ac829a257fbc3e3cea7da77a40a1f87222c8d7229493cfbd1385a0",
+    "probes.json": "c2879516ee83f67d32adca23606c16db81333c25c49215140c6b40f37c337545",
+    "ram.log": "2297d000556e2d7d2f270bb6484ceedb3dd15e36033fc7b880d63780ce0b38a3",
+    "readback.csv": "fe78bb0f32959e2f1a85ac7844b0f07065ccac05bf18ec1b138dba7d2dde3188",
+    "readback.log": "ec6ea4ef38b9b3c8f682db44cea17f867da76fa13feb53388bb090272026b16b",
+    "replay-inputs.json": "9144852dc1036f2c0ca82e54fda904600cc41e2565995775f8716e7c96891b2f",
+    "replay-stage.json": "6f506d97ba050756d2c5c408301b2298fc477105148b99f28ee2ea51a8ba8fc1",
+    "replay.json": "38103b8886f4649893a5ee87e7caff9d992571ae12999783e8152b736e0d9b94",
+    "solver.txt": "094fd53c158700cbf948038ecca553a997cb8117a02b0574c8fec54549051a55",
+    "storage-inputs.json": "f6476e3f21faf5d0c635e33b1b22b8ad67cd2cb7701890a97833520f8f8781f2",
+    "storage.log": "83f0e4edef48f46dda4a024660bf9fa7c9dbeb1052c0b4da61eee5fd8d3876b3",
+    "transactions-traces.json": "21d4ec7ee2f580b195aa83e25eee54f214f1ee6427f09bfd3dd58e86a02f2fa5",
+    "transactions.json": "a1da2a620e9c7dd615e9796516e9f69f7131b30511803fe272a47b675ecf03f4"
+  }
+}

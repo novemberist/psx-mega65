@@ -1,0 +1,156 @@
+{
+  "revision": "94c0dec69e6c062b0790851d1ea0e68974f80726",
+  "stage_sha256": "6f506d97ba050756d2c5c408301b2298fc477105148b99f28ee2ea51a8ba8fc1",
+  "sources": {
+    "phase-b1/port_guard.py": "9ba7b411f55a8d62ca3e5d77337e2906e974168c7b8662f32a8894cfdd8a248c",
+    "experiments/gpu_probe.vhd": "c58b2b25c4a22e1375010ceb150f89ac81892ed76d0b2f6c4350cc0d5670872d",
+    "phase-b1/sim/transactions.py": "5351948a09f17ca678e42e75c98eadf56c94da15dd6b751b140195797f3d311d",
+    "phase-b1/sim/readback.py": "35fce35e82e36d39d5b7128744114d210a984ff1e9e3aabb1c03bc0d6e1e22c4",
+    "phase-b1/sim/readback.vhd": "479d4692cb4c0bc4083ff9584aa67d9d8212f9595af4ddfe0118bf5790f635a0",
+    "phase-b1/sim/hazards.py": "686009345f3c7e5939e08b551cf45fd2cc6b973956a94f765e406603a5dcda37"
+  },
+  "control": {
+    "rtl/gpu.vhd": "e0290d2564cde019f17f0398a61786041cff722cfa5f289f682455b591851179",
+    "rtl/gpu_pixelpipeline.vhd": "a868063b876823fc89802ba63c464b8043d26f9290f7b39162a5e91f5c198382",
+    "rtl/gpu_videoout_async.vhd": "6ba4dba5bd20de0742a5b304ed82ce6de2c75cf904f50e69f9c5fc5b5861e5eb"
+  },
+  "control_instances": {
+    ":gpu_probe:dut:igpu_pixelpipeline:gfiltermemmult(0):icache:q_b": 162,
+    ":gpu_probe:dut:igpu_pixelpipeline:gfiltermemmult(1):icache:q_b": 54,
+    ":gpu_probe:dut:igpu_pixelpipeline:gfiltermemmult(2):icache:q_b": 30,
+    ":gpu_probe:dut:igpu_pixelpipeline:gfiltermemmult(3):icache:q_b": 10,
+    ":gpu_probe:dut:igpu_videoout:igpu_videoout_async:igpu_dither:ilineram:q_b": 4,
+    ":gpu_probe:dut:ilineram:wide_a:mem:lq": 18
+  },
+  "transactions": [
+    {
+      "case": 0,
+      "interval": 1,
+      "requests": 36,
+      "original": {},
+      "protected": {}
+    },
+    {
+      "case": 0,
+      "interval": 3,
+      "requests": 36,
+      "original": {},
+      "protected": {}
+    },
+    {
+      "case": 1,
+      "interval": 1,
+      "requests": 39,
+      "original": {
+        "ilineram": 3
+      },
+      "protected": {}
+    },
+    {
+      "case": 1,
+      "interval": 3,
+      "requests": 39,
+      "original": {
+        "ilineram": 3
+      },
+      "protected": {}
+    },
+    {
+      "case": 2,
+      "interval": 1,
+      "requests": 39,
+      "original": {
+        "ilineram": 3
+      },
+      "protected": {}
+    },
+    {
+      "case": 2,
+      "interval": 3,
+      "requests": 39,
+      "original": {
+        "ilineram": 3
+      },
+      "protected": {}
+    },
+    {
+      "case": 3,
+      "interval": 1,
+      "requests": 39,
+      "original": {},
+      "protected": {}
+    },
+    {
+      "case": 3,
+      "interval": 3,
+      "requests": 39,
+      "original": {},
+      "protected": {}
+    },
+    {
+      "case": 7,
+      "interval": 1,
+      "requests": 72,
+      "original": {
+        "icache": 56,
+        "ilineram": 1
+      },
+      "protected": {}
+    },
+    {
+      "case": 7,
+      "interval": 3,
+      "requests": 72,
+      "original": {
+        "icache": 56,
+        "ilineram": 1
+      },
+      "protected": {}
+    },
+    {
+      "case": 8,
+      "interval": 1,
+      "requests": 75,
+      "original": {
+        "ilineram": 4,
+        "icache": 56
+      },
+      "protected": {}
+    },
+    {
+      "case": 8,
+      "interval": 3,
+      "requests": 75,
+      "original": {
+        "ilineram": 4,
+        "icache": 56
+      },
+      "protected": {}
+    },
+    {
+      "case": 9,
+      "interval": 1,
+      "requests": 46,
+      "original": {
+        "icache": 16
+      },
+      "protected": {}
+    },
+    {
+      "case": 9,
+      "interval": 3,
+      "requests": 46,
+      "original": {
+        "icache": 16
+      },
+      "protected": {}
+    }
+  ],
+  "readback": {
+    "reference": {},
+    "original": {
+      "ilineram": 65
+    },
+    "protected": {}
+  }
+}

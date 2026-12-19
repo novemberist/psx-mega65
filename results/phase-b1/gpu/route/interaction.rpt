@@ -1,0 +1,31 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.2 (lin64) Build 6713330 Sat Nov 07 07:29:37 UTC 2026
+| Date         : Sat Dec 19 01:55:12 2026
+| Command      : report_clock_interaction -file reports/route/interaction.rpt
+| Design       : b1_gpu
+| Device       : 7a200t-fbg484
+| Speed File   : -2  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Clock Interaction Report
+
+Clock Interaction Table
+-----------------------
+
+                            WNS                            TNS Failing  TNS Total    WNS Path         Clock-Pair           Inter-Clock              
+From Clock    To Clock      Clock Edges  WNS(ns)  TNS(ns)    Endpoints    Endpoints  Requirement(ns)  Classification       Constraints              
+------------  ------------  -----------  -------  -------  -----------  -----------  ---------------  -------------------  -----------------------  
+pixel         pixel         rise - rise     9.75     0.00            0          676            18.62  Clean                Timed                    
+pixel         psx1          rise - rise     6.57     0.00            0            4             8.00  Ignored              Max Delay Datapath Only  
+pixel         psx2          rise - rise     6.92     0.00            0           21             8.00  Ignored              Max Delay Datapath Only  
+psx1          pixel         rise - rise     2.63     0.00            0          107             4.00  Ignored              Max Delay Datapath Only  
+psx1          psx1          rise - fall    11.24     0.00            0          653            14.76  Clean                Timed                    
+psx1          psx2          rise - rise     3.48     0.00            0         6729            14.76  Clean                Timed                    
+psx2          psx1          rise - rise     6.08     0.00            0          110            14.76  Clean                Timed                    
+psx2          psx2          rise - rise    -0.35    -3.31           21        14774            14.76  Clean                Timed                    
+reference     psx1                                                   0           16                   Ignored              False Path               
+reference     reference     rise - rise     6.55     0.00            0           63            10.00  Clean                Timed                    
+
+

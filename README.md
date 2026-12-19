@@ -2,9 +2,11 @@
 
 Die [Machbarkeitsstudie als PDF](feasibility-study.pdf) und der [Markdown-Report](feasibility-study.md) beschreiben den vorgeschlagenen Port für den XC7A200T. Die Studie empfiehlt einen R6-Prototyp mit separaten Datenpfaden für SDRAM, HyperRAM und lokalen Block-RAM.
 
-## Aktuelle Entwicklung · Phase B1 pausiert
+## Abgeschlossene Phase B1
 
-Der [Zwischenstand vom 16. Dezember 2026](results/phase-b1/README.md) enthält erste Vivado-Ergebnisse, die offenen Prüfungen und den Wiedereinstieg. Die GPU ist synthetisiert. Der abschließende Test der RAM-Zugriffe und das Timing der überarbeiteten GPU sind noch offen.
+**Phase B1 ist abgeschlossen und für B2 freigegeben.** Die angepasste PSX-GPU synthetisiert und routet auf dem `XC7A200T` mit `8.797` LUTs, `7.032` FFs, `45` DSPs und `12,5` BRAM36 (`+1,505 ns` Setup / `+0,057 ns` Hold bei NTSC und `+0,710 ns` / `+0,048 ns` bei PAL mit registrierten Gegenstellen; im offenen OOC-Aufbau ohne Gegenstellen `−0,349 ns` Setup auf dem 20-stufigen `vram_WE -> vram_BURSTCNT`-Pfad). Die BRAM-Lesesperre (`port_guard.py`) beseitigt alle gleichzeitigen Lese-/Schreibkollisionen über 14 Lastfälle, 64 GPUREAD-Fälle und XSim-Netzlisten. Im additiven Ressourcenbudget bleiben nach Kern, SPU-/CD-Puffern und Audiofilter rechnerisch `77,5` BRAM36 frei; das blockierende 1-Bank-SDRAM-Modell zeigt bei Interlace/Stress unter 100–110 MHz die Notwendigkeit des 2-Bank-SDRAM-Pfads in B2.
+
+[B1-Bericht](results/phase-b1/README.md) · [B1-Bericht als PDF](results/phase-b1/phase-b1.pdf) · [Arbeitsmappe B1](results/phase-b1/status.xlsx)
 
 ## Abgeschlossene Phase A
 

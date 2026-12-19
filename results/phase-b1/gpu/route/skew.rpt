@@ -1,0 +1,270 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.2 (lin64) Build 6713330 Sat Nov 07 07:29:37 UTC 2026
+| Date         : Sat Dec 19 01:55:26 2026
+| Command      : report_bus_skew -file reports/route/skew.rpt
+| Design       : b1_gpu
+| Device       : 7a200t-fbg484
+| Speed File   : -2  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Bus Skew Report
+
+Table of Contents
+-----------------
+1. Bus Skew Report Summary
+2. Bus Skew Report Per Constraint
+
+1. Bus Skew Report Summary
+--------------------------
+
+Id  Position  From                            To                              Corner  Requirement(ns)  Actual(ns)  Slack(ns)
+--  --------  ------------------------------  ------------------------------  ------  ---------------  ----------  ---------
+1   22        [filter [all_fanin -flat -startpoints_only -only_cells -to [get_pins -of_objects [get_cells -quiet -hier -filter {NAME =~ */igpu_videoout_async/videoout_reports_s1_reg* && ASYNC_REG == TRUE}] -filter {REF_PIN_NAME == D}]] {REF_NAME =~ FD*}]
+                                              [get_cells -quiet -hier -filter {NAME =~ */igpu_videoout_async/videoout_reports_s1_reg* && ASYNC_REG == TRUE}]
+                                                                              Slow              2.500       1.010      1.490
+2   29        [filter [all_fanin -flat -startpoints_only -only_cells -to [get_pins -of_objects [get_cells -quiet -hier -filter {NAME =~ */igpu_videoout_async/b1_line_capture_reg*}] -filter {REF_PIN_NAME == D}]] {REF_NAME =~ FD*}]
+                                              [get_cells -quiet -hier -filter {NAME =~ */igpu_videoout_async/b1_line_capture_reg*}]
+                                                                              Slow              2.500       0.667      1.833
+
+
+2. Bus Skew Report Per Constraint
+---------------------------------
+
+Id: 1
+set_bus_skew -from [filter [all_fanin -flat -startpoints_only -only_cells -to [get_pins -of_objects [get_cells -quiet -hier -filter {NAME =~ */igpu_videoout_async/videoout_reports_s1_reg* && ASYNC_REG == TRUE}] -filter {REF_PIN_NAME == D}]] {REF_NAME =~ FD*}] -to [get_cells -quiet -hier -filter {NAME =~ */igpu_videoout_async/videoout_reports_s1_reg* && ASYNC_REG == TRUE}] 2.500
+Requirement: 2.500ns
+Endpoints: 4
+
+From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
+--------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
+pixel                 psx1                  core/igpu_videoout/igpu_videoout_async/videoout_reports_s1_reg[activeLineLSB]/D
+                                                                            core/igpu_videoout/igpu_videoout_async/videoout_reports_s1_reg[irq_VBLANK]/D
+                                                                                                            Slow         1.010      1.490
+
+
+Slack (MET) :             1.490ns  (requirement - actual skew)
+  Endpoint Source:        core/igpu_videoout/igpu_videoout_async/videoout_reports_reg[activeLineLSB]/C
+                            (rising edge-triggered cell FDRE clocked by pixel)
+  Endpoint Destination:   core/igpu_videoout/igpu_videoout_async/videoout_reports_s1_reg[activeLineLSB]/D
+                            (rising edge-triggered cell FDRE clocked by psx1)
+  Reference Source:       core/igpu_videoout/igpu_videoout_async/videoout_reports_reg[irq_VBLANK]/C
+                            (rising edge-triggered cell FDRE clocked by pixel)
+  Reference Destination:  core/igpu_videoout/igpu_videoout_async/videoout_reports_s1_reg[irq_VBLANK]/D
+                            (rising edge-triggered cell FDRE clocked by psx1)
+  Path Type:              Bus Skew (Max at Slow Process Corner)
+  Requirement:            2.500ns
+  Endpoint Relative Delay:    1.563ns
+  Reference Relative Delay:   0.389ns
+  Relative CRPR:              0.165ns
+  Actual Bus Skew:            1.010ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+
+Endpoint path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock pixel rise edge)      0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.787     0.787    clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.081     0.868 r  clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.500     2.368    clocks/refclk
+    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.140    -0.772 r  clocks/stage_v/CLKOUT0
+                         net (fo=1, routed)           1.559     0.787    clocks/video_raw
+    BUFGCTRL_X0Y24       BUFG (Prop_bufg_I_O)         0.081     0.868 r  clocks/video_clock/O
+                         net (fo=369, routed)         1.555     2.423    core/igpu_videoout/igpu_videoout_async/clkvid
+    SLICE_X59Y90         FDRE                                         r  core/igpu_videoout/igpu_videoout_async/videoout_reports_reg[activeLineLSB]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X59Y90         FDRE (Prop_fdre_C_Q)         0.379     2.802 r  core/igpu_videoout/igpu_videoout_async/videoout_reports_reg[activeLineLSB]/Q
+                         net (fo=4, routed)           1.016     3.818    core/igpu_videoout/igpu_videoout_async/videoout_reports[activeLineLSB]
+    SLICE_X62Y74         FDRE                                         r  core/igpu_videoout/igpu_videoout_async/videoout_reports_s1_reg[activeLineLSB]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock psx1 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.748     0.748    clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077     0.825 r  clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.565     2.390    clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.606    -1.217 r  clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           1.964     0.748    clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.077     0.825 r  clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.552     2.377    clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.549    -1.173 r  clocks/stage_b/CLKOUT0
+                         net (fo=1, routed)           1.920     0.748    clocks/one_raw
+    BUFGCTRL_X0Y17       BUFG (Prop_bufg_I_O)         0.077     0.825 r  clocks/core_clock/O
+                         net (fo=312, routed)         1.420     2.245    core/igpu_videoout/igpu_videoout_async/clk1x
+    SLICE_X62Y74         FDRE                                         r  core/igpu_videoout/igpu_videoout_async/videoout_reports_s1_reg[activeLineLSB]/C
+                         clock pessimism              0.043     2.288    
+    SLICE_X62Y74         FDRE (Setup_fdre_C_D)       -0.033     2.255    core/igpu_videoout/igpu_videoout_async/videoout_reports_s1_reg[activeLineLSB]
+  -------------------------------------------------------------------
+                         data arrival                           3.818    
+                         clock arrival                          2.255    
+  -------------------------------------------------------------------
+                         relative delay                         1.563    
+
+Reference path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock pixel rise edge)      0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.748     0.748    clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077     0.825 r  clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.399     2.224    clocks/refclk
+    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.964    -0.740 r  clocks/stage_v/CLKOUT0
+                         net (fo=1, routed)           1.488     0.748    clocks/video_raw
+    BUFGCTRL_X0Y24       BUFG (Prop_bufg_I_O)         0.077     0.825 r  clocks/video_clock/O
+                         net (fo=369, routed)         1.438     2.263    core/igpu_videoout/igpu_videoout_async/clkvid
+    SLICE_X59Y94         FDRE                                         r  core/igpu_videoout/igpu_videoout_async/videoout_reports_reg[irq_VBLANK]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X59Y94         FDRE (Prop_fdre_C_Q)         0.304     2.567 r  core/igpu_videoout/igpu_videoout_async/videoout_reports_reg[irq_VBLANK]/Q
+                         net (fo=2, routed)           0.387     2.953    core/igpu_videoout/igpu_videoout_async/videoout_reports[irq_VBLANK]
+    SLICE_X62Y94         FDRE                                         r  core/igpu_videoout/igpu_videoout_async/videoout_reports_s1_reg[irq_VBLANK]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock psx1 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.787     0.787    clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.081     0.868 r  clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.674     2.542    clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.816    -1.274 r  clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           2.061     0.787    clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.081     0.868 r  clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.662     2.530    clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.760    -1.230 r  clocks/stage_b/CLKOUT0
+                         net (fo=1, routed)           2.017     0.787    clocks/one_raw
+    BUFGCTRL_X0Y17       BUFG (Prop_bufg_I_O)         0.081     0.868 r  clocks/core_clock/O
+                         net (fo=312, routed)         1.553     2.421    core/igpu_videoout/igpu_videoout_async/clk1x
+    SLICE_X62Y94         FDRE                                         r  core/igpu_videoout/igpu_videoout_async/videoout_reports_s1_reg[irq_VBLANK]/C
+                         clock pessimism             -0.043     2.378    
+    SLICE_X62Y94         FDRE (Hold_fdre_C_D)         0.187     2.565    core/igpu_videoout/igpu_videoout_async/videoout_reports_s1_reg[irq_VBLANK]
+  -------------------------------------------------------------------
+                         data arrival                           2.953    
+                         clock arrival                          2.565    
+  -------------------------------------------------------------------
+                         relative delay                         0.389    
+
+
+
+Id: 2
+set_bus_skew -from [filter [all_fanin -flat -startpoints_only -only_cells -to [get_pins -of_objects [get_cells -quiet -hier -filter {NAME =~ */igpu_videoout_async/b1_line_capture_reg*}] -filter {REF_PIN_NAME == D}]] {REF_NAME =~ FD*}] -to [get_cells -quiet -hier -filter {NAME =~ */igpu_videoout_async/b1_line_capture_reg*}] 2.500
+Requirement: 2.500ns
+Endpoints: 20
+
+From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
+--------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
+pixel                 psx2                  core/igpu_videoout/igpu_videoout_async/b1_line_capture_reg[3]/D
+                                                                            core/igpu_videoout/igpu_videoout_async/b1_line_capture_reg[8]/D
+                                                                                                            Slow         0.667      1.833
+
+
+Slack (MET) :             1.833ns  (requirement - actual skew)
+  Endpoint Source:        core/igpu_videoout/igpu_videoout_async/videoout_request_reg[lineInNext][3]/C
+                            (rising edge-triggered cell FDRE clocked by pixel)
+  Endpoint Destination:   core/igpu_videoout/igpu_videoout_async/b1_line_capture_reg[3]/D
+                            (rising edge-triggered cell FDRE clocked by psx2)
+  Reference Source:       core/igpu_videoout/igpu_videoout_async/videoout_request_reg[lineInNext][8]/C
+                            (rising edge-triggered cell FDRE clocked by pixel)
+  Reference Destination:  core/igpu_videoout/igpu_videoout_async/b1_line_capture_reg[8]/D
+                            (rising edge-triggered cell FDRE clocked by psx2)
+  Path Type:              Bus Skew (Max at Slow Process Corner)
+  Requirement:            2.500ns
+  Endpoint Relative Delay:    1.194ns
+  Reference Relative Delay:   0.363ns
+  Relative CRPR:              0.164ns
+  Actual Bus Skew:            0.667ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+
+Endpoint path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock pixel rise edge)      0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.787     0.787    clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.081     0.868 r  clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.500     2.368    clocks/refclk
+    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.140    -0.772 r  clocks/stage_v/CLKOUT0
+                         net (fo=1, routed)           1.559     0.787    clocks/video_raw
+    BUFGCTRL_X0Y24       BUFG (Prop_bufg_I_O)         0.081     0.868 r  clocks/video_clock/O
+                         net (fo=369, routed)         1.556     2.424    core/igpu_videoout/igpu_videoout_async/clkvid
+    SLICE_X52Y89         FDRE                                         r  core/igpu_videoout/igpu_videoout_async/videoout_request_reg[lineInNext][3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X52Y89         FDRE (Prop_fdre_C_Q)         0.433     2.857 r  core/igpu_videoout/igpu_videoout_async/videoout_request_reg[lineInNext][3]/Q
+                         net (fo=2, routed)           0.620     3.477    core/igpu_videoout/igpu_videoout_async/videoout_request_reg[lineInNext_n_0_][3]
+    SLICE_X44Y88         FDRE                                         r  core/igpu_videoout/igpu_videoout_async/b1_line_capture_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock psx2 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.748     0.748    clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077     0.825 r  clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.565     2.390    clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.606    -1.217 r  clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           1.964     0.748    clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.077     0.825 r  clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.552     2.377    clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.549    -1.173 r  clocks/stage_b/CLKOUT1
+                         net (fo=1, routed)           1.920     0.748    clocks/two_raw
+    BUFGCTRL_X0Y22       BUFG (Prop_bufg_I_O)         0.077     0.825 r  clocks/gpu_clock/O
+                         net (fo=6507, routed)        1.439     2.264    core/igpu_videoout/igpu_videoout_async/b1_line_seen_reg_0
+    SLICE_X44Y88         FDRE                                         r  core/igpu_videoout/igpu_videoout_async/b1_line_capture_reg[3]/C
+                         clock pessimism              0.043     2.307    
+    SLICE_X44Y88         FDRE (Setup_fdre_C_D)       -0.024     2.283    core/igpu_videoout/igpu_videoout_async/b1_line_capture_reg[3]
+  -------------------------------------------------------------------
+                         data arrival                           3.477    
+                         clock arrival                          2.283    
+  -------------------------------------------------------------------
+                         relative delay                         1.194    
+
+Reference path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock pixel rise edge)      0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.748     0.748    clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077     0.825 r  clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.399     2.224    clocks/refclk
+    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.964    -0.740 r  clocks/stage_v/CLKOUT0
+                         net (fo=1, routed)           1.488     0.748    clocks/video_raw
+    BUFGCTRL_X0Y24       BUFG (Prop_bufg_I_O)         0.077     0.825 r  clocks/video_clock/O
+                         net (fo=369, routed)         1.440     2.265    core/igpu_videoout/igpu_videoout_async/clkvid
+    SLICE_X52Y90         FDRE                                         r  core/igpu_videoout/igpu_videoout_async/videoout_request_reg[lineInNext][8]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X52Y90         FDRE (Prop_fdre_C_Q)         0.347     2.612 r  core/igpu_videoout/igpu_videoout_async/videoout_request_reg[lineInNext][8]/Q
+                         net (fo=2, routed)           0.335     2.947    core/igpu_videoout/igpu_videoout_async/videoout_request_reg[lineInNext_n_0_][8]
+    SLICE_X48Y88         FDRE                                         r  core/igpu_videoout/igpu_videoout_async/b1_line_capture_reg[8]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock psx2 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.787     0.787    clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.081     0.868 r  clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.674     2.542    clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.816    -1.274 r  clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           2.061     0.787    clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.081     0.868 r  clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.662     2.530    clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.760    -1.230 r  clocks/stage_b/CLKOUT1
+                         net (fo=1, routed)           2.017     0.787    clocks/two_raw
+    BUFGCTRL_X0Y22       BUFG (Prop_bufg_I_O)         0.081     0.868 r  clocks/gpu_clock/O
+                         net (fo=6507, routed)        1.555     2.423    core/igpu_videoout/igpu_videoout_async/b1_line_seen_reg_0
+    SLICE_X48Y88         FDRE                                         r  core/igpu_videoout/igpu_videoout_async/b1_line_capture_reg[8]/C
+                         clock pessimism             -0.043     2.380    
+    SLICE_X48Y88         FDRE (Hold_fdre_C_D)         0.204     2.584    core/igpu_videoout/igpu_videoout_async/b1_line_capture_reg[8]
+  -------------------------------------------------------------------
+                         data arrival                           2.947    
+                         clock arrival                          2.584    
+  -------------------------------------------------------------------
+                         relative delay                         0.363    
+
+
+

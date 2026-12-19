@@ -1,0 +1,154 @@
+{
+  "part": "xc7a200tfbg484-2",
+  "revision": "94c0dec69e6c062b0790851d1ea0e68974f80726",
+  "inputs": {
+    "phase-a-100": "3ef5cacfc9c069059a29084017edb54775d212650bdf039d965bc214cc609868",
+    "gpu": "188a3d8aa334d6c2e6bd115f668dd3333f2d683556b8cdb86bcee6c2e3231913",
+    "profile": "4ff16857be3f18b5ac62ae4bda9eb39ed1466151cbf27b2cc6bf52b38b17b2cb",
+    "buffers": "d14b1586e76898eee97757e00e6831266e307dde601c9b6d84b69a7ce73dc66f",
+    "gpu-hierarchy": "2bf735bac505299ed6f33f63a8ff21b9788ff15420035dcfeb7a13cf77486158",
+    "xc7-profile": "466033a9cb74bd0c8b3d4ed68068efc7b7de0d04e31cb1801cbd903f13033071",
+    "xc7-buffers": "bc2ede1f5448e35ff5c5b9a6d9d1b0e0eec90657b8167881c1d515e853e7d77a",
+    "audio-fir-112": "301b635e9c93d30d9199e5fa2c1fd4dca6e1460462ab5a0ed6515ae2fc3acc40"
+  },
+  "limits": {
+    "lut": 134600,
+    "ff": 269200,
+    "dsp": 740,
+    "bram36_equivalent": 365
+  },
+  "yosys": {
+    "xc7-profile": {
+      "bram36_equivalent": 73.5,
+      "dsp": 110
+    },
+    "xc7-buffers": {
+      "bram36_equivalent": 204.5,
+      "dsp": 110
+    },
+    "audio-fir-112": {
+      "bram36_equivalent": 9.5,
+      "dsp": 1
+    }
+  },
+  "phase_a_minus_demo": {
+    "lut": 18754,
+    "ff": 16569,
+    "dsp": 58,
+    "ramb36": 49,
+    "ramb18": 17,
+    "bram36_equivalent": 57.5
+  },
+  "standalone_gpu": {
+    "lut": 8797,
+    "logic_lut": 8705,
+    "lutram": 56,
+    "srl": 36,
+    "ff": 7032,
+    "latch": 0,
+    "ramb36": 11,
+    "ramb18": 3,
+    "dsp": 45,
+    "bufg": 9,
+    "mmcm": 3,
+    "pll": 0,
+    "bram36_equivalent": 12.5
+  },
+  "gpu_boundary_only": {
+    "lut": 47,
+    "ff": 84,
+    "dsp": 0,
+    "ramb36": 0,
+    "ramb18": 0,
+    "bram36_equivalent": 0.0
+  },
+  "profile": {
+    "lut": 38737,
+    "logic_lut": 37918,
+    "lutram": 736,
+    "srl": 83,
+    "ff": 25124,
+    "latch": 0,
+    "ramb36": 73,
+    "ramb18": 33,
+    "dsp": 100,
+    "bufg": 0,
+    "mmcm": 0,
+    "pll": 0,
+    "bram36_equivalent": 89.5
+  },
+  "buffers": {
+    "lut": 39146,
+    "logic_lut": 38327,
+    "lutram": 736,
+    "srl": 83,
+    "ff": 25313,
+    "latch": 0,
+    "ramb36": 204,
+    "ramb18": 33,
+    "dsp": 101,
+    "bufg": 0,
+    "mmcm": 0,
+    "pll": 0,
+    "bram36_equivalent": 220.5
+  },
+  "clock_limits": {
+    "mmcm": 10,
+    "pll": 10,
+    "bufg": 32
+  },
+  "clock_sum": {
+    "mmcm": 7,
+    "pll": 1,
+    "bufg": 23
+  },
+  "phase_b": {
+    "used": {
+      "lut": 27551,
+      "ff": 23601,
+      "dsp": 103,
+      "ramb36": 60,
+      "ramb18": 20,
+      "bram36_equivalent": 70.0
+    },
+    "free": {
+      "lut": 107049,
+      "ff": 245599,
+      "dsp": 637,
+      "bram36_equivalent": 295.0
+    },
+    "percent": {
+      "lut": 20.47,
+      "ff": 8.77,
+      "dsp": 13.92,
+      "bram36_equivalent": 19.18
+    }
+  },
+  "core_with_buffers": {
+    "used": {
+      "lut": 57947,
+      "ff": 41966,
+      "dsp": 159,
+      "ramb36": 253,
+      "ramb18": 50,
+      "bram36_equivalent": 278.0
+    },
+    "free": {
+      "lut": 76653,
+      "ff": 227234,
+      "dsp": 581,
+      "bram36_equivalent": 87.0
+    },
+    "percent": {
+      "lut": 43.05,
+      "ff": 15.59,
+      "dsp": 21.49,
+      "bram36_equivalent": 76.16
+    }
+  },
+  "remaining_after_fir": {
+    "bram36_equivalent": 77.5,
+    "dsp": 580
+  },
+  "vram_tiles_16bit": 256
+}

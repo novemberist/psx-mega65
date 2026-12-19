@@ -1,0 +1,200 @@
+{
+  "revision": "94c0dec69e6c062b0790851d1ea0e68974f80726",
+  "cases": [
+    {
+      "mode": "original",
+      "workload": 4,
+      "bit": 0,
+      "delay_ps": 0,
+      "requests": 24,
+      "intermediate": [],
+      "shifted": 0,
+      "max_cycles": 0
+    },
+    {
+      "mode": "original",
+      "workload": 4,
+      "bit": 0,
+      "delay_ps": 2300,
+      "requests": 24,
+      "intermediate": [
+        [
+          1592261949600,
+          9,
+          10,
+          11
+        ],
+        [
+          1846522515150,
+          13,
+          14,
+          15
+        ]
+      ],
+      "shifted": 1,
+      "max_cycles": 1
+    },
+    {
+      "mode": "toggle",
+      "workload": 4,
+      "bit": 0,
+      "delay_ps": 0,
+      "requests": 24,
+      "intermediate": [],
+      "shifted": 0,
+      "max_cycles": 0
+    },
+    {
+      "mode": "toggle",
+      "workload": 4,
+      "bit": 0,
+      "delay_ps": 2300,
+      "requests": 24,
+      "intermediate": [],
+      "shifted": 0,
+      "max_cycles": 0
+    },
+    {
+      "mode": "original",
+      "workload": 5,
+      "bit": 1,
+      "delay_ps": 0,
+      "requests": 24,
+      "intermediate": [],
+      "shifted": 0,
+      "max_cycles": 0
+    },
+    {
+      "mode": "original",
+      "workload": 5,
+      "bit": 1,
+      "delay_ps": 2300,
+      "requests": 24,
+      "intermediate": [
+        [
+          1592261949600,
+          18,
+          20,
+          22
+        ]
+      ],
+      "shifted": 2,
+      "max_cycles": 1
+    },
+    {
+      "mode": "toggle",
+      "workload": 5,
+      "bit": 1,
+      "delay_ps": 0,
+      "requests": 24,
+      "intermediate": [],
+      "shifted": 0,
+      "max_cycles": 0
+    },
+    {
+      "mode": "toggle",
+      "workload": 5,
+      "bit": 1,
+      "delay_ps": 2300,
+      "requests": 24,
+      "intermediate": [],
+      "shifted": 0,
+      "max_cycles": 0
+    },
+    {
+      "mode": "original",
+      "workload": 6,
+      "bit": 1,
+      "delay_ps": 0,
+      "requests": 24,
+      "intermediate": [],
+      "shifted": 0,
+      "max_cycles": 0
+    },
+    {
+      "mode": "original",
+      "workload": 6,
+      "bit": 1,
+      "delay_ps": 2300,
+      "requests": 24,
+      "intermediate": [
+        [
+          1592261949600,
+          18,
+          20,
+          22
+        ]
+      ],
+      "shifted": 2,
+      "max_cycles": 1
+    },
+    {
+      "mode": "toggle",
+      "workload": 6,
+      "bit": 1,
+      "delay_ps": 0,
+      "requests": 24,
+      "intermediate": [],
+      "shifted": 0,
+      "max_cycles": 0
+    },
+    {
+      "mode": "toggle",
+      "workload": 6,
+      "bit": 1,
+      "delay_ps": 2300,
+      "requests": 24,
+      "intermediate": [],
+      "shifted": 0,
+      "max_cycles": 0
+    }
+  ],
+  "inputs": {
+    "stage_sha256": "6f506d97ba050756d2c5c408301b2298fc477105148b99f28ee2ea51a8ba8fc1",
+    "scripts": {
+      "phase-b1/sim/scanlines.py": "e2d550eb647b136d93317dcd6ae27d308853f82485d2c07d28708d16f96e450e",
+      "experiments/gpu_probe.vhd": "c58b2b25c4a22e1375010ceb150f89ac81892ed76d0b2f6c4350cc0d5670872d",
+      "phase-b1/sim/replay.py": "0320f9ffcd00cb217a2155d50edfe09b5011a395d38c5c198f106e7492a80836",
+      "phase-b1/line_bridge.py": "047d24de94fc82561d69e0148c3c4f1c74a609f6970eee4f414ab1ef818f487c",
+      "phase-b1/prepare.py": "8d2527280482652a3a04ba3e887b758dd0830a21232d7b1b5de0d61a49608108"
+    },
+    "original": {
+      "original-0-0": {
+        "test.vhd": "37feb242cdbe20c16315583ed393b808793ed187986bddba1fff17ba03d670fe",
+        "gpu_videoout_async.vhd": "d69cdc0d0f5fa156b3adfd7d29085e5dd73df8f64f2026bcea8efd1ea54c52e2",
+        "gpu_probe": "bec7341dd633226a01db17eca575f19d46b39e46394aac289581ae072eda981f"
+      },
+      "original-2300-0": {
+        "test.vhd": "37feb242cdbe20c16315583ed393b808793ed187986bddba1fff17ba03d670fe",
+        "gpu_videoout_async.vhd": "296ffe7d73ee4064cf1faa17d588c553c3491f358bb0b54adc6555df8ca20c61",
+        "gpu_probe": "f11a2cd744cbe88b51f6e98e5410b849f46ab917eeeb4e67e69ffd49466cce91"
+      },
+      "original-2300-1": {
+        "test.vhd": "37feb242cdbe20c16315583ed393b808793ed187986bddba1fff17ba03d670fe",
+        "gpu_videoout_async.vhd": "dd2344ae68cca2618ce9dda427216f738a51c35fd3a0e313fb2dcb2bc431a563",
+        "gpu_probe": "ded936e8af1a48dc552bd124162c39db5a641906670d25ec91d84e8a1de413d5"
+      }
+    },
+    "toggle": {
+      "toggle-0-0": {
+        "test.vhd": "37feb242cdbe20c16315583ed393b808793ed187986bddba1fff17ba03d670fe",
+        "gpu_videoout_async.vhd": "429d4f867a63816d8ea7230bb91c8a2d55f57ab63195c4f700acef64d7ece89f",
+        "gpu_probe": "2df28d6dc890f83b0fb5a50fc0265edbf801c65a4352df8ce80d17007c76b683"
+      },
+      "toggle-2300-0": {
+        "test.vhd": "37feb242cdbe20c16315583ed393b808793ed187986bddba1fff17ba03d670fe",
+        "gpu_videoout_async.vhd": "af4b306b7d9ae202f87af226c1a448b65b93df914f02dd9b245dff6f1efbcfac",
+        "gpu_probe": "c48c260a3465efd63998ef58dfcfff06d9651027238662c14b3e4fb98f94b027"
+      },
+      "toggle-2300-1": {
+        "test.vhd": "37feb242cdbe20c16315583ed393b808793ed187986bddba1fff17ba03d670fe",
+        "gpu_videoout_async.vhd": "fed4320f9a34b269dd78f3a60ab4aca9386e68572dc842ca709f2d1790aeda67",
+        "gpu_probe": "f4dea239f1dcd2b9ef0437de8e9cd080b8b7cb4dcdedc57f09aa8a5544d0a7d2"
+      }
+    }
+  },
+  "traces": {
+    "changes.csv": "b39eea4b8df115595e82458248205658970ca3f7b464ba4f793e0a698d255fa1",
+    "requests.csv": "bb71eb7a1ad54ccc724652eb50f0400d277a4ad84a6de600e2d159cef7c8b7be"
+  }
+}

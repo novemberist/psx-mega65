@@ -1,0 +1,439 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.2 (lin64) Build 6713330 Sat Nov 07 07:29:37 UTC 2026
+| Date         : Sat Dec 19 02:03:34 2026
+| Command      : report_methodology -file reports/route/methodology.rpt
+| Design       : b1_fixture
+| Device       : xc7a200tfbg484-2
+| Speed File   : -2
+| Design State : Fully Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Report Methodology
+
+Table of Contents
+-----------------
+1. REPORT SUMMARY
+2. REPORT DETAILS
+
+1. REPORT SUMMARY
+-----------------
+            Netlist: b1_fixture
+          Floorplan: design_1
+      Design limits: <entire design considered>
+             Max checks: <unlimited>
+             Checks found: 79
++-----------+----------+-------------------------------------------------+--------+
+| Rule      | Severity | Description                                     | Checks |
++-----------+----------+-------------------------------------------------+--------+
+| PDRC-190  | Warning  | Suboptimally placed synchronized register chain | 3      |
+| SYNTH-6   | Warning  | Timing of a RAM block might be sub-optimal      | 13     |
+| SYNTH-10  | Warning  | Wide multiplier                                 | 39     |
+| SYNTH-14  | Warning  | DSP cannot absorb non-zero init register        | 17     |
+| TIMING-34 | Warning  | Bus skew constraint with unrealistic value      | 2      |
+| XDCB-5    | Warning  | Runtime inefficient way to find pin objects     | 5      |
++-----------+----------+-------------------------------------------------+--------+
+
+2. REPORT DETAILS
+-----------------
+PDRC-190#1 Warning
+Suboptimally placed synchronized register chain  
+The FDCE cell subsystem/clocks/supervisor/m_a/present_reg[1] in site SLICE_X45Y197 is part of a synchronized register chain that is suboptimally placed as the load FDRE cell subsystem/clocks/supervisor/m_a/synced_reg[0] is not placed in the same (SLICE) site.
+Related violations: <none>
+
+PDRC-190#2 Warning
+Suboptimally placed synchronized register chain  
+The FDCE cell subsystem/clocks/supervisor/m_b/present_reg[1] in site SLICE_X51Y197 is part of a synchronized register chain that is suboptimally placed as the load FDRE cell subsystem/clocks/supervisor/m_b/synced_reg[0] is not placed in the same (SLICE) site.
+Related violations: <none>
+
+PDRC-190#3 Warning
+Suboptimally placed synchronized register chain  
+The FDCE cell subsystem/clocks/supervisor/m_v/present_reg[1] in site SLICE_X47Y197 is part of a synchronized register chain that is suboptimally placed as the load FDRE cell subsystem/clocks/supervisor/m_v/synced_reg[0] is not placed in the same (SLICE) site.
+Related violations: <none>
+
+SYNTH-6#1 Warning
+Timing of a RAM block might be sub-optimal  
+The timing for the instance subsystem/core/iSyncFifo_IN/queue/ram_reg, implemented as a RAM block, might be sub-optimal as no output register was merged into the block.
+Related violations: <none>
+
+SYNTH-6#2 Warning
+Timing of a RAM block might be sub-optimal  
+The timing for the instance subsystem/core/iSyncFifo_OUT/queue/ram_reg_0, implemented as a RAM block, might be sub-optimal as no output register was merged into the block.
+Related violations: <none>
+
+SYNTH-6#3 Warning
+Timing of a RAM block might be sub-optimal  
+The timing for the instance subsystem/core/iSyncFifo_OUT/queue/ram_reg_1, implemented as a RAM block, might be sub-optimal as no output register was merged into the block.
+Related violations: <none>
+
+SYNTH-6#4 Warning
+Timing of a RAM block might be sub-optimal  
+The timing for the instance subsystem/core/igpu_line/iFifoLines/queue/ram_reg_0, implemented as a RAM block, might be sub-optimal as no output register was merged into the block.
+Related violations: <none>
+
+SYNTH-6#5 Warning
+Timing of a RAM block might be sub-optimal  
+The timing for the instance subsystem/core/igpu_line/iFifoLines/queue/ram_reg_1, implemented as a RAM block, might be sub-optimal as no output register was merged into the block.
+Related violations: <none>
+
+SYNTH-6#6 Warning
+Timing of a RAM block might be sub-optimal  
+The timing for the instance subsystem/core/igpu_pixelpipeline/gfiltermemmult[0].iCLUTram/wide_a.mem/ram_reg, implemented as a RAM block, might be sub-optimal as no output register was merged into the block.
+Related violations: <none>
+
+SYNTH-6#7 Warning
+Timing of a RAM block might be sub-optimal  
+The timing for the instance subsystem/core/igpu_pixelpipeline/gfiltermemmult[0].iCLUTram/wide_a.mem/ram_reg__0, implemented as a RAM block, might be sub-optimal as no output register was merged into the block.
+Related violations: <none>
+
+SYNTH-6#8 Warning
+Timing of a RAM block might be sub-optimal  
+The timing for the instance subsystem/core/igpu_pixelpipeline/gfiltermemmult[0].icache/ram_reg, implemented as a RAM block, might be sub-optimal as no output register was merged into the block.
+Related violations: <none>
+
+SYNTH-6#9 Warning
+Timing of a RAM block might be sub-optimal  
+The timing for the instance subsystem/core/igpu_videoout/ilineram/wide_a.mem/ram_reg, implemented as a RAM block, might be sub-optimal as no output register was merged into the block.
+Related violations: <none>
+
+SYNTH-6#10 Warning
+Timing of a RAM block might be sub-optimal  
+The timing for the instance subsystem/core/igpu_videoout/ilineram/wide_a.mem/ram_reg__0, implemented as a RAM block, might be sub-optimal as no output register was merged into the block.
+Related violations: <none>
+
+SYNTH-6#11 Warning
+Timing of a RAM block might be sub-optimal  
+The timing for the instance subsystem/core/igpu_vram2cpu/ififo/queue/ram_reg, implemented as a RAM block, might be sub-optimal as no output register was merged into the block.
+Related violations: <none>
+
+SYNTH-6#12 Warning
+Timing of a RAM block might be sub-optimal  
+The timing for the instance subsystem/core/ilineram/wide_a.mem/ram_reg, implemented as a RAM block, might be sub-optimal as no output register was merged into the block.
+Related violations: <none>
+
+SYNTH-6#13 Warning
+Timing of a RAM block might be sub-optimal  
+The timing for the instance subsystem/core/ilineram/wide_a.mem/ram_reg__0, implemented as a RAM block, might be sub-optimal as no output register was merged into the block.
+Related violations: <none>
+
+SYNTH-10#1 Warning
+Wide multiplier  
+Detected multiplier at subsystem/core/igpu_poly/imul32u/result of size 16x18, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#2 Warning
+Wide multiplier  
+Detected multiplier at subsystem/core/igpu_poly/imul32u/result__0 of size 18x18, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#3 Warning
+Wide multiplier  
+Detected multiplier at subsystem/core/igpu_poly/mulResult32clk_reg of size 18x16, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#4 Warning
+Wide multiplier  
+Detected multiplier at subsystem/core/igpu_poly/multOp of size 13x11, it is decomposed from a wide multipler into 3 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#5 Warning
+Wide multiplier  
+Detected multiplier at subsystem/core/igpu_poly/multOp__0 of size 13x18, it is decomposed from a wide multipler into 3 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#6 Warning
+Wide multiplier  
+Detected multiplier at subsystem/core/igpu_poly/multOp__1 of size 13x18, it is decomposed from a wide multipler into 3 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#7 Warning
+Wide multiplier  
+Detected multiplier at subsystem/core/igpu_poly/multOp__10 of size 18x16, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#8 Warning
+Wide multiplier  
+Detected multiplier at subsystem/core/igpu_poly/multOp__11 of size 16x18, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#9 Warning
+Wide multiplier  
+Detected multiplier at subsystem/core/igpu_poly/multOp__12 of size 18x18, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#10 Warning
+Wide multiplier  
+Detected multiplier at subsystem/core/igpu_poly/multOp__13 of size 18x16, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#11 Warning
+Wide multiplier  
+Detected multiplier at subsystem/core/igpu_poly/multOp__14 of size 16x18, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#12 Warning
+Wide multiplier  
+Detected multiplier at subsystem/core/igpu_poly/multOp__15 of size 18x18, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#13 Warning
+Wide multiplier  
+Detected multiplier at subsystem/core/igpu_poly/multOp__16 of size 18x16, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#14 Warning
+Wide multiplier  
+Detected multiplier at subsystem/core/igpu_poly/multOp__17 of size 16x18, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#15 Warning
+Wide multiplier  
+Detected multiplier at subsystem/core/igpu_poly/multOp__18 of size 18x18, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#16 Warning
+Wide multiplier  
+Detected multiplier at subsystem/core/igpu_poly/multOp__19 of size 18x16, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#17 Warning
+Wide multiplier  
+Detected multiplier at subsystem/core/igpu_poly/multOp__2 of size 13x11, it is decomposed from a wide multipler into 3 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#18 Warning
+Wide multiplier  
+Detected multiplier at subsystem/core/igpu_poly/multOp__20 of size 16x18, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#19 Warning
+Wide multiplier  
+Detected multiplier at subsystem/core/igpu_poly/multOp__21 of size 18x18, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#20 Warning
+Wide multiplier  
+Detected multiplier at subsystem/core/igpu_poly/multOp__22 of size 18x16, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#21 Warning
+Wide multiplier  
+Detected multiplier at subsystem/core/igpu_poly/multOp__23 of size 16x18, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#22 Warning
+Wide multiplier  
+Detected multiplier at subsystem/core/igpu_poly/multOp__24 of size 18x18, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#23 Warning
+Wide multiplier  
+Detected multiplier at subsystem/core/igpu_poly/multOp__25 of size 18x16, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#24 Warning
+Wide multiplier  
+Detected multiplier at subsystem/core/igpu_poly/multOp__26 of size 16x18, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#25 Warning
+Wide multiplier  
+Detected multiplier at subsystem/core/igpu_poly/multOp__27 of size 18x18, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#26 Warning
+Wide multiplier  
+Detected multiplier at subsystem/core/igpu_poly/multOp__28 of size 18x16, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#27 Warning
+Wide multiplier  
+Detected multiplier at subsystem/core/igpu_poly/multOp__29 of size 16x18, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#28 Warning
+Wide multiplier  
+Detected multiplier at subsystem/core/igpu_poly/multOp__3 of size 13x18, it is decomposed from a wide multipler into 3 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#29 Warning
+Wide multiplier  
+Detected multiplier at subsystem/core/igpu_poly/multOp__30 of size 18x18, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#30 Warning
+Wide multiplier  
+Detected multiplier at subsystem/core/igpu_poly/multOp__31 of size 18x16, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#31 Warning
+Wide multiplier  
+Detected multiplier at subsystem/core/igpu_poly/multOp__32 of size 16x18, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#32 Warning
+Wide multiplier  
+Detected multiplier at subsystem/core/igpu_poly/multOp__33 of size 18x18, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#33 Warning
+Wide multiplier  
+Detected multiplier at subsystem/core/igpu_poly/multOp__34 of size 18x16, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#34 Warning
+Wide multiplier  
+Detected multiplier at subsystem/core/igpu_poly/multOp__4 of size 13x18, it is decomposed from a wide multipler into 3 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#35 Warning
+Wide multiplier  
+Detected multiplier at subsystem/core/igpu_poly/multOp__5 of size 16x18, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#36 Warning
+Wide multiplier  
+Detected multiplier at subsystem/core/igpu_poly/multOp__6 of size 18x18, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#37 Warning
+Wide multiplier  
+Detected multiplier at subsystem/core/igpu_poly/multOp__7 of size 18x16, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#38 Warning
+Wide multiplier  
+Detected multiplier at subsystem/core/igpu_poly/multOp__8 of size 16x18, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-10#39 Warning
+Wide multiplier  
+Detected multiplier at subsystem/core/igpu_poly/multOp__9 of size 18x18, it is decomposed from a wide multipler into 4 DSP blocks.
+Related violations: <none>
+
+SYNTH-14#1 Warning
+DSP cannot absorb non-zero init register  
+Register subsystem/core/igpu_poly/denom_reg[24] cannot be absorbed into DSP block due to its non-zero INIT value.
+Related violations: <none>
+
+SYNTH-14#2 Warning
+DSP cannot absorb non-zero init register  
+Register subsystem/core/igpu_poly/vo_diff_reg[12] cannot be absorbed into DSP block due to its non-zero INIT value.
+Related violations: <none>
+
+SYNTH-14#3 Warning
+DSP cannot absorb non-zero init register  
+Register subsystem/core/igpu_poly/vp_diff_reg[12] cannot be absorbed into DSP block due to its non-zero INIT value.
+Related violations: <none>
+
+SYNTH-14#4 Warning
+DSP cannot absorb non-zero init register  
+Register subsystem/core/igpu_poly/yCoord_reg[11] cannot be absorbed into DSP block due to its non-zero INIT value.
+Related violations: <none>
+
+SYNTH-14#5 Warning
+DSP cannot absorb non-zero init register  
+Register subsystem/core/igpu_poly/yCoord_reg[11]_rep cannot be absorbed into DSP block due to its non-zero INIT value.
+Related violations: <none>
+
+SYNTH-14#6 Warning
+DSP cannot absorb non-zero init register  
+Register subsystem/core/igpu_poly/yCoord_reg[11]_rep__0 cannot be absorbed into DSP block due to its non-zero INIT value.
+Related violations: <none>
+
+SYNTH-14#7 Warning
+DSP cannot absorb non-zero init register  
+Register subsystem/core/igpu_poly/yCoord_reg[11]_rep__1 cannot be absorbed into DSP block due to its non-zero INIT value.
+Related violations: <none>
+
+SYNTH-14#8 Warning
+DSP cannot absorb non-zero init register  
+Register subsystem/core/igpu_poly/yCoord_reg[11]_rep__10 cannot be absorbed into DSP block due to its non-zero INIT value.
+Related violations: <none>
+
+SYNTH-14#9 Warning
+DSP cannot absorb non-zero init register  
+Register subsystem/core/igpu_poly/yCoord_reg[11]_rep__11 cannot be absorbed into DSP block due to its non-zero INIT value.
+Related violations: <none>
+
+SYNTH-14#10 Warning
+DSP cannot absorb non-zero init register  
+Register subsystem/core/igpu_poly/yCoord_reg[11]_rep__2 cannot be absorbed into DSP block due to its non-zero INIT value.
+Related violations: <none>
+
+SYNTH-14#11 Warning
+DSP cannot absorb non-zero init register  
+Register subsystem/core/igpu_poly/yCoord_reg[11]_rep__3 cannot be absorbed into DSP block due to its non-zero INIT value.
+Related violations: <none>
+
+SYNTH-14#12 Warning
+DSP cannot absorb non-zero init register  
+Register subsystem/core/igpu_poly/yCoord_reg[11]_rep__4 cannot be absorbed into DSP block due to its non-zero INIT value.
+Related violations: <none>
+
+SYNTH-14#13 Warning
+DSP cannot absorb non-zero init register  
+Register subsystem/core/igpu_poly/yCoord_reg[11]_rep__5 cannot be absorbed into DSP block due to its non-zero INIT value.
+Related violations: <none>
+
+SYNTH-14#14 Warning
+DSP cannot absorb non-zero init register  
+Register subsystem/core/igpu_poly/yCoord_reg[11]_rep__6 cannot be absorbed into DSP block due to its non-zero INIT value.
+Related violations: <none>
+
+SYNTH-14#15 Warning
+DSP cannot absorb non-zero init register  
+Register subsystem/core/igpu_poly/yCoord_reg[11]_rep__7 cannot be absorbed into DSP block due to its non-zero INIT value.
+Related violations: <none>
+
+SYNTH-14#16 Warning
+DSP cannot absorb non-zero init register  
+Register subsystem/core/igpu_poly/yCoord_reg[11]_rep__8 cannot be absorbed into DSP block due to its non-zero INIT value.
+Related violations: <none>
+
+SYNTH-14#17 Warning
+DSP cannot absorb non-zero init register  
+Register subsystem/core/igpu_poly/yCoord_reg[11]_rep__9 cannot be absorbed into DSP block due to its non-zero INIT value.
+Related violations: <none>
+
+TIMING-34#1 Warning
+Bus skew constraint with unrealistic value  
+Bus Skew constraint with unrealistic value (< min of half source and destination clock period) or < 1 ns requirement (see constraint position 20 in the Timing Constraint window in Vivado IDE). Setting a very aggressive value results in increased runtime. First endpoint covered by the constraint: subsystem/core/igpu_videoout/igpu_videoout_async/videoout_reports_s1_reg[GPUSTAT_DrawingOddline]/D
+Related violations: <none>
+
+TIMING-34#2 Warning
+Bus skew constraint with unrealistic value  
+Bus Skew constraint with unrealistic value (< min of half source and destination clock period) or < 1 ns requirement (see constraint position 27 in the Timing Constraint window in Vivado IDE). Setting a very aggressive value results in increased runtime. First endpoint covered by the constraint: subsystem/core/igpu_videoout/igpu_videoout_async/b1_line_capture_reg[0]/D
+Related violations: <none>
+
+XDCB-5#1 Warning
+Runtime inefficient way to find pin objects  
+The option 'objects : [get_pins -quiet -hier -filter {NAME =~ */stage_a/CLKOUT0}]' of constraint 'create_generated_clock' uses inefficient query to find pin objects (see constraint position '3' in the Timing Constraint window in Vivado IDE). To reduce runtime, it is recommended to get the pins through the cell objects. Please refer to Using Constraints Guide (Constraints Efficiency). An example of optimal query is: get_pins -filter {REF_PIN_NAME=~yy*} -of_objects [get_cells -hierarchical xx*].
+Current XDC: TCL
+Related violations: <none>
+
+XDCB-5#2 Warning
+Runtime inefficient way to find pin objects  
+The option 'objects : [get_pins -quiet -hier -filter {NAME =~ */stage_b/CLKOUT0}]' of constraint 'create_generated_clock' uses inefficient query to find pin objects (see constraint position '4' in the Timing Constraint window in Vivado IDE). To reduce runtime, it is recommended to get the pins through the cell objects. Please refer to Using Constraints Guide (Constraints Efficiency). An example of optimal query is: get_pins -filter {REF_PIN_NAME=~yy*} -of_objects [get_cells -hierarchical xx*].
+Current XDC: TCL
+Related violations: <none>
+
+XDCB-5#3 Warning
+Runtime inefficient way to find pin objects  
+The option 'objects : [get_pins -quiet -hier -filter {NAME =~ */stage_b/CLKOUT1}]' of constraint 'create_generated_clock' uses inefficient query to find pin objects (see constraint position '5' in the Timing Constraint window in Vivado IDE). To reduce runtime, it is recommended to get the pins through the cell objects. Please refer to Using Constraints Guide (Constraints Efficiency). An example of optimal query is: get_pins -filter {REF_PIN_NAME=~yy*} -of_objects [get_cells -hierarchical xx*].
+Current XDC: TCL
+Related violations: <none>
+
+XDCB-5#4 Warning
+Runtime inefficient way to find pin objects  
+The option 'objects : [get_pins -quiet -hier -filter {NAME =~ */stage_b/CLKOUT2}]' of constraint 'create_generated_clock' uses inefficient query to find pin objects (see constraint position '6' in the Timing Constraint window in Vivado IDE). To reduce runtime, it is recommended to get the pins through the cell objects. Please refer to Using Constraints Guide (Constraints Efficiency). An example of optimal query is: get_pins -filter {REF_PIN_NAME=~yy*} -of_objects [get_cells -hierarchical xx*].
+Current XDC: TCL
+Related violations: <none>
+
+XDCB-5#5 Warning
+Runtime inefficient way to find pin objects  
+The option 'objects : [get_pins -quiet -hier -filter {NAME =~ */stage_v/CLKOUT0}]' of constraint 'create_generated_clock' uses inefficient query to find pin objects (see constraint position '7' in the Timing Constraint window in Vivado IDE). To reduce runtime, it is recommended to get the pins through the cell objects. Please refer to Using Constraints Guide (Constraints Efficiency). An example of optimal query is: get_pins -filter {REF_PIN_NAME=~yy*} -of_objects [get_cells -hierarchical xx*].
+Current XDC: TCL
+Related violations: <none>
+
+

@@ -1,0 +1,66 @@
+{
+  "inputs": {
+    "routed.dcp": "a9ff1eca834028857a9b27e80254d749a5baeceeb68c6e0b523f47fbf51fae66",
+    "manifest.json": "5c421aeaff3d3f4bffb87be9687e8fe2ae9ff979c53228576a6618f49bba782e",
+    "review.tcl": "e3aa36bea214c41d5aa7770c5efad159f66c3590d741a9450fd8035520e765f3",
+    "review.sh": "e474a4ea3ed3b5425c288b2f47de0bb069698bbe68985688779f03e37f2780a2",
+    "endpoints.tsv": "cbaa886f25943cc57423867776ca6d5250d9176282aa122b4261352252088620",
+    "review.py": "d11d7cb8403620f3c9f1563c16ae1265d8971b1ba4eaf089616ab922c4325566",
+    "summary.json": "2e9a93458d91faee02605580c420de529e45cb7001f7b36ce824fad6a5106989"
+  },
+  "hold": {
+    "failed": 0,
+    "categories": {},
+    "slack_ns": {
+      "registers": 0.057,
+      "launch_bus": 0.166,
+      "launch_vram": 0.122,
+      "capture_bus": 0.161,
+      "capture_vram": 0.063,
+      "capture_video": 0.143
+    }
+  },
+  "setup": {
+    "failed": 0,
+    "categories": {},
+    "slack_ns": {
+      "registers": 1.505,
+      "launch_bus": 6.436,
+      "launch_vram": 1.872,
+      "capture_bus": 12.283,
+      "capture_vram": 11.696,
+      "capture_video": 15.066
+    }
+  },
+  "publish": {
+    "a_min": 14.748,
+    "a_max": 10.196,
+    "b_min": 14.751,
+    "b_max": 11.051
+  },
+  "payload": {
+    "endpoints": 20,
+    "max_data_ns": 1.35,
+    "min_slack_ns": 6.574
+  },
+  "line_tag": {
+    "endpoints": 1,
+    "max_data_ns": 1.06,
+    "min_slack_ns": 6.91
+  },
+  "settings_tag": {
+    "endpoints": 1,
+    "max_data_ns": 1.905,
+    "min_slack_ns": 2.051
+  },
+  "settings_a": {
+    "endpoints": 52,
+    "max_data_ns": 1.199,
+    "min_slack_ns": 6.726
+  },
+  "settings_b": {
+    "endpoints": 52,
+    "max_data_ns": 1.091,
+    "min_slack_ns": 6.867
+  }
+}
