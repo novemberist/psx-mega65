@@ -1,0 +1,450 @@
+{
+  "phase": "phase-d",
+  "part": "xc7a200tfbg484-2",
+  "d1_audio": {
+    "fir_samples": "4800",
+    "fir_crc": "89e3dd6d",
+    "valid_nom": "2399",
+    "fifo_range": "15..17",
+    "nom_under": "0",
+    "nom_over": "0",
+    "valid_resume": "624",
+    "negative_control": true,
+    "all_passed": true
+  },
+  "d2_cd_ring": {
+    "toc": "400",
+    "seq": "48",
+    "miss_seek": "1",
+    "gen_inval": "1",
+    "ticks": "476873",
+    "negative_control": true,
+    "all_passed": true
+  },
+  "d2_cd_top": {
+    "toc": "400",
+    "region": "EU",
+    "sectors": "21",
+    "bytes": "43008",
+    "errors": "0",
+    "slow": "0",
+    "all_passed": true
+  },
+  "d3_memcard": {
+    "loads": "128",
+    "saves": "128",
+    "copy": "1",
+    "gen": "1",
+    "crc": "563088c1",
+    "dirty": "0",
+    "all_passed": true
+  },
+  "d_system": {
+    "magic": "d4505001",
+    "flags": "ff",
+    "pad": "bfd7",
+    "gte": "1400",
+    "cd": "30444301",
+    "mc": "a6a7a4a5",
+    "aud_valid": "5201",
+    "aud_nz": "4228",
+    "aud_under": "0",
+    "mc_gen": "1",
+    "mc_crc": "a17230d7",
+    "px": "76800",
+    "lines": "240",
+    "crc": "010bbc33",
+    "max_gap": "836",
+    "error_lines": 0,
+    "all_passed": true
+  },
+  "real_bios_probe": {
+    "cyc": "1200000",
+    "bios_f": "32758",
+    "ram_w": "5355",
+    "ram_r": "26",
+    "ic": "0",
+    "spu_w": "0",
+    "vram_w": "0",
+    "cd": "0",
+    "reg": "3",
+    "aud": "1699",
+    "max_gap": "836",
+    "error_lines": 0,
+    "all_passed": true
+  },
+  "vivado": {
+    "done": "d_subsystem mhz=110 bank_mode=3 part=xc7a200tfbg484-2",
+    "utilization": {
+      "slice_luts": {
+        "used": 45299,
+        "avail": 133800,
+        "pct": 33.86
+      },
+      "slice_registers": {
+        "used": 32372,
+        "avail": 267600,
+        "pct": 12.1
+      },
+      "bram_tiles": {
+        "used": 278,
+        "avail": 365,
+        "pct": 76.16
+      },
+      "dsps": {
+        "used": 146,
+        "avail": 740,
+        "pct": 19.73
+      },
+      "mmcm": {
+        "used": 3,
+        "avail": 10,
+        "pct": 30.0
+      },
+      "bufg": {
+        "used": 9,
+        "avail": 32,
+        "pct": 28.13
+      }
+    },
+    "hierarchy": {
+      "(d_subsystem)": {
+        "luts": 110,
+        "logic_luts": 2,
+        "lutrams": 108,
+        "srls": 0,
+        "ffs": 371,
+        "ramb36": 0,
+        "ramb18": 0,
+        "bram_tiles": 0.0,
+        "dsp48": 0
+      },
+      "u_audio": {
+        "luts": 369,
+        "logic_luts": 325,
+        "lutrams": 44,
+        "srls": 0,
+        "ffs": 459,
+        "ramb36": 18,
+        "ramb18": 1,
+        "bram_tiles": 18.5,
+        "dsp48": 1
+      },
+      "u_bridge": {
+        "luts": 297,
+        "logic_luts": 185,
+        "lutrams": 112,
+        "srls": 0,
+        "ffs": 295,
+        "ramb36": 0,
+        "ramb18": 0,
+        "bram_tiles": 0.0,
+        "dsp48": 0
+      },
+      "u_cd_ring": {
+        "luts": 717,
+        "logic_luts": 717,
+        "lutrams": 0,
+        "srls": 0,
+        "ffs": 1328,
+        "ramb36": 19,
+        "ramb18": 0,
+        "bram_tiles": 19.0,
+        "dsp48": 2
+      },
+      "u_clocks": {
+        "luts": 24,
+        "logic_luts": 24,
+        "lutrams": 0,
+        "srls": 0,
+        "ffs": 81,
+        "ramb36": 0,
+        "ramb18": 0,
+        "bram_tiles": 0.0,
+        "dsp48": 0
+      },
+      "u_cpu_bridge": {
+        "luts": 628,
+        "logic_luts": 592,
+        "lutrams": 36,
+        "srls": 0,
+        "ffs": 649,
+        "ramb36": 0,
+        "ramb18": 0,
+        "bram_tiles": 0.0,
+        "dsp48": 0
+      },
+      "u_ctrl": {
+        "luts": 232,
+        "logic_luts": 218,
+        "lutrams": 13,
+        "srls": 1,
+        "ffs": 258,
+        "ramb36": 0,
+        "ramb18": 0,
+        "bram_tiles": 0.0,
+        "dsp48": 0
+      },
+      "u_hdmi": {
+        "luts": 648,
+        "logic_luts": 579,
+        "lutrams": 54,
+        "srls": 15,
+        "ffs": 1230,
+        "ramb36": 0,
+        "ramb18": 0,
+        "bram_tiles": 0.0,
+        "dsp48": 0
+      },
+      "u_memcard_store": {
+        "luts": 193,
+        "logic_luts": 193,
+        "lutrams": 0,
+        "srls": 0,
+        "ffs": 207,
+        "ramb36": 32,
+        "ramb18": 0,
+        "bram_tiles": 32.0,
+        "dsp48": 0
+      },
+      "u_psx": {
+        "luts": 37506,
+        "logic_luts": 36731,
+        "lutrams": 726,
+        "srls": 49,
+        "ffs": 24726,
+        "ramb36": 71,
+        "ramb18": 31,
+        "bram_tiles": 86.5,
+        "dsp48": 100
+      },
+      "u_scaler": {
+        "luts": 4341,
+        "logic_luts": 4234,
+        "lutrams": 0,
+        "srls": 107,
+        "ffs": 2503,
+        "ramb36": 4,
+        "ramb18": 12,
+        "bram_tiles": 10.0,
+        "dsp48": 43
+      },
+      "u_spu_local": {
+        "luts": 63,
+        "logic_luts": 63,
+        "lutrams": 0,
+        "srls": 0,
+        "ffs": 4,
+        "ramb36": 112,
+        "ramb18": 0,
+        "bram_tiles": 112.0,
+        "dsp48": 0
+      },
+      "u_tap": {
+        "luts": 130,
+        "logic_luts": 130,
+        "lutrams": 0,
+        "srls": 0,
+        "ffs": 218,
+        "ramb36": 0,
+        "ramb18": 0,
+        "bram_tiles": 0.0,
+        "dsp48": 0
+      }
+    },
+    "reg_violations": 0,
+    "endpoints": {
+      "registers:max": 0.06,
+      "reg_reference:max": 6.858,
+      "reg_psx1:max": 6.405,
+      "reg_psx2:max": 0.954,
+      "reg_psx3:max": 2.956,
+      "reg_pixel:max": 5.811,
+      "reg_sdr:max": 0.06,
+      "reg_hr_clk:max": 3.973,
+      "reg_hdmi_clk:max": 1.776,
+      "reg_aud_clk:max": 71.24,
+      "reg_dma_clk:max": 2.621,
+      "reg_psx1_psx2:max": 2.316,
+      "reg_psx2_psx1:max": 4.745,
+      "reg_psx1_psx3:max": 3.336,
+      "reg_psx3_psx1:max": 2.358,
+      "reg_psx3_psx2:max": 1.308,
+      "reg_psx2_sdr:max": 4.972,
+      "reg_sdr_psx2:max": 4.731,
+      "reg_psx3_sdr:max": 4.751,
+      "reg_sdr_psx3:max": 4.821,
+      "reg_pixel_hr_clk:max": 5.811,
+      "reg_hr_clk_pixel:max": 3.973,
+      "reg_pixel_hdmi_clk:max": 6.342,
+      "reg_hdmi_clk_pixel:max": 5.357,
+      "reg_hr_clk_hdmi_clk:max": 2.671,
+      "reg_hdmi_clk_hr_clk:max": 4.797,
+      "reg_psx1_aud_clk:max": 4.624,
+      "reg_aud_clk_psx1:max": 4.599,
+      "reg_psx1_dma_clk:max": 4.992,
+      "reg_dma_clk_psx1:max": 2.621,
+      "launch_psx:max": 28.382,
+      "launch_mc1:max": 13.616,
+      "launch_loader:max": 3.351,
+      "launch_sdr:max": 3.286,
+      "launch_hr:max": 4.551,
+      "launch_hdmi:max": 9.69,
+      "launch_aud:max": 72.868,
+      "launch_dma:max": 7.476,
+      "capture_psx:max": 0.748,
+      "capture_mc1:max": 5.939,
+      "capture_load:max": 2.39,
+      "capture_sdr:max": 4.003,
+      "capture_video:max": 9.767,
+      "capture_hr:max": 3.263,
+      "capture_hdmi:max": 9.4,
+      "capture_aud:max": 77.312,
+      "capture_dma:max": 5.932,
+      "registers:min": 0.056,
+      "reg_reference:min": 0.163,
+      "reg_psx1:min": 0.056,
+      "reg_psx2:min": 0.056,
+      "reg_psx3:min": 0.082,
+      "reg_pixel:min": 0.066,
+      "reg_sdr:min": 0.088,
+      "reg_hr_clk:min": 0.148,
+      "reg_hdmi_clk:min": 0.07,
+      "reg_aud_clk:min": 0.1,
+      "reg_dma_clk:min": 0.091,
+      "reg_psx1_psx2:min": 0.086,
+      "reg_psx2_psx1:min": 0.092,
+      "reg_psx1_psx3:min": 0.09,
+      "reg_psx3_psx1:min": 0.118,
+      "reg_psx3_psx2:min": 0.339,
+      "reg_hr_clk_pixel:min": 0.875,
+      "reg_psx1_dma_clk:min": 0.209,
+      "reg_dma_clk_psx1:min": 0.091,
+      "launch_psx:min": -3.298,
+      "launch_mc1:min": -3.285,
+      "launch_loader:min": 0.0,
+      "launch_sdr:min": -0.145,
+      "launch_hr:min": -0.001,
+      "launch_hdmi:min": -2.458,
+      "launch_aud:min": -0.231,
+      "launch_dma:min": -0.145,
+      "capture_psx:min": 1.634,
+      "capture_mc1:min": 1.715,
+      "capture_load:min": 0.747,
+      "capture_sdr:min": 0.747,
+      "capture_video:min": 1.492,
+      "capture_hr:min": 0.747,
+      "capture_hdmi:min": 0.76,
+      "capture_aud:min": 0.747,
+      "capture_dma:min": 0.747
+    },
+    "ignored_clean": true,
+    "skew_met_count": 18,
+    "skew_violated_count": 0,
+    "check_clean": true,
+    "cdc": {
+      "by_rule": {
+        "CDC-1": {
+          "severity": "Critical",
+          "count": 6
+        },
+        "CDC-3": {
+          "severity": "Info",
+          "count": 27
+        },
+        "CDC-6": {
+          "severity": "Warning",
+          "count": 10
+        },
+        "CDC-7": {
+          "severity": "Critical",
+          "count": 2
+        },
+        "CDC-9": {
+          "severity": "Info",
+          "count": 2
+        },
+        "CDC-15": {
+          "severity": "Warning",
+          "count": 748
+        },
+        "CDC-26": {
+          "severity": "Warning",
+          "count": 1
+        }
+      },
+      "critical_rows": [
+        {
+          "id": "CDC-1",
+          "depth": 0,
+          "exception": "Max Delay Datapath Only",
+          "from": "u_scaler/i_ascal/avl_readack_reg/C",
+          "to": "u_scaler/i_ascal/o_readack_sync_reg/D"
+        },
+        {
+          "id": "CDC-1",
+          "depth": 0,
+          "exception": "Max Delay Datapath Only",
+          "from": "u_scaler/i_ascal/avl_readdataack_reg/C",
+          "to": "u_scaler/i_ascal/o_readdataack_sync_reg/D"
+        },
+        {
+          "id": "CDC-7",
+          "depth": 0,
+          "exception": "False Path",
+          "from": "ascal_reset_n_reg/C",
+          "to": "u_scaler/i_ascal/o_reset_na_reg/CLR"
+        },
+        {
+          "id": "CDC-1",
+          "depth": 0,
+          "exception": "Max Delay Datapath Only",
+          "from": "u_scaler/i_ascal/o_ibuf0_reg[1]/C",
+          "to": "u_scaler/i_ascal/avl_i_offset0_reg[22]/D"
+        },
+        {
+          "id": "CDC-1",
+          "depth": 0,
+          "exception": "Max Delay Datapath Only",
+          "from": "u_scaler/i_ascal/o_ibuf1_reg[0]/C",
+          "to": "u_scaler/i_ascal/avl_i_offset1_reg[22]/D"
+        },
+        {
+          "id": "CDC-1",
+          "depth": 0,
+          "exception": "Max Delay Datapath Only",
+          "from": "u_scaler/i_ascal/o_read_reg/C",
+          "to": "u_scaler/i_ascal/avl_read_sync_reg/D"
+        },
+        {
+          "id": "CDC-1",
+          "depth": 0,
+          "exception": "Max Delay Datapath Only",
+          "from": "u_scaler/i_ascal/i_write_reg/C",
+          "to": "u_scaler/i_ascal/avl_write_sync_reg/D"
+        },
+        {
+          "id": "CDC-7",
+          "depth": 0,
+          "exception": "False Path",
+          "from": "ascal_reset_n_reg/C",
+          "to": "u_scaler/i_ascal/i_reset_na_reg/CLR"
+        }
+      ]
+    }
+  },
+  "xc7a200t_headroom": {
+    "luts_free": 88501,
+    "luts_free_pct": 66.14,
+    "ffs_free": 235228,
+    "ffs_free_pct": 87.9,
+    "bram_tiles_free": 87,
+    "bram_tiles_free_pct": 23.84,
+    "dsps_free": 594,
+    "dsps_free_pct": 80.27,
+    "mmcm_free": 7,
+    "planned_top_mmcm_used": 6,
+    "planned_top_pll_used": 1,
+    "usable_psx_core_realistic": true
+  }
+}

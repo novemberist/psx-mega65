@@ -1,0 +1,11 @@
+REAL_BIOS_PREP_OK bios_bytes=524288 disc_region=3 disc_flags=0 cd_sectors=64
+[REAL_BIOS t=3148344000] 512 KiB BIOS loaded via c2_cpu_bridge
+[REAL_BIOS t=3573487000] Clean boot after TOC+sectors preload (newCDCounter cleared)
+[REAL_BIOS t=9477517000] cyc=200000 bios=5425 ram_w=775 ram_r=8 ic=0 spu_w=0 cd=0
+[REAL_BIOS t=15381517000] cyc=400000 bios=10875 ram_w=1865 ram_r=8 ic=0 spu_w=0 cd=0
+[REAL_BIOS t=21285517000] cyc=600000 bios=16325 ram_w=2955 ram_r=8 ic=0 spu_w=0 cd=0
+[REAL_BIOS t=27189517000] cyc=800000 bios=21815 ram_w=3792 ram_r=26 ic=0 spu_w=0 cd=0
+[REAL_BIOS t=33093517000] cyc=1000000 bios=27286 ram_w=4574 ram_r=26 ic=0 spu_w=0 cd=0
+[REAL_BIOS t=38997517000] cyc=1200000 bios=32758 ram_w=5355 ram_r=26 ic=0 spu_w=0 cd=0
+PASS_REAL_BIOS_PROBE,cyc=1200000,bios_f=32758,ram_w=5355,ram_r=26,ic=0,spu_w=0,vram_w=0,cd=0,reg=3,aud=1699,max_gap=836
+ALL_D4_REAL_BIOS_PASSED

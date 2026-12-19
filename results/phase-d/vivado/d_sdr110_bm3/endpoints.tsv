@@ -1,0 +1,95 @@
+group	mode	SLACK	REQUIREMENT	DATAPATH_DELAY	STARTPOINT_CLOCK	ENDPOINT_CLOCK	STARTPOINT_PIN	ENDPOINT_PIN
+registers	max	0.060	9.091	8.989	sdr	sdr	u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[97]/C	u_bridge/cur_addr_reg[19]/D
+reg_reference	max	6.858	10.000	2.708	reference	reference	u_clocks/supervisor/count_reg[11]/C	u_clocks/supervisor/count_reg[16]/R
+reg_psx1	max	6.405	14.763	7.850	psx2	psx1	u_psx/u_psx_mister/ipsx_top/icpu/idatacache/iRamMemory/ram_reg_15/CLKBWRCLK	u_psx/u_psx_mister/ipsx_top/icpu/writebackData_reg[17]/D
+reg_psx2	max	0.954	14.763	13.643	psx2	psx2	u_psx/u_psx_mister/ipsx_top/igpu/FSM_sequential_vramState_reg[1]/C	u_psx/u_psx_mister/ipsx_top/igpu/reqVRAMnext_reg[6]/D
+reg_psx3	max	2.956	9.842	6.513	psx3	psx3	u_cpu_bridge/meta_cnt_reg[0]/C	u_cmd_fifo/mem_reg_0_15_12_17/RAMA_D1/I
+reg_pixel	max	5.811	8.000	1.713	pixel	pixel	u_scaler/i_ascal/i_wr_reg/C	u_scaler/i_ascal/i_dpram_reg_1/WEBWE[3]
+reg_sdr	max	0.060	9.091	8.989	sdr	sdr	u_bridge/u_cmd_fifo/gen_reg_out.out_data_reg[97]/C	u_bridge/cur_addr_reg[19]/D
+reg_hr_clk	max	3.973	8.000	3.537	hr_clk	hr_clk	u_scaler/i_ascal/avl_rad_reg[0]/C	u_scaler/i_ascal/i_dpram_reg_1/ADDRARDADDR[7]
+reg_hdmi_clk	max	1.776	13.468	11.294	hdmi_clk	hdmi_clk	u_scaler/i_ascal/o_hpixq_reg[4][3][g][2]__0/C	u_scaler/i_ascal/bic_calc2_g_dxxx0__0/A[23]
+reg_aud_clk	max	71.240	81.380	10.072	aud_clk	aud_clk	u_audio/u_fir/side1_reg/C	u_audio/u_fir/pcm_out_reg[0]/D
+reg_dma_clk	max	2.621	10.000	6.891	dma_clk	dma_clk	u_cd_ring/wr_word/CLK	u_cd_ring/g_page[9].mem_reg/ENARDEN
+reg_psx1_psx2	max	2.316	14.763	11.872	psx1	psx2	u_psx/u_psx_mister/ipsx_top/isavestates/reset_out_reg/C	u_psx/u_psx_mister/ipsx_top/igpu/pixel64addr_reg[15]/CE
+reg_psx2_psx1	max	4.745	14.763	9.394	psx2	psx1	u_psx/u_psx_mister/ipsx_top/isavestates/SS_rden_2x_reg[16]/C	u_psx/u_psx_mister/ipsx_top/isavestates/SS_Adr_reg[3]_rep__2/CE
+reg_psx1_psx3	max	3.336	9.842	5.758	psx1	psx3	u_psx/u_psx_mister/ipsx_top/idma/ram_ena_reg/C	u_cpu_bridge/pend_adr_reg[11]/CE
+reg_psx3_psx1	max	2.358	9.842	6.939	psx3	psx1	u_cpu_bridge/ram_done_reg/C	u_psx/u_psx_mister/ipsx_top/ce_reg/D
+reg_psx3_psx2	max	1.308	4.921	2.989	psx3	psx2	u_cpu_bridge/ram_done_reg/C	u_psx/u_psx_mister/ipsx_top/isavestates/FSM_sequential_state_reg[0]/CE
+reg_psx2_sdr	max	4.972	6.000	0.955	psx2	sdr	u_bridge/u_rsp_fifo/r_gray_reg[5]/C	u_bridge/u_rsp_fifo/r_gray_w1_reg[5]/D
+reg_sdr_psx2	max	4.731	6.000	1.195	sdr	psx2	u_bridge/sdr_idle_reg_reg/C	u_bridge/sdr_idle_s1_reg/D
+reg_psx3_sdr	max	4.751	6.000	1.052	psx3	sdr	u_cpu_bridge/u_rsp_fifo/r_gray_reg[1]/C	u_cpu_bridge/u_rsp_fifo/r_gray_w1_reg[1]/D
+reg_sdr_psx3	max	4.821	6.000	0.974	sdr	psx3	u_cpu_bridge/u_cmd_fifo/r_gray_reg[4]/C	u_cpu_bridge/u_cmd_fifo/r_gray_w1_reg[4]/D
+reg_pixel_hr_clk	max	5.811	8.000	1.713	pixel	pixel	u_scaler/i_ascal/i_wr_reg/C	u_scaler/i_ascal/i_dpram_reg_1/WEBWE[3]
+reg_hr_clk_pixel	max	3.973	8.000	3.537	hr_clk	hr_clk	u_scaler/i_ascal/avl_rad_reg[0]/C	u_scaler/i_ascal/i_dpram_reg_1/ADDRARDADDR[7]
+reg_pixel_hdmi_clk	max	6.342	8.000	1.619	pixel	hdmi_clk	u_scaler/i_ascal/i_inter_reg/C	u_scaler/i_ascal/o_inter_reg/D
+reg_hdmi_clk_pixel	max	5.357	8.000	2.639	hdmi_clk	pixel	u_scaler/i_ascal/o_vsize_reg[9]/C	u_scaler/i_ascal/i_ovsize_reg[9]/D
+reg_hr_clk_hdmi_clk	max	2.671	8.000	5.359	hdmi_clk	hdmi_clk	u_scaler/i_ascal/o_dpram_reg_1/CLKARDCLK	u_scaler/i_ascal/o_hpixs_reg[b][7]/D
+reg_hdmi_clk_hr_clk	max	4.797	8.000	2.816	hdmi_clk	hdmi_clk	u_scaler/i_ascal/o_sh2_reg_srl2/CLK	u_scaler/i_ascal/o_dpram_reg_0/ENARDEN
+reg_psx1_aud_clk	max	4.624	6.000	1.302	psx1	aud_clk	u_audio/overrun_tog_1x_reg/C	u_audio/overrun_s1_reg/D
+reg_aud_clk_psx1	max	4.599	6.000	1.189	aud_clk	psx1	u_audio/u_aud_fifo/r_gray_reg[2]/C	u_audio/u_aud_fifo/r_gray_w1_reg[2]/D
+reg_psx1_dma_clk	max	4.992	6.000	0.971	psx1	dma_clk	u_cd_ring/consume_tog_1x_reg/C	u_cd_ring/consume_s1_reg/D
+reg_dma_clk_psx1	max	2.621	10.000	6.891	dma_clk	dma_clk	u_cd_ring/wr_word/CLK	u_cd_ring/g_page[9].mem_reg/ENARDEN
+launch_psx	max	28.382	29.526	0.411	psx1	psx1	pad1_buttons[7]	pad1_buttons_r_reg[7]/D
+launch_mc1	max	13.616	14.763	0.411	psx2	psx2	mc1_data_in[12]	mc1_data_in_r_reg[12]/D
+launch_loader	max	3.351	9.091	1.679	sdr	sdr	loader_active	loader_req_ready
+launch_sdr	max	3.286	9.091	4.324	sdr	sdr	rst_sdr	u_ctrl/max_refresh_gap_reg[3]/CE
+launch_hr	max	4.551	10.000	3.646	hr_clk	hr_clk	hr_waitrequest	u_scaler/i_ascal/i_dpram_reg_1/ADDRARDADDR[7]
+launch_hdmi	max	9.690	13.468	2.042	hdmi_clk	hdmi_clk	hdmi_rst	u_hdmi/i_vga_to_hdmi/gen_tmds[0].ENCODER/cnt_reg[1]/R
+launch_aud	max	72.868	81.380	6.649	aud_clk	aud_clk	rst_aud	u_audio/u_fir/coefficient_index_reg_rep_0_9/ENARDEN
+launch_dma	max	7.476	10.000	0.787	dma_clk	dma_clk	dma_rst	u_cd_ring/commit_ack_d_reg/R
+capture_psx	max	0.748	9.842	3.305	psx3	psx3	u_psx/u_psx_mister/ipsx_top/idma/DMAfifoOut/queue/early_empty_reg/C	bridge_idle
+capture_mc1	max	5.939	14.763	2.912	psx2	psx2	u_psx/u_psx_mister/ipsx_top/imemcard1/iramSectorBuffer/wide_a.mem/ram_reg/CLKBWRCLK	mc1_data_out[0]
+capture_load	max	2.390	9.091	3.852	sdr	sdr	u_arbiter/rd_rptr_reg[0]/C	loader_rsp_valid
+capture_sdr	max	4.003	9.091	2.240	sdr	sdr	u_ctrl/state_reg[2]/C	ctrl_initialized
+capture_video	max	9.767	18.624	3.584	pixel	pixel	u_psx/u_psx_mister/ipsx_top/igpu/igpu_videoout/igpu_videoout_async/b1_cfg_seen_reg/C	video_interlace
+capture_hr	max	3.263	10.000	3.888	hr_clk	hr_clk	u_scaler/i_avm_decrease/s_write_pos_reg[0]/C	hr_writedata[4]
+capture_hdmi	max	9.400	13.468	1.220	hdmi_clk	hdmi_clk	u_scaler/i_ascal/o_b_reg[1]/C	hdmi_b[1]
+capture_aud	max	77.312	81.380	1.220	aud_clk	aud_clk	u_audio/aud_left_reg[10]/C	aud_left[10]
+capture_dma	max	5.932	10.000	1.220	dma_clk	dma_clk	u_cd_ring/commit_busy_host_reg/C	cd_host_commit_busy
+registers	min	0.056	0.000	0.413	psx1	psx1	u_psx/u_psx_mister/ipsx_top/icd_top/trackInfo_DataA_reg[16]/C	u_psx/u_psx_mister/ipsx_top/icd_top/iramTrackInfos/ram_reg_0/DIADI[16]
+reg_reference	min	0.163	0.000	0.251	reference	reference	u_clocks/supervisor/m_v/present_reg[1]/C	u_clocks/supervisor/m_v/synced_reg[0]/D
+reg_psx1	min	0.056	0.000	0.413	psx1	psx1	u_psx/u_psx_mister/ipsx_top/icd_top/trackInfo_DataA_reg[16]/C	u_psx/u_psx_mister/ipsx_top/icd_top/iramTrackInfos/ram_reg_0/DIADI[16]
+reg_psx2	min	0.056	0.000	0.267	psx2	psx2	u_psx/u_psx_mister/ipsx_top/igpu/fifoOut_Din_reg[42]/C	u_psx/u_psx_mister/ipsx_top/igpu/iSyncFifo_OUT/queue/ram_reg_0/DIBDI[10]
+reg_psx3	min	0.082	0.000	0.258	psx3	psx3	u_cpu_bridge/dma_fifo_wdata_reg[16]/C	u_cpu_bridge/dma_fifo_mem_reg_0_15_12_17/RAMC/I
+reg_pixel	min	0.066	0.000	0.196	pixel	pixel	u_scaler/i_ascal/i_ppix_reg[g][4]/C	u_scaler/i_ascal/i_hpix_reg[g][4]_srl7/D
+reg_sdr	min	0.088	0.000	0.349	sdr	sdr	u_cpu_bridge/u_rsp_fifo/w_bin_reg[3]/C	u_rsp_fifo/mem_reg_0_31_24_29/RAMA/WADR3
+reg_hr_clk	min	0.148	0.000	0.239	hr_clk	hr_clk	u_scaler/i_avm_decrease/s_avm_readdata_o_reg[27]/C	u_scaler/i_ascal/avl_dw_reg[99]/D
+reg_hdmi_clk	min	0.070	0.000	0.208	hdmi_clk	hdmi_clk	u_scaler/i_ascal/o_hpix0_reg[r][4]/C	u_scaler/i_ascal/o_hpixq_reg[3][3][r][4]_srl2/D
+reg_aud_clk	min	0.100	0.000	0.196	aud_clk	aud_clk	u_audio/u_aud_fifo/w_gray_r1_reg[6]/C	u_audio/u_aud_fifo/w_gray_r2_reg[6]/D
+reg_dma_clk	min	0.091	0.000	0.407	dma_clk	dma_clk	cd_dma_wr_data_r_reg[3]/C	u_cd_ring/g_page[10].mem_reg/DIADI[3]
+reg_psx1_psx2	min	0.086	0.000	0.835	psx1	psx2	u_psx/u_psx_mister/ipsx_top/idma/DMA_GPU_write_reg[18]/C	u_psx/u_psx_mister/ipsx_top/igpu/fifoIn_Din_reg[18]/D
+reg_psx2_psx1	min	0.092	0.000	0.859	psx2	psx1	u_psx/u_psx_mister/ipsx_top/isavestates/SS_SPURAM_dataWrite_reg[13]/C	u_psx/u_psx_mister/ipsx_top/ispu/ram_dataWrite_reg[13]/D
+reg_psx1_psx3	min	0.090	0.000	0.820	psx1	psx3	u_psx/u_psx_mister/ipsx_top/imemorymux/ram_Adr_reg[20]/C	u_cpu_bridge/pend_adr_reg[20]/D
+reg_psx3_psx1	min	0.118	0.000	0.476	psx3	psx3	u_cpu_bridge/cache_data_reg[11]/C	u_psx/u_psx_mister/ipsx_top/icpu/gcache[1].icache/ram_reg/DIADI[11]
+reg_psx3_psx2	min	0.339	0.000	1.315	psx3	psx1	u_cpu_bridge/ram_dataRead32_reg[14]/C	u_psx/u_psx_mister/ipsx_top/icpu/idatacache/iRamMemory/ram_reg_7/DIADI[0]
+reg_psx2_sdr	min			0.303	psx2	sdr	u_bridge/u_rsp_fifo/r_gray_reg[1]/C	u_bridge/u_rsp_fifo/r_gray_w1_reg[1]/D
+reg_sdr_psx2	min			0.316	sdr	psx2	u_bridge/u_rsp_fifo/w_gray_reg[4]/C	u_bridge/u_rsp_fifo/w_gray_r1_reg[4]/D
+reg_psx3_sdr	min			0.254	psx3	sdr	u_cpu_bridge/u_rsp_fifo/r_gray_reg[0]/C	u_cpu_bridge/u_rsp_fifo/r_gray_w1_reg[0]/D
+reg_sdr_psx3	min			0.306	sdr	psx3	u_cpu_bridge/u_rsp_fifo/w_gray_reg[1]/C	u_cpu_bridge/u_rsp_fifo/w_gray_r1_reg[1]/D
+reg_pixel_hr_clk	min			0.245	pixel	hr_clk	u_scaler/i_ascal/i_wadrs_reg[6]/C	u_scaler/i_ascal/avl_wadrs_reg[6]/D
+reg_hr_clk_pixel	min	0.875	0.000	1.078	hr_clk	hr_clk	u_scaler/i_avm_decrease/s_avm_read_reg/C	u_scaler/i_ascal/i_dpram_reg_0/ADDRARDADDR[6]
+reg_pixel_hdmi_clk	min			0.348	pixel	hdmi_clk	scaler_cfg_r_reg[5]/C	u_scaler/i_ascal/o_mode_reg[3]/D
+reg_hdmi_clk_pixel	min			1.318	hdmi_clk	pixel	u_scaler/i_ascal/o_vsize_reg[0]/C	u_scaler/i_ascal/i_ovsize_reg[0]/D
+reg_hr_clk_hdmi_clk	min			0.244	hr_clk	hr_clk	u_scaler/i_ascal/avl_dw_reg[127]/C	u_scaler/i_ascal/o_dpram_reg_1/DIBDI[23]
+reg_hdmi_clk_hr_clk	min			0.240	hdmi_clk	hr_clk	u_scaler/i_ascal/o_adrs_reg[16]/C	u_scaler/i_ascal/avl_radrs_reg[16]/D
+reg_psx1_aud_clk	min			0.251	psx1	aud_clk	u_audio/push_tog_1x_reg/C	u_audio/push_s1_reg/D
+reg_aud_clk_psx1	min			0.301	aud_clk	psx1	u_audio/u_aud_fifo/r_gray_reg[3]/C	u_audio/u_aud_fifo/r_gray_w1_reg[3]/D
+reg_psx1_dma_clk	min	0.209	0.000	0.447	psx1	psx1	u_cd_ring/pointer_reg[10]/C	u_cd_ring/g_page[8].mem_reg/ADDRBWRADDR[14]
+reg_dma_clk_psx1	min	0.091	0.000	0.407	dma_clk	dma_clk	cd_dma_wr_data_r_reg[3]/C	u_cd_ring/g_page[10].mem_reg/DIADI[3]
+launch_psx	min	-3.298	0.000	0.748	psx1	psx1	cd_region_in[1]	cd_region_in_r_reg[1]/D
+launch_mc1	min	-3.285	0.000	0.748	psx2	psx2	mc1_export_word_data[12]	mc1_export_word_data_r_reg[12]/D
+launch_loader	min	0.000	0.000	0.833	sdr	sdr	loader_active	cpu_skid_s_be_reg[6]/D
+launch_sdr	min	-0.145	0.000	0.748	sdr	sdr	sdr_dq_in[11]	u_ctrl/sample_reg[11]/D
+launch_hr	min	-0.001	0.000	0.832	hr_clk	hr_clk	hr_rst	u_scaler/i_avm_decrease/s_read_pos_reg[1]/D
+launch_hdmi	min	-2.458	0.000	0.748	pixel	pixel	scaler_fmt[0]	scaler_cfg_r_reg[0]/D
+launch_aud	min	-0.231	0.000	0.748	aud_clk	aud_clk	rst_aud	u_audio/u_fir/history_reg/RSTRAMARSTRAM
+launch_dma	min	-0.145	0.000	0.748	dma_clk	dma_clk	cd_host_toc_addr[6]	cd_host_toc_addr_r_reg[6]/D
+capture_psx	min	1.634	0.000	0.518	psx1	psx1	u_psx/u_psx_mister/ipsx_top/ispu/sound_out_left_reg[8]/C	sound_out_left[8]
+capture_mc1	min	1.715	0.000	0.518	psx2	psx2	u_psx/u_psx_mister/ipsx_top/imemcard1/memcard_lba_reg[4]/C	mc1_lba[4]
+capture_load	min	0.747	0.000	0.518	sdr	sdr	u_ctrl/read_payload_reg[10]/C	loader_rsp_data[10]
+capture_sdr	min	0.747	0.000	0.518	sdr	sdr	u_ctrl/max_refresh_gap_reg[4]/C	max_refresh_gap[4]
+capture_video	min	1.492	0.000	0.518	pixel	pixel	u_tap/frame_crc32_reg[21]/C	tap_frame_crc32[21]
+capture_hr	min	0.747	0.000	0.518	hr_clk	hr_clk	u_scaler/i_avm_decrease/s_avm_address_reg[7]/C	hr_address[10]
+capture_hdmi	min	0.760	0.000	0.531	hdmi_clk	hdmi_clk	u_scaler/i_ascal/o_b_reg[0]/C	hdmi_b[0]
+capture_aud	min	0.747	0.000	0.518	aud_clk	aud_clk	u_audio/r_level_reg[0]/C	aud_fifo_level[0]
+capture_dma	min	0.747	0.000	0.518	dma_clk	dma_clk	u_cd_ring/host_last_slot_reg[2]/C	cd_host_last_slot[2]

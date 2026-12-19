@@ -1,0 +1,51 @@
+=== Compiling memcard + joypad_mem VHDL + d3_memcard_store SV ===
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-d/core-stage/inputs/rtl/memories.vhd" into library mem
+INFO: [VRFC 10-3107] analyzing entity 'dpram'
+INFO: [VRFC 10-3107] analyzing entity 'b1_wide_ram'
+INFO: [VRFC 10-3107] analyzing entity 'dpram_dif'
+INFO: [VRFC 10-3107] analyzing entity 'RamMLAB'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-d/core-stage/inputs/rtl/memcard.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'memcard'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-d/core-stage/inputs/rtl/joypad_mem.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'joypad_mem'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-d/rtl/d3_memcard_store.sv" into library work
+INFO: [VRFC 10-311] analyzing module d3_memcard_store
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-d/sim/d3_memcard_tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module d3_memcard_tb
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/alex/Downloads/AMD/2026.2/data/verilog/src/glbl.v" into library work
+INFO: [VRFC 10-311] analyzing module glbl
+=== Elaborating d3_memcard_tb ===
+Warning: OS 'arch' is not a recognized/supported host OS.
+/home/alex/Downloads/AMD/2026.2/Vivado/lib/lnx64.o/../../tps/lnx64/gcc-12.2.0/bin/../../binutils-2.44/bin/ld: error in /lib/../lib64/crt1.o(.sframe); no .sframe will be created
+=== Running d3_memcard XSim simulation ===
+Warning: OS 'arch' is not a recognized/supported host OS.
+
+****** xsim v2026.2 (64-bit)
+  **** SW Build 6713330 on Sat Nov 07 07:29:37 UTC 2026
+  **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+  **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+  **** Start of session at: Sat Dec 19 20:42:02 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/memcard_sim/xsim_script.tcl
+# xsim {memcard_sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+[D3_MC] Test 1 Load copy0 OK (128 blocks)
+[D3_MC] Test 2 Console SPI read/write OK (dirty=1)
+[D3_MC] Test 3 Aborted save guarded OK (dirty=1, copy=0, gen=0)
+[D3_MC] Test 4 Retry commit OK (copy=1, gen=1, crc=0x563088c1)
+[D3_MC] Test 5 Cold-reset reload & SPI verify OK
+PASS_D3_MEMCARD,loads=128,saves=128,copy=1,gen=1,crc=563088c1,dirty=0
+$finish called at time : 12337129602 ps : File "/home/alex/Projects/psx-mega65/phase-d/sim/d3_memcard_tb.sv" Line 509
+exit
+INFO: Simulation Memory Usage: 283052 KB (Peak: 340388 KB)
+INFO: Simulation CPU Usage: 3860 ms
+INFO: [Common 17-206] Exiting xsim at Sat Dec 19 20:42:07 2026...
+ALL_D3_MEMCARD_PASSED

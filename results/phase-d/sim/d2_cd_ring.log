@@ -1,0 +1,4 @@
+PASS d2_cd_ring toc=400 seq=48 miss_seek=1 gen_inval=1 ticks=476873
+Running negative control...
+PASS negative control caught injected mismatch
+ALL_D2_CD_RING_PASSED

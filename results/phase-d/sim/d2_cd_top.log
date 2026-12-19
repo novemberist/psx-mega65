@@ -1,0 +1,65 @@
+SYNTH_P65_OK sectors=64 frames=150..213 boot_layout=1
+=== Compiling cd_top VHDL + d2_cd_ring SV ===
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-c/core-stage/inputs/rtl/memories.vhd" into library mem
+INFO: [VRFC 10-3107] analyzing entity 'dpram'
+INFO: [VRFC 10-3107] analyzing entity 'b1_wide_ram'
+INFO: [VRFC 10-3107] analyzing entity 'dpram_dif'
+INFO: [VRFC 10-3107] analyzing entity 'RamMLAB'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-c/core-stage/inputs/rtl/fifos.vhd" into library mem
+INFO: [VRFC 10-3107] analyzing entity 'b1_queue'
+INFO: [VRFC 10-3107] analyzing entity 'SyncFifo'
+INFO: [VRFC 10-3107] analyzing entity 'SyncFifoFallThrough'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-c/core-stage/inputs/rtl/SyncFifoFallThroughMLAB.vhd" into library mem
+INFO: [VRFC 10-3107] analyzing entity 'SyncFifoFallThroughMLAB'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-c/core-stage/inputs/rtl/cd_xa_zigzag.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'cd_xa_zigzag'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-c/core-stage/inputs/rtl/cd_xa.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'cd_xa'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-c/core-stage/inputs/rtl/cd_top.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'cd_top'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-d/rtl/d2_cd_ring.sv" into library work
+INFO: [VRFC 10-311] analyzing module d2_cd_ring
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-d/sim/d2_cd_top_tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module d2_cd_top_tb
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/alex/Downloads/AMD/2026.2/data/verilog/src/glbl.v" into library work
+INFO: [VRFC 10-311] analyzing module glbl
+=== Elaborating d2_cd_top_tb ===
+Warning: OS 'arch' is not a recognized/supported host OS.
+/home/alex/Downloads/AMD/2026.2/Vivado/lib/lnx64.o/../../tps/lnx64/gcc-12.2.0/bin/../../binutils-2.44/bin/ld: error in /lib/../lib64/crt1.o(.sframe); no .sframe will be created
+=== Running d2_cd_top XSim simulation ===
+Warning: OS 'arch' is not a recognized/supported host OS.
+
+****** xsim v2026.2 (64-bit)
+  **** SW Build 6713330 on Sat Nov 07 07:29:37 UTC 2026
+  **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+  **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+  **** Start of session at: Sat Dec 19 20:08:03 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/cd_top_sim/xsim_script.tcl
+# xsim {cd_top_sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+[D2_CD] TOC loaded (400 words)
+[D2_CD] 150..151 OK
+[D2_CD] 166..183 OK
+[D2_CD] Miss on LBA=200, refilling...
+[D2_CD] Miss on LBA=200, refilling...
+[D2_CD] 200 miss+refill OK
+PASS_D2_CD_TOP,toc=400,region=EU,sectors=21,bytes=43008,errors=0,slow=0
+$finish called at time : 245703576363 ps : File "/home/alex/Projects/psx-mega65/phase-d/sim/d2_cd_top_tb.sv" Line 453
+run: Time (s): cpu = 00:00:00.01 ; elapsed = 00:01:29 . Memory (MB): peak = 1162.043 ; gain = 0.000 ; free physical = 958 ; free virtual = 11048
+exit
+INFO: Simulation Memory Usage: 284472 KB (Peak: 341808 KB)
+INFO: Simulation CPU Usage: 89390 ms
+INFO: [Common 17-206] Exiting xsim at Sat Dec 19 20:09:34 2026...
+ALL_D2_CD_TOP_PASSED

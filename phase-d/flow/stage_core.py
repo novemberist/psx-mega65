@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""Stage full psx_mister core for Phase D with Phase B1/C adaptations plus retryable memcard save."""
+from __future__ import annotations
+
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+import shutil
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "phase-b1"))
+sys.path.insert(0, str(ROOT / "phase-c" / "flow"))
+
+from line_bridge import bridge as line_bridge, check_consumer  # noqa: E402
+from port_guard import protect as port_protect  # noqa: E402
+from prepare import REV, adapt, verify  # noqa: E402
+from settings_bridge import bridge as settings_bridge  # noqa: E402
+from specialize import fixed_gpu  # noqa: E402
+from stage_core import savestate_cdc  # noqa: E402
+
+SOURCE = ROOT / "build" / "phase-b1" / "psx"
+OUT = ROOT / "build" / "phase-d" / "core-stage"
+
+
+def digest(path: Path) -> str:
+    return sha256(path.read_bytes()).hexdigest()
+
+
+def memcard_retry_fix(data: str, changes: dict) -> str:
+    """Allow explicit host save retry even if anyChangeBuf was cleared by an aborted save."""
+    target = "                  elsif (saveLatched = '1') then\n                     if (anyChangeBuf = '1') then"
+    repl = "                  elsif (saveLatched = '1') then\n                     if (mounted = '1') then"
+    if data.count(target) != 1:
+        raise ValueError("Expected unique saveLatched/anyChangeBuf block in memcard.vhd")
+    changes["memcard_retry_save"] = (
+        "Gate memcard.vhd saveLatched on mounted='1' so d3_memcard_store dirty_latched owns aborted retries"
+    )
+    return data.replace(target, repl, 1)
+
+
+def main() -> None:
+    verify(SOURCE)
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    staged = OUT / "inputs"
+    rtl_dir = staged / "rtl"
+    rtl_dir.mkdir(parents=True, exist_ok=True)
+
+    qip = (SOURCE / "rtl" / "psx.qip").read_text()
+    names = re.findall(r" (\w+\.vhd) \]", qip)
+    if len(names) != 54 or names[:2] != ["dpram.vhd", "RamMLAB.vhd"]:
+        raise ValueError(f"Unexpected psx.qip layout: {names[:5]}")
+
+    changes: dict = {"library_bindings": {}, "unused_imports_removed": {}}
+    raw: dict[str, str] = {}
+    paths: list[str] = []
+
+    gpu_files = set(names[2 : names.index("gpu.vhd") + 1])
+    core_names = ["SyncFifoFallThroughMLAB.vhd"] + [n for n in names[2:] if n != "SyncFifoFallThroughMLAB.vhd"]
+
+    for name in core_names:
+        src = SOURCE / "rtl" / name
+        raw["rtl/" + name] = digest(src)
+        data = src.read_text()
+        if name in gpu_files:
+            data = fixed_gpu(name, data, changes)
+            if name == "gpu_videoout.vhd":
+                check_consumer(data)
+            if name == "gpu_videoout_async.vhd":
+                data = line_bridge(data)
+                changes["line_request"] = "One synchronized toggle, 20-bit registered payload"
+                data = settings_bridge(data)
+                changes["gp1_settings"] = "Alternating banks, synchronized selector, free-running clocks"
+                data = savestate_cdc(data, changes)
+        data = adapt(name, data, changes)
+        if name == "psx_top.vhd":
+            target_export = "   gexport : if is_simu = '1' generate"
+            if target_export not in data:
+                raise ValueError("Expected gexport generate block in psx_top.vhd")
+            data = data.replace(target_export, "   gexport : if false generate", 1)
+            changes["export_file_io"] = "Disabled export.vhd host file dumper when is_simu=1"
+        if name == "memcard.vhd":
+            data = memcard_retry_fix(data, changes)
+        if name in gpu_files:
+            data = port_protect(name, data, changes)
+        (rtl_dir / name).write_text(data)
+        if name != "SyncFifoFallThroughMLAB.vhd":
+            paths.append(f"rtl/{name}")
+
+    (staged / "psx.lst").write_text("".join(p + "\n" for p in paths))
+
+    for name in ["rtl/memories.vhd", "rtl/fifos.vhd", "rtl/clocks.sv"]:
+        shutil.copyfile(ROOT / "phase-b1" / name, staged / name)
+
+    inputs_hash = {
+        f.relative_to(staged).as_posix(): digest(f)
+        for f in sorted(staged.rglob("*"))
+        if f.is_file()
+    }
+    manifest = {
+        "phase": "phase-d",
+        "revision": REV,
+        "part": "xc7a200tfbg484-2",
+        "changes": changes,
+        "sources": raw,
+        "inputs": inputs_hash,
+    }
+    (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    print(f"Staged Phase D full psx_mister ({len(paths)} VHDL files + mem/clocks) at {OUT}")
+
+
+if __name__ == "__main__":
+    main()

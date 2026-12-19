@@ -2,6 +2,18 @@
 
 Die [Machbarkeitsstudie als PDF](feasibility-study.pdf) und der [Markdown-Report](feasibility-study.md) beschreiben den vorgeschlagenen Port für den XC7A200T. Die Studie empfiehlt einen R6-Prototyp mit separaten Datenpfaden für SDRAM, HyperRAM und lokalen Block-RAM.
 
+## Abgeschlossene Phase D
+
+**Phase D ist abgeschlossen und für Phase E (MEGA65-R6-M2M-Vollintegration & QNICE-SD-Loader) freigegeben.** Auf Basis des vollständigen `psx_mister`-Cores ([`d_psx_core`](phase-d/rtl/d_psx_core.vhd) / [`d_subsystem`](phase-d/rtl/d_subsystem.sv)) sind nun alle fehlenden Konsolen-Subsysteme für `xc7a200tfbg484-2` @ `110 MHz` (`BANK_MODE=3`, `CPU_QUOTA=5`) funktional, in XSim und in Vivado 2026.2 verifiziert:
+
+- **D1 Audio (`ALL_D1_AUDIO_PASSED`):** `44,1 kHz -> 48 kHz` 112-Tap-Blackman-Polyphase-FIR ([`d1_audio_fir`](phase-d/rtl/d1_audio_fir.sv), [`d1_audio_path`](phase-d/rtl/d1_audio_path.sv), [`audio_coeff_112.hex`](phase-d/rtl/audio_coeff_112.hex) mit `17.920` Einträgen), `fir_samples=4800`, `fir_crc=89e3dd6d`, `nom_under=0`, `nom_over=0` inkl. Negativkontrolle.
+- **D2 CD-ROM (`ALL_D2_CD_RING_PASSED`, `ALL_D2_CD_TOP_PASSED`):** `32`-Sektor-P65CD-BRAM-Ringpuffer ([`d2_cd_ring`](phase-d/rtl/d2_cd_ring.sv), `19 × RAMB36E1`), verifiziert gegen echtes `cd_top.vhd` mit `400` TOC-Wörtern (`region=EU`), `21` Sektoren (`43.008 B`), Miss+Refill bei Frame `200`, `errors=0`, `slow=0`.
+- **D3 Memory Card 1 (`ALL_D3_MEMCARD_PASSED`):** `128 KiB` lokale BRAM ([`d3_memcard_store`](phase-d/rtl/d3_memcard_store.sv), `32 × RAMB36E1`) plus Retry-Fix in `memcard.vhd` ([`stage_core.py`](phase-d/flow/stage_core.py)), Dual-Copy-/CRC-32-Abbruchschutz & Retry-Commit (`loads=128`, `saves=128`, `copy=1`, `gen=1`, `crc=563088c1`, `dirty=0`).
+- **D4 Gesamtsystem & Real-BIOS-Smoke-Probe (`ALL_D4_SYSTEM_PASSED`, `ALL_D4_REAL_BIOS_PASSED`):** Open-Source-Vollsystem ([`gen_d_bios.py`](phase-d/sim/gen_d_bios.py), [`d_system_tb`](phase-d/sim/d_system_tb.sv)) besteht alle 8 Selbsttests ab `0xBFC00000` (`flags=ff`, `magic=d4505001`, `pad=bfd7`, `gte=1400`, `cd=30444301`, `mc=a6a7a4a5`, `aud_valid=5201`, `aud_under=0`, `mc_gen=1`, `px=76800x240`, `crc=010bbc33`, `max_gap=836`). Bereinigte lokale Real-BIOS-Smoke-Probe über `1.200.000` `clk1x`-Zyklen (`35,4 ms`, `bios_f=32758`, `ram_w=5355`, `ram_r=26`, `reg=3`, `aud=1699`, `max_gap=836`, `0` Fehler).
+- **Vivado-2026.2-OOC-Closure (`xc7a200tfbg484-2`):** `d_subsystem` belegt **`45.299` LUTs (`33,86 %`)**, **`32.372` FFs (`12,10 %`)**, **`278 / 365` BRAMs (`76,16 %`, `87` Tiles frei)**, **`146` DSPs (`19,73 %`)** und **`3 / 10` MMCMs** mit **`WNS = +0,060 ns`**, **`0` internen `reg_violation` (`max`/`min`)**, **`0` ignorierten Exceptions**, **`18 / 18` Bus-Skew-Checks MET**, **`0` `CDC-11` / `CDC-10` / `CDC-4`** sowie **`0` eigenen Critical-CDCs** (`8` bekannte `ascal`-Criticals). Alle `164` Unittests (`A`–`D`) bestehen.
+
+[D-Bericht](results/phase-d/README.md) · [D-Zusammenfassung](results/phase-d/summary.json) · [Vollsystem-Log](results/phase-d/sim/d_system.log)
+
 ## Abgeschlossene Phase C
 
 **Phase C ist abgeschlossen und für Phase D (Audio, CD-ROM, Memory Card, echtes BIOS & M2M) freigegeben.** Der vollständige `psx_mister`-Core (`94c0dec69e6c062b0790851d1ea0e68974f80726`) ist über [`stage_core.py`](phase-c/flow/stage_core.py), [`c_psx_core`](phase-c/rtl/c_psx_core.vhd), das lokale `448 KiB`-SPU-BRAM [`c_spu_local`](phase-c/rtl/c_spu_local.sv) und die Bank-0-CPU-/DMA-/BIOS-Bridge [`c2_cpu_bridge`](phase-c/rtl/c2_cpu_bridge.sv) mit den in B2/B3 verifizierten SDRAM-, HyperRAM-Scaler- und HDMI-Bausteinen verbunden ([`c_subsystem`](phase-c/rtl/c_subsystem.sv)):
@@ -69,6 +81,7 @@ Die Arbeitsmappe trennt Sollwerte, Simulation und Messungen auf dem Board. Sie e
 | [phase-b2](phase-b2/) | GPU-SDRAM-Brücke (`b2_vram_bridge`), Multi-Bank-Arbiter (`b2_arbiter`), OOC-Subsystem |
 | [phase-b3](phase-b3/) | Videoausgabepfad (Native-RGB-Tap, M2M-`ascal`/HyperRAM-Wrapper, HDMI-TMDS-Encoder, OOC-Subsystem) |
 | [phase-c](phase-c/) | Vollständiger PSX-Core (`stage_core.py`, `c_spu_local`, `c2_cpu_bridge`, `c_psx_core`, `c_subsystem`, Cold-Boot-TB) |
+| [phase-d](phase-d/) | Audio-FIR (`44,1->48 kHz`), P65CD-BRAM-Ring (`32` Sektoren), MemCard-1-Store (`128 KiB`), Vollsystem-XSim & Vivado-OOC |
 | [tools](tools/) | PC-Konverter und Prüfer für P65CD, SDRAM-Adressmodell, Bandbreitenrechnung und PDF-Erzeugung |
 | [tests](tests/) | Unittests mit synthetischen Daten und Gegenproben zu den Messwerten |
 | [experiments](experiments/) | Isolierte RTL-Versuche, Testbenches und Syntheseskripte |

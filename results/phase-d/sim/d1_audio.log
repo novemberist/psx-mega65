@@ -1,0 +1,5 @@
+Generated 112-tap coeffs (17920 entries) -> /home/alex/Projects/psx-mega65/phase-d/rtl/audio_coeff_112.hex; crc32=89e3dd6d
+PASS d1_audio fir_samples=4800 fir_crc=89e3dd6d valid_nom=2399 fifo_range=15..17 nom_under=0 nom_over=0 valid_resume=624
+Running negative control...
+PASS negative control caught injected mismatch
+ALL_D1_AUDIO_PASSED

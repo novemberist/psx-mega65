@@ -1,0 +1,1007 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.2 (lin64) Build 6713330 Sat Nov 07 07:29:37 UTC 2026
+| Date         : Sat Dec 19 20:38:57 2026
+| Host         : fedora running 64-bit Arch Linux
+| Command      : report_timing -max_paths 15 -nworst 1 -delay_type min -file /home/alex/Projects/psx-mega65/build/phase-d/ooc/d_sdr110_bm3/reports/route/hold.rpt
+| Design       : d_subsystem
+| Device       : 7a200t-fbg484
+| Speed File   : -2  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -3.298ns  (arrival time - required time)
+  Source:                 cd_region_in[1]
+                            (input port clocked by psx1  {rise@0.000ns fall@14.763ns period=29.526ns})
+  Destination:            cd_region_in_r_reg[1]/D
+                            (rising edge-triggered cell FDRE clocked by psx1  {rise@0.000ns fall@14.763ns period=29.526ns})
+  Path Group:             psx1
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (psx1 rise@0.000ns - psx1 rise@0.000ns)
+  Data Path Delay:        0.748ns  (logic 0.000ns (0.000%)  route 0.748ns (100.000%))
+  Logic Levels:           0  
+  Input Delay:            0.300ns
+  Clock Path Skew:        3.879ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.649ns
+    Source Clock Delay      (SCD):    -1.173ns
+    Clock Pessimism Removal (CPR):    -0.057ns
+  Clock Uncertainty:      0.175ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.343ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock psx1 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.748     0.748    u_clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.565     2.390    u_clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.606    -1.217 r  u_clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           1.964     0.748    u_clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.552     2.377    u_clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.549    -1.173 r  u_clocks/stage_b/CLKOUT0
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.300    -0.873    
+                                                      0.000    -0.873 r  cd_region_in[1] (IN)
+                         net (fo=0)                   0.748    -0.125    cd_region_in[1]
+    SLICE_X29Y20         FDRE                                         r  cd_region_in_r_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock psx1 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.787     0.787    u_clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.674     2.542    u_clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.816    -1.274 r  u_clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           2.061     0.787    u_clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.662     2.530    u_clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.760    -1.230 r  u_clocks/stage_b/CLKOUT0
+                         net (fo=1, routed)           2.017     0.787    u_clocks/one_raw
+    BUFGCTRL_X0Y17       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/core_clock/O
+                         net (fo=16158, routed)       1.781     2.649    clk1x
+    SLICE_X29Y20         FDRE                                         r  cd_region_in_r_reg[1]/C
+                         clock pessimism              0.057     2.706    
+                         clock uncertainty            0.175     2.881    
+    SLICE_X29Y20         FDRE (Hold_fdre_C_D)         0.292     3.173    cd_region_in_r_reg[1]
+  -------------------------------------------------------------------
+                         required time                         -3.173    
+                         arrival time                          -0.125    
+  -------------------------------------------------------------------
+                         slack                                 -3.298    
+
+Slack (VIOLATED) :        -3.298ns  (arrival time - required time)
+  Source:                 lid_open
+                            (input port clocked by psx1  {rise@0.000ns fall@14.763ns period=29.526ns})
+  Destination:            lid_open_r_reg/D
+                            (rising edge-triggered cell FDRE clocked by psx1  {rise@0.000ns fall@14.763ns period=29.526ns})
+  Path Group:             psx1
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (psx1 rise@0.000ns - psx1 rise@0.000ns)
+  Data Path Delay:        0.748ns  (logic 0.000ns (0.000%)  route 0.748ns (100.000%))
+  Logic Levels:           0  
+  Input Delay:            0.300ns
+  Clock Path Skew:        3.879ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.649ns
+    Source Clock Delay      (SCD):    -1.173ns
+    Clock Pessimism Removal (CPR):    -0.057ns
+  Clock Uncertainty:      0.175ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.343ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock psx1 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.748     0.748    u_clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.565     2.390    u_clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.606    -1.217 r  u_clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           1.964     0.748    u_clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.552     2.377    u_clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.549    -1.173 r  u_clocks/stage_b/CLKOUT0
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.300    -0.873    
+                                                      0.000    -0.873 r  lid_open (IN)
+                         net (fo=0)                   0.748    -0.125    lid_open
+    SLICE_X29Y20         FDRE                                         r  lid_open_r_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock psx1 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.787     0.787    u_clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.674     2.542    u_clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.816    -1.274 r  u_clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           2.061     0.787    u_clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.662     2.530    u_clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.760    -1.230 r  u_clocks/stage_b/CLKOUT0
+                         net (fo=1, routed)           2.017     0.787    u_clocks/one_raw
+    BUFGCTRL_X0Y17       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/core_clock/O
+                         net (fo=16158, routed)       1.781     2.649    clk1x
+    SLICE_X29Y20         FDRE                                         r  lid_open_r_reg/C
+                         clock pessimism              0.057     2.706    
+                         clock uncertainty            0.175     2.881    
+    SLICE_X29Y20         FDRE (Hold_fdre_C_D)         0.292     3.173    lid_open_r_reg
+  -------------------------------------------------------------------
+                         required time                         -3.173    
+                         arrival time                          -0.125    
+  -------------------------------------------------------------------
+                         slack                                 -3.298    
+
+Slack (VIOLATED) :        -3.285ns  (arrival time - required time)
+  Source:                 mc1_export_word_data[12]
+                            (input port clocked by psx2  {rise@0.000ns fall@7.381ns period=14.763ns})
+  Destination:            mc1_export_word_data_r_reg[12]/D
+                            (rising edge-triggered cell FDRE clocked by psx2  {rise@0.000ns fall@7.381ns period=14.763ns})
+  Path Group:             psx2
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (psx2 rise@0.000ns - psx2 rise@0.000ns)
+  Data Path Delay:        0.748ns  (logic 0.000ns (0.000%)  route 0.748ns (100.000%))
+  Logic Levels:           0  
+  Input Delay:            0.300ns
+  Clock Path Skew:        3.830ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.600ns
+    Source Clock Delay      (SCD):    -1.173ns
+    Clock Pessimism Removal (CPR):    -0.057ns
+  Clock Uncertainty:      0.159ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.310ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock psx2 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.748     0.748    u_clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.565     2.390    u_clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.606    -1.217 r  u_clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           1.964     0.748    u_clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.552     2.377    u_clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.549    -1.173 r  u_clocks/stage_b/CLKOUT1
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.300    -0.873    
+                                                      0.000    -0.873 r  mc1_export_word_data[12] (IN)
+                         net (fo=0)                   0.748    -0.125    mc1_export_word_data[12]
+    SLICE_X120Y0         FDRE                                         r  mc1_export_word_data_r_reg[12]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock psx2 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.787     0.787    u_clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.674     2.542    u_clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.816    -1.274 r  u_clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           2.061     0.787    u_clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.662     2.530    u_clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.760    -1.230 r  u_clocks/stage_b/CLKOUT1
+                         net (fo=1, routed)           2.017     0.787    u_clocks/two_raw
+    BUFGCTRL_X0Y22       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/gpu_clock/O
+                         net (fo=11520, routed)       1.732     2.600    clk2x
+    SLICE_X120Y0         FDRE                                         r  mc1_export_word_data_r_reg[12]/C
+                         clock pessimism              0.057     2.657    
+                         clock uncertainty            0.159     2.816    
+    SLICE_X120Y0         FDRE (Hold_fdre_C_D)         0.344     3.160    mc1_export_word_data_r_reg[12]
+  -------------------------------------------------------------------
+                         required time                         -3.160    
+                         arrival time                          -0.125    
+  -------------------------------------------------------------------
+                         slack                                 -3.285    
+
+Slack (VIOLATED) :        -3.285ns  (arrival time - required time)
+  Source:                 mc1_export_word_data[13]
+                            (input port clocked by psx2  {rise@0.000ns fall@7.381ns period=14.763ns})
+  Destination:            mc1_export_word_data_r_reg[13]/D
+                            (rising edge-triggered cell FDRE clocked by psx2  {rise@0.000ns fall@7.381ns period=14.763ns})
+  Path Group:             psx2
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (psx2 rise@0.000ns - psx2 rise@0.000ns)
+  Data Path Delay:        0.748ns  (logic 0.000ns (0.000%)  route 0.748ns (100.000%))
+  Logic Levels:           0  
+  Input Delay:            0.300ns
+  Clock Path Skew:        3.830ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.600ns
+    Source Clock Delay      (SCD):    -1.173ns
+    Clock Pessimism Removal (CPR):    -0.057ns
+  Clock Uncertainty:      0.159ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.310ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock psx2 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.748     0.748    u_clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.565     2.390    u_clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.606    -1.217 r  u_clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           1.964     0.748    u_clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.552     2.377    u_clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.549    -1.173 r  u_clocks/stage_b/CLKOUT1
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.300    -0.873    
+                                                      0.000    -0.873 r  mc1_export_word_data[13] (IN)
+                         net (fo=0)                   0.748    -0.125    mc1_export_word_data[13]
+    SLICE_X120Y0         FDRE                                         r  mc1_export_word_data_r_reg[13]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock psx2 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.787     0.787    u_clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.674     2.542    u_clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.816    -1.274 r  u_clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           2.061     0.787    u_clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.662     2.530    u_clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.760    -1.230 r  u_clocks/stage_b/CLKOUT1
+                         net (fo=1, routed)           2.017     0.787    u_clocks/two_raw
+    BUFGCTRL_X0Y22       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/gpu_clock/O
+                         net (fo=11520, routed)       1.732     2.600    clk2x
+    SLICE_X120Y0         FDRE                                         r  mc1_export_word_data_r_reg[13]/C
+                         clock pessimism              0.057     2.657    
+                         clock uncertainty            0.159     2.816    
+    SLICE_X120Y0         FDRE (Hold_fdre_C_D)         0.344     3.160    mc1_export_word_data_r_reg[13]
+  -------------------------------------------------------------------
+                         required time                         -3.160    
+                         arrival time                          -0.125    
+  -------------------------------------------------------------------
+                         slack                                 -3.285    
+
+Slack (VIOLATED) :        -3.216ns  (arrival time - required time)
+  Source:                 cd_region_in[0]
+                            (input port clocked by psx1  {rise@0.000ns fall@14.763ns period=29.526ns})
+  Destination:            cd_region_in_r_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by psx1  {rise@0.000ns fall@14.763ns period=29.526ns})
+  Path Group:             psx1
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (psx1 rise@0.000ns - psx1 rise@0.000ns)
+  Data Path Delay:        0.748ns  (logic 0.000ns (0.000%)  route 0.748ns (100.000%))
+  Logic Levels:           0  
+  Input Delay:            0.300ns
+  Clock Path Skew:        3.888ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.658ns
+    Source Clock Delay      (SCD):    -1.173ns
+    Clock Pessimism Removal (CPR):    -0.057ns
+  Clock Uncertainty:      0.175ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.343ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock psx1 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.748     0.748    u_clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.565     2.390    u_clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.606    -1.217 r  u_clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           1.964     0.748    u_clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.552     2.377    u_clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.549    -1.173 r  u_clocks/stage_b/CLKOUT0
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.300    -0.873    
+                                                      0.000    -0.873 r  cd_region_in[0] (IN)
+                         net (fo=0)                   0.748    -0.125    cd_region_in[0]
+    SLICE_X22Y17         FDRE                                         r  cd_region_in_r_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock psx1 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.787     0.787    u_clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.674     2.542    u_clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.816    -1.274 r  u_clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           2.061     0.787    u_clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.662     2.530    u_clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.760    -1.230 r  u_clocks/stage_b/CLKOUT0
+                         net (fo=1, routed)           2.017     0.787    u_clocks/one_raw
+    BUFGCTRL_X0Y17       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/core_clock/O
+                         net (fo=16158, routed)       1.790     2.658    clk1x
+    SLICE_X22Y17         FDRE                                         r  cd_region_in_r_reg[0]/C
+                         clock pessimism              0.057     2.715    
+                         clock uncertainty            0.175     2.890    
+    SLICE_X22Y17         FDRE (Hold_fdre_C_D)         0.201     3.091    cd_region_in_r_reg[0]
+  -------------------------------------------------------------------
+                         required time                         -3.091    
+                         arrival time                          -0.125    
+  -------------------------------------------------------------------
+                         slack                                 -3.216    
+
+Slack (VIOLATED) :        -3.175ns  (arrival time - required time)
+  Source:                 biosregion[1]
+                            (input port clocked by psx1  {rise@0.000ns fall@14.763ns period=29.526ns})
+  Destination:            biosregion_r_reg[1]/D
+                            (rising edge-triggered cell FDRE clocked by psx1  {rise@0.000ns fall@14.763ns period=29.526ns})
+  Path Group:             psx1
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (psx1 rise@0.000ns - psx1 rise@0.000ns)
+  Data Path Delay:        0.748ns  (logic 0.000ns (0.000%)  route 0.748ns (100.000%))
+  Logic Levels:           0  
+  Input Delay:            0.300ns
+  Clock Path Skew:        3.890ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.660ns
+    Source Clock Delay      (SCD):    -1.173ns
+    Clock Pessimism Removal (CPR):    -0.057ns
+  Clock Uncertainty:      0.175ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.343ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock psx1 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.748     0.748    u_clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.565     2.390    u_clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.606    -1.217 r  u_clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           1.964     0.748    u_clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.552     2.377    u_clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.549    -1.173 r  u_clocks/stage_b/CLKOUT0
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.300    -0.873    
+                                                      0.000    -0.873 r  biosregion[1] (IN)
+                         net (fo=0)                   0.748    -0.125    biosregion[1]
+    SLICE_X34Y45         FDRE                                         r  biosregion_r_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock psx1 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.787     0.787    u_clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.674     2.542    u_clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.816    -1.274 r  u_clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           2.061     0.787    u_clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.662     2.530    u_clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.760    -1.230 r  u_clocks/stage_b/CLKOUT0
+                         net (fo=1, routed)           2.017     0.787    u_clocks/one_raw
+    BUFGCTRL_X0Y17       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/core_clock/O
+                         net (fo=16158, routed)       1.792     2.660    clk1x
+    SLICE_X34Y45         FDRE                                         r  biosregion_r_reg[1]/C
+                         clock pessimism              0.057     2.717    
+                         clock uncertainty            0.175     2.892    
+    SLICE_X34Y45         FDRE (Hold_fdre_C_D)         0.158     3.050    biosregion_r_reg[1]
+  -------------------------------------------------------------------
+                         required time                         -3.050    
+                         arrival time                          -0.125    
+  -------------------------------------------------------------------
+                         slack                                 -3.175    
+
+Slack (VIOLATED) :        -3.166ns  (arrival time - required time)
+  Source:                 mc1_data_in[10]
+                            (input port clocked by psx2  {rise@0.000ns fall@7.381ns period=14.763ns})
+  Destination:            mc1_data_in_r_reg[10]/D
+                            (rising edge-triggered cell FDRE clocked by psx2  {rise@0.000ns fall@7.381ns period=14.763ns})
+  Path Group:             psx2
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (psx2 rise@0.000ns - psx2 rise@0.000ns)
+  Data Path Delay:        0.748ns  (logic 0.000ns (0.000%)  route 0.748ns (100.000%))
+  Logic Levels:           0  
+  Input Delay:            0.300ns
+  Clock Path Skew:        3.711ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.481ns
+    Source Clock Delay      (SCD):    -1.173ns
+    Clock Pessimism Removal (CPR):    -0.057ns
+  Clock Uncertainty:      0.159ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.310ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock psx2 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.748     0.748    u_clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.565     2.390    u_clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.606    -1.217 r  u_clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           1.964     0.748    u_clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.552     2.377    u_clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.549    -1.173 r  u_clocks/stage_b/CLKOUT1
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.300    -0.873    
+                                                      0.000    -0.873 r  mc1_data_in[10] (IN)
+                         net (fo=0)                   0.748    -0.125    mc1_data_in[10]
+    SLICE_X140Y76        FDRE                                         r  mc1_data_in_r_reg[10]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock psx2 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.787     0.787    u_clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.674     2.542    u_clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.816    -1.274 r  u_clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           2.061     0.787    u_clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.662     2.530    u_clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.760    -1.230 r  u_clocks/stage_b/CLKOUT1
+                         net (fo=1, routed)           2.017     0.787    u_clocks/two_raw
+    BUFGCTRL_X0Y22       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/gpu_clock/O
+                         net (fo=11520, routed)       1.613     2.481    clk2x
+    SLICE_X140Y76        FDRE                                         r  mc1_data_in_r_reg[10]/C
+                         clock pessimism              0.057     2.538    
+                         clock uncertainty            0.159     2.697    
+    SLICE_X140Y76        FDRE (Hold_fdre_C_D)         0.344     3.041    mc1_data_in_r_reg[10]
+  -------------------------------------------------------------------
+                         required time                         -3.041    
+                         arrival time                          -0.125    
+  -------------------------------------------------------------------
+                         slack                                 -3.166    
+
+Slack (VIOLATED) :        -3.163ns  (arrival time - required time)
+  Source:                 is_pal
+                            (input port clocked by psx1  {rise@0.000ns fall@14.763ns period=29.526ns})
+  Destination:            is_pal_r_reg/D
+                            (rising edge-triggered cell FDRE clocked by psx1  {rise@0.000ns fall@14.763ns period=29.526ns})
+  Path Group:             psx1
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (psx1 rise@0.000ns - psx1 rise@0.000ns)
+  Data Path Delay:        0.748ns  (logic 0.000ns (0.000%)  route 0.748ns (100.000%))
+  Logic Levels:           0  
+  Input Delay:            0.300ns
+  Clock Path Skew:        3.744ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.514ns
+    Source Clock Delay      (SCD):    -1.173ns
+    Clock Pessimism Removal (CPR):    -0.057ns
+  Clock Uncertainty:      0.175ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.343ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock psx1 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.748     0.748    u_clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.565     2.390    u_clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.606    -1.217 r  u_clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           1.964     0.748    u_clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.552     2.377    u_clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.549    -1.173 r  u_clocks/stage_b/CLKOUT0
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.300    -0.873    
+                                                      0.000    -0.873 r  is_pal (IN)
+                         net (fo=0)                   0.748    -0.125    is_pal
+    SLICE_X19Y59         FDRE                                         r  is_pal_r_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock psx1 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.787     0.787    u_clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.674     2.542    u_clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.816    -1.274 r  u_clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           2.061     0.787    u_clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.662     2.530    u_clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.760    -1.230 r  u_clocks/stage_b/CLKOUT0
+                         net (fo=1, routed)           2.017     0.787    u_clocks/one_raw
+    BUFGCTRL_X0Y17       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/core_clock/O
+                         net (fo=16158, routed)       1.646     2.514    clk1x
+    SLICE_X19Y59         FDRE                                         r  is_pal_r_reg/C
+                         clock pessimism              0.057     2.571    
+                         clock uncertainty            0.175     2.746    
+    SLICE_X19Y59         FDRE (Hold_fdre_C_D)         0.292     3.038    is_pal_r_reg
+  -------------------------------------------------------------------
+                         required time                         -3.038    
+                         arrival time                          -0.125    
+  -------------------------------------------------------------------
+                         slack                                 -3.163    
+
+Slack (VIOLATED) :        -3.145ns  (arrival time - required time)
+  Source:                 mc1_export_word_data[15]
+                            (input port clocked by psx2  {rise@0.000ns fall@7.381ns period=14.763ns})
+  Destination:            mc1_export_word_data_r_reg[15]/D
+                            (rising edge-triggered cell FDRE clocked by psx2  {rise@0.000ns fall@7.381ns period=14.763ns})
+  Path Group:             psx2
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (psx2 rise@0.000ns - psx2 rise@0.000ns)
+  Data Path Delay:        0.748ns  (logic 0.000ns (0.000%)  route 0.748ns (100.000%))
+  Logic Levels:           0  
+  Input Delay:            0.300ns
+  Clock Path Skew:        3.830ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.600ns
+    Source Clock Delay      (SCD):    -1.173ns
+    Clock Pessimism Removal (CPR):    -0.057ns
+  Clock Uncertainty:      0.159ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.310ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock psx2 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.748     0.748    u_clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.565     2.390    u_clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.606    -1.217 r  u_clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           1.964     0.748    u_clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.552     2.377    u_clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.549    -1.173 r  u_clocks/stage_b/CLKOUT1
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.300    -0.873    
+                                                      0.000    -0.873 r  mc1_export_word_data[15] (IN)
+                         net (fo=0)                   0.748    -0.125    mc1_export_word_data[15]
+    SLICE_X120Y0         FDRE                                         r  mc1_export_word_data_r_reg[15]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock psx2 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.787     0.787    u_clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.674     2.542    u_clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.816    -1.274 r  u_clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           2.061     0.787    u_clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.662     2.530    u_clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.760    -1.230 r  u_clocks/stage_b/CLKOUT1
+                         net (fo=1, routed)           2.017     0.787    u_clocks/two_raw
+    BUFGCTRL_X0Y22       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/gpu_clock/O
+                         net (fo=11520, routed)       1.732     2.600    clk2x
+    SLICE_X120Y0         FDRE                                         r  mc1_export_word_data_r_reg[15]/C
+                         clock pessimism              0.057     2.657    
+                         clock uncertainty            0.159     2.816    
+    SLICE_X120Y0         FDRE (Hold_fdre_C_D)         0.204     3.020    mc1_export_word_data_r_reg[15]
+  -------------------------------------------------------------------
+                         required time                         -3.020    
+                         arrival time                          -0.125    
+  -------------------------------------------------------------------
+                         slack                                 -3.145    
+
+Slack (VIOLATED) :        -3.142ns  (arrival time - required time)
+  Source:                 mc1_export_word_data[10]
+                            (input port clocked by psx2  {rise@0.000ns fall@7.381ns period=14.763ns})
+  Destination:            mc1_export_word_data_r_reg[10]/D
+                            (rising edge-triggered cell FDRE clocked by psx2  {rise@0.000ns fall@7.381ns period=14.763ns})
+  Path Group:             psx2
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (psx2 rise@0.000ns - psx2 rise@0.000ns)
+  Data Path Delay:        0.748ns  (logic 0.000ns (0.000%)  route 0.748ns (100.000%))
+  Logic Levels:           0  
+  Input Delay:            0.300ns
+  Clock Path Skew:        3.830ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.600ns
+    Source Clock Delay      (SCD):    -1.173ns
+    Clock Pessimism Removal (CPR):    -0.057ns
+  Clock Uncertainty:      0.159ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.310ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock psx2 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.748     0.748    u_clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.565     2.390    u_clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.606    -1.217 r  u_clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           1.964     0.748    u_clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.552     2.377    u_clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.549    -1.173 r  u_clocks/stage_b/CLKOUT1
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.300    -0.873    
+                                                      0.000    -0.873 r  mc1_export_word_data[10] (IN)
+                         net (fo=0)                   0.748    -0.125    mc1_export_word_data[10]
+    SLICE_X120Y0         FDRE                                         r  mc1_export_word_data_r_reg[10]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock psx2 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.787     0.787    u_clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.674     2.542    u_clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.816    -1.274 r  u_clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           2.061     0.787    u_clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.662     2.530    u_clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.760    -1.230 r  u_clocks/stage_b/CLKOUT1
+                         net (fo=1, routed)           2.017     0.787    u_clocks/two_raw
+    BUFGCTRL_X0Y22       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/gpu_clock/O
+                         net (fo=11520, routed)       1.732     2.600    clk2x
+    SLICE_X120Y0         FDRE                                         r  mc1_export_word_data_r_reg[10]/C
+                         clock pessimism              0.057     2.657    
+                         clock uncertainty            0.159     2.816    
+    SLICE_X120Y0         FDRE (Hold_fdre_C_D)         0.201     3.017    mc1_export_word_data_r_reg[10]
+  -------------------------------------------------------------------
+                         required time                         -3.017    
+                         arrival time                          -0.125    
+  -------------------------------------------------------------------
+                         slack                                 -3.142    
+
+Slack (VIOLATED) :        -3.138ns  (arrival time - required time)
+  Source:                 mc1_export_word_data[8]
+                            (input port clocked by psx2  {rise@0.000ns fall@7.381ns period=14.763ns})
+  Destination:            mc1_export_word_data_r_reg[8]/D
+                            (rising edge-triggered cell FDRE clocked by psx2  {rise@0.000ns fall@7.381ns period=14.763ns})
+  Path Group:             psx2
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (psx2 rise@0.000ns - psx2 rise@0.000ns)
+  Data Path Delay:        0.748ns  (logic 0.000ns (0.000%)  route 0.748ns (100.000%))
+  Logic Levels:           0  
+  Input Delay:            0.300ns
+  Clock Path Skew:        3.830ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.600ns
+    Source Clock Delay      (SCD):    -1.173ns
+    Clock Pessimism Removal (CPR):    -0.057ns
+  Clock Uncertainty:      0.159ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.310ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock psx2 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.748     0.748    u_clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.565     2.390    u_clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.606    -1.217 r  u_clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           1.964     0.748    u_clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.552     2.377    u_clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.549    -1.173 r  u_clocks/stage_b/CLKOUT1
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.300    -0.873    
+                                                      0.000    -0.873 r  mc1_export_word_data[8] (IN)
+                         net (fo=0)                   0.748    -0.125    mc1_export_word_data[8]
+    SLICE_X120Y0         FDRE                                         r  mc1_export_word_data_r_reg[8]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock psx2 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.787     0.787    u_clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.674     2.542    u_clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.816    -1.274 r  u_clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           2.061     0.787    u_clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.662     2.530    u_clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.760    -1.230 r  u_clocks/stage_b/CLKOUT1
+                         net (fo=1, routed)           2.017     0.787    u_clocks/two_raw
+    BUFGCTRL_X0Y22       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/gpu_clock/O
+                         net (fo=11520, routed)       1.732     2.600    clk2x
+    SLICE_X120Y0         FDRE                                         r  mc1_export_word_data_r_reg[8]/C
+                         clock pessimism              0.057     2.657    
+                         clock uncertainty            0.159     2.816    
+    SLICE_X120Y0         FDRE (Hold_fdre_C_D)         0.197     3.013    mc1_export_word_data_r_reg[8]
+  -------------------------------------------------------------------
+                         required time                         -3.013    
+                         arrival time                          -0.125    
+  -------------------------------------------------------------------
+                         slack                                 -3.138    
+
+Slack (VIOLATED) :        -3.130ns  (arrival time - required time)
+  Source:                 has_cd
+                            (input port clocked by psx1  {rise@0.000ns fall@14.763ns period=29.526ns})
+  Destination:            has_cd_r_reg/D
+                            (rising edge-triggered cell FDRE clocked by psx1  {rise@0.000ns fall@14.763ns period=29.526ns})
+  Path Group:             psx1
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (psx1 rise@0.000ns - psx1 rise@0.000ns)
+  Data Path Delay:        0.748ns  (logic 0.000ns (0.000%)  route 0.748ns (100.000%))
+  Logic Levels:           0  
+  Input Delay:            0.300ns
+  Clock Path Skew:        3.802ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.572ns
+    Source Clock Delay      (SCD):    -1.173ns
+    Clock Pessimism Removal (CPR):    -0.057ns
+  Clock Uncertainty:      0.175ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.343ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock psx1 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.748     0.748    u_clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.565     2.390    u_clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.606    -1.217 r  u_clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           1.964     0.748    u_clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.552     2.377    u_clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.549    -1.173 r  u_clocks/stage_b/CLKOUT0
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.300    -0.873    
+                                                      0.000    -0.873 r  has_cd (IN)
+                         net (fo=0)                   0.748    -0.125    has_cd
+    SLICE_X42Y16         FDRE                                         r  has_cd_r_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock psx1 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.787     0.787    u_clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.674     2.542    u_clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.816    -1.274 r  u_clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           2.061     0.787    u_clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.662     2.530    u_clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.760    -1.230 r  u_clocks/stage_b/CLKOUT0
+                         net (fo=1, routed)           2.017     0.787    u_clocks/one_raw
+    BUFGCTRL_X0Y17       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/core_clock/O
+                         net (fo=16158, routed)       1.704     2.572    clk1x
+    SLICE_X42Y16         FDRE                                         r  has_cd_r_reg/C
+                         clock pessimism              0.057     2.629    
+                         clock uncertainty            0.175     2.804    
+    SLICE_X42Y16         FDRE (Hold_fdre_C_D)         0.201     3.005    has_cd_r_reg
+  -------------------------------------------------------------------
+                         required time                         -3.005    
+                         arrival time                          -0.125    
+  -------------------------------------------------------------------
+                         slack                                 -3.130    
+
+Slack (VIOLATED) :        -3.126ns  (arrival time - required time)
+  Source:                 mc1_export_word_data[7]
+                            (input port clocked by psx2  {rise@0.000ns fall@7.381ns period=14.763ns})
+  Destination:            mc1_export_word_data_r_reg[7]/D
+                            (rising edge-triggered cell FDRE clocked by psx2  {rise@0.000ns fall@7.381ns period=14.763ns})
+  Path Group:             psx2
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (psx2 rise@0.000ns - psx2 rise@0.000ns)
+  Data Path Delay:        0.748ns  (logic 0.000ns (0.000%)  route 0.748ns (100.000%))
+  Logic Levels:           0  
+  Input Delay:            0.300ns
+  Clock Path Skew:        3.830ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.600ns
+    Source Clock Delay      (SCD):    -1.173ns
+    Clock Pessimism Removal (CPR):    -0.057ns
+  Clock Uncertainty:      0.159ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.310ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock psx2 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.748     0.748    u_clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.565     2.390    u_clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.606    -1.217 r  u_clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           1.964     0.748    u_clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.552     2.377    u_clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.549    -1.173 r  u_clocks/stage_b/CLKOUT1
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.300    -0.873    
+                                                      0.000    -0.873 r  mc1_export_word_data[7] (IN)
+                         net (fo=0)                   0.748    -0.125    mc1_export_word_data[7]
+    SLICE_X120Y0         FDRE                                         r  mc1_export_word_data_r_reg[7]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock psx2 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.787     0.787    u_clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.674     2.542    u_clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.816    -1.274 r  u_clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           2.061     0.787    u_clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.662     2.530    u_clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.760    -1.230 r  u_clocks/stage_b/CLKOUT1
+                         net (fo=1, routed)           2.017     0.787    u_clocks/two_raw
+    BUFGCTRL_X0Y22       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/gpu_clock/O
+                         net (fo=11520, routed)       1.732     2.600    clk2x
+    SLICE_X120Y0         FDRE                                         r  mc1_export_word_data_r_reg[7]/C
+                         clock pessimism              0.057     2.657    
+                         clock uncertainty            0.159     2.816    
+    SLICE_X120Y0         FDRE (Hold_fdre_C_D)         0.185     3.001    mc1_export_word_data_r_reg[7]
+  -------------------------------------------------------------------
+                         required time                         -3.001    
+                         arrival time                          -0.125    
+  -------------------------------------------------------------------
+                         slack                                 -3.126    
+
+Slack (VIOLATED) :        -3.119ns  (arrival time - required time)
+  Source:                 mc1_data_in[0]
+                            (input port clocked by psx2  {rise@0.000ns fall@7.381ns period=14.763ns})
+  Destination:            mc1_data_in_r_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by psx2  {rise@0.000ns fall@7.381ns period=14.763ns})
+  Path Group:             psx2
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (psx2 rise@0.000ns - psx2 rise@0.000ns)
+  Data Path Delay:        0.748ns  (logic 0.000ns (0.000%)  route 0.748ns (100.000%))
+  Logic Levels:           0  
+  Input Delay:            0.300ns
+  Clock Path Skew:        3.716ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.486ns
+    Source Clock Delay      (SCD):    -1.173ns
+    Clock Pessimism Removal (CPR):    -0.057ns
+  Clock Uncertainty:      0.159ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.310ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock psx2 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.748     0.748    u_clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.565     2.390    u_clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.606    -1.217 r  u_clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           1.964     0.748    u_clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.552     2.377    u_clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.549    -1.173 r  u_clocks/stage_b/CLKOUT1
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.300    -0.873    
+                                                      0.000    -0.873 r  mc1_data_in[0] (IN)
+                         net (fo=0)                   0.748    -0.125    mc1_data_in[0]
+    SLICE_X141Y70        FDRE                                         r  mc1_data_in_r_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock psx2 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.787     0.787    u_clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.674     2.542    u_clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.816    -1.274 r  u_clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           2.061     0.787    u_clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.662     2.530    u_clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.760    -1.230 r  u_clocks/stage_b/CLKOUT1
+                         net (fo=1, routed)           2.017     0.787    u_clocks/two_raw
+    BUFGCTRL_X0Y22       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/gpu_clock/O
+                         net (fo=11520, routed)       1.618     2.486    clk2x
+    SLICE_X141Y70        FDRE                                         r  mc1_data_in_r_reg[0]/C
+                         clock pessimism              0.057     2.543    
+                         clock uncertainty            0.159     2.702    
+    SLICE_X141Y70        FDRE (Hold_fdre_C_D)         0.292     2.994    mc1_data_in_r_reg[0]
+  -------------------------------------------------------------------
+                         required time                         -2.994    
+                         arrival time                          -0.125    
+  -------------------------------------------------------------------
+                         slack                                 -3.119    
+
+Slack (VIOLATED) :        -3.119ns  (arrival time - required time)
+  Source:                 mc1_data_in[1]
+                            (input port clocked by psx2  {rise@0.000ns fall@7.381ns period=14.763ns})
+  Destination:            mc1_data_in_r_reg[1]/D
+                            (rising edge-triggered cell FDRE clocked by psx2  {rise@0.000ns fall@7.381ns period=14.763ns})
+  Path Group:             psx2
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (psx2 rise@0.000ns - psx2 rise@0.000ns)
+  Data Path Delay:        0.748ns  (logic 0.000ns (0.000%)  route 0.748ns (100.000%))
+  Logic Levels:           0  
+  Input Delay:            0.300ns
+  Clock Path Skew:        3.716ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.486ns
+    Source Clock Delay      (SCD):    -1.173ns
+    Clock Pessimism Removal (CPR):    -0.057ns
+  Clock Uncertainty:      0.159ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.310ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock psx2 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.748     0.748    u_clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.565     2.390    u_clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.606    -1.217 r  u_clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           1.964     0.748    u_clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.077     0.825 r  u_clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.552     2.377    u_clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.549    -1.173 r  u_clocks/stage_b/CLKOUT1
+  -------------------------------------------------------------------    -------------------
+                         input delay                  0.300    -0.873    
+                                                      0.000    -0.873 r  mc1_data_in[1] (IN)
+                         net (fo=0)                   0.748    -0.125    mc1_data_in[1]
+    SLICE_X141Y70        FDRE                                         r  mc1_data_in_r_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock psx2 rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  clk100 (IN)
+                         net (fo=0)                   0.787     0.787    u_clocks/clk100
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/buffered.input_clock/O
+                         net (fo=34, routed)          1.674     2.542    u_clocks/refclk
+    MMCME2_ADV_X0Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.816    -1.274 r  u_clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           2.061     0.787    u_clocks/bridge_raw
+    BUFGCTRL_X0Y23       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/intermediate_clock/O
+                         net (fo=1, routed)           1.662     2.530    u_clocks/bridge
+    MMCME2_ADV_X1Y4      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.760    -1.230 r  u_clocks/stage_b/CLKOUT1
+                         net (fo=1, routed)           2.017     0.787    u_clocks/two_raw
+    BUFGCTRL_X0Y22       BUFG (Prop_bufg_I_O)         0.081     0.868 r  u_clocks/gpu_clock/O
+                         net (fo=11520, routed)       1.618     2.486    clk2x
+    SLICE_X141Y70        FDRE                                         r  mc1_data_in_r_reg[1]/C
+                         clock pessimism              0.057     2.543    
+                         clock uncertainty            0.159     2.702    
+    SLICE_X141Y70        FDRE (Hold_fdre_C_D)         0.292     2.994    mc1_data_in_r_reg[1]
+  -------------------------------------------------------------------
+                         required time                         -2.994    
+                         arrival time                          -0.125    
+  -------------------------------------------------------------------
+                         slack                                 -3.119    
+
+
+
+
