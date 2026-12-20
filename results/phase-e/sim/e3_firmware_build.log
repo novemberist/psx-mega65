@@ -1,0 +1,99 @@
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/e3_firmware_xsim/cycle_counter.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'cycle_counter'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/m2m-stage/M2M/QNICE/vhdl/EAE.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'EAE'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/m2m-stage/M2M/QNICE/vhdl/cpu_constants.vhd" into library work
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/m2m-stage/M2M/QNICE/vhdl/tools.vhd" into library work
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/m2m-stage/M2M/vhdl/QNICE/qnice_globals.vhd" into library work
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/m2m-stage/M2M/vhdl/av_pipeline/video_modes_pkg.vhd" into library work
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/m2m-stage/CORE/vhdl/globals.vhd" into library work
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/m2m-stage/CORE/vhdl/config.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'config'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/m2m-stage/M2M/QNICE/vhdl/alu_shifter.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'alu_shifter'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/m2m-stage/M2M/QNICE/vhdl/alu.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'alu'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/m2m-stage/M2M/QNICE/vhdl/basic_uart.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'basic_uart'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/m2m-stage/M2M/QNICE/vhdl/block_ram.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'BRAM'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/m2m-stage/M2M/QNICE/vhdl/block_rom.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'BROM'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/m2m-stage/M2M/QNICE/vhdl/bus_uart.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'bus_uart'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/m2m-stage/M2M/QNICE/vhdl/fifo.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'ring_buffer'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/e3_firmware_xsim/register_file.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'register_file'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/m2m-stage/M2M/QNICE/vhdl/qnice_cpu.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'QNICE_CPU'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/e3_firmware_xsim/sdmux.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'sdmux'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/phase-e/sim/e3_sdcard_sim.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'sdcard'
+INFO: [VRFC 10-3107] analyzing entity 'e3_cfg_shim'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/m2m-stage/M2M/vhdl/QNICE/qnice_mmio.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'mmio_mux'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/m2m-stage/M2M/vhdl/QNICE/qnice.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'QNICE'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-b2/rtl/b2_async_fifo.sv" into library work
+INFO: [VRFC 10-311] analyzing module b2_async_fifo
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-c/rtl/c2_cpu_bridge.sv" into library work
+INFO: [VRFC 10-311] analyzing module c2_cpu_bridge
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-d/rtl/d2_cd_ring.sv" into library work
+INFO: [VRFC 10-311] analyzing module d2_cd_ring
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-d/rtl/d3_memcard_store.sv" into library work
+INFO: [VRFC 10-311] analyzing module d3_memcard_store
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-e/rtl/e2_qnice_bridge.sv" into library work
+INFO: [VRFC 10-311] analyzing module e2_qnice_bridge
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-e/sim/e3_firmware_tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module e3_firmware_tb
+Warning: OS 'arch' is not a recognized/supported host OS.
+Vivado Simulator v2026.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /home/alex/Downloads/AMD/2026.2/Vivado/bin/unwrapped/lnx64.o/xelab -relax work.e3_firmware_tb -s e3_fw_sim --debug off -generic_top EXP_BIOS_CRC=32'h53954734 -generic_top EXP_BIOS_W0=64'h3415000034170000 -generic_top EXP_BIOS_WLAST=64'h0000000000000000 -generic_top EXP_LBA180_W0=16'hff00 -generic_top EXP_LBA180_CRC=32'hbf5a27e7 -generic_top EXP_MC_INIT_CRC=32'h0e81a208 -generic_top EXP_MC_MOD_CRC=32'h585764d6 
+Multi-threading is on. Using 14 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package std.standard
+Compiling package std.textio
+Compiling package ieee.std_logic_1164
+Compiling package ieee.numeric_std
+Compiling package work.env1_globals
+Compiling package work.qnice_tools
+Compiling package ieee.std_logic_arith
+Compiling package ieee.std_logic_unsigned
+Compiling package work.cpu_constants
+Compiling architecture beh of entity work.register_file [register_file_default]
+Compiling architecture behavioral of entity work.alu_shifter [alu_shifter_default]
+Compiling architecture beh of entity work.alu [alu_default]
+Compiling architecture beh of entity work.QNICE_CPU [qnice_cpu_default]
+Compiling architecture beh of entity work.BROM [\BROM(file_name="/home/alex/Proj...]
+Compiling architecture beh of entity work.BRAM [bram_default]
+Compiling architecture beh of entity work.basic_uart [\basic_uart(divisor=27)\]
+Compiling architecture rtl of entity work.ring_buffer [\ring_buffer(ram_width=8,ram_dep...]
+Compiling architecture beh of entity work.bus_uart [\bus_uart(divisor=27)\]
+Compiling architecture beh of entity work.EAE [eae_default]
+Compiling architecture beh of entity work.sdmux [sdmux_default]
+Compiling architecture sim of entity work.sdcard [sdcard_default]
+Compiling architecture beh of entity work.cycle_counter [cycle_counter_default]
+Compiling architecture behavioral of entity work.mmio_mux [\mmio_mux(gd_til=false,gd_pore=f...]
+Compiling architecture beh of entity work.QNICE [\QNICE(g_firmware="/home/alex/Pr...]
+Compiling architecture beh of entity work.config [config_default]
+Compiling architecture rtl of entity work.e3_cfg_shim [e3_cfg_shim_default]
+Compiling module work.e2_qnice_bridge
+Compiling module work.b2_async_fifo(WIDTH=95,ALMOST_FU...
+Compiling module work.b2_async_fifo(DEPTH_LOG2=5,ALMOS...
+Compiling module work.c2_cpu_bridge_default
+Compiling module work.d2_cd_ring_default
+Compiling module work.d3_memcard_store
+Compiling module work.e3_firmware_tb(EXP_BIOS_CRC=32'b...
+/home/alex/Downloads/AMD/2026.2/Vivado/lib/lnx64.o/../../tps/lnx64/gcc-12.2.0/bin/../../binutils-2.44/bin/ld: error in /lib/../lib64/crt1.o(.sframe); no .sframe will be created
+Built simulation snapshot e3_fw_sim

@@ -1,301 +1,30 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.2 (lin64) Build 6713330 Sat Nov 07 07:29:37 UTC 2026
-| Date         : Sun Dec 20 04:03:04 2026
+| Date         : Sun Dec 20 06:06:52 2026
 | Host         : fedora running 64-bit Arch Linux
 | Command      : report_timing -max_paths 15 -nworst 1 -delay_type max -file /home/alex/Projects/psx-mega65/results/phase-e/vivado/e_r6_sdr110_bm3/route/setup.rpt
 | Design       : mega65_r6
 | Device       : 7a200t-fbg484
 | Speed File   : -2  PRODUCTION 1.23 2018-06-13
-| Design State : Physopt postRoute
+| Design State : Routed
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 Timing Report
 
-Slack (MET) :             0.014ns  (required time - arrival time)
-  Source:                 CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid_reg/C
-                            (rising edge-triggered cell FDRE clocked by u44_logic  {rise@0.000ns fall@4.545ns period=9.091ns})
-  Destination:            CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out_reg[14]/D
-                            (rising edge-triggered cell FDRE clocked by u44_logic  {rise@0.000ns fall@4.545ns period=9.091ns})
-  Path Group:             u44_logic
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            9.091ns  (u44_logic rise@9.091ns - u44_logic rise@0.000ns)
-  Data Path Delay:        8.252ns  (logic 2.298ns (27.845%)  route 5.954ns (72.155%))
-  Logic Levels:           12  (CARRY4=2 LUT2=1 LUT3=1 LUT4=1 LUT5=1 LUT6=5 RAMS32=1)
-  Clock Path Skew:        -0.048ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    4.861ns = ( 13.952 - 9.091 ) 
-    Source Clock Delay      (SCD):    5.151ns
-    Clock Pessimism Removal (CPR):    0.242ns
-  Clock Uncertainty:      0.070ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
-    Total System Jitter     (TSJ):    0.071ns
-    Discrete Jitter          (DJ):    0.120ns
-    Phase Error              (PE):    0.000ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock u44_logic rise edge)
-                                                      0.000     0.000 r  
-    V13                                               0.000     0.000 r  clk_i (IN)
-                         net (fo=0)                   0.000     0.000    clk_i
-    V13                  IBUF (Prop_ibuf_I_O)         1.430     1.430 r  clk_i_IBUF_inst/O
-                         net (fo=1, routed)           2.100     3.530    clk_i_IBUF
-    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.081     3.611 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.500     5.111    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
-    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -3.104     2.007 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
-                         net (fo=1, routed)           1.524     3.530    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
-    BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.081     3.611 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1427, routed)        1.540     5.151    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/cpu_wr_pipe_reg[3]_1
-    SLICE_X161Y130       FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid_reg/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X161Y130       FDRE (Prop_fdre_C_Q)         0.379     5.530 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid_reg/Q
-                         net (fo=6, routed)           0.403     5.933    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid
-    SLICE_X161Y130       LUT2 (Prop_lut2_I1_O)        0.105     6.038 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_4/O
-                         net (fo=2, routed)           0.471     6.509    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_4_n_0
-    SLICE_X161Y128       LUT3 (Prop_lut3_I2_O)        0.105     6.614 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_2_comp/O
-                         net (fo=2, routed)           0.743     7.357    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/cpu_out_valid_reg_repN
-    SLICE_X161Y128       LUT4 (Prop_lut4_I1_O)        0.105     7.462 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_7_comp_1/O
-                         net (fo=1, routed)           0.346     7.808    CORE/u_psx_m2m/u_vram_bridge/rd_owner_ring[7]_i_7_n_0_repN_1_alias
-    SLICE_X161Y128       LUT6 (Prop_lut6_I5_O)        0.105     7.913 r  CORE/u_psx_m2m/u_vram_bridge/row_reg_0_3_0_0_i_4_comp_1/O
-                         net (fo=20, routed)          0.971     8.884    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_3_3/A1
-    SLICE_X158Y130       RAMS32 (Prop_rams32_ADR1_O)
-                                                      0.097     8.980 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_3_3/SP/O
-                         net (fo=1, routed)           0.540     9.520    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit1[3]
-    SLICE_X159Y130       LUT6 (Prop_lut6_I3_O)        0.105     9.625 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit0_carry_i_3/O
-                         net (fo=1, routed)           0.000     9.625    CORE/u_psx_m2m/u_sdram_phy/u_controller/S[1]
-    SLICE_X159Y130       CARRY4 (Prop_carry4_S[1]_CO[3])
-                                                      0.457    10.082 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry/CO[3]
-                         net (fo=1, routed)           0.000    10.082    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry_n_0
-    SLICE_X159Y131       CARRY4 (Prop_carry4_CI_CO[0])
-                                                      0.216    10.298 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry__0/CO[0]
-                         net (fo=9, routed)           0.460    10.758    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0
-    SLICE_X160Y133       LUT6 (Prop_lut6_I0_O)        0.309    11.067 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_4/O
-                         net (fo=1, routed)           0.340    11.407    CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_4_n_0
-    SLICE_X160Y131       LUT6 (Prop_lut6_I5_O)        0.105    11.512 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_1/O
-                         net (fo=30, routed)          0.298    11.810    CORE/u_psx_m2m/u_sdram_phy/u_controller/cmd[0]
-    SLICE_X161Y132       LUT6 (Prop_lut6_I5_O)        0.105    11.915 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus_inferred_i_2/O
-                         net (fo=75, routed)          0.549    12.464    CORE/u_psx_m2m/u_sdram_phy/u_controller/sending[2]_i_1_n_0
-    SLICE_X163Y125       LUT5 (Prop_lut5_I4_O)        0.105    12.569 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out[14]_i_1/O
-                         net (fo=1, routed)           0.833    13.403    CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out[14]_i_1_n_0
-    OLOGIC_X1Y109        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out_reg[14]/D
-  -------------------------------------------------------------------    -------------------
-
-                         (clock u44_logic rise edge)
-                                                      9.091     9.091 r  
-    V13                                               0.000     9.091 r  clk_i (IN)
-                         net (fo=0)                   0.000     9.091    clk_i
-    V13                  IBUF (Prop_ibuf_I_O)         1.364    10.455 r  clk_i_IBUF_inst/O
-                         net (fo=1, routed)           1.994    12.449    clk_i_IBUF
-    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.077    12.526 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.398    13.924    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
-    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -2.927    10.997 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
-                         net (fo=1, routed)           1.452    12.449    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
-    BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    12.526 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1427, routed)        1.426    13.952    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
-    OLOGIC_X1Y109        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out_reg[14]/C
-                         clock pessimism              0.242    14.194    
-                         clock uncertainty           -0.070    14.124    
-    OLOGIC_X1Y109        FDRE (Setup_fdre_C_D)       -0.707    13.417    CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out_reg[14]
-  -------------------------------------------------------------------
-                         required time                         13.417    
-                         arrival time                         -13.403    
-  -------------------------------------------------------------------
-                         slack                                  0.014    
-
-Slack (MET) :             0.031ns  (required time - arrival time)
-  Source:                 CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid_reg/C
-                            (rising edge-triggered cell FDRE clocked by u44_logic  {rise@0.000ns fall@4.545ns period=9.091ns})
-  Destination:            CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[12]/D
-                            (rising edge-triggered cell FDRE clocked by u44_logic  {rise@0.000ns fall@4.545ns period=9.091ns})
-  Path Group:             u44_logic
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            9.091ns  (u44_logic rise@9.091ns - u44_logic rise@0.000ns)
-  Data Path Delay:        8.215ns  (logic 2.193ns (26.691%)  route 6.022ns (73.309%))
-  Logic Levels:           11  (CARRY4=2 LUT2=1 LUT3=2 LUT4=1 LUT6=4 RAMS32=1)
-  Clock Path Skew:        -0.052ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    4.857ns = ( 13.948 - 9.091 ) 
-    Source Clock Delay      (SCD):    5.151ns
-    Clock Pessimism Removal (CPR):    0.242ns
-  Clock Uncertainty:      0.070ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
-    Total System Jitter     (TSJ):    0.071ns
-    Discrete Jitter          (DJ):    0.120ns
-    Phase Error              (PE):    0.000ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock u44_logic rise edge)
-                                                      0.000     0.000 r  
-    V13                                               0.000     0.000 r  clk_i (IN)
-                         net (fo=0)                   0.000     0.000    clk_i
-    V13                  IBUF (Prop_ibuf_I_O)         1.430     1.430 r  clk_i_IBUF_inst/O
-                         net (fo=1, routed)           2.100     3.530    clk_i_IBUF
-    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.081     3.611 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.500     5.111    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
-    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -3.104     2.007 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
-                         net (fo=1, routed)           1.524     3.530    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
-    BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.081     3.611 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1427, routed)        1.540     5.151    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/cpu_wr_pipe_reg[3]_1
-    SLICE_X161Y130       FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid_reg/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X161Y130       FDRE (Prop_fdre_C_Q)         0.379     5.530 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid_reg/Q
-                         net (fo=6, routed)           0.403     5.933    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid
-    SLICE_X161Y130       LUT2 (Prop_lut2_I1_O)        0.105     6.038 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_4/O
-                         net (fo=2, routed)           0.471     6.509    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_4_n_0
-    SLICE_X161Y128       LUT3 (Prop_lut3_I2_O)        0.105     6.614 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_2_comp/O
-                         net (fo=2, routed)           0.743     7.357    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/cpu_out_valid_reg_repN
-    SLICE_X161Y128       LUT4 (Prop_lut4_I1_O)        0.105     7.462 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_7_comp_1/O
-                         net (fo=1, routed)           0.346     7.808    CORE/u_psx_m2m/u_vram_bridge/rd_owner_ring[7]_i_7_n_0_repN_1_alias
-    SLICE_X161Y128       LUT6 (Prop_lut6_I5_O)        0.105     7.913 r  CORE/u_psx_m2m/u_vram_bridge/row_reg_0_3_0_0_i_4_comp_1/O
-                         net (fo=20, routed)          0.971     8.884    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_3_3/A1
-    SLICE_X158Y130       RAMS32 (Prop_rams32_ADR1_O)
-                                                      0.097     8.980 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_3_3/SP/O
-                         net (fo=1, routed)           0.540     9.520    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit1[3]
-    SLICE_X159Y130       LUT6 (Prop_lut6_I3_O)        0.105     9.625 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit0_carry_i_3/O
-                         net (fo=1, routed)           0.000     9.625    CORE/u_psx_m2m/u_sdram_phy/u_controller/S[1]
-    SLICE_X159Y130       CARRY4 (Prop_carry4_S[1]_CO[3])
-                                                      0.457    10.082 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry/CO[3]
-                         net (fo=1, routed)           0.000    10.082    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry_n_0
-    SLICE_X159Y131       CARRY4 (Prop_carry4_CI_CO[0])
-                                                      0.216    10.298 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry__0/CO[0]
-                         net (fo=9, routed)           0.390    10.689    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0
-    SLICE_X157Y132       LUT6 (Prop_lut6_I3_O)        0.309    10.998 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[6]_srl7___CORE_u_psx_m2m_u_sdram_phy_u_controller_reads_reg_r_19_i_3/O
-                         net (fo=8, routed)           0.527    11.525    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[6]_srl7___CORE_u_psx_m2m_u_sdram_phy_u_controller_reads_reg_r_19_i_3_n_0
-    SLICE_X161Y133       LUT3 (Prop_lut3_I2_O)        0.105    11.630 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus_inferred_i_2_comp/O
-                         net (fo=1, routed)           0.580    12.210    CORE/u_psx_m2m/u_sdram_phy/u_controller/sending[2]_i_1_n_0_repN
-    SLICE_X163Y133       LUT6 (Prop_lut6_I5_O)        0.105    12.315 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus_inferred_i_1_comp/O
-                         net (fo=16, routed)          1.051    13.366    CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus
-    OLOGIC_X1Y113        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[12]/D
-  -------------------------------------------------------------------    -------------------
-
-                         (clock u44_logic rise edge)
-                                                      9.091     9.091 r  
-    V13                                               0.000     9.091 r  clk_i (IN)
-                         net (fo=0)                   0.000     9.091    clk_i
-    V13                  IBUF (Prop_ibuf_I_O)         1.364    10.455 r  clk_i_IBUF_inst/O
-                         net (fo=1, routed)           1.994    12.449    clk_i_IBUF
-    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.077    12.526 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.398    13.924    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
-    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -2.927    10.997 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
-                         net (fo=1, routed)           1.452    12.449    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
-    BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    12.526 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1427, routed)        1.422    13.948    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
-    OLOGIC_X1Y113        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[12]/C
-                         clock pessimism              0.242    14.190    
-                         clock uncertainty           -0.070    14.120    
-    OLOGIC_X1Y113        FDRE (Setup_fdre_C_D)       -0.723    13.397    CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[12]
-  -------------------------------------------------------------------
-                         required time                         13.397    
-                         arrival time                         -13.366    
-  -------------------------------------------------------------------
-                         slack                                  0.031    
-
-Slack (MET) :             0.034ns  (required time - arrival time)
-  Source:                 CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid_reg/C
-                            (rising edge-triggered cell FDRE clocked by u44_logic  {rise@0.000ns fall@4.545ns period=9.091ns})
-  Destination:            CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out_reg[11]/D
-                            (rising edge-triggered cell FDRE clocked by u44_logic  {rise@0.000ns fall@4.545ns period=9.091ns})
-  Path Group:             u44_logic
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            9.091ns  (u44_logic rise@9.091ns - u44_logic rise@0.000ns)
-  Data Path Delay:        8.230ns  (logic 2.298ns (27.917%)  route 5.933ns (72.083%))
-  Logic Levels:           12  (CARRY4=2 LUT2=1 LUT3=1 LUT4=1 LUT5=1 LUT6=5 RAMS32=1)
-  Clock Path Skew:        -0.050ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    4.859ns = ( 13.950 - 9.091 ) 
-    Source Clock Delay      (SCD):    5.151ns
-    Clock Pessimism Removal (CPR):    0.242ns
-  Clock Uncertainty:      0.070ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
-    Total System Jitter     (TSJ):    0.071ns
-    Discrete Jitter          (DJ):    0.120ns
-    Phase Error              (PE):    0.000ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock u44_logic rise edge)
-                                                      0.000     0.000 r  
-    V13                                               0.000     0.000 r  clk_i (IN)
-                         net (fo=0)                   0.000     0.000    clk_i
-    V13                  IBUF (Prop_ibuf_I_O)         1.430     1.430 r  clk_i_IBUF_inst/O
-                         net (fo=1, routed)           2.100     3.530    clk_i_IBUF
-    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.081     3.611 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.500     5.111    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
-    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -3.104     2.007 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
-                         net (fo=1, routed)           1.524     3.530    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
-    BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.081     3.611 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1427, routed)        1.540     5.151    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/cpu_wr_pipe_reg[3]_1
-    SLICE_X161Y130       FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid_reg/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X161Y130       FDRE (Prop_fdre_C_Q)         0.379     5.530 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid_reg/Q
-                         net (fo=6, routed)           0.403     5.933    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid
-    SLICE_X161Y130       LUT2 (Prop_lut2_I1_O)        0.105     6.038 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_4/O
-                         net (fo=2, routed)           0.471     6.509    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_4_n_0
-    SLICE_X161Y128       LUT3 (Prop_lut3_I2_O)        0.105     6.614 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_2_comp/O
-                         net (fo=2, routed)           0.743     7.357    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/cpu_out_valid_reg_repN
-    SLICE_X161Y128       LUT4 (Prop_lut4_I1_O)        0.105     7.462 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_7_comp_1/O
-                         net (fo=1, routed)           0.346     7.808    CORE/u_psx_m2m/u_vram_bridge/rd_owner_ring[7]_i_7_n_0_repN_1_alias
-    SLICE_X161Y128       LUT6 (Prop_lut6_I5_O)        0.105     7.913 r  CORE/u_psx_m2m/u_vram_bridge/row_reg_0_3_0_0_i_4_comp_1/O
-                         net (fo=20, routed)          0.971     8.884    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_3_3/A1
-    SLICE_X158Y130       RAMS32 (Prop_rams32_ADR1_O)
-                                                      0.097     8.980 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_3_3/SP/O
-                         net (fo=1, routed)           0.540     9.520    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit1[3]
-    SLICE_X159Y130       LUT6 (Prop_lut6_I3_O)        0.105     9.625 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit0_carry_i_3/O
-                         net (fo=1, routed)           0.000     9.625    CORE/u_psx_m2m/u_sdram_phy/u_controller/S[1]
-    SLICE_X159Y130       CARRY4 (Prop_carry4_S[1]_CO[3])
-                                                      0.457    10.082 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry/CO[3]
-                         net (fo=1, routed)           0.000    10.082    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry_n_0
-    SLICE_X159Y131       CARRY4 (Prop_carry4_CI_CO[0])
-                                                      0.216    10.298 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry__0/CO[0]
-                         net (fo=9, routed)           0.460    10.758    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0
-    SLICE_X160Y133       LUT6 (Prop_lut6_I0_O)        0.309    11.067 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_4/O
-                         net (fo=1, routed)           0.340    11.407    CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_4_n_0
-    SLICE_X160Y131       LUT6 (Prop_lut6_I5_O)        0.105    11.512 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_1/O
-                         net (fo=30, routed)          0.298    11.810    CORE/u_psx_m2m/u_sdram_phy/u_controller/cmd[0]
-    SLICE_X161Y132       LUT6 (Prop_lut6_I5_O)        0.105    11.915 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus_inferred_i_2/O
-                         net (fo=75, routed)          0.727    12.642    CORE/u_psx_m2m/u_sdram_phy/u_controller/sending[2]_i_1_n_0
-    SLICE_X163Y124       LUT5 (Prop_lut5_I4_O)        0.105    12.747 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out[11]_i_1/O
-                         net (fo=1, routed)           0.634    13.381    CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out[11]_i_1_n_0
-    OLOGIC_X1Y112        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out_reg[11]/D
-  -------------------------------------------------------------------    -------------------
-
-                         (clock u44_logic rise edge)
-                                                      9.091     9.091 r  
-    V13                                               0.000     9.091 r  clk_i (IN)
-                         net (fo=0)                   0.000     9.091    clk_i
-    V13                  IBUF (Prop_ibuf_I_O)         1.364    10.455 r  clk_i_IBUF_inst/O
-                         net (fo=1, routed)           1.994    12.449    clk_i_IBUF
-    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.077    12.526 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.398    13.924    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
-    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -2.927    10.997 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
-                         net (fo=1, routed)           1.452    12.449    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
-    BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    12.526 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1427, routed)        1.423    13.950    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
-    OLOGIC_X1Y112        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out_reg[11]/C
-                         clock pessimism              0.242    14.192    
-                         clock uncertainty           -0.070    14.122    
-    OLOGIC_X1Y112        FDRE (Setup_fdre_C_D)       -0.707    13.415    CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out_reg[11]
-  -------------------------------------------------------------------
-                         required time                         13.415    
-                         arrival time                         -13.381    
-  -------------------------------------------------------------------
-                         slack                                  0.034    
-
-Slack (MET) :             0.043ns  (required time - arrival time)
-  Source:                 CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid_reg/C
+Slack (MET) :             0.027ns  (required time - arrival time)
+  Source:                 CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/C
                             (rising edge-triggered cell FDRE clocked by u44_logic  {rise@0.000ns fall@4.545ns period=9.091ns})
   Destination:            CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[14]/D
                             (rising edge-triggered cell FDRE clocked by u44_logic  {rise@0.000ns fall@4.545ns period=9.091ns})
   Path Group:             u44_logic
   Path Type:              Setup (Max at Slow Process Corner)
   Requirement:            9.091ns  (u44_logic rise@9.091ns - u44_logic rise@0.000ns)
-  Data Path Delay:        8.207ns  (logic 2.193ns (26.719%)  route 6.014ns (73.281%))
-  Logic Levels:           11  (CARRY4=2 LUT2=1 LUT3=2 LUT4=1 LUT6=4 RAMS32=1)
-  Clock Path Skew:        -0.048ns (DCD - SCD + CPR)
+  Data Path Delay:        8.217ns  (logic 2.441ns (29.707%)  route 5.776ns (70.293%))
+  Logic Levels:           12  (CARRY4=2 LUT3=2 LUT5=1 LUT6=6 RAMS32=1)
+  Clock Path Skew:        -0.054ns (DCD - SCD + CPR)
     Destination Clock Delay (DCD):    4.861ns = ( 13.952 - 9.091 ) 
-    Source Clock Delay      (SCD):    5.151ns
+    Source Clock Delay      (SCD):    5.157ns
     Clock Pessimism Removal (CPR):    0.242ns
   Clock Uncertainty:      0.070ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
     Total System Jitter     (TSJ):    0.071ns
@@ -316,36 +45,38 @@ Slack (MET) :             0.043ns  (required time - arrival time)
                                                      -3.104     2.007 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.524     3.530    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.081     3.611 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1427, routed)        1.540     5.151    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/cpu_wr_pipe_reg[3]_1
-    SLICE_X161Y130       FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid_reg/C
+                         net (fo=1429, routed)        1.546     5.157    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/cpu_wr_pipe_reg[3]_1
+    SLICE_X158Y136       FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X161Y130       FDRE (Prop_fdre_C_Q)         0.379     5.530 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid_reg/Q
-                         net (fo=6, routed)           0.403     5.933    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid
-    SLICE_X161Y130       LUT2 (Prop_lut2_I1_O)        0.105     6.038 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_4/O
-                         net (fo=2, routed)           0.471     6.509    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_4_n_0
-    SLICE_X161Y128       LUT3 (Prop_lut3_I2_O)        0.105     6.614 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_2_comp/O
-                         net (fo=2, routed)           0.743     7.357    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/cpu_out_valid_reg_repN
-    SLICE_X161Y128       LUT4 (Prop_lut4_I1_O)        0.105     7.462 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_7_comp_1/O
-                         net (fo=1, routed)           0.346     7.808    CORE/u_psx_m2m/u_vram_bridge/rd_owner_ring[7]_i_7_n_0_repN_1_alias
-    SLICE_X161Y128       LUT6 (Prop_lut6_I5_O)        0.105     7.913 r  CORE/u_psx_m2m/u_vram_bridge/row_reg_0_3_0_0_i_4_comp_1/O
-                         net (fo=20, routed)          0.971     8.884    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_3_3/A1
-    SLICE_X158Y130       RAMS32 (Prop_rams32_ADR1_O)
-                                                      0.097     8.980 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_3_3/SP/O
-                         net (fo=1, routed)           0.540     9.520    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit1[3]
-    SLICE_X159Y130       LUT6 (Prop_lut6_I3_O)        0.105     9.625 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit0_carry_i_3/O
-                         net (fo=1, routed)           0.000     9.625    CORE/u_psx_m2m/u_sdram_phy/u_controller/S[1]
-    SLICE_X159Y130       CARRY4 (Prop_carry4_S[1]_CO[3])
-                                                      0.457    10.082 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry/CO[3]
-                         net (fo=1, routed)           0.000    10.082    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry_n_0
-    SLICE_X159Y131       CARRY4 (Prop_carry4_CI_CO[0])
-                                                      0.216    10.298 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry__0/CO[0]
-                         net (fo=9, routed)           0.390    10.689    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0
-    SLICE_X157Y132       LUT6 (Prop_lut6_I3_O)        0.309    10.998 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[6]_srl7___CORE_u_psx_m2m_u_sdram_phy_u_controller_reads_reg_r_19_i_3/O
-                         net (fo=8, routed)           0.527    11.525    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[6]_srl7___CORE_u_psx_m2m_u_sdram_phy_u_controller_reads_reg_r_19_i_3_n_0
-    SLICE_X161Y133       LUT3 (Prop_lut3_I2_O)        0.105    11.630 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus_inferred_i_2_comp/O
-                         net (fo=1, routed)           0.580    12.210    CORE/u_psx_m2m/u_sdram_phy/u_controller/sending[2]_i_1_n_0_repN
-    SLICE_X163Y133       LUT6 (Prop_lut6_I5_O)        0.105    12.315 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus_inferred_i_1_comp/O
-                         net (fo=16, routed)          1.042    13.358    CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus
+    SLICE_X158Y136       FDRE (Prop_fdre_C_Q)         0.398     5.555 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/Q
+                         net (fo=4, routed)           0.748     6.303    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]
+    SLICE_X158Y131       LUT6 (Prop_lut6_I0_O)        0.235     6.538 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_9/O
+                         net (fo=1, routed)           0.396     6.934    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_9_n_0
+    SLICE_X161Y130       LUT5 (Prop_lut5_I3_O)        0.105     7.039 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_6/O
+                         net (fo=1, routed)           0.374     7.413    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_6_n_0
+    SLICE_X159Y133       LUT6 (Prop_lut6_I2_O)        0.105     7.518 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_2/O
+                         net (fo=125, routed)         0.211     7.730    CORE/u_psx_m2m/u_vram_bridge/sel_is_cpu
+    SLICE_X159Y133       LUT3 (Prop_lut3_I2_O)        0.105     7.835 r  CORE/u_psx_m2m/u_vram_bridge/row_reg_0_3_0_0_i_3/O
+                         net (fo=20, routed)          0.879     8.714    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_4_4/A0
+    SLICE_X158Y133       RAMS32 (Prop_rams32_ADR0_O)
+                                                      0.091     8.805 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_4_4/SP/O
+                         net (fo=1, routed)           0.674     9.479    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit1[4]
+    SLICE_X160Y133       LUT6 (Prop_lut6_I1_O)        0.105     9.584 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit0_carry_i_3/O
+                         net (fo=1, routed)           0.000     9.584    CORE/u_psx_m2m/u_sdram_phy/u_controller/S[1]
+    SLICE_X160Y133       CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.457    10.041 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry/CO[3]
+                         net (fo=1, routed)           0.000    10.041    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry_n_0
+    SLICE_X160Y134       CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216    10.257 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry__0/CO[0]
+                         net (fo=9, routed)           0.284    10.540    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0
+    SLICE_X163Y134       LUT6 (Prop_lut6_I0_O)        0.309    10.849 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_4/O
+                         net (fo=1, routed)           0.436    11.286    CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_4_n_0
+    SLICE_X163Y137       LUT6 (Prop_lut6_I5_O)        0.105    11.391 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_1/O
+                         net (fo=31, routed)          0.226    11.617    CORE/u_psx_m2m/u_sdram_phy/u_controller/cmd[0]
+    SLICE_X163Y137       LUT6 (Prop_lut6_I5_O)        0.105    11.722 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus_inferred_i_2_replica/O
+                         net (fo=8, routed)           0.465    12.187    CORE/u_psx_m2m/u_sdram_phy/u_controller/sending[2]_i_1_n_0_repN
+    SLICE_X161Y134       LUT3 (Prop_lut3_I1_O)        0.105    12.292 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus_inferred_i_1/O
+                         net (fo=16, routed)          1.082    13.374    CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus
     OLOGIC_X1Y109        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[14]/D
   -------------------------------------------------------------------    -------------------
 
@@ -361,30 +92,30 @@ Slack (MET) :             0.043ns  (required time - arrival time)
                                                      -2.927    10.997 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.452    12.449    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    12.526 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1427, routed)        1.426    13.952    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1429, routed)        1.426    13.952    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
     OLOGIC_X1Y109        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[14]/C
                          clock pessimism              0.242    14.194    
                          clock uncertainty           -0.070    14.124    
     OLOGIC_X1Y109        FDRE (Setup_fdre_C_D)       -0.723    13.401    CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[14]
   -------------------------------------------------------------------
                          required time                         13.401    
-                         arrival time                         -13.358    
+                         arrival time                         -13.374    
   -------------------------------------------------------------------
-                         slack                                  0.043    
+                         slack                                  0.027    
 
-Slack (MET) :             0.053ns  (required time - arrival time)
-  Source:                 CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid_reg/C
+Slack (MET) :             0.059ns  (required time - arrival time)
+  Source:                 CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/C
                             (rising edge-triggered cell FDRE clocked by u44_logic  {rise@0.000ns fall@4.545ns period=9.091ns})
   Destination:            CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out_reg[12]/D
                             (rising edge-triggered cell FDRE clocked by u44_logic  {rise@0.000ns fall@4.545ns period=9.091ns})
   Path Group:             u44_logic
   Path Type:              Setup (Max at Slow Process Corner)
   Requirement:            9.091ns  (u44_logic rise@9.091ns - u44_logic rise@0.000ns)
-  Data Path Delay:        8.209ns  (logic 2.298ns (27.989%)  route 5.911ns (72.011%))
-  Logic Levels:           12  (CARRY4=2 LUT2=1 LUT3=1 LUT4=1 LUT5=1 LUT6=5 RAMS32=1)
-  Clock Path Skew:        -0.052ns (DCD - SCD + CPR)
+  Data Path Delay:        8.197ns  (logic 2.441ns (29.781%)  route 5.756ns (70.219%))
+  Logic Levels:           12  (CARRY4=2 LUT3=1 LUT5=2 LUT6=6 RAMS32=1)
+  Clock Path Skew:        -0.058ns (DCD - SCD + CPR)
     Destination Clock Delay (DCD):    4.857ns = ( 13.948 - 9.091 ) 
-    Source Clock Delay      (SCD):    5.151ns
+    Source Clock Delay      (SCD):    5.157ns
     Clock Pessimism Removal (CPR):    0.242ns
   Clock Uncertainty:      0.070ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
     Total System Jitter     (TSJ):    0.071ns
@@ -405,38 +136,38 @@ Slack (MET) :             0.053ns  (required time - arrival time)
                                                      -3.104     2.007 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.524     3.530    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.081     3.611 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1427, routed)        1.540     5.151    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/cpu_wr_pipe_reg[3]_1
-    SLICE_X161Y130       FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid_reg/C
+                         net (fo=1429, routed)        1.546     5.157    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/cpu_wr_pipe_reg[3]_1
+    SLICE_X158Y136       FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X161Y130       FDRE (Prop_fdre_C_Q)         0.379     5.530 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid_reg/Q
-                         net (fo=6, routed)           0.403     5.933    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid
-    SLICE_X161Y130       LUT2 (Prop_lut2_I1_O)        0.105     6.038 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_4/O
-                         net (fo=2, routed)           0.471     6.509    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_4_n_0
-    SLICE_X161Y128       LUT3 (Prop_lut3_I2_O)        0.105     6.614 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_2_comp/O
-                         net (fo=2, routed)           0.743     7.357    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/cpu_out_valid_reg_repN
-    SLICE_X161Y128       LUT4 (Prop_lut4_I1_O)        0.105     7.462 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_7_comp_1/O
-                         net (fo=1, routed)           0.346     7.808    CORE/u_psx_m2m/u_vram_bridge/rd_owner_ring[7]_i_7_n_0_repN_1_alias
-    SLICE_X161Y128       LUT6 (Prop_lut6_I5_O)        0.105     7.913 r  CORE/u_psx_m2m/u_vram_bridge/row_reg_0_3_0_0_i_4_comp_1/O
-                         net (fo=20, routed)          0.971     8.884    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_3_3/A1
-    SLICE_X158Y130       RAMS32 (Prop_rams32_ADR1_O)
-                                                      0.097     8.980 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_3_3/SP/O
-                         net (fo=1, routed)           0.540     9.520    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit1[3]
-    SLICE_X159Y130       LUT6 (Prop_lut6_I3_O)        0.105     9.625 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit0_carry_i_3/O
-                         net (fo=1, routed)           0.000     9.625    CORE/u_psx_m2m/u_sdram_phy/u_controller/S[1]
-    SLICE_X159Y130       CARRY4 (Prop_carry4_S[1]_CO[3])
-                                                      0.457    10.082 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry/CO[3]
-                         net (fo=1, routed)           0.000    10.082    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry_n_0
-    SLICE_X159Y131       CARRY4 (Prop_carry4_CI_CO[0])
-                                                      0.216    10.298 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry__0/CO[0]
-                         net (fo=9, routed)           0.460    10.758    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0
-    SLICE_X160Y133       LUT6 (Prop_lut6_I0_O)        0.309    11.067 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_4/O
-                         net (fo=1, routed)           0.340    11.407    CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_4_n_0
-    SLICE_X160Y131       LUT6 (Prop_lut6_I5_O)        0.105    11.512 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_1/O
-                         net (fo=30, routed)          0.298    11.810    CORE/u_psx_m2m/u_sdram_phy/u_controller/cmd[0]
-    SLICE_X161Y132       LUT6 (Prop_lut6_I5_O)        0.105    11.915 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus_inferred_i_2/O
-                         net (fo=75, routed)          1.044    12.959    CORE/u_psx_m2m/u_sdram_phy/u_controller/sending[2]_i_1_n_0
-    SLICE_X163Y113       LUT5 (Prop_lut5_I4_O)        0.105    13.064 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out[12]_i_1/O
-                         net (fo=1, routed)           0.296    13.360    CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out[12]_i_1_n_0
+    SLICE_X158Y136       FDRE (Prop_fdre_C_Q)         0.398     5.555 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/Q
+                         net (fo=4, routed)           0.748     6.303    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]
+    SLICE_X158Y131       LUT6 (Prop_lut6_I0_O)        0.235     6.538 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_9/O
+                         net (fo=1, routed)           0.396     6.934    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_9_n_0
+    SLICE_X161Y130       LUT5 (Prop_lut5_I3_O)        0.105     7.039 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_6/O
+                         net (fo=1, routed)           0.374     7.413    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_6_n_0
+    SLICE_X159Y133       LUT6 (Prop_lut6_I2_O)        0.105     7.518 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_2/O
+                         net (fo=125, routed)         0.211     7.730    CORE/u_psx_m2m/u_vram_bridge/sel_is_cpu
+    SLICE_X159Y133       LUT3 (Prop_lut3_I2_O)        0.105     7.835 r  CORE/u_psx_m2m/u_vram_bridge/row_reg_0_3_0_0_i_3/O
+                         net (fo=20, routed)          0.879     8.714    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_4_4/A0
+    SLICE_X158Y133       RAMS32 (Prop_rams32_ADR0_O)
+                                                      0.091     8.805 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_4_4/SP/O
+                         net (fo=1, routed)           0.674     9.479    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit1[4]
+    SLICE_X160Y133       LUT6 (Prop_lut6_I1_O)        0.105     9.584 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit0_carry_i_3/O
+                         net (fo=1, routed)           0.000     9.584    CORE/u_psx_m2m/u_sdram_phy/u_controller/S[1]
+    SLICE_X160Y133       CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.457    10.041 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry/CO[3]
+                         net (fo=1, routed)           0.000    10.041    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry_n_0
+    SLICE_X160Y134       CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216    10.257 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry__0/CO[0]
+                         net (fo=9, routed)           0.284    10.540    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0
+    SLICE_X163Y134       LUT6 (Prop_lut6_I0_O)        0.309    10.849 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_4/O
+                         net (fo=1, routed)           0.436    11.286    CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_4_n_0
+    SLICE_X163Y137       LUT6 (Prop_lut6_I5_O)        0.105    11.391 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_1/O
+                         net (fo=31, routed)          0.226    11.617    CORE/u_psx_m2m/u_sdram_phy/u_controller/cmd[0]
+    SLICE_X163Y137       LUT6 (Prop_lut6_I5_O)        0.105    11.722 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus_inferred_i_2_replica/O
+                         net (fo=8, routed)           0.578    12.300    CORE/u_psx_m2m/u_sdram_phy/u_controller/sending[2]_i_1_n_0_repN
+    SLICE_X161Y131       LUT5 (Prop_lut5_I4_O)        0.105    12.405 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out[12]_i_1/O
+                         net (fo=1, routed)           0.948    13.354    CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out[12]_i_1_n_0
     OLOGIC_X1Y113        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out_reg[12]/D
   -------------------------------------------------------------------    -------------------
 
@@ -452,59 +183,30 @@ Slack (MET) :             0.053ns  (required time - arrival time)
                                                      -2.927    10.997 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.452    12.449    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    12.526 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1427, routed)        1.422    13.948    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1429, routed)        1.422    13.948    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
     OLOGIC_X1Y113        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out_reg[12]/C
                          clock pessimism              0.242    14.190    
                          clock uncertainty           -0.070    14.120    
     OLOGIC_X1Y113        FDRE (Setup_fdre_C_D)       -0.707    13.413    CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out_reg[12]
   -------------------------------------------------------------------
                          required time                         13.413    
-                         arrival time                         -13.360    
+                         arrival time                         -13.354    
   -------------------------------------------------------------------
-                         slack                                  0.053    
+                         slack                                  0.059    
 
-Slack (MET) :             0.063ns  (required time - arrival time)
-  Source:                 i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[4].iddr_dq_inst/C
-                            (rising edge-triggered cell IDDR clocked by hr_rwds'  {rise@2.500ns fall@7.500ns period=10.000ns})
-  Destination:            i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/RAMC/I
-                            (falling edge-triggered cell RAMD32 clocked by hr_rwds  {rise@2.500ns fall@7.500ns period=10.000ns})
-  Path Group:             hr_rwds
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            2.000ns  (MaxDelay Path 2.000ns)
-  Data Path Delay:        1.745ns  (logic 0.448ns (25.669%)  route 1.297ns (74.331%))
-  Logic Levels:           0  
-  Timing Exception:       MaxDelay Path 2.000ns -datapath_only
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-    ILOGIC_X0Y218                                     0.000     0.000 r  i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[4].iddr_dq_inst/C
-    ILOGIC_X0Y218        IDDR (Prop_iddr_C_Q1)        0.448     0.448 r  i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[4].iddr_dq_inst/Q1
-                         net (fo=1, routed)           1.297     1.745    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/DIC0
-    SLICE_X2Y192         RAMD32                                       r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/RAMC/I
-  -------------------------------------------------------------------    -------------------
-
-                         max delay                    2.000     2.000    
-    SLICE_X2Y192         RAMD32 (Setup_ramd32_CLK_I)
-                                                     -0.192     1.808    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/RAMC
-  -------------------------------------------------------------------
-                         required time                          1.808    
-                         arrival time                          -1.745    
-  -------------------------------------------------------------------
-                         slack                                  0.063    
-
-Slack (MET) :             0.074ns  (required time - arrival time)
-  Source:                 CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid_reg/C
+Slack (MET) :             0.102ns  (required time - arrival time)
+  Source:                 CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/C
                             (rising edge-triggered cell FDRE clocked by u44_logic  {rise@0.000ns fall@4.545ns period=9.091ns})
-  Destination:            CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[0]/D
+  Destination:            CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out_reg[14]/D
                             (rising edge-triggered cell FDRE clocked by u44_logic  {rise@0.000ns fall@4.545ns period=9.091ns})
   Path Group:             u44_logic
   Path Type:              Setup (Max at Slow Process Corner)
   Requirement:            9.091ns  (u44_logic rise@9.091ns - u44_logic rise@0.000ns)
-  Data Path Delay:        8.169ns  (logic 2.193ns (26.843%)  route 5.976ns (73.158%))
-  Logic Levels:           11  (CARRY4=2 LUT2=1 LUT3=2 LUT4=1 LUT6=4 RAMS32=1)
-  Clock Path Skew:        -0.055ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    4.854ns = ( 13.945 - 9.091 ) 
-    Source Clock Delay      (SCD):    5.151ns
+  Data Path Delay:        8.158ns  (logic 2.441ns (29.920%)  route 5.717ns (70.080%))
+  Logic Levels:           12  (CARRY4=2 LUT3=1 LUT5=2 LUT6=6 RAMS32=1)
+  Clock Path Skew:        -0.054ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.861ns = ( 13.952 - 9.091 ) 
+    Source Clock Delay      (SCD):    5.157ns
     Clock Pessimism Removal (CPR):    0.242ns
   Clock Uncertainty:      0.070ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
     Total System Jitter     (TSJ):    0.071ns
@@ -525,37 +227,39 @@ Slack (MET) :             0.074ns  (required time - arrival time)
                                                      -3.104     2.007 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.524     3.530    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.081     3.611 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1427, routed)        1.540     5.151    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/cpu_wr_pipe_reg[3]_1
-    SLICE_X161Y130       FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid_reg/C
+                         net (fo=1429, routed)        1.546     5.157    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/cpu_wr_pipe_reg[3]_1
+    SLICE_X158Y136       FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X161Y130       FDRE (Prop_fdre_C_Q)         0.379     5.530 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid_reg/Q
-                         net (fo=6, routed)           0.403     5.933    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid
-    SLICE_X161Y130       LUT2 (Prop_lut2_I1_O)        0.105     6.038 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_4/O
-                         net (fo=2, routed)           0.471     6.509    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_4_n_0
-    SLICE_X161Y128       LUT3 (Prop_lut3_I2_O)        0.105     6.614 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_2_comp/O
-                         net (fo=2, routed)           0.743     7.357    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/cpu_out_valid_reg_repN
-    SLICE_X161Y128       LUT4 (Prop_lut4_I1_O)        0.105     7.462 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_7_comp_1/O
-                         net (fo=1, routed)           0.346     7.808    CORE/u_psx_m2m/u_vram_bridge/rd_owner_ring[7]_i_7_n_0_repN_1_alias
-    SLICE_X161Y128       LUT6 (Prop_lut6_I5_O)        0.105     7.913 r  CORE/u_psx_m2m/u_vram_bridge/row_reg_0_3_0_0_i_4_comp_1/O
-                         net (fo=20, routed)          0.971     8.884    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_3_3/A1
-    SLICE_X158Y130       RAMS32 (Prop_rams32_ADR1_O)
-                                                      0.097     8.980 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_3_3/SP/O
-                         net (fo=1, routed)           0.540     9.520    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit1[3]
-    SLICE_X159Y130       LUT6 (Prop_lut6_I3_O)        0.105     9.625 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit0_carry_i_3/O
-                         net (fo=1, routed)           0.000     9.625    CORE/u_psx_m2m/u_sdram_phy/u_controller/S[1]
-    SLICE_X159Y130       CARRY4 (Prop_carry4_S[1]_CO[3])
-                                                      0.457    10.082 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry/CO[3]
-                         net (fo=1, routed)           0.000    10.082    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry_n_0
-    SLICE_X159Y131       CARRY4 (Prop_carry4_CI_CO[0])
-                                                      0.216    10.298 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry__0/CO[0]
-                         net (fo=9, routed)           0.390    10.689    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0
-    SLICE_X157Y132       LUT6 (Prop_lut6_I3_O)        0.309    10.998 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[6]_srl7___CORE_u_psx_m2m_u_sdram_phy_u_controller_reads_reg_r_19_i_3/O
-                         net (fo=8, routed)           0.527    11.525    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[6]_srl7___CORE_u_psx_m2m_u_sdram_phy_u_controller_reads_reg_r_19_i_3_n_0
-    SLICE_X161Y133       LUT3 (Prop_lut3_I2_O)        0.105    11.630 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus_inferred_i_2_comp/O
-                         net (fo=1, routed)           0.580    12.210    CORE/u_psx_m2m/u_sdram_phy/u_controller/sending[2]_i_1_n_0_repN
-    SLICE_X163Y133       LUT6 (Prop_lut6_I5_O)        0.105    12.315 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus_inferred_i_1_comp/O
-                         net (fo=16, routed)          1.004    13.320    CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus
-    OLOGIC_X1Y117        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[0]/D
+    SLICE_X158Y136       FDRE (Prop_fdre_C_Q)         0.398     5.555 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/Q
+                         net (fo=4, routed)           0.748     6.303    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]
+    SLICE_X158Y131       LUT6 (Prop_lut6_I0_O)        0.235     6.538 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_9/O
+                         net (fo=1, routed)           0.396     6.934    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_9_n_0
+    SLICE_X161Y130       LUT5 (Prop_lut5_I3_O)        0.105     7.039 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_6/O
+                         net (fo=1, routed)           0.374     7.413    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_6_n_0
+    SLICE_X159Y133       LUT6 (Prop_lut6_I2_O)        0.105     7.518 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_2/O
+                         net (fo=125, routed)         0.211     7.730    CORE/u_psx_m2m/u_vram_bridge/sel_is_cpu
+    SLICE_X159Y133       LUT3 (Prop_lut3_I2_O)        0.105     7.835 r  CORE/u_psx_m2m/u_vram_bridge/row_reg_0_3_0_0_i_3/O
+                         net (fo=20, routed)          0.879     8.714    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_4_4/A0
+    SLICE_X158Y133       RAMS32 (Prop_rams32_ADR0_O)
+                                                      0.091     8.805 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_4_4/SP/O
+                         net (fo=1, routed)           0.674     9.479    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit1[4]
+    SLICE_X160Y133       LUT6 (Prop_lut6_I1_O)        0.105     9.584 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit0_carry_i_3/O
+                         net (fo=1, routed)           0.000     9.584    CORE/u_psx_m2m/u_sdram_phy/u_controller/S[1]
+    SLICE_X160Y133       CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.457    10.041 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry/CO[3]
+                         net (fo=1, routed)           0.000    10.041    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry_n_0
+    SLICE_X160Y134       CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216    10.257 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry__0/CO[0]
+                         net (fo=9, routed)           0.284    10.540    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0
+    SLICE_X163Y134       LUT6 (Prop_lut6_I0_O)        0.309    10.849 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_4/O
+                         net (fo=1, routed)           0.436    11.286    CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_4_n_0
+    SLICE_X163Y137       LUT6 (Prop_lut6_I5_O)        0.105    11.391 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_1/O
+                         net (fo=31, routed)          0.702    12.093    CORE/u_psx_m2m/u_sdram_phy/u_controller/cmd[0]
+    SLICE_X163Y124       LUT6 (Prop_lut6_I5_O)        0.105    12.198 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus_inferred_i_2_replica_1/O
+                         net (fo=2, routed)           0.217    12.415    CORE/u_psx_m2m/u_sdram_phy/u_controller/sending[2]_i_1_n_0_repN_1
+    SLICE_X163Y124       LUT5 (Prop_lut5_I4_O)        0.105    12.520 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out[14]_i_1/O
+                         net (fo=1, routed)           0.795    13.315    CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out[14]_i_1_n_0
+    OLOGIC_X1Y109        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out_reg[14]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock u44_logic rise edge)
@@ -570,235 +274,121 @@ Slack (MET) :             0.074ns  (required time - arrival time)
                                                      -2.927    10.997 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.452    12.449    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    12.526 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1427, routed)        1.418    13.945    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
-    OLOGIC_X1Y117        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[0]/C
+                         net (fo=1429, routed)        1.426    13.952    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+    OLOGIC_X1Y109        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out_reg[14]/C
+                         clock pessimism              0.242    14.194    
+                         clock uncertainty           -0.070    14.124    
+    OLOGIC_X1Y109        FDRE (Setup_fdre_C_D)       -0.707    13.417    CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out_reg[14]
+  -------------------------------------------------------------------
+                         required time                         13.417    
+                         arrival time                         -13.315    
+  -------------------------------------------------------------------
+                         slack                                  0.102    
+
+Slack (MET) :             0.116ns  (required time - arrival time)
+  Source:                 CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by u44_logic  {rise@0.000ns fall@4.545ns period=9.091ns})
+  Destination:            CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out_reg[6]/D
+                            (rising edge-triggered cell FDRE clocked by u44_logic  {rise@0.000ns fall@4.545ns period=9.091ns})
+  Path Group:             u44_logic
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            9.091ns  (u44_logic rise@9.091ns - u44_logic rise@0.000ns)
+  Data Path Delay:        8.137ns  (logic 2.441ns (29.999%)  route 5.696ns (70.001%))
+  Logic Levels:           12  (CARRY4=2 LUT3=1 LUT5=2 LUT6=6 RAMS32=1)
+  Clock Path Skew:        -0.061ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.854ns = ( 13.945 - 9.091 ) 
+    Source Clock Delay      (SCD):    5.157ns
+    Clock Pessimism Removal (CPR):    0.242ns
+  Clock Uncertainty:      0.070ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.120ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock u44_logic rise edge)
+                                                      0.000     0.000 r  
+    V13                                               0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+    V13                  IBUF (Prop_ibuf_I_O)         1.430     1.430 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           2.100     3.530    clk_i_IBUF
+    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.081     3.611 r  u_clk100_bufg/O
+                         net (fo=251, routed)         1.500     5.111    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.104     2.007 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
+                         net (fo=1, routed)           1.524     3.530    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
+    BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.081     3.611 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
+                         net (fo=1429, routed)        1.546     5.157    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/cpu_wr_pipe_reg[3]_1
+    SLICE_X158Y136       FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X158Y136       FDRE (Prop_fdre_C_Q)         0.398     5.555 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/Q
+                         net (fo=4, routed)           0.748     6.303    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]
+    SLICE_X158Y131       LUT6 (Prop_lut6_I0_O)        0.235     6.538 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_9/O
+                         net (fo=1, routed)           0.396     6.934    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_9_n_0
+    SLICE_X161Y130       LUT5 (Prop_lut5_I3_O)        0.105     7.039 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_6/O
+                         net (fo=1, routed)           0.374     7.413    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_6_n_0
+    SLICE_X159Y133       LUT6 (Prop_lut6_I2_O)        0.105     7.518 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_2/O
+                         net (fo=125, routed)         0.211     7.730    CORE/u_psx_m2m/u_vram_bridge/sel_is_cpu
+    SLICE_X159Y133       LUT3 (Prop_lut3_I2_O)        0.105     7.835 r  CORE/u_psx_m2m/u_vram_bridge/row_reg_0_3_0_0_i_3/O
+                         net (fo=20, routed)          0.879     8.714    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_4_4/A0
+    SLICE_X158Y133       RAMS32 (Prop_rams32_ADR0_O)
+                                                      0.091     8.805 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_4_4/SP/O
+                         net (fo=1, routed)           0.674     9.479    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit1[4]
+    SLICE_X160Y133       LUT6 (Prop_lut6_I1_O)        0.105     9.584 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit0_carry_i_3/O
+                         net (fo=1, routed)           0.000     9.584    CORE/u_psx_m2m/u_sdram_phy/u_controller/S[1]
+    SLICE_X160Y133       CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.457    10.041 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry/CO[3]
+                         net (fo=1, routed)           0.000    10.041    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry_n_0
+    SLICE_X160Y134       CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216    10.257 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry__0/CO[0]
+                         net (fo=9, routed)           0.284    10.540    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0
+    SLICE_X163Y134       LUT6 (Prop_lut6_I0_O)        0.309    10.849 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_4/O
+                         net (fo=1, routed)           0.436    11.286    CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_4_n_0
+    SLICE_X163Y137       LUT6 (Prop_lut6_I5_O)        0.105    11.391 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_1/O
+                         net (fo=31, routed)          0.226    11.617    CORE/u_psx_m2m/u_sdram_phy/u_controller/cmd[0]
+    SLICE_X163Y137       LUT6 (Prop_lut6_I5_O)        0.105    11.722 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus_inferred_i_2_replica/O
+                         net (fo=8, routed)           0.489    12.211    CORE/u_psx_m2m/u_sdram_phy/u_controller/sending[2]_i_1_n_0_repN
+    SLICE_X160Y138       LUT5 (Prop_lut5_I4_O)        0.105    12.316 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out[6]_i_1/O
+                         net (fo=1, routed)           0.978    13.294    CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out[6]_i_1_n_0
+    OLOGIC_X1Y118        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out_reg[6]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock u44_logic rise edge)
+                                                      9.091     9.091 r  
+    V13                                               0.000     9.091 r  clk_i (IN)
+                         net (fo=0)                   0.000     9.091    clk_i
+    V13                  IBUF (Prop_ibuf_I_O)         1.364    10.455 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           1.994    12.449    clk_i_IBUF
+    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.077    12.526 r  u_clk100_bufg/O
+                         net (fo=251, routed)         1.398    13.924    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.927    10.997 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
+                         net (fo=1, routed)           1.452    12.449    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
+    BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    12.526 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
+                         net (fo=1429, routed)        1.418    13.945    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+    OLOGIC_X1Y118        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out_reg[6]/C
                          clock pessimism              0.242    14.187    
                          clock uncertainty           -0.070    14.117    
-    OLOGIC_X1Y117        FDRE (Setup_fdre_C_D)       -0.723    13.394    CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[0]
+    OLOGIC_X1Y118        FDRE (Setup_fdre_C_D)       -0.707    13.410    CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out_reg[6]
   -------------------------------------------------------------------
-                         required time                         13.394    
-                         arrival time                         -13.320    
+                         required time                         13.410    
+                         arrival time                         -13.294    
   -------------------------------------------------------------------
-                         slack                                  0.074    
+                         slack                                  0.116    
 
-Slack (MET) :             0.106ns  (required time - arrival time)
-  Source:                 CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid_reg/C
-                            (rising edge-triggered cell FDRE clocked by u44_logic  {rise@0.000ns fall@4.545ns period=9.091ns})
-  Destination:            CORE/u_psx_m2m/u_sdram_phy/u_controller/command_reg[0]/D
-                            (rising edge-triggered cell FDRE clocked by u44_logic  {rise@0.000ns fall@4.545ns period=9.091ns})
-  Path Group:             u44_logic
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            9.091ns  (u44_logic rise@9.091ns - u44_logic rise@0.000ns)
-  Data Path Delay:        8.081ns  (logic 2.088ns (25.835%)  route 5.993ns (74.165%))
-  Logic Levels:           10  (CARRY4=2 LUT2=1 LUT3=1 LUT4=1 LUT6=4 RAMS32=1)
-  Clock Path Skew:        -0.128ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    4.847ns = ( 13.938 - 9.091 ) 
-    Source Clock Delay      (SCD):    5.151ns
-    Clock Pessimism Removal (CPR):    0.176ns
-  Clock Uncertainty:      0.070ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
-    Total System Jitter     (TSJ):    0.071ns
-    Discrete Jitter          (DJ):    0.120ns
-    Phase Error              (PE):    0.000ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock u44_logic rise edge)
-                                                      0.000     0.000 r  
-    V13                                               0.000     0.000 r  clk_i (IN)
-                         net (fo=0)                   0.000     0.000    clk_i
-    V13                  IBUF (Prop_ibuf_I_O)         1.430     1.430 r  clk_i_IBUF_inst/O
-                         net (fo=1, routed)           2.100     3.530    clk_i_IBUF
-    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.081     3.611 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.500     5.111    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
-    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -3.104     2.007 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
-                         net (fo=1, routed)           1.524     3.530    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
-    BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.081     3.611 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1427, routed)        1.540     5.151    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/cpu_wr_pipe_reg[3]_1
-    SLICE_X161Y130       FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid_reg/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X161Y130       FDRE (Prop_fdre_C_Q)         0.379     5.530 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid_reg/Q
-                         net (fo=6, routed)           0.403     5.933    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid
-    SLICE_X161Y130       LUT2 (Prop_lut2_I1_O)        0.105     6.038 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_4/O
-                         net (fo=2, routed)           0.471     6.509    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_4_n_0
-    SLICE_X161Y128       LUT3 (Prop_lut3_I2_O)        0.105     6.614 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_2_comp/O
-                         net (fo=2, routed)           0.743     7.357    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/cpu_out_valid_reg_repN
-    SLICE_X161Y128       LUT4 (Prop_lut4_I1_O)        0.105     7.462 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_7_comp_1/O
-                         net (fo=1, routed)           0.346     7.808    CORE/u_psx_m2m/u_vram_bridge/rd_owner_ring[7]_i_7_n_0_repN_1_alias
-    SLICE_X161Y128       LUT6 (Prop_lut6_I5_O)        0.105     7.913 r  CORE/u_psx_m2m/u_vram_bridge/row_reg_0_3_0_0_i_4_comp_1/O
-                         net (fo=20, routed)          0.971     8.884    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_3_3/A1
-    SLICE_X158Y130       RAMS32 (Prop_rams32_ADR1_O)
-                                                      0.097     8.980 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_3_3/SP/O
-                         net (fo=1, routed)           0.540     9.520    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit1[3]
-    SLICE_X159Y130       LUT6 (Prop_lut6_I3_O)        0.105     9.625 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit0_carry_i_3/O
-                         net (fo=1, routed)           0.000     9.625    CORE/u_psx_m2m/u_sdram_phy/u_controller/S[1]
-    SLICE_X159Y130       CARRY4 (Prop_carry4_S[1]_CO[3])
-                                                      0.457    10.082 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry/CO[3]
-                         net (fo=1, routed)           0.000    10.082    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry_n_0
-    SLICE_X159Y131       CARRY4 (Prop_carry4_CI_CO[0])
-                                                      0.216    10.298 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry__0/CO[0]
-                         net (fo=9, routed)           0.460    10.758    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0
-    SLICE_X160Y133       LUT6 (Prop_lut6_I0_O)        0.309    11.067 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_4/O
-                         net (fo=1, routed)           0.340    11.407    CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_4_n_0
-    SLICE_X160Y131       LUT6 (Prop_lut6_I5_O)        0.105    11.512 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_1/O
-                         net (fo=30, routed)          1.720    13.232    CORE/u_psx_m2m/u_sdram_phy/u_controller/cmd[0]
-    OLOGIC_X1Y190        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/command_reg[0]/D
-  -------------------------------------------------------------------    -------------------
-
-                         (clock u44_logic rise edge)
-                                                      9.091     9.091 r  
-    V13                                               0.000     9.091 r  clk_i (IN)
-                         net (fo=0)                   0.000     9.091    clk_i
-    V13                  IBUF (Prop_ibuf_I_O)         1.364    10.455 r  clk_i_IBUF_inst/O
-                         net (fo=1, routed)           1.994    12.449    clk_i_IBUF
-    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.077    12.526 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.398    13.924    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
-    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -2.927    10.997 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
-                         net (fo=1, routed)           1.452    12.449    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
-    BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    12.526 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1427, routed)        1.412    13.938    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
-    OLOGIC_X1Y190        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/command_reg[0]/C
-                         clock pessimism              0.176    14.114    
-                         clock uncertainty           -0.070    14.044    
-    OLOGIC_X1Y190        FDRE (Setup_fdre_C_D)       -0.707    13.337    CORE/u_psx_m2m/u_sdram_phy/u_controller/command_reg[0]
-  -------------------------------------------------------------------
-                         required time                         13.337    
-                         arrival time                         -13.232    
-  -------------------------------------------------------------------
-                         slack                                  0.106    
-
-Slack (MET) :             0.135ns  (required time - arrival time)
-  Source:                 i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[3].iddr_dq_inst/C
-                            (rising edge-triggered cell IDDR clocked by hr_rwds'  {rise@2.500ns fall@7.500ns period=10.000ns})
-  Destination:            i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/RAMB_D1/I
-                            (falling edge-triggered cell RAMD32 clocked by hr_rwds  {rise@2.500ns fall@7.500ns period=10.000ns})
-  Path Group:             hr_rwds
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            2.000ns  (MaxDelay Path 2.000ns)
-  Data Path Delay:        1.631ns  (logic 0.448ns (27.462%)  route 1.183ns (72.538%))
-  Logic Levels:           0  
-  Timing Exception:       MaxDelay Path 2.000ns -datapath_only
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-    ILOGIC_X0Y217                                     0.000     0.000 r  i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[3].iddr_dq_inst/C
-    ILOGIC_X0Y217        IDDR (Prop_iddr_C_Q1)        0.448     0.448 r  i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[3].iddr_dq_inst/Q1
-                         net (fo=1, routed)           1.183     1.631    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/DIB1
-    SLICE_X2Y192         RAMD32                                       r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/RAMB_D1/I
-  -------------------------------------------------------------------    -------------------
-
-                         max delay                    2.000     2.000    
-    SLICE_X2Y192         RAMD32 (Setup_ramd32_CLK_I)
-                                                     -0.234     1.766    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/RAMB_D1
-  -------------------------------------------------------------------
-                         required time                          1.766    
-                         arrival time                          -1.631    
-  -------------------------------------------------------------------
-                         slack                                  0.135    
-
-Slack (MET) :             0.149ns  (required time - arrival time)
-  Source:                 CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid_reg/C
-                            (rising edge-triggered cell FDRE clocked by u44_logic  {rise@0.000ns fall@4.545ns period=9.091ns})
-  Destination:            CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[11]/D
-                            (rising edge-triggered cell FDRE clocked by u44_logic  {rise@0.000ns fall@4.545ns period=9.091ns})
-  Path Group:             u44_logic
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            9.091ns  (u44_logic rise@9.091ns - u44_logic rise@0.000ns)
-  Data Path Delay:        8.099ns  (logic 2.193ns (27.072%)  route 5.907ns (72.928%))
-  Logic Levels:           11  (CARRY4=2 LUT2=1 LUT3=2 LUT4=1 LUT6=4 RAMS32=1)
-  Clock Path Skew:        -0.050ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    4.859ns = ( 13.950 - 9.091 ) 
-    Source Clock Delay      (SCD):    5.151ns
-    Clock Pessimism Removal (CPR):    0.242ns
-  Clock Uncertainty:      0.070ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
-    Total System Jitter     (TSJ):    0.071ns
-    Discrete Jitter          (DJ):    0.120ns
-    Phase Error              (PE):    0.000ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock u44_logic rise edge)
-                                                      0.000     0.000 r  
-    V13                                               0.000     0.000 r  clk_i (IN)
-                         net (fo=0)                   0.000     0.000    clk_i
-    V13                  IBUF (Prop_ibuf_I_O)         1.430     1.430 r  clk_i_IBUF_inst/O
-                         net (fo=1, routed)           2.100     3.530    clk_i_IBUF
-    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.081     3.611 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.500     5.111    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
-    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -3.104     2.007 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
-                         net (fo=1, routed)           1.524     3.530    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
-    BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.081     3.611 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1427, routed)        1.540     5.151    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/cpu_wr_pipe_reg[3]_1
-    SLICE_X161Y130       FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid_reg/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X161Y130       FDRE (Prop_fdre_C_Q)         0.379     5.530 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid_reg/Q
-                         net (fo=6, routed)           0.403     5.933    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid
-    SLICE_X161Y130       LUT2 (Prop_lut2_I1_O)        0.105     6.038 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_4/O
-                         net (fo=2, routed)           0.471     6.509    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_4_n_0
-    SLICE_X161Y128       LUT3 (Prop_lut3_I2_O)        0.105     6.614 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_2_comp/O
-                         net (fo=2, routed)           0.743     7.357    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/cpu_out_valid_reg_repN
-    SLICE_X161Y128       LUT4 (Prop_lut4_I1_O)        0.105     7.462 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_7_comp_1/O
-                         net (fo=1, routed)           0.346     7.808    CORE/u_psx_m2m/u_vram_bridge/rd_owner_ring[7]_i_7_n_0_repN_1_alias
-    SLICE_X161Y128       LUT6 (Prop_lut6_I5_O)        0.105     7.913 r  CORE/u_psx_m2m/u_vram_bridge/row_reg_0_3_0_0_i_4_comp_1/O
-                         net (fo=20, routed)          0.971     8.884    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_3_3/A1
-    SLICE_X158Y130       RAMS32 (Prop_rams32_ADR1_O)
-                                                      0.097     8.980 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_3_3/SP/O
-                         net (fo=1, routed)           0.540     9.520    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit1[3]
-    SLICE_X159Y130       LUT6 (Prop_lut6_I3_O)        0.105     9.625 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit0_carry_i_3/O
-                         net (fo=1, routed)           0.000     9.625    CORE/u_psx_m2m/u_sdram_phy/u_controller/S[1]
-    SLICE_X159Y130       CARRY4 (Prop_carry4_S[1]_CO[3])
-                                                      0.457    10.082 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry/CO[3]
-                         net (fo=1, routed)           0.000    10.082    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry_n_0
-    SLICE_X159Y131       CARRY4 (Prop_carry4_CI_CO[0])
-                                                      0.216    10.298 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry__0/CO[0]
-                         net (fo=9, routed)           0.390    10.689    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0
-    SLICE_X157Y132       LUT6 (Prop_lut6_I3_O)        0.309    10.998 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[6]_srl7___CORE_u_psx_m2m_u_sdram_phy_u_controller_reads_reg_r_19_i_3/O
-                         net (fo=8, routed)           0.527    11.525    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[6]_srl7___CORE_u_psx_m2m_u_sdram_phy_u_controller_reads_reg_r_19_i_3_n_0
-    SLICE_X161Y133       LUT3 (Prop_lut3_I2_O)        0.105    11.630 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus_inferred_i_2_comp/O
-                         net (fo=1, routed)           0.580    12.210    CORE/u_psx_m2m/u_sdram_phy/u_controller/sending[2]_i_1_n_0_repN
-    SLICE_X163Y133       LUT6 (Prop_lut6_I5_O)        0.105    12.315 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus_inferred_i_1_comp/O
-                         net (fo=16, routed)          0.935    13.250    CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus
-    OLOGIC_X1Y112        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[11]/D
-  -------------------------------------------------------------------    -------------------
-
-                         (clock u44_logic rise edge)
-                                                      9.091     9.091 r  
-    V13                                               0.000     9.091 r  clk_i (IN)
-                         net (fo=0)                   0.000     9.091    clk_i
-    V13                  IBUF (Prop_ibuf_I_O)         1.364    10.455 r  clk_i_IBUF_inst/O
-                         net (fo=1, routed)           1.994    12.449    clk_i_IBUF
-    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.077    12.526 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.398    13.924    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
-    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -2.927    10.997 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
-                         net (fo=1, routed)           1.452    12.449    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
-    BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    12.526 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1427, routed)        1.423    13.950    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
-    OLOGIC_X1Y112        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[11]/C
-                         clock pessimism              0.242    14.192    
-                         clock uncertainty           -0.070    14.122    
-    OLOGIC_X1Y112        FDRE (Setup_fdre_C_D)       -0.723    13.399    CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[11]
-  -------------------------------------------------------------------
-                         required time                         13.399    
-                         arrival time                         -13.250    
-  -------------------------------------------------------------------
-                         slack                                  0.149    
-
-Slack (MET) :             0.149ns  (required time - arrival time)
-  Source:                 CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid_reg/C
+Slack (MET) :             0.129ns  (required time - arrival time)
+  Source:                 CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/C
                             (rising edge-triggered cell FDRE clocked by u44_logic  {rise@0.000ns fall@4.545ns period=9.091ns})
   Destination:            CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[7]/D
                             (rising edge-triggered cell FDRE clocked by u44_logic  {rise@0.000ns fall@4.545ns period=9.091ns})
   Path Group:             u44_logic
   Path Type:              Setup (Max at Slow Process Corner)
   Requirement:            9.091ns  (u44_logic rise@9.091ns - u44_logic rise@0.000ns)
-  Data Path Delay:        8.097ns  (logic 2.193ns (27.080%)  route 5.904ns (72.920%))
-  Logic Levels:           11  (CARRY4=2 LUT2=1 LUT3=2 LUT4=1 LUT6=4 RAMS32=1)
-  Clock Path Skew:        -0.052ns (DCD - SCD + CPR)
+  Data Path Delay:        8.111ns  (logic 2.441ns (30.094%)  route 5.670ns (69.906%))
+  Logic Levels:           12  (CARRY4=2 LUT3=2 LUT5=1 LUT6=6 RAMS32=1)
+  Clock Path Skew:        -0.058ns (DCD - SCD + CPR)
     Destination Clock Delay (DCD):    4.857ns = ( 13.948 - 9.091 ) 
-    Source Clock Delay      (SCD):    5.151ns
+    Source Clock Delay      (SCD):    5.157ns
     Clock Pessimism Removal (CPR):    0.242ns
   Clock Uncertainty:      0.070ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
     Total System Jitter     (TSJ):    0.071ns
@@ -819,36 +409,38 @@ Slack (MET) :             0.149ns  (required time - arrival time)
                                                      -3.104     2.007 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.524     3.530    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.081     3.611 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1427, routed)        1.540     5.151    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/cpu_wr_pipe_reg[3]_1
-    SLICE_X161Y130       FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid_reg/C
+                         net (fo=1429, routed)        1.546     5.157    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/cpu_wr_pipe_reg[3]_1
+    SLICE_X158Y136       FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X161Y130       FDRE (Prop_fdre_C_Q)         0.379     5.530 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid_reg/Q
-                         net (fo=6, routed)           0.403     5.933    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid
-    SLICE_X161Y130       LUT2 (Prop_lut2_I1_O)        0.105     6.038 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_4/O
-                         net (fo=2, routed)           0.471     6.509    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_4_n_0
-    SLICE_X161Y128       LUT3 (Prop_lut3_I2_O)        0.105     6.614 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_2_comp/O
-                         net (fo=2, routed)           0.743     7.357    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/cpu_out_valid_reg_repN
-    SLICE_X161Y128       LUT4 (Prop_lut4_I1_O)        0.105     7.462 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_7_comp_1/O
-                         net (fo=1, routed)           0.346     7.808    CORE/u_psx_m2m/u_vram_bridge/rd_owner_ring[7]_i_7_n_0_repN_1_alias
-    SLICE_X161Y128       LUT6 (Prop_lut6_I5_O)        0.105     7.913 r  CORE/u_psx_m2m/u_vram_bridge/row_reg_0_3_0_0_i_4_comp_1/O
-                         net (fo=20, routed)          0.971     8.884    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_3_3/A1
-    SLICE_X158Y130       RAMS32 (Prop_rams32_ADR1_O)
-                                                      0.097     8.980 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_3_3/SP/O
-                         net (fo=1, routed)           0.540     9.520    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit1[3]
-    SLICE_X159Y130       LUT6 (Prop_lut6_I3_O)        0.105     9.625 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit0_carry_i_3/O
-                         net (fo=1, routed)           0.000     9.625    CORE/u_psx_m2m/u_sdram_phy/u_controller/S[1]
-    SLICE_X159Y130       CARRY4 (Prop_carry4_S[1]_CO[3])
-                                                      0.457    10.082 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry/CO[3]
-                         net (fo=1, routed)           0.000    10.082    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry_n_0
-    SLICE_X159Y131       CARRY4 (Prop_carry4_CI_CO[0])
-                                                      0.216    10.298 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry__0/CO[0]
-                         net (fo=9, routed)           0.390    10.689    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0
-    SLICE_X157Y132       LUT6 (Prop_lut6_I3_O)        0.309    10.998 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[6]_srl7___CORE_u_psx_m2m_u_sdram_phy_u_controller_reads_reg_r_19_i_3/O
-                         net (fo=8, routed)           0.527    11.525    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[6]_srl7___CORE_u_psx_m2m_u_sdram_phy_u_controller_reads_reg_r_19_i_3_n_0
-    SLICE_X161Y133       LUT3 (Prop_lut3_I2_O)        0.105    11.630 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus_inferred_i_2_comp/O
-                         net (fo=1, routed)           0.580    12.210    CORE/u_psx_m2m/u_sdram_phy/u_controller/sending[2]_i_1_n_0_repN
-    SLICE_X163Y133       LUT6 (Prop_lut6_I5_O)        0.105    12.315 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus_inferred_i_1_comp/O
-                         net (fo=16, routed)          0.933    13.248    CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus
+    SLICE_X158Y136       FDRE (Prop_fdre_C_Q)         0.398     5.555 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/Q
+                         net (fo=4, routed)           0.748     6.303    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]
+    SLICE_X158Y131       LUT6 (Prop_lut6_I0_O)        0.235     6.538 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_9/O
+                         net (fo=1, routed)           0.396     6.934    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_9_n_0
+    SLICE_X161Y130       LUT5 (Prop_lut5_I3_O)        0.105     7.039 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_6/O
+                         net (fo=1, routed)           0.374     7.413    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_6_n_0
+    SLICE_X159Y133       LUT6 (Prop_lut6_I2_O)        0.105     7.518 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_2/O
+                         net (fo=125, routed)         0.211     7.730    CORE/u_psx_m2m/u_vram_bridge/sel_is_cpu
+    SLICE_X159Y133       LUT3 (Prop_lut3_I2_O)        0.105     7.835 r  CORE/u_psx_m2m/u_vram_bridge/row_reg_0_3_0_0_i_3/O
+                         net (fo=20, routed)          0.879     8.714    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_4_4/A0
+    SLICE_X158Y133       RAMS32 (Prop_rams32_ADR0_O)
+                                                      0.091     8.805 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_4_4/SP/O
+                         net (fo=1, routed)           0.674     9.479    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit1[4]
+    SLICE_X160Y133       LUT6 (Prop_lut6_I1_O)        0.105     9.584 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit0_carry_i_3/O
+                         net (fo=1, routed)           0.000     9.584    CORE/u_psx_m2m/u_sdram_phy/u_controller/S[1]
+    SLICE_X160Y133       CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.457    10.041 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry/CO[3]
+                         net (fo=1, routed)           0.000    10.041    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry_n_0
+    SLICE_X160Y134       CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216    10.257 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry__0/CO[0]
+                         net (fo=9, routed)           0.284    10.540    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0
+    SLICE_X163Y134       LUT6 (Prop_lut6_I0_O)        0.309    10.849 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_4/O
+                         net (fo=1, routed)           0.436    11.286    CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_4_n_0
+    SLICE_X163Y137       LUT6 (Prop_lut6_I5_O)        0.105    11.391 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_1/O
+                         net (fo=31, routed)          0.226    11.617    CORE/u_psx_m2m/u_sdram_phy/u_controller/cmd[0]
+    SLICE_X163Y137       LUT6 (Prop_lut6_I5_O)        0.105    11.722 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus_inferred_i_2_replica/O
+                         net (fo=8, routed)           0.465    12.187    CORE/u_psx_m2m/u_sdram_phy/u_controller/sending[2]_i_1_n_0_repN
+    SLICE_X161Y134       LUT3 (Prop_lut3_I1_O)        0.105    12.292 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus_inferred_i_1/O
+                         net (fo=16, routed)          0.977    13.268    CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus
     OLOGIC_X1Y115        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[7]/D
   -------------------------------------------------------------------    -------------------
 
@@ -864,59 +456,30 @@ Slack (MET) :             0.149ns  (required time - arrival time)
                                                      -2.927    10.997 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.452    12.449    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    12.526 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1427, routed)        1.422    13.948    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1429, routed)        1.422    13.948    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
     OLOGIC_X1Y115        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[7]/C
                          clock pessimism              0.242    14.190    
                          clock uncertainty           -0.070    14.120    
     OLOGIC_X1Y115        FDRE (Setup_fdre_C_D)       -0.723    13.397    CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[7]
   -------------------------------------------------------------------
                          required time                         13.397    
-                         arrival time                         -13.248    
+                         arrival time                         -13.268    
   -------------------------------------------------------------------
-                         slack                                  0.149    
+                         slack                                  0.129    
 
-Slack (MET) :             0.149ns  (required time - arrival time)
-  Source:                 i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[5].iddr_dq_inst/C
-                            (rising edge-triggered cell IDDR clocked by hr_rwds'  {rise@2.500ns fall@7.500ns period=10.000ns})
-  Destination:            i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_12_15/RAMA_D1/I
-                            (falling edge-triggered cell RAMD32 clocked by hr_rwds  {rise@2.500ns fall@7.500ns period=10.000ns})
-  Path Group:             hr_rwds
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            2.000ns  (MaxDelay Path 2.000ns)
-  Data Path Delay:        1.593ns  (logic 0.448ns (28.128%)  route 1.145ns (71.872%))
-  Logic Levels:           0  
-  Timing Exception:       MaxDelay Path 2.000ns -datapath_only
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-    ILOGIC_X0Y215                                     0.000     0.000 r  i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[5].iddr_dq_inst/C
-    ILOGIC_X0Y215        IDDR (Prop_iddr_C_Q2)        0.448     0.448 r  i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[5].iddr_dq_inst/Q2
-                         net (fo=1, routed)           1.145     1.593    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_12_15/DIA1
-    SLICE_X2Y196         RAMD32                                       r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_12_15/RAMA_D1/I
-  -------------------------------------------------------------------    -------------------
-
-                         max delay                    2.000     2.000    
-    SLICE_X2Y196         RAMD32 (Setup_ramd32_CLK_I)
-                                                     -0.258     1.742    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_12_15/RAMA_D1
-  -------------------------------------------------------------------
-                         required time                          1.742    
-                         arrival time                          -1.593    
-  -------------------------------------------------------------------
-                         slack                                  0.149    
-
-Slack (MET) :             0.150ns  (required time - arrival time)
-  Source:                 CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid_reg/C
+Slack (MET) :             0.135ns  (required time - arrival time)
+  Source:                 CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/C
                             (rising edge-triggered cell FDRE clocked by u44_logic  {rise@0.000ns fall@4.545ns period=9.091ns})
-  Destination:            CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out_reg[1]/D
+  Destination:            CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[6]/D
                             (rising edge-triggered cell FDRE clocked by u44_logic  {rise@0.000ns fall@4.545ns period=9.091ns})
   Path Group:             u44_logic
   Path Type:              Setup (Max at Slow Process Corner)
   Requirement:            9.091ns  (u44_logic rise@9.091ns - u44_logic rise@0.000ns)
-  Data Path Delay:        8.118ns  (logic 2.298ns (28.303%)  route 5.820ns (71.697%))
-  Logic Levels:           12  (CARRY4=2 LUT2=1 LUT3=1 LUT4=1 LUT5=1 LUT6=5 RAMS32=1)
-  Clock Path Skew:        -0.046ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    4.863ns = ( 13.954 - 9.091 ) 
-    Source Clock Delay      (SCD):    5.151ns
+  Data Path Delay:        8.102ns  (logic 2.441ns (30.127%)  route 5.661ns (69.873%))
+  Logic Levels:           12  (CARRY4=2 LUT3=2 LUT5=1 LUT6=6 RAMS32=1)
+  Clock Path Skew:        -0.061ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.854ns = ( 13.945 - 9.091 ) 
+    Source Clock Delay      (SCD):    5.157ns
     Clock Pessimism Removal (CPR):    0.242ns
   Clock Uncertainty:      0.070ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
     Total System Jitter     (TSJ):    0.071ns
@@ -937,39 +500,39 @@ Slack (MET) :             0.150ns  (required time - arrival time)
                                                      -3.104     2.007 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.524     3.530    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.081     3.611 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1427, routed)        1.540     5.151    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/cpu_wr_pipe_reg[3]_1
-    SLICE_X161Y130       FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid_reg/C
+                         net (fo=1429, routed)        1.546     5.157    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/cpu_wr_pipe_reg[3]_1
+    SLICE_X158Y136       FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X161Y130       FDRE (Prop_fdre_C_Q)         0.379     5.530 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid_reg/Q
-                         net (fo=6, routed)           0.403     5.933    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid
-    SLICE_X161Y130       LUT2 (Prop_lut2_I1_O)        0.105     6.038 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_4/O
-                         net (fo=2, routed)           0.471     6.509    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_4_n_0
-    SLICE_X161Y128       LUT3 (Prop_lut3_I2_O)        0.105     6.614 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_2_comp/O
-                         net (fo=2, routed)           0.743     7.357    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/cpu_out_valid_reg_repN
-    SLICE_X161Y128       LUT4 (Prop_lut4_I1_O)        0.105     7.462 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_7_comp_1/O
-                         net (fo=1, routed)           0.346     7.808    CORE/u_psx_m2m/u_vram_bridge/rd_owner_ring[7]_i_7_n_0_repN_1_alias
-    SLICE_X161Y128       LUT6 (Prop_lut6_I5_O)        0.105     7.913 r  CORE/u_psx_m2m/u_vram_bridge/row_reg_0_3_0_0_i_4_comp_1/O
-                         net (fo=20, routed)          0.971     8.884    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_3_3/A1
-    SLICE_X158Y130       RAMS32 (Prop_rams32_ADR1_O)
-                                                      0.097     8.980 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_3_3/SP/O
-                         net (fo=1, routed)           0.540     9.520    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit1[3]
-    SLICE_X159Y130       LUT6 (Prop_lut6_I3_O)        0.105     9.625 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit0_carry_i_3/O
-                         net (fo=1, routed)           0.000     9.625    CORE/u_psx_m2m/u_sdram_phy/u_controller/S[1]
-    SLICE_X159Y130       CARRY4 (Prop_carry4_S[1]_CO[3])
-                                                      0.457    10.082 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry/CO[3]
-                         net (fo=1, routed)           0.000    10.082    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry_n_0
-    SLICE_X159Y131       CARRY4 (Prop_carry4_CI_CO[0])
-                                                      0.216    10.298 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry__0/CO[0]
-                         net (fo=9, routed)           0.460    10.758    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0
-    SLICE_X160Y133       LUT6 (Prop_lut6_I0_O)        0.309    11.067 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_4/O
-                         net (fo=1, routed)           0.340    11.407    CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_4_n_0
-    SLICE_X160Y131       LUT6 (Prop_lut6_I5_O)        0.105    11.512 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_1/O
-                         net (fo=30, routed)          0.298    11.810    CORE/u_psx_m2m/u_sdram_phy/u_controller/cmd[0]
-    SLICE_X161Y132       LUT6 (Prop_lut6_I5_O)        0.105    11.915 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus_inferred_i_2/O
-                         net (fo=75, routed)          0.458    12.373    CORE/u_psx_m2m/u_sdram_phy/u_controller/sending[2]_i_1_n_0
-    SLICE_X163Y133       LUT5 (Prop_lut5_I4_O)        0.105    12.478 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out[1]_i_1/O
-                         net (fo=1, routed)           0.791    13.269    CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out[1]_i_1_n_0
-    OLOGIC_X1Y148        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out_reg[1]/D
+    SLICE_X158Y136       FDRE (Prop_fdre_C_Q)         0.398     5.555 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/Q
+                         net (fo=4, routed)           0.748     6.303    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]
+    SLICE_X158Y131       LUT6 (Prop_lut6_I0_O)        0.235     6.538 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_9/O
+                         net (fo=1, routed)           0.396     6.934    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_9_n_0
+    SLICE_X161Y130       LUT5 (Prop_lut5_I3_O)        0.105     7.039 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_6/O
+                         net (fo=1, routed)           0.374     7.413    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_6_n_0
+    SLICE_X159Y133       LUT6 (Prop_lut6_I2_O)        0.105     7.518 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_2/O
+                         net (fo=125, routed)         0.211     7.730    CORE/u_psx_m2m/u_vram_bridge/sel_is_cpu
+    SLICE_X159Y133       LUT3 (Prop_lut3_I2_O)        0.105     7.835 r  CORE/u_psx_m2m/u_vram_bridge/row_reg_0_3_0_0_i_3/O
+                         net (fo=20, routed)          0.879     8.714    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_4_4/A0
+    SLICE_X158Y133       RAMS32 (Prop_rams32_ADR0_O)
+                                                      0.091     8.805 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_4_4/SP/O
+                         net (fo=1, routed)           0.674     9.479    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit1[4]
+    SLICE_X160Y133       LUT6 (Prop_lut6_I1_O)        0.105     9.584 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit0_carry_i_3/O
+                         net (fo=1, routed)           0.000     9.584    CORE/u_psx_m2m/u_sdram_phy/u_controller/S[1]
+    SLICE_X160Y133       CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.457    10.041 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry/CO[3]
+                         net (fo=1, routed)           0.000    10.041    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry_n_0
+    SLICE_X160Y134       CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216    10.257 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry__0/CO[0]
+                         net (fo=9, routed)           0.284    10.540    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0
+    SLICE_X163Y134       LUT6 (Prop_lut6_I0_O)        0.309    10.849 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_4/O
+                         net (fo=1, routed)           0.436    11.286    CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_4_n_0
+    SLICE_X163Y137       LUT6 (Prop_lut6_I5_O)        0.105    11.391 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_1/O
+                         net (fo=31, routed)          0.226    11.617    CORE/u_psx_m2m/u_sdram_phy/u_controller/cmd[0]
+    SLICE_X163Y137       LUT6 (Prop_lut6_I5_O)        0.105    11.722 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus_inferred_i_2_replica/O
+                         net (fo=8, routed)           0.465    12.187    CORE/u_psx_m2m/u_sdram_phy/u_controller/sending[2]_i_1_n_0_repN
+    SLICE_X161Y134       LUT3 (Prop_lut3_I1_O)        0.105    12.292 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus_inferred_i_1/O
+                         net (fo=16, routed)          0.968    13.259    CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus
+    OLOGIC_X1Y118        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[6]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock u44_logic rise edge)
@@ -984,59 +547,30 @@ Slack (MET) :             0.150ns  (required time - arrival time)
                                                      -2.927    10.997 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.452    12.449    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    12.526 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1427, routed)        1.428    13.954    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
-    OLOGIC_X1Y148        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out_reg[1]/C
-                         clock pessimism              0.242    14.196    
-                         clock uncertainty           -0.070    14.126    
-    OLOGIC_X1Y148        FDRE (Setup_fdre_C_D)       -0.707    13.419    CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out_reg[1]
+                         net (fo=1429, routed)        1.418    13.945    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+    OLOGIC_X1Y118        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[6]/C
+                         clock pessimism              0.242    14.187    
+                         clock uncertainty           -0.070    14.117    
+    OLOGIC_X1Y118        FDRE (Setup_fdre_C_D)       -0.723    13.394    CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[6]
   -------------------------------------------------------------------
-                         required time                         13.419    
-                         arrival time                         -13.269    
+                         required time                         13.394    
+                         arrival time                         -13.259    
   -------------------------------------------------------------------
-                         slack                                  0.150    
+                         slack                                  0.135    
 
-Slack (MET) :             0.153ns  (required time - arrival time)
-  Source:                 i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[5].iddr_dq_inst/C
-                            (rising edge-triggered cell IDDR clocked by hr_rwds'  {rise@2.500ns fall@7.500ns period=10.000ns})
-  Destination:            i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/RAMC_D1/I
-                            (falling edge-triggered cell RAMD32 clocked by hr_rwds  {rise@2.500ns fall@7.500ns period=10.000ns})
-  Path Group:             hr_rwds
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            2.000ns  (MaxDelay Path 2.000ns)
-  Data Path Delay:        1.595ns  (logic 0.448ns (28.088%)  route 1.147ns (71.912%))
-  Logic Levels:           0  
-  Timing Exception:       MaxDelay Path 2.000ns -datapath_only
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-    ILOGIC_X0Y215                                     0.000     0.000 r  i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[5].iddr_dq_inst/C
-    ILOGIC_X0Y215        IDDR (Prop_iddr_C_Q1)        0.448     0.448 r  i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[5].iddr_dq_inst/Q1
-                         net (fo=1, routed)           1.147     1.595    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/DIC1
-    SLICE_X2Y192         RAMD32                                       r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/RAMC_D1/I
-  -------------------------------------------------------------------    -------------------
-
-                         max delay                    2.000     2.000    
-    SLICE_X2Y192         RAMD32 (Setup_ramd32_CLK_I)
-                                                     -0.252     1.748    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/RAMC_D1
-  -------------------------------------------------------------------
-                         required time                          1.748    
-                         arrival time                          -1.595    
-  -------------------------------------------------------------------
-                         slack                                  0.153    
-
-Slack (MET) :             0.160ns  (required time - arrival time)
-  Source:                 CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid_reg/C
+Slack (MET) :             0.143ns  (required time - arrival time)
+  Source:                 CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/C
                             (rising edge-triggered cell FDRE clocked by u44_logic  {rise@0.000ns fall@4.545ns period=9.091ns})
   Destination:            CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[8]/D
                             (rising edge-triggered cell FDRE clocked by u44_logic  {rise@0.000ns fall@4.545ns period=9.091ns})
   Path Group:             u44_logic
   Path Type:              Setup (Max at Slow Process Corner)
   Requirement:            9.091ns  (u44_logic rise@9.091ns - u44_logic rise@0.000ns)
-  Data Path Delay:        8.088ns  (logic 2.193ns (27.109%)  route 5.896ns (72.891%))
-  Logic Levels:           11  (CARRY4=2 LUT2=1 LUT3=2 LUT4=1 LUT6=4 RAMS32=1)
-  Clock Path Skew:        -0.050ns (DCD - SCD + CPR)
+  Data Path Delay:        8.099ns  (logic 2.441ns (30.141%)  route 5.658ns (69.859%))
+  Logic Levels:           12  (CARRY4=2 LUT3=2 LUT5=1 LUT6=6 RAMS32=1)
+  Clock Path Skew:        -0.056ns (DCD - SCD + CPR)
     Destination Clock Delay (DCD):    4.859ns = ( 13.950 - 9.091 ) 
-    Source Clock Delay      (SCD):    5.151ns
+    Source Clock Delay      (SCD):    5.157ns
     Clock Pessimism Removal (CPR):    0.242ns
   Clock Uncertainty:      0.070ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
     Total System Jitter     (TSJ):    0.071ns
@@ -1057,36 +591,38 @@ Slack (MET) :             0.160ns  (required time - arrival time)
                                                      -3.104     2.007 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.524     3.530    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.081     3.611 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1427, routed)        1.540     5.151    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/cpu_wr_pipe_reg[3]_1
-    SLICE_X161Y130       FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid_reg/C
+                         net (fo=1429, routed)        1.546     5.157    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/cpu_wr_pipe_reg[3]_1
+    SLICE_X158Y136       FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X161Y130       FDRE (Prop_fdre_C_Q)         0.379     5.530 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid_reg/Q
-                         net (fo=6, routed)           0.403     5.933    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/locked_valid
-    SLICE_X161Y130       LUT2 (Prop_lut2_I1_O)        0.105     6.038 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_4/O
-                         net (fo=2, routed)           0.471     6.509    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_4_n_0
-    SLICE_X161Y128       LUT3 (Prop_lut3_I2_O)        0.105     6.614 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_2_comp/O
-                         net (fo=2, routed)           0.743     7.357    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/cpu_out_valid_reg_repN
-    SLICE_X161Y128       LUT4 (Prop_lut4_I1_O)        0.105     7.462 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_7_comp_1/O
-                         net (fo=1, routed)           0.346     7.808    CORE/u_psx_m2m/u_vram_bridge/rd_owner_ring[7]_i_7_n_0_repN_1_alias
-    SLICE_X161Y128       LUT6 (Prop_lut6_I5_O)        0.105     7.913 r  CORE/u_psx_m2m/u_vram_bridge/row_reg_0_3_0_0_i_4_comp_1/O
-                         net (fo=20, routed)          0.971     8.884    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_3_3/A1
-    SLICE_X158Y130       RAMS32 (Prop_rams32_ADR1_O)
-                                                      0.097     8.980 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_3_3/SP/O
-                         net (fo=1, routed)           0.540     9.520    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit1[3]
-    SLICE_X159Y130       LUT6 (Prop_lut6_I3_O)        0.105     9.625 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit0_carry_i_3/O
-                         net (fo=1, routed)           0.000     9.625    CORE/u_psx_m2m/u_sdram_phy/u_controller/S[1]
-    SLICE_X159Y130       CARRY4 (Prop_carry4_S[1]_CO[3])
-                                                      0.457    10.082 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry/CO[3]
-                         net (fo=1, routed)           0.000    10.082    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry_n_0
-    SLICE_X159Y131       CARRY4 (Prop_carry4_CI_CO[0])
-                                                      0.216    10.298 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry__0/CO[0]
-                         net (fo=9, routed)           0.390    10.689    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0
-    SLICE_X157Y132       LUT6 (Prop_lut6_I3_O)        0.309    10.998 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[6]_srl7___CORE_u_psx_m2m_u_sdram_phy_u_controller_reads_reg_r_19_i_3/O
-                         net (fo=8, routed)           0.527    11.525    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[6]_srl7___CORE_u_psx_m2m_u_sdram_phy_u_controller_reads_reg_r_19_i_3_n_0
-    SLICE_X161Y133       LUT3 (Prop_lut3_I2_O)        0.105    11.630 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus_inferred_i_2_comp/O
-                         net (fo=1, routed)           0.580    12.210    CORE/u_psx_m2m/u_sdram_phy/u_controller/sending[2]_i_1_n_0_repN
-    SLICE_X163Y133       LUT6 (Prop_lut6_I5_O)        0.105    12.315 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus_inferred_i_1_comp/O
-                         net (fo=16, routed)          0.924    13.239    CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus
+    SLICE_X158Y136       FDRE (Prop_fdre_C_Q)         0.398     5.555 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/Q
+                         net (fo=4, routed)           0.748     6.303    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]
+    SLICE_X158Y131       LUT6 (Prop_lut6_I0_O)        0.235     6.538 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_9/O
+                         net (fo=1, routed)           0.396     6.934    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_9_n_0
+    SLICE_X161Y130       LUT5 (Prop_lut5_I3_O)        0.105     7.039 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_6/O
+                         net (fo=1, routed)           0.374     7.413    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_6_n_0
+    SLICE_X159Y133       LUT6 (Prop_lut6_I2_O)        0.105     7.518 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_2/O
+                         net (fo=125, routed)         0.211     7.730    CORE/u_psx_m2m/u_vram_bridge/sel_is_cpu
+    SLICE_X159Y133       LUT3 (Prop_lut3_I2_O)        0.105     7.835 r  CORE/u_psx_m2m/u_vram_bridge/row_reg_0_3_0_0_i_3/O
+                         net (fo=20, routed)          0.879     8.714    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_4_4/A0
+    SLICE_X158Y133       RAMS32 (Prop_rams32_ADR0_O)
+                                                      0.091     8.805 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_4_4/SP/O
+                         net (fo=1, routed)           0.674     9.479    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit1[4]
+    SLICE_X160Y133       LUT6 (Prop_lut6_I1_O)        0.105     9.584 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit0_carry_i_3/O
+                         net (fo=1, routed)           0.000     9.584    CORE/u_psx_m2m/u_sdram_phy/u_controller/S[1]
+    SLICE_X160Y133       CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.457    10.041 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry/CO[3]
+                         net (fo=1, routed)           0.000    10.041    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry_n_0
+    SLICE_X160Y134       CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216    10.257 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry__0/CO[0]
+                         net (fo=9, routed)           0.284    10.540    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0
+    SLICE_X163Y134       LUT6 (Prop_lut6_I0_O)        0.309    10.849 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_4/O
+                         net (fo=1, routed)           0.436    11.286    CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_4_n_0
+    SLICE_X163Y137       LUT6 (Prop_lut6_I5_O)        0.105    11.391 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_1/O
+                         net (fo=31, routed)          0.226    11.617    CORE/u_psx_m2m/u_sdram_phy/u_controller/cmd[0]
+    SLICE_X163Y137       LUT6 (Prop_lut6_I5_O)        0.105    11.722 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus_inferred_i_2_replica/O
+                         net (fo=8, routed)           0.465    12.187    CORE/u_psx_m2m/u_sdram_phy/u_controller/sending[2]_i_1_n_0_repN
+    SLICE_X161Y134       LUT3 (Prop_lut3_I1_O)        0.105    12.292 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus_inferred_i_1/O
+                         net (fo=16, routed)          0.964    13.256    CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus
     OLOGIC_X1Y111        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[8]/D
   -------------------------------------------------------------------    -------------------
 
@@ -1102,16 +638,682 @@ Slack (MET) :             0.160ns  (required time - arrival time)
                                                      -2.927    10.997 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.452    12.449    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    12.526 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1427, routed)        1.423    13.950    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1429, routed)        1.423    13.950    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
     OLOGIC_X1Y111        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[8]/C
                          clock pessimism              0.242    14.192    
                          clock uncertainty           -0.070    14.122    
     OLOGIC_X1Y111        FDRE (Setup_fdre_C_D)       -0.723    13.399    CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[8]
   -------------------------------------------------------------------
                          required time                         13.399    
-                         arrival time                         -13.239    
+                         arrival time                         -13.256    
   -------------------------------------------------------------------
-                         slack                                  0.160    
+                         slack                                  0.143    
+
+Slack (MET) :             0.153ns  (required time - arrival time)
+  Source:                 CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by u44_logic  {rise@0.000ns fall@4.545ns period=9.091ns})
+  Destination:            CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[11]/D
+                            (rising edge-triggered cell FDRE clocked by u44_logic  {rise@0.000ns fall@4.545ns period=9.091ns})
+  Path Group:             u44_logic
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            9.091ns  (u44_logic rise@9.091ns - u44_logic rise@0.000ns)
+  Data Path Delay:        8.089ns  (logic 2.441ns (30.178%)  route 5.648ns (69.822%))
+  Logic Levels:           12  (CARRY4=2 LUT3=2 LUT5=1 LUT6=6 RAMS32=1)
+  Clock Path Skew:        -0.056ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.859ns = ( 13.950 - 9.091 ) 
+    Source Clock Delay      (SCD):    5.157ns
+    Clock Pessimism Removal (CPR):    0.242ns
+  Clock Uncertainty:      0.070ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.120ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock u44_logic rise edge)
+                                                      0.000     0.000 r  
+    V13                                               0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+    V13                  IBUF (Prop_ibuf_I_O)         1.430     1.430 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           2.100     3.530    clk_i_IBUF
+    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.081     3.611 r  u_clk100_bufg/O
+                         net (fo=251, routed)         1.500     5.111    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.104     2.007 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
+                         net (fo=1, routed)           1.524     3.530    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
+    BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.081     3.611 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
+                         net (fo=1429, routed)        1.546     5.157    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/cpu_wr_pipe_reg[3]_1
+    SLICE_X158Y136       FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X158Y136       FDRE (Prop_fdre_C_Q)         0.398     5.555 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/Q
+                         net (fo=4, routed)           0.748     6.303    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]
+    SLICE_X158Y131       LUT6 (Prop_lut6_I0_O)        0.235     6.538 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_9/O
+                         net (fo=1, routed)           0.396     6.934    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_9_n_0
+    SLICE_X161Y130       LUT5 (Prop_lut5_I3_O)        0.105     7.039 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_6/O
+                         net (fo=1, routed)           0.374     7.413    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_6_n_0
+    SLICE_X159Y133       LUT6 (Prop_lut6_I2_O)        0.105     7.518 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_2/O
+                         net (fo=125, routed)         0.211     7.730    CORE/u_psx_m2m/u_vram_bridge/sel_is_cpu
+    SLICE_X159Y133       LUT3 (Prop_lut3_I2_O)        0.105     7.835 r  CORE/u_psx_m2m/u_vram_bridge/row_reg_0_3_0_0_i_3/O
+                         net (fo=20, routed)          0.879     8.714    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_4_4/A0
+    SLICE_X158Y133       RAMS32 (Prop_rams32_ADR0_O)
+                                                      0.091     8.805 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_4_4/SP/O
+                         net (fo=1, routed)           0.674     9.479    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit1[4]
+    SLICE_X160Y133       LUT6 (Prop_lut6_I1_O)        0.105     9.584 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit0_carry_i_3/O
+                         net (fo=1, routed)           0.000     9.584    CORE/u_psx_m2m/u_sdram_phy/u_controller/S[1]
+    SLICE_X160Y133       CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.457    10.041 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry/CO[3]
+                         net (fo=1, routed)           0.000    10.041    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry_n_0
+    SLICE_X160Y134       CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216    10.257 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry__0/CO[0]
+                         net (fo=9, routed)           0.284    10.540    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0
+    SLICE_X163Y134       LUT6 (Prop_lut6_I0_O)        0.309    10.849 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_4/O
+                         net (fo=1, routed)           0.436    11.286    CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_4_n_0
+    SLICE_X163Y137       LUT6 (Prop_lut6_I5_O)        0.105    11.391 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_1/O
+                         net (fo=31, routed)          0.226    11.617    CORE/u_psx_m2m/u_sdram_phy/u_controller/cmd[0]
+    SLICE_X163Y137       LUT6 (Prop_lut6_I5_O)        0.105    11.722 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus_inferred_i_2_replica/O
+                         net (fo=8, routed)           0.465    12.187    CORE/u_psx_m2m/u_sdram_phy/u_controller/sending[2]_i_1_n_0_repN
+    SLICE_X161Y134       LUT3 (Prop_lut3_I1_O)        0.105    12.292 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus_inferred_i_1/O
+                         net (fo=16, routed)          0.954    13.246    CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus
+    OLOGIC_X1Y112        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[11]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock u44_logic rise edge)
+                                                      9.091     9.091 r  
+    V13                                               0.000     9.091 r  clk_i (IN)
+                         net (fo=0)                   0.000     9.091    clk_i
+    V13                  IBUF (Prop_ibuf_I_O)         1.364    10.455 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           1.994    12.449    clk_i_IBUF
+    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.077    12.526 r  u_clk100_bufg/O
+                         net (fo=251, routed)         1.398    13.924    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.927    10.997 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
+                         net (fo=1, routed)           1.452    12.449    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
+    BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    12.526 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
+                         net (fo=1429, routed)        1.423    13.950    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+    OLOGIC_X1Y112        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[11]/C
+                         clock pessimism              0.242    14.192    
+                         clock uncertainty           -0.070    14.122    
+    OLOGIC_X1Y112        FDRE (Setup_fdre_C_D)       -0.723    13.399    CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[11]
+  -------------------------------------------------------------------
+                         required time                         13.399    
+                         arrival time                         -13.246    
+  -------------------------------------------------------------------
+                         slack                                  0.153    
+
+Slack (MET) :             0.158ns  (required time - arrival time)
+  Source:                 CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by u44_logic  {rise@0.000ns fall@4.545ns period=9.091ns})
+  Destination:            CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[13]/D
+                            (rising edge-triggered cell FDRE clocked by u44_logic  {rise@0.000ns fall@4.545ns period=9.091ns})
+  Path Group:             u44_logic
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            9.091ns  (u44_logic rise@9.091ns - u44_logic rise@0.000ns)
+  Data Path Delay:        8.076ns  (logic 2.441ns (30.225%)  route 5.635ns (69.775%))
+  Logic Levels:           12  (CARRY4=2 LUT3=2 LUT5=1 LUT6=6 RAMS32=1)
+  Clock Path Skew:        -0.064ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.851ns = ( 13.942 - 9.091 ) 
+    Source Clock Delay      (SCD):    5.157ns
+    Clock Pessimism Removal (CPR):    0.242ns
+  Clock Uncertainty:      0.070ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.120ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock u44_logic rise edge)
+                                                      0.000     0.000 r  
+    V13                                               0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+    V13                  IBUF (Prop_ibuf_I_O)         1.430     1.430 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           2.100     3.530    clk_i_IBUF
+    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.081     3.611 r  u_clk100_bufg/O
+                         net (fo=251, routed)         1.500     5.111    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.104     2.007 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
+                         net (fo=1, routed)           1.524     3.530    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
+    BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.081     3.611 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
+                         net (fo=1429, routed)        1.546     5.157    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/cpu_wr_pipe_reg[3]_1
+    SLICE_X158Y136       FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X158Y136       FDRE (Prop_fdre_C_Q)         0.398     5.555 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/Q
+                         net (fo=4, routed)           0.748     6.303    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]
+    SLICE_X158Y131       LUT6 (Prop_lut6_I0_O)        0.235     6.538 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_9/O
+                         net (fo=1, routed)           0.396     6.934    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_9_n_0
+    SLICE_X161Y130       LUT5 (Prop_lut5_I3_O)        0.105     7.039 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_6/O
+                         net (fo=1, routed)           0.374     7.413    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_6_n_0
+    SLICE_X159Y133       LUT6 (Prop_lut6_I2_O)        0.105     7.518 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_2/O
+                         net (fo=125, routed)         0.211     7.730    CORE/u_psx_m2m/u_vram_bridge/sel_is_cpu
+    SLICE_X159Y133       LUT3 (Prop_lut3_I2_O)        0.105     7.835 r  CORE/u_psx_m2m/u_vram_bridge/row_reg_0_3_0_0_i_3/O
+                         net (fo=20, routed)          0.879     8.714    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_4_4/A0
+    SLICE_X158Y133       RAMS32 (Prop_rams32_ADR0_O)
+                                                      0.091     8.805 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_4_4/SP/O
+                         net (fo=1, routed)           0.674     9.479    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit1[4]
+    SLICE_X160Y133       LUT6 (Prop_lut6_I1_O)        0.105     9.584 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit0_carry_i_3/O
+                         net (fo=1, routed)           0.000     9.584    CORE/u_psx_m2m/u_sdram_phy/u_controller/S[1]
+    SLICE_X160Y133       CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.457    10.041 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry/CO[3]
+                         net (fo=1, routed)           0.000    10.041    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry_n_0
+    SLICE_X160Y134       CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216    10.257 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry__0/CO[0]
+                         net (fo=9, routed)           0.284    10.540    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0
+    SLICE_X163Y134       LUT6 (Prop_lut6_I0_O)        0.309    10.849 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_4/O
+                         net (fo=1, routed)           0.436    11.286    CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_4_n_0
+    SLICE_X163Y137       LUT6 (Prop_lut6_I5_O)        0.105    11.391 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_1/O
+                         net (fo=31, routed)          0.226    11.617    CORE/u_psx_m2m/u_sdram_phy/u_controller/cmd[0]
+    SLICE_X163Y137       LUT6 (Prop_lut6_I5_O)        0.105    11.722 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus_inferred_i_2_replica/O
+                         net (fo=8, routed)           0.465    12.187    CORE/u_psx_m2m/u_sdram_phy/u_controller/sending[2]_i_1_n_0_repN
+    SLICE_X161Y134       LUT3 (Prop_lut3_I1_O)        0.105    12.292 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus_inferred_i_1/O
+                         net (fo=16, routed)          0.942    13.233    CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus
+    OLOGIC_X1Y119        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[13]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock u44_logic rise edge)
+                                                      9.091     9.091 r  
+    V13                                               0.000     9.091 r  clk_i (IN)
+                         net (fo=0)                   0.000     9.091    clk_i
+    V13                  IBUF (Prop_ibuf_I_O)         1.364    10.455 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           1.994    12.449    clk_i_IBUF
+    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.077    12.526 r  u_clk100_bufg/O
+                         net (fo=251, routed)         1.398    13.924    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.927    10.997 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
+                         net (fo=1, routed)           1.452    12.449    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
+    BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    12.526 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
+                         net (fo=1429, routed)        1.416    13.942    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+    OLOGIC_X1Y119        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[13]/C
+                         clock pessimism              0.242    14.184    
+                         clock uncertainty           -0.070    14.114    
+    OLOGIC_X1Y119        FDRE (Setup_fdre_C_D)       -0.723    13.391    CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[13]
+  -------------------------------------------------------------------
+                         required time                         13.391    
+                         arrival time                         -13.233    
+  -------------------------------------------------------------------
+                         slack                                  0.158    
+
+Slack (MET) :             0.162ns  (required time - arrival time)
+  Source:                 CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by u44_logic  {rise@0.000ns fall@4.545ns period=9.091ns})
+  Destination:            CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by u44_logic  {rise@0.000ns fall@4.545ns period=9.091ns})
+  Path Group:             u44_logic
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            9.091ns  (u44_logic rise@9.091ns - u44_logic rise@0.000ns)
+  Data Path Delay:        8.075ns  (logic 2.441ns (30.229%)  route 5.634ns (69.771%))
+  Logic Levels:           12  (CARRY4=2 LUT3=2 LUT5=1 LUT6=6 RAMS32=1)
+  Clock Path Skew:        -0.061ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.854ns = ( 13.945 - 9.091 ) 
+    Source Clock Delay      (SCD):    5.157ns
+    Clock Pessimism Removal (CPR):    0.242ns
+  Clock Uncertainty:      0.070ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.120ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock u44_logic rise edge)
+                                                      0.000     0.000 r  
+    V13                                               0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+    V13                  IBUF (Prop_ibuf_I_O)         1.430     1.430 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           2.100     3.530    clk_i_IBUF
+    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.081     3.611 r  u_clk100_bufg/O
+                         net (fo=251, routed)         1.500     5.111    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.104     2.007 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
+                         net (fo=1, routed)           1.524     3.530    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
+    BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.081     3.611 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
+                         net (fo=1429, routed)        1.546     5.157    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/cpu_wr_pipe_reg[3]_1
+    SLICE_X158Y136       FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X158Y136       FDRE (Prop_fdre_C_Q)         0.398     5.555 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/Q
+                         net (fo=4, routed)           0.748     6.303    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]
+    SLICE_X158Y131       LUT6 (Prop_lut6_I0_O)        0.235     6.538 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_9/O
+                         net (fo=1, routed)           0.396     6.934    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_9_n_0
+    SLICE_X161Y130       LUT5 (Prop_lut5_I3_O)        0.105     7.039 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_6/O
+                         net (fo=1, routed)           0.374     7.413    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_6_n_0
+    SLICE_X159Y133       LUT6 (Prop_lut6_I2_O)        0.105     7.518 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_2/O
+                         net (fo=125, routed)         0.211     7.730    CORE/u_psx_m2m/u_vram_bridge/sel_is_cpu
+    SLICE_X159Y133       LUT3 (Prop_lut3_I2_O)        0.105     7.835 r  CORE/u_psx_m2m/u_vram_bridge/row_reg_0_3_0_0_i_3/O
+                         net (fo=20, routed)          0.879     8.714    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_4_4/A0
+    SLICE_X158Y133       RAMS32 (Prop_rams32_ADR0_O)
+                                                      0.091     8.805 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_4_4/SP/O
+                         net (fo=1, routed)           0.674     9.479    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit1[4]
+    SLICE_X160Y133       LUT6 (Prop_lut6_I1_O)        0.105     9.584 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit0_carry_i_3/O
+                         net (fo=1, routed)           0.000     9.584    CORE/u_psx_m2m/u_sdram_phy/u_controller/S[1]
+    SLICE_X160Y133       CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.457    10.041 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry/CO[3]
+                         net (fo=1, routed)           0.000    10.041    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry_n_0
+    SLICE_X160Y134       CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216    10.257 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry__0/CO[0]
+                         net (fo=9, routed)           0.284    10.540    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0
+    SLICE_X163Y134       LUT6 (Prop_lut6_I0_O)        0.309    10.849 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_4/O
+                         net (fo=1, routed)           0.436    11.286    CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_4_n_0
+    SLICE_X163Y137       LUT6 (Prop_lut6_I5_O)        0.105    11.391 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_1/O
+                         net (fo=31, routed)          0.226    11.617    CORE/u_psx_m2m/u_sdram_phy/u_controller/cmd[0]
+    SLICE_X163Y137       LUT6 (Prop_lut6_I5_O)        0.105    11.722 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus_inferred_i_2_replica/O
+                         net (fo=8, routed)           0.465    12.187    CORE/u_psx_m2m/u_sdram_phy/u_controller/sending[2]_i_1_n_0_repN
+    SLICE_X161Y134       LUT3 (Prop_lut3_I1_O)        0.105    12.292 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus_inferred_i_1/O
+                         net (fo=16, routed)          0.941    13.232    CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus
+    OLOGIC_X1Y117        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock u44_logic rise edge)
+                                                      9.091     9.091 r  
+    V13                                               0.000     9.091 r  clk_i (IN)
+                         net (fo=0)                   0.000     9.091    clk_i
+    V13                  IBUF (Prop_ibuf_I_O)         1.364    10.455 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           1.994    12.449    clk_i_IBUF
+    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.077    12.526 r  u_clk100_bufg/O
+                         net (fo=251, routed)         1.398    13.924    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.927    10.997 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
+                         net (fo=1, routed)           1.452    12.449    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
+    BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    12.526 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
+                         net (fo=1429, routed)        1.418    13.945    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+    OLOGIC_X1Y117        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[0]/C
+                         clock pessimism              0.242    14.187    
+                         clock uncertainty           -0.070    14.117    
+    OLOGIC_X1Y117        FDRE (Setup_fdre_C_D)       -0.723    13.394    CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[0]
+  -------------------------------------------------------------------
+                         required time                         13.394    
+                         arrival time                         -13.232    
+  -------------------------------------------------------------------
+                         slack                                  0.162    
+
+Slack (MET) :             0.167ns  (required time - arrival time)
+  Source:                 CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by u44_logic  {rise@0.000ns fall@4.545ns period=9.091ns})
+  Destination:            CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[12]/D
+                            (rising edge-triggered cell FDRE clocked by u44_logic  {rise@0.000ns fall@4.545ns period=9.091ns})
+  Path Group:             u44_logic
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            9.091ns  (u44_logic rise@9.091ns - u44_logic rise@0.000ns)
+  Data Path Delay:        8.073ns  (logic 2.441ns (30.237%)  route 5.632ns (69.763%))
+  Logic Levels:           12  (CARRY4=2 LUT3=2 LUT5=1 LUT6=6 RAMS32=1)
+  Clock Path Skew:        -0.058ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.857ns = ( 13.948 - 9.091 ) 
+    Source Clock Delay      (SCD):    5.157ns
+    Clock Pessimism Removal (CPR):    0.242ns
+  Clock Uncertainty:      0.070ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.120ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock u44_logic rise edge)
+                                                      0.000     0.000 r  
+    V13                                               0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+    V13                  IBUF (Prop_ibuf_I_O)         1.430     1.430 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           2.100     3.530    clk_i_IBUF
+    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.081     3.611 r  u_clk100_bufg/O
+                         net (fo=251, routed)         1.500     5.111    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.104     2.007 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
+                         net (fo=1, routed)           1.524     3.530    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
+    BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.081     3.611 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
+                         net (fo=1429, routed)        1.546     5.157    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/cpu_wr_pipe_reg[3]_1
+    SLICE_X158Y136       FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X158Y136       FDRE (Prop_fdre_C_Q)         0.398     5.555 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/Q
+                         net (fo=4, routed)           0.748     6.303    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]
+    SLICE_X158Y131       LUT6 (Prop_lut6_I0_O)        0.235     6.538 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_9/O
+                         net (fo=1, routed)           0.396     6.934    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_9_n_0
+    SLICE_X161Y130       LUT5 (Prop_lut5_I3_O)        0.105     7.039 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_6/O
+                         net (fo=1, routed)           0.374     7.413    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_6_n_0
+    SLICE_X159Y133       LUT6 (Prop_lut6_I2_O)        0.105     7.518 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_2/O
+                         net (fo=125, routed)         0.211     7.730    CORE/u_psx_m2m/u_vram_bridge/sel_is_cpu
+    SLICE_X159Y133       LUT3 (Prop_lut3_I2_O)        0.105     7.835 r  CORE/u_psx_m2m/u_vram_bridge/row_reg_0_3_0_0_i_3/O
+                         net (fo=20, routed)          0.879     8.714    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_4_4/A0
+    SLICE_X158Y133       RAMS32 (Prop_rams32_ADR0_O)
+                                                      0.091     8.805 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_4_4/SP/O
+                         net (fo=1, routed)           0.674     9.479    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit1[4]
+    SLICE_X160Y133       LUT6 (Prop_lut6_I1_O)        0.105     9.584 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit0_carry_i_3/O
+                         net (fo=1, routed)           0.000     9.584    CORE/u_psx_m2m/u_sdram_phy/u_controller/S[1]
+    SLICE_X160Y133       CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.457    10.041 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry/CO[3]
+                         net (fo=1, routed)           0.000    10.041    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry_n_0
+    SLICE_X160Y134       CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216    10.257 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry__0/CO[0]
+                         net (fo=9, routed)           0.284    10.540    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0
+    SLICE_X163Y134       LUT6 (Prop_lut6_I0_O)        0.309    10.849 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_4/O
+                         net (fo=1, routed)           0.436    11.286    CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_4_n_0
+    SLICE_X163Y137       LUT6 (Prop_lut6_I5_O)        0.105    11.391 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_1/O
+                         net (fo=31, routed)          0.226    11.617    CORE/u_psx_m2m/u_sdram_phy/u_controller/cmd[0]
+    SLICE_X163Y137       LUT6 (Prop_lut6_I5_O)        0.105    11.722 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus_inferred_i_2_replica/O
+                         net (fo=8, routed)           0.465    12.187    CORE/u_psx_m2m/u_sdram_phy/u_controller/sending[2]_i_1_n_0_repN
+    SLICE_X161Y134       LUT3 (Prop_lut3_I1_O)        0.105    12.292 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus_inferred_i_1/O
+                         net (fo=16, routed)          0.938    13.230    CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus
+    OLOGIC_X1Y113        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[12]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock u44_logic rise edge)
+                                                      9.091     9.091 r  
+    V13                                               0.000     9.091 r  clk_i (IN)
+                         net (fo=0)                   0.000     9.091    clk_i
+    V13                  IBUF (Prop_ibuf_I_O)         1.364    10.455 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           1.994    12.449    clk_i_IBUF
+    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.077    12.526 r  u_clk100_bufg/O
+                         net (fo=251, routed)         1.398    13.924    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.927    10.997 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
+                         net (fo=1, routed)           1.452    12.449    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
+    BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    12.526 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
+                         net (fo=1429, routed)        1.422    13.948    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+    OLOGIC_X1Y113        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[12]/C
+                         clock pessimism              0.242    14.190    
+                         clock uncertainty           -0.070    14.120    
+    OLOGIC_X1Y113        FDRE (Setup_fdre_C_D)       -0.723    13.397    CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[12]
+  -------------------------------------------------------------------
+                         required time                         13.397    
+                         arrival time                         -13.230    
+  -------------------------------------------------------------------
+                         slack                                  0.167    
+
+Slack (MET) :             0.188ns  (required time - arrival time)
+  Source:                 CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by u44_logic  {rise@0.000ns fall@4.545ns period=9.091ns})
+  Destination:            CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out_reg[8]/D
+                            (rising edge-triggered cell FDRE clocked by u44_logic  {rise@0.000ns fall@4.545ns period=9.091ns})
+  Path Group:             u44_logic
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            9.091ns  (u44_logic rise@9.091ns - u44_logic rise@0.000ns)
+  Data Path Delay:        8.070ns  (logic 2.441ns (30.248%)  route 5.629ns (69.753%))
+  Logic Levels:           12  (CARRY4=2 LUT3=1 LUT5=2 LUT6=6 RAMS32=1)
+  Clock Path Skew:        -0.056ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.859ns = ( 13.950 - 9.091 ) 
+    Source Clock Delay      (SCD):    5.157ns
+    Clock Pessimism Removal (CPR):    0.242ns
+  Clock Uncertainty:      0.070ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.120ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock u44_logic rise edge)
+                                                      0.000     0.000 r  
+    V13                                               0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+    V13                  IBUF (Prop_ibuf_I_O)         1.430     1.430 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           2.100     3.530    clk_i_IBUF
+    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.081     3.611 r  u_clk100_bufg/O
+                         net (fo=251, routed)         1.500     5.111    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.104     2.007 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
+                         net (fo=1, routed)           1.524     3.530    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
+    BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.081     3.611 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
+                         net (fo=1429, routed)        1.546     5.157    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/cpu_wr_pipe_reg[3]_1
+    SLICE_X158Y136       FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X158Y136       FDRE (Prop_fdre_C_Q)         0.398     5.555 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/Q
+                         net (fo=4, routed)           0.748     6.303    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]
+    SLICE_X158Y131       LUT6 (Prop_lut6_I0_O)        0.235     6.538 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_9/O
+                         net (fo=1, routed)           0.396     6.934    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_9_n_0
+    SLICE_X161Y130       LUT5 (Prop_lut5_I3_O)        0.105     7.039 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_6/O
+                         net (fo=1, routed)           0.374     7.413    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_6_n_0
+    SLICE_X159Y133       LUT6 (Prop_lut6_I2_O)        0.105     7.518 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_2/O
+                         net (fo=125, routed)         0.211     7.730    CORE/u_psx_m2m/u_vram_bridge/sel_is_cpu
+    SLICE_X159Y133       LUT3 (Prop_lut3_I2_O)        0.105     7.835 r  CORE/u_psx_m2m/u_vram_bridge/row_reg_0_3_0_0_i_3/O
+                         net (fo=20, routed)          0.879     8.714    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_4_4/A0
+    SLICE_X158Y133       RAMS32 (Prop_rams32_ADR0_O)
+                                                      0.091     8.805 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_4_4/SP/O
+                         net (fo=1, routed)           0.674     9.479    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit1[4]
+    SLICE_X160Y133       LUT6 (Prop_lut6_I1_O)        0.105     9.584 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit0_carry_i_3/O
+                         net (fo=1, routed)           0.000     9.584    CORE/u_psx_m2m/u_sdram_phy/u_controller/S[1]
+    SLICE_X160Y133       CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.457    10.041 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry/CO[3]
+                         net (fo=1, routed)           0.000    10.041    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry_n_0
+    SLICE_X160Y134       CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216    10.257 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry__0/CO[0]
+                         net (fo=9, routed)           0.284    10.540    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0
+    SLICE_X163Y134       LUT6 (Prop_lut6_I0_O)        0.309    10.849 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_4/O
+                         net (fo=1, routed)           0.436    11.286    CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_4_n_0
+    SLICE_X163Y137       LUT6 (Prop_lut6_I5_O)        0.105    11.391 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_1/O
+                         net (fo=31, routed)          0.226    11.617    CORE/u_psx_m2m/u_sdram_phy/u_controller/cmd[0]
+    SLICE_X163Y137       LUT6 (Prop_lut6_I5_O)        0.105    11.722 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus_inferred_i_2_replica/O
+                         net (fo=8, routed)           0.869    12.591    CORE/u_psx_m2m/u_sdram_phy/u_controller/sending[2]_i_1_n_0_repN
+    SLICE_X162Y113       LUT5 (Prop_lut5_I4_O)        0.105    12.696 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out[8]_i_1/O
+                         net (fo=1, routed)           0.531    13.227    CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out[8]_i_1_n_0
+    OLOGIC_X1Y111        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out_reg[8]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock u44_logic rise edge)
+                                                      9.091     9.091 r  
+    V13                                               0.000     9.091 r  clk_i (IN)
+                         net (fo=0)                   0.000     9.091    clk_i
+    V13                  IBUF (Prop_ibuf_I_O)         1.364    10.455 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           1.994    12.449    clk_i_IBUF
+    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.077    12.526 r  u_clk100_bufg/O
+                         net (fo=251, routed)         1.398    13.924    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.927    10.997 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
+                         net (fo=1, routed)           1.452    12.449    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
+    BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    12.526 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
+                         net (fo=1429, routed)        1.423    13.950    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+    OLOGIC_X1Y111        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out_reg[8]/C
+                         clock pessimism              0.242    14.192    
+                         clock uncertainty           -0.070    14.122    
+    OLOGIC_X1Y111        FDRE (Setup_fdre_C_D)       -0.707    13.415    CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out_reg[8]
+  -------------------------------------------------------------------
+                         required time                         13.415    
+                         arrival time                         -13.227    
+  -------------------------------------------------------------------
+                         slack                                  0.188    
+
+Slack (MET) :             0.191ns  (required time - arrival time)
+  Source:                 i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[5].iddr_dq_inst/C
+                            (rising edge-triggered cell IDDR clocked by hr_rwds'  {rise@2.500ns fall@7.500ns period=10.000ns})
+  Destination:            i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_12_15/RAMA_D1/I
+                            (falling edge-triggered cell RAMD32 clocked by hr_rwds  {rise@2.500ns fall@7.500ns period=10.000ns})
+  Path Group:             hr_rwds
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.000ns  (MaxDelay Path 2.000ns)
+  Data Path Delay:        1.551ns  (logic 0.448ns (28.890%)  route 1.103ns (71.110%))
+  Logic Levels:           0  
+  Timing Exception:       MaxDelay Path 2.000ns -datapath_only
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    ILOGIC_X0Y215                                     0.000     0.000 r  i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[5].iddr_dq_inst/C
+    ILOGIC_X0Y215        IDDR (Prop_iddr_C_Q2)        0.448     0.448 r  i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[5].iddr_dq_inst/Q2
+                         net (fo=1, routed)           1.103     1.551    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_12_15/DIA1
+    SLICE_X2Y199         RAMD32                                       r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_12_15/RAMA_D1/I
+  -------------------------------------------------------------------    -------------------
+
+                         max delay                    2.000     2.000    
+    SLICE_X2Y199         RAMD32 (Setup_ramd32_CLK_I)
+                                                     -0.258     1.742    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_12_15/RAMA_D1
+  -------------------------------------------------------------------
+                         required time                          1.742    
+                         arrival time                          -1.551    
+  -------------------------------------------------------------------
+                         slack                                  0.191    
+
+Slack (MET) :             0.195ns  (required time - arrival time)
+  Source:                 CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by u44_logic  {rise@0.000ns fall@4.545ns period=9.091ns})
+  Destination:            CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out_reg[7]/D
+                            (rising edge-triggered cell FDRE clocked by u44_logic  {rise@0.000ns fall@4.545ns period=9.091ns})
+  Path Group:             u44_logic
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            9.091ns  (u44_logic rise@9.091ns - u44_logic rise@0.000ns)
+  Data Path Delay:        8.061ns  (logic 2.441ns (30.283%)  route 5.620ns (69.717%))
+  Logic Levels:           12  (CARRY4=2 LUT3=1 LUT5=2 LUT6=6 RAMS32=1)
+  Clock Path Skew:        -0.058ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.857ns = ( 13.948 - 9.091 ) 
+    Source Clock Delay      (SCD):    5.157ns
+    Clock Pessimism Removal (CPR):    0.242ns
+  Clock Uncertainty:      0.070ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.120ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock u44_logic rise edge)
+                                                      0.000     0.000 r  
+    V13                                               0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+    V13                  IBUF (Prop_ibuf_I_O)         1.430     1.430 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           2.100     3.530    clk_i_IBUF
+    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.081     3.611 r  u_clk100_bufg/O
+                         net (fo=251, routed)         1.500     5.111    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.104     2.007 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
+                         net (fo=1, routed)           1.524     3.530    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
+    BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.081     3.611 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
+                         net (fo=1429, routed)        1.546     5.157    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/cpu_wr_pipe_reg[3]_1
+    SLICE_X158Y136       FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X158Y136       FDRE (Prop_fdre_C_Q)         0.398     5.555 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/Q
+                         net (fo=4, routed)           0.748     6.303    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]
+    SLICE_X158Y131       LUT6 (Prop_lut6_I0_O)        0.235     6.538 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_9/O
+                         net (fo=1, routed)           0.396     6.934    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_9_n_0
+    SLICE_X161Y130       LUT5 (Prop_lut5_I3_O)        0.105     7.039 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_6/O
+                         net (fo=1, routed)           0.374     7.413    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_6_n_0
+    SLICE_X159Y133       LUT6 (Prop_lut6_I2_O)        0.105     7.518 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_2/O
+                         net (fo=125, routed)         0.211     7.730    CORE/u_psx_m2m/u_vram_bridge/sel_is_cpu
+    SLICE_X159Y133       LUT3 (Prop_lut3_I2_O)        0.105     7.835 r  CORE/u_psx_m2m/u_vram_bridge/row_reg_0_3_0_0_i_3/O
+                         net (fo=20, routed)          0.879     8.714    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_4_4/A0
+    SLICE_X158Y133       RAMS32 (Prop_rams32_ADR0_O)
+                                                      0.091     8.805 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_4_4/SP/O
+                         net (fo=1, routed)           0.674     9.479    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit1[4]
+    SLICE_X160Y133       LUT6 (Prop_lut6_I1_O)        0.105     9.584 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit0_carry_i_3/O
+                         net (fo=1, routed)           0.000     9.584    CORE/u_psx_m2m/u_sdram_phy/u_controller/S[1]
+    SLICE_X160Y133       CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.457    10.041 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry/CO[3]
+                         net (fo=1, routed)           0.000    10.041    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry_n_0
+    SLICE_X160Y134       CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216    10.257 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry__0/CO[0]
+                         net (fo=9, routed)           0.284    10.540    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0
+    SLICE_X163Y134       LUT6 (Prop_lut6_I0_O)        0.309    10.849 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_4/O
+                         net (fo=1, routed)           0.436    11.286    CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_4_n_0
+    SLICE_X163Y137       LUT6 (Prop_lut6_I5_O)        0.105    11.391 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_1/O
+                         net (fo=31, routed)          0.226    11.617    CORE/u_psx_m2m/u_sdram_phy/u_controller/cmd[0]
+    SLICE_X163Y137       LUT6 (Prop_lut6_I5_O)        0.105    11.722 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus_inferred_i_2_replica/O
+                         net (fo=8, routed)           0.970    12.692    CORE/u_psx_m2m/u_sdram_phy/u_controller/sending[2]_i_1_n_0_repN
+    SLICE_X163Y116       LUT5 (Prop_lut5_I4_O)        0.105    12.797 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out[7]_i_1/O
+                         net (fo=1, routed)           0.421    13.218    CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out[7]_i_1_n_0
+    OLOGIC_X1Y115        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out_reg[7]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock u44_logic rise edge)
+                                                      9.091     9.091 r  
+    V13                                               0.000     9.091 r  clk_i (IN)
+                         net (fo=0)                   0.000     9.091    clk_i
+    V13                  IBUF (Prop_ibuf_I_O)         1.364    10.455 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           1.994    12.449    clk_i_IBUF
+    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.077    12.526 r  u_clk100_bufg/O
+                         net (fo=251, routed)         1.398    13.924    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.927    10.997 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
+                         net (fo=1, routed)           1.452    12.449    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
+    BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    12.526 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
+                         net (fo=1429, routed)        1.422    13.948    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+    OLOGIC_X1Y115        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out_reg[7]/C
+                         clock pessimism              0.242    14.190    
+                         clock uncertainty           -0.070    14.120    
+    OLOGIC_X1Y115        FDRE (Setup_fdre_C_D)       -0.707    13.413    CORE/u_psx_m2m/u_sdram_phy/u_controller/dq_out_reg[7]
+  -------------------------------------------------------------------
+                         required time                         13.413    
+                         arrival time                         -13.218    
+  -------------------------------------------------------------------
+                         slack                                  0.195    
+
+Slack (MET) :             0.227ns  (required time - arrival time)
+  Source:                 CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by u44_logic  {rise@0.000ns fall@4.545ns period=9.091ns})
+  Destination:            CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[1]/D
+                            (rising edge-triggered cell FDRE clocked by u44_logic  {rise@0.000ns fall@4.545ns period=9.091ns})
+  Path Group:             u44_logic
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            9.091ns  (u44_logic rise@9.091ns - u44_logic rise@0.000ns)
+  Data Path Delay:        8.019ns  (logic 2.441ns (30.438%)  route 5.578ns (69.562%))
+  Logic Levels:           12  (CARRY4=2 LUT3=2 LUT5=1 LUT6=6 RAMS32=1)
+  Clock Path Skew:        -0.052ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.863ns = ( 13.954 - 9.091 ) 
+    Source Clock Delay      (SCD):    5.157ns
+    Clock Pessimism Removal (CPR):    0.242ns
+  Clock Uncertainty:      0.070ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.120ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock u44_logic rise edge)
+                                                      0.000     0.000 r  
+    V13                                               0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+    V13                  IBUF (Prop_ibuf_I_O)         1.430     1.430 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           2.100     3.530    clk_i_IBUF
+    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.081     3.611 r  u_clk100_bufg/O
+                         net (fo=251, routed)         1.500     5.111    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.104     2.007 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
+                         net (fo=1, routed)           1.524     3.530    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
+    BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.081     3.611 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
+                         net (fo=1429, routed)        1.546     5.157    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/cpu_wr_pipe_reg[3]_1
+    SLICE_X158Y136       FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X158Y136       FDRE (Prop_fdre_C_Q)         0.398     5.555 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]/Q
+                         net (fo=4, routed)           0.748     6.303    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/wr_streak_reg[3]
+    SLICE_X158Y131       LUT6 (Prop_lut6_I0_O)        0.235     6.538 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_9/O
+                         net (fo=1, routed)           0.396     6.934    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_9_n_0
+    SLICE_X161Y130       LUT5 (Prop_lut5_I3_O)        0.105     7.039 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_6/O
+                         net (fo=1, routed)           0.374     7.413    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_6_n_0
+    SLICE_X159Y133       LUT6 (Prop_lut6_I2_O)        0.105     7.518 f  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/rd_owner_ring[7]_i_2/O
+                         net (fo=125, routed)         0.211     7.730    CORE/u_psx_m2m/u_vram_bridge/sel_is_cpu
+    SLICE_X159Y133       LUT3 (Prop_lut3_I2_O)        0.105     7.835 r  CORE/u_psx_m2m/u_vram_bridge/row_reg_0_3_0_0_i_3/O
+                         net (fo=20, routed)          0.879     8.714    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_4_4/A0
+    SLICE_X158Y133       RAMS32 (Prop_rams32_ADR0_O)
+                                                      0.091     8.805 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_reg_0_3_4_4/SP/O
+                         net (fo=1, routed)           0.674     9.479    CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit1[4]
+    SLICE_X160Y133       LUT6 (Prop_lut6_I1_O)        0.105     9.584 r  CORE/u_psx_m2m/u_sdram_phy/u_arbiter/row_hit0_carry_i_3/O
+                         net (fo=1, routed)           0.000     9.584    CORE/u_psx_m2m/u_sdram_phy/u_controller/S[1]
+    SLICE_X160Y133       CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.457    10.041 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry/CO[3]
+                         net (fo=1, routed)           0.000    10.041    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry_n_0
+    SLICE_X160Y134       CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.216    10.257 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0_carry__0/CO[0]
+                         net (fo=9, routed)           0.284    10.540    CORE/u_psx_m2m/u_sdram_phy/u_controller/row_hit0
+    SLICE_X163Y134       LUT6 (Prop_lut6_I0_O)        0.309    10.849 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_4/O
+                         net (fo=1, routed)           0.436    11.286    CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_4_n_0
+    SLICE_X163Y137       LUT6 (Prop_lut6_I5_O)        0.105    11.391 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/command[0]_i_1/O
+                         net (fo=31, routed)          0.226    11.617    CORE/u_psx_m2m/u_sdram_phy/u_controller/cmd[0]
+    SLICE_X163Y137       LUT6 (Prop_lut6_I5_O)        0.105    11.722 f  CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus_inferred_i_2_replica/O
+                         net (fo=8, routed)           0.465    12.187    CORE/u_psx_m2m/u_sdram_phy/u_controller/sending[2]_i_1_n_0_repN
+    SLICE_X161Y134       LUT3 (Prop_lut3_I1_O)        0.105    12.292 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus_inferred_i_1/O
+                         net (fo=16, routed)          0.885    13.176    CORE/u_psx_m2m/u_sdram_phy/u_controller/release_bus
+    OLOGIC_X1Y148        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock u44_logic rise edge)
+                                                      9.091     9.091 r  
+    V13                                               0.000     9.091 r  clk_i (IN)
+                         net (fo=0)                   0.000     9.091    clk_i
+    V13                  IBUF (Prop_ibuf_I_O)         1.364    10.455 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           1.994    12.449    clk_i_IBUF
+    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.077    12.526 r  u_clk100_bufg/O
+                         net (fo=251, routed)         1.398    13.924    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+    MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.927    10.997 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
+                         net (fo=1, routed)           1.452    12.449    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
+    BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    12.526 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
+                         net (fo=1429, routed)        1.428    13.954    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+    OLOGIC_X1Y148        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[1]/C
+                         clock pessimism              0.242    14.196    
+                         clock uncertainty           -0.070    14.126    
+    OLOGIC_X1Y148        FDRE (Setup_fdre_C_D)       -0.723    13.403    CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[1]
+  -------------------------------------------------------------------
+                         required time                         13.403    
+                         arrival time                         -13.176    
+  -------------------------------------------------------------------
+                         slack                                  0.227    
 
 
 

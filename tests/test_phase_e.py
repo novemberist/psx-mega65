@@ -132,6 +132,36 @@ class PhaseESimulationLogsTest(unittest.TestCase):
         self.assertEqual(kv["tap_crc"], "010bbc33")
         self.assertIn("ALL_E2_QNICE_PASSED", txt)
 
+    def test_e3_firmware_log_and_sources(self):
+        cfg_txt = (PHASE / "m2m" / "config.vhd").read_text()
+        self.assertIn("OPTM_SIZE         : natural := 38;", cfg_txt)
+        m2m_rom_txt = (PHASE / "m2m" / "m2m-rom" / "m2m-rom.asm").read_text()
+        self.assertIn("PSX_PREP_START", m2m_rom_txt)
+        self.assertIn("PSX_OSM_SEL_POST", m2m_rom_txt)
+        fw_txt = (PHASE / "m2m" / "m2m-rom" / "psx_firmware.asm").read_text()
+        for sym in ("PSX_F32_RD_BLK", "PSX_F32_WR_BLK", "PSX_LOAD_BIOS", "PSX_INIT_MC", "PSX_FLUSH_MC", "PSX_OPEN_CD", "PSX_SERVICE_TICK"):
+            self.assertIn(sym, fw_txt)
+
+        txt = (SIM / "e3_firmware.log").read_text()
+        self.assertEqual(re.findall(r"(?m)^(ERROR:|Fatal:)", txt), [])
+        kv = parse_kv_line(txt, "PASS_E3_FIRMWARE")
+        self.assertEqual(kv["bios_crc"], "53954734")
+        self.assertEqual(kv["toc"], "400")
+        self.assertEqual(kv["lba180_crc"], "bf5a27e7")
+        self.assertEqual(kv["mc_gen"], "1")
+        self.assertEqual(kv["mc_crc"], "585764d6")
+        self.assertIn("E3_SD_WRITE lba=1067", txt)
+        self.assertIn("PASS_E3_NEG_NO_BIOS,reset_kept=1,uart_err=1", txt)
+        self.assertIn("ALL_E3_FIRMWARE_PASSED", txt)
+
+        summary = json.loads((RES / "summary.json").read_text())
+        self.assertTrue(summary["e3_firmware"]["all_passed"])
+        self.assertEqual(summary["stage"]["m2m_rom_bytes"], summary["e3_firmware"]["rom_bytes"])
+        self.assertEqual(summary["stage"]["m2m_rom_sha256"], summary["e3_firmware"]["rom_sha256"])
+        self.assertEqual(summary["e3_firmware"]["bios_crc"], kv["bios_crc"])
+        self.assertEqual(summary["e3_firmware"]["lba180_crc"], kv["lba180_crc"])
+        self.assertEqual(summary["e3_firmware"]["mc_crc"], kv["mc_crc"])
+
 
 class PhaseEVivadoClosureTest(unittest.TestCase):
     def test_full_chip_closure_and_summary_match(self):

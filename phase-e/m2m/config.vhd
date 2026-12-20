@@ -120,9 +120,9 @@ constant OPTM_S_MOUNT      : string := "<Mount>";
 constant OPTM_S_CRTROM     : string := "<Load>";
 constant OPTM_S_SAVING     : string := "<Saving>";
 
-constant OPTM_SIZE         : natural := 28;
+constant OPTM_SIZE         : natural := 38;
 constant OPTM_DX           : natural := 23;
-constant OPTM_DY           : natural := 18;
+constant OPTM_DY           : natural := 28;
 
 constant OPTM_ITEMS        : string :=
    " PSX-MEGA65 R6\n"       &
@@ -152,6 +152,16 @@ constant OPTM_ITEMS        : string :=
    " Controls & Help\n"     &
    " PAL Video Mode\n"      &
    "\n"                     &
+   " PSX Control\n"         &
+   "\n"                     &
+   " Load CD (.p65)\n"      &
+   " Eject / Swap Disc\n"   &
+   " Save MemCard 1\n"      &
+   " BIOS Region: EU\n"     &
+   " BIOS Region: US\n"     &
+   " BIOS Region: JP\n"     &
+   " Reset PSX\n"           &
+   "\n"                     &
    " Close Menu\n";
 
 constant OPTM_G_HDMI       : integer := 1;
@@ -161,6 +171,11 @@ constant OPTM_G_Audio      : integer := 4;
 constant OPTM_G_FlipJoy    : integer := 5;
 constant OPTM_G_HelpMenu   : integer := 6;
 constant OPTM_G_PAL        : integer := 7;
+constant OPTM_G_PSX_LOAD   : integer := 8;
+constant OPTM_G_PSX_EJECT  : integer := 9;
+constant OPTM_G_PSX_SAVE   : integer := 10;
+constant OPTM_G_PSX_REG    : integer := 11;
+constant OPTM_G_PSX_RST    : integer := 12;
 
 type OPTM_GTYPE is array (0 to OPTM_SIZE - 1) of integer range 0 to 2**OPTM_GTC - 1;
 
@@ -192,7 +207,17 @@ constant OPTM_GROUPS       : OPTM_GTYPE := (
    OPTM_G_HelpMenu + OPTM_G_HELP,          -- 24: Controls & Help
    OPTM_G_PAL     + OPTM_G_SINGLESEL,      -- 25: PAL Video Mode
    OPTM_G_LINE,                            -- 26
-   OPTM_G_CLOSE                            -- 27: Close Menu
+   OPTM_G_TEXT + OPTM_G_HEADLINE,          -- 27: PSX Control
+   OPTM_G_LINE,                            -- 28
+   OPTM_G_PSX_LOAD  + OPTM_G_SINGLESEL,    -- 29: Load CD (.p65)
+   OPTM_G_PSX_EJECT + OPTM_G_SINGLESEL,    -- 30: Eject / Swap Disc
+   OPTM_G_PSX_SAVE  + OPTM_G_SINGLESEL,    -- 31: Save MemCard 1
+   OPTM_G_PSX_REG   + OPTM_G_STDSEL,       -- 32: BIOS Region: EU
+   OPTM_G_PSX_REG,                         -- 33: BIOS Region: US
+   OPTM_G_PSX_REG,                         -- 34: BIOS Region: JP
+   OPTM_G_PSX_RST   + OPTM_G_SINGLESEL,    -- 35: Reset PSX
+   OPTM_G_LINE,                            -- 36
+   OPTM_G_CLOSE                            -- 37: Close Menu
 );
 
 begin
@@ -248,11 +273,17 @@ addr_decode : process(clk_i)
    variable index           : integer;
    variable whs_page_index  : integer;
    variable whs_array_index : integer;
+   variable grp_v           : unsigned(OPTM_GTC - 1 downto 0);
 begin
    if falling_edge(clk_i) then
       index := to_integer(unsigned(address_i(11 downto 0)));
       whs_page_index  := to_integer(unsigned(address_i(19 downto 12)));
       whs_array_index := to_integer(unsigned(address_i(23 downto 20)));
+      if index < OPTM_SIZE then
+         grp_v := to_unsigned(OPTM_GROUPS(index), OPTM_GTC);
+      else
+         grp_v := (others => '0');
+      end if;
       data_o <= x"EEEE";
 
       if address_i(27 downto 24) = SEL_WHS(15 downto 12) then
@@ -277,17 +308,17 @@ begin
             when SEL_OPTM_MOUNT_STR    => data_o <= str2data(OPTM_S_MOUNT, index);
             when SEL_OPTM_CRTROM_STR   => data_o <= str2data(OPTM_S_CRTROM, index);
             when SEL_OPTM_SAVING_STR   => data_o <= str2data(OPTM_S_SAVING, index);
-            when SEL_OPTM_GROUPS       => data_o <= std_logic(to_unsigned(OPTM_GROUPS(index), OPTM_GTC)(15)) &
-                                                    std_logic(to_unsigned(OPTM_GROUPS(index), OPTM_GTC)(14)) & "0" &
-                                                    std_logic(to_unsigned(OPTM_GROUPS(index), OPTM_GTC)(12)) & "0000" &
-                                                    std_logic_vector(to_unsigned(OPTM_GROUPS(index), OPTM_GTC)(7 downto 0));
-            when SEL_OPTM_STDSEL       => data_o <= x"000" & "000" & std_logic(to_unsigned(OPTM_GROUPS(index), OPTM_GTC)(8));
-            when SEL_OPTM_LINES        => data_o <= x"000" & "000" & std_logic(to_unsigned(OPTM_GROUPS(index), OPTM_GTC)(9));
-            when SEL_OPTM_START        => data_o <= x"000" & "000" & std_logic(to_unsigned(OPTM_GROUPS(index), OPTM_GTC)(10));
-            when SEL_OPTM_MOUNT_DRV    => data_o <= x"000" & "000" & std_logic(to_unsigned(OPTM_GROUPS(index), OPTM_GTC)(11));
-            when SEL_OPTM_HELP         => data_o <= x"000" & "000" & std_logic(to_unsigned(OPTM_GROUPS(index), OPTM_GTC)(13));
-            when SEL_OPTM_SINGLESEL    => data_o <= x"000" & "000" & std_logic(to_unsigned(OPTM_GROUPS(index), OPTM_GTC)(15));
-            when SEL_OPTM_CRTROM       => data_o <= x"000" & "000" & std_logic(to_unsigned(OPTM_GROUPS(index), OPTM_GTC)(16));
+            when SEL_OPTM_GROUPS       => data_o <= std_logic(grp_v(15)) &
+                                                    std_logic(grp_v(14)) & "0" &
+                                                    std_logic(grp_v(12)) & "0000" &
+                                                    std_logic_vector(grp_v(7 downto 0));
+            when SEL_OPTM_STDSEL       => data_o <= x"000" & "000" & std_logic(grp_v(8));
+            when SEL_OPTM_LINES        => data_o <= x"000" & "000" & std_logic(grp_v(9));
+            when SEL_OPTM_START        => data_o <= x"000" & "000" & std_logic(grp_v(10));
+            when SEL_OPTM_MOUNT_DRV    => data_o <= x"000" & "000" & std_logic(grp_v(11));
+            when SEL_OPTM_HELP         => data_o <= x"000" & "000" & std_logic(grp_v(13));
+            when SEL_OPTM_SINGLESEL    => data_o <= x"000" & "000" & std_logic(grp_v(15));
+            when SEL_OPTM_CRTROM       => data_o <= x"000" & "000" & std_logic(grp_v(16));
             when SEL_OPTM_ICOUNT       => data_o <= x"00" & std_logic_vector(to_unsigned(OPTM_SIZE, 8));
             when SEL_OPTM_DIMENSIONS   => data_o <= getDXDY(OPTM_DX, OPTM_DY, index);
             when others                => null;

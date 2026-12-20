@@ -433,6 +433,94 @@ def patch_interlace_video(m2m_root: Path) -> None:
     top_p.write_text(top)
 
 
+def patch_m2m_rom_sources(m2m_stage: Path) -> None:
+    """Install PSX QNICE host firmware and patch M2M ROM system hooks cleanly."""
+    rom_src = ROOT / "phase-e" / "m2m" / "m2m-rom"
+    rom_dst = m2m_stage / "CORE" / "m2m-rom"
+    for name in ("m2m-rom.asm", "psx_firmware.asm"):
+        shutil.copyfile(rom_src / name, rom_dst / name)
+
+    # Fix R3 in M2M/rom/gencfg.asm: initialize R7 to M2M$CSR before @R7 bitops in RP_SYSTEM_START
+    gencfg_p = m2m_stage / "M2M" / "rom" / "gencfg.asm"
+    gencfg = replace_once(
+        gencfg_p.read_text(),
+        "                ; handle keyboard and joystick settings\n"
+        "                MOVE    M2M$CFG_RP_KB_RST, R1\n",
+        "                ; handle keyboard and joystick settings\n"
+        "                MOVE    M2M$CSR, R7\n"
+        "                MOVE    M2M$CFG_RP_KB_RST, R1\n",
+        "gencfg RP_SYSTEM_START R7 init",
+    )
+    gencfg_p.write_text(gencfg)
+
+    # Hook PSX_SERVICE_TICK into M2M/rom/shell.asm HANDLE_IO even when VDRIVES_NUM == 0
+    shell_p = m2m_stage / "M2M" / "rom" / "shell.asm"
+    shell = shell_p.read_text()
+    shell = replace_once(
+        shell,
+        "_HANDLE_IO_0    XOR     R0, R0                  ; R0: number of virtual drive\n"
+        "                MOVE    VDRIVES_NUM, R1\n"
+        "                MOVE    @R1, R1                 ; R1: amount of vdrives\n"
+        "                RBRA    _HANDLE_IO_RET, Z       ; skip, if no VDRIVES\n",
+        "_HANDLE_IO_0    XOR     R0, R0                  ; R0: number of virtual drive\n"
+        "                MOVE    VDRIVES_NUM, R1\n"
+        "                MOVE    @R1, R1                 ; R1: amount of vdrives\n"
+        "                RBRA    _HANDLE_IO_PSX, Z       ; still run PSX background service\n",
+        "shell HANDLE_IO vdrives skip to PSX tick",
+    )
+    shell = replace_once(
+        shell,
+        "_HANDLE_IO_RET  SYSCALL(leave, 1)\n",
+        "_HANDLE_IO_PSX  RSUB    PSX_SERVICE_TICK, 1\n"
+        "_HANDLE_IO_RET  SYSCALL(leave, 1)\n",
+        "shell HANDLE_IO PSX_SERVICE_TICK call",
+    )
+    shell_p.write_text(shell)
+
+    # Fast simulation bypass in M2M/rom/tools.asm when M2M$GENERAL bit 0 == 1
+    tools_p = m2m_stage / "M2M" / "rom" / "tools.asm"
+    tools = tools_p.read_text()
+    tools = replace_once(
+        tools,
+        "WAIT333MS       INCRB\n"
+        "                MOVE    0x0020, R0\n"
+        "_W333MS_L1      MOVE    0xFFFF, R1\n"
+        "_W333MS_L2      SUB     1, R1\n"
+        "                RBRA    _W333MS_L2, !Z\n"
+        "                SUB     1, R0\n"
+        "                RBRA    _W333MS_L1, !Z\n"
+        "                DECRB\n"
+        "                RET\n",
+        "WAIT333MS       INCRB\n"
+        "                MOVE    M2M$GENERAL, R0\n"
+        "                MOVE    @R0, R0\n"
+        "                AND     1, R0\n"
+        "                RBRA    _W333MS_END, !Z\n"
+        "                MOVE    0x0020, R0\n"
+        "_W333MS_L1      MOVE    0xFFFF, R1\n"
+        "_W333MS_L2      SUB     1, R1\n"
+        "                RBRA    _W333MS_L2, !Z\n"
+        "                SUB     1, R0\n"
+        "                RBRA    _W333MS_L1, !Z\n"
+        "_W333MS_END     DECRB\n"
+        "                RET\n",
+        "tools WAIT333MS sim fastpath",
+    )
+    tools = replace_once(
+        tools,
+        "WAIT_FOR_SD     SYSCALL(enter, 1)\n\n"
+        "                MOVE    SD_WAIT_DONE, R8        ; successfully waited before?\n",
+        "WAIT_FOR_SD     SYSCALL(enter, 1)\n\n"
+        "                MOVE    M2M$GENERAL, R8\n"
+        "                MOVE    @R8, R8\n"
+        "                AND     1, R8\n"
+        "                RBRA    _WAITFSD_RET, !Z\n"
+        "                MOVE    SD_WAIT_DONE, R8        ; successfully waited before?\n",
+        "tools WAIT_FOR_SD sim fastpath",
+    )
+    tools_p.write_text(tools)
+
+
 def rebuild_m2m_rom(rom_dir: Path) -> str:
     env = dict(os.environ)
     env["LC_ALL"] = "C"
@@ -446,8 +534,21 @@ def rebuild_m2m_rom(rom_dir: Path) -> str:
         check=True,
     )
     rom_path = rom_dir / "m2m-rom.rom"
-    if not rom_path.is_file() or rom_path.stat().st_size < 1024:
+    lis_path = rom_dir / "m2m-rom.lis"
+    if not rom_path.is_file() or rom_path.stat().st_size < 1024 or not lis_path.is_file():
         raise RuntimeError(f"m2m-rom.rom build failed/empty:\n{res.stdout}\n{res.stderr}")
+    lis_txt = lis_path.read_text()
+    m_eor = re.search(r"END_OF_ROM\s*:\s*0x([0-9A-Fa-f]+)", lis_txt)
+    m_heap = re.search(r"\bHEAP\s*:\s*0x([0-9A-Fa-f]+)", lis_txt)
+    if not m_eor or not m_heap:
+        raise RuntimeError("Missing END_OF_ROM or HEAP symbol in m2m-rom.lis")
+    eor_addr = int(m_eor.group(1), 16)
+    heap_addr = int(m_heap.group(1), 16)
+    if eor_addr >= 0x7000:
+        raise RuntimeError(f"QNICE ROM overflow: END_OF_ROM=0x{eor_addr:04X} >= 0x7000")
+    ram_top = heap_addr + 28672 + 1536
+    if ram_top > 0xFEE0:
+        raise RuntimeError(f"QNICE RAM overflow: HEAP(0x{heap_addr:04X})+28672+1536 = 0x{ram_top:04X} > 0xFEE0")
     return digest(rom_path)
 
 
@@ -518,7 +619,8 @@ def stage_m2m() -> None:
     patch_top_r6(M2M_STAGE / "M2M" / "vhdl" / "top_mega65-r6.vhd")
     patch_interlace_video(M2M_STAGE / "M2M")
 
-    # Rebuild M2M QNICE ROM for updated globals.vhd (C_VDNUM=0, etc.)
+    # Install PSX QNICE host firmware and patch M2M ROM hooks, then assemble ROM
+    patch_m2m_rom_sources(M2M_STAGE)
     rom_sha256 = rebuild_m2m_rom(M2M_STAGE / "CORE" / "m2m-rom")
     rom_size = (M2M_STAGE / "CORE" / "m2m-rom" / "m2m-rom.rom").stat().st_size
 
