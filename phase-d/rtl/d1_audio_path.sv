@@ -46,7 +46,10 @@ module d1_audio_path #(
     wire        fifo_r_empty;
     wire        fifo_r_en;
 
+    // Plain synchronous reset FFs (no async preset/clear) avoid REQP-1839/1840 on FIR BRAMs
     (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *) reg rst1x_aud_s1, rst1x_aud_s2;
+    (* DONT_TOUCH = "TRUE" *) reg aud_local_rst_q;
+    (* DONT_TOUCH = "TRUE" *) reg rst_aud_req_q;
     always @(posedge clk_aud) begin
         if (rst_aud) begin
             rst1x_aud_s1 <= 1'b1;
@@ -55,29 +58,39 @@ module d1_audio_path #(
             rst1x_aud_s1 <= rst1x_aud_req;
             rst1x_aud_s2 <= rst1x_aud_s1;
         end
+        rst_aud_req_q   <= rst_aud;
+        aud_local_rst_q <= rst_aud || rst1x_aud_s2;
     end
-    wire aud_local_rst = rst_aud || rst1x_aud_s2;
+    wire aud_local_rst = aud_local_rst_q;
+
+    // Symmetric clk_aud -> clk1x reset propagation so isolated audio reset resets FIFO write pointer
+    (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *) reg aud_rst_1x_s1, aud_rst_1x_s2;
+    always @(posedge clk1x) begin
+        {aud_rst_1x_s2, aud_rst_1x_s1} <= {aud_rst_1x_s1, rst_aud_req_q};
+    end
+    wire w_local_rst = rst_1x || aud_rst_1x_s2;
 
     wire strobe_44k = sample_strobe_en ? sample_strobe_ext : (div44k_cnt == 10'd767);
 
     always @(posedge clk1x) begin
         push_en <= 1'b0;
         if (rst_1x) begin
-            div44k_cnt        <= 10'd0;
-            push_data         <= 32'd0;
-            push_tog_1x       <= 1'b0;
-            overrun_tog_1x    <= 1'b0;
-            paused_1x         <= 1'b0;
             rst1x_stretch_cnt <= 3'd5;
             rst1x_aud_req     <= 1'b1;
+        end else if (rst1x_stretch_cnt != 3'd0) begin
+            rst1x_stretch_cnt <= rst1x_stretch_cnt - 3'd1;
+            rst1x_aud_req     <= 1'b1;
         end else begin
-            paused_1x  <= core_paused;
-            if (rst1x_stretch_cnt != 3'd0) begin
-                rst1x_stretch_cnt <= rst1x_stretch_cnt - 3'd1;
-                rst1x_aud_req     <= 1'b1;
-            end else begin
-                rst1x_aud_req     <= 1'b0;
-            end
+            rst1x_aud_req     <= 1'b0;
+        end
+
+        if (w_local_rst) begin
+            div44k_cnt     <= 10'd0;
+            push_data      <= 32'd0;
+            push_tog_1x    <= 1'b0;
+            overrun_tog_1x <= 1'b0;
+            paused_1x      <= 1'b0;
+        end else begin
             paused_1x  <= core_paused;
             div44k_cnt <= (div44k_cnt == 10'd767) ? 10'd0 : (div44k_cnt + 10'd1);
             if (strobe_44k && !core_paused) begin
@@ -99,7 +112,7 @@ module d1_audio_path #(
         .REG_OUT(1)
     ) u_aud_fifo (
         .w_clk        (clk1x),
-        .w_rst        (rst_1x),
+        .w_rst        (w_local_rst),
         .w_en         (push_en),
         .w_data       (push_data),
         .w_full       (fifo_w_full),

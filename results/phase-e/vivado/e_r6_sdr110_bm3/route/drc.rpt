@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.2 (lin64) Build 6713330 Sat Nov 07 07:29:37 UTC 2026
-| Date         : Sun Dec 20 09:02:14 2026
+| Date         : Sun Dec 20 12:32:02 2026
 | Host         : fedora running 64-bit Arch Linux
 | Command      : report_drc -file /home/alex/Projects/psx-mega65/results/phase-e/vivado/e_r6_sdr110_bm3/route/drc.rpt
 | Design       : mega65_r6
@@ -24,26 +24,17 @@ Table of Contents
       Design limits: <entire design considered>
            Ruledeck: default
              Max checks: <unlimited>
-             Checks found: 378
-+-----------+----------+----------------------------+--------+
-| Rule      | Severity | Description                | Checks |
-+-----------+----------+----------------------------+--------+
-| CHECK-3   | Warning  | Report rule limit reached  | 1      |
-| DPIP-1    | Warning  | Input pipelining           | 100    |
-| DPOP-1    | Warning  | PREG Output pipelining     | 105    |
-| DPOP-2    | Warning  | MREG Output pipelining     | 138    |
-| REQP-1580 | Warning  | Phase alignment            | 8      |
-| REQP-1839 | Warning  | RAMB36 async control check | 20     |
-| REQP-1840 | Warning  | RAMB18 async control check | 6      |
-+-----------+----------+----------------------------+--------+
+             Checks found: 343
++--------+----------+------------------------+--------+
+| Rule   | Severity | Description            | Checks |
++--------+----------+------------------------+--------+
+| DPIP-1 | Warning  | Input pipelining       | 100    |
+| DPOP-1 | Warning  | PREG Output pipelining | 105    |
+| DPOP-2 | Warning  | MREG Output pipelining | 138    |
++--------+----------+------------------------+--------+
 
 2. REPORT DETAILS
 -----------------
-CHECK-3#1 Warning
-Report rule limit reached  
-REQP-1839 rule limit reached: 20 violations have been found.
-Related violations: <none>
-
 DPIP-1#1 Warning
 Input pipelining  
 DSP CORE/u_psx_m2m/u_audio/u_fir/updated input CORE/u_psx_m2m/u_audio/u_fir/updated/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
@@ -1757,176 +1748,6 @@ Related violations: <none>
 DPOP-2#138 Warning
 MREG Output pipelining  
 DSP i_framework/i_qnice_wrapper/QNICE_SOC/eae_inst/p_0_out multiplier stage i_framework/i_qnice_wrapper/QNICE_SOC/eae_inst/p_0_out/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
-Related violations: <none>
-
-REQP-1580#1 Warning
-Phase alignment  
-Unsupported clocking topology used for OSERDESE2 i_framework/i_av_pipeline/i_digital_pipeline/GEN_HDMI_CLK/U_SER_M. This can result in corrupted data. The i_framework/i_av_pipeline/i_digital_pipeline/GEN_HDMI_CLK/U_SER_M/CLK / i_framework/i_av_pipeline/i_digital_pipeline/GEN_HDMI_CLK/U_SER_M/CLKDIV pins should be driven by the same source through the same buffer type or by a BUFIO / BUFR combination in order to have a proper phase relationship. Please refer to the Select I/O User Guide for supported clocking topologies of the chosen INTERFACE_TYPE mode.
-Related violations: <none>
-
-REQP-1580#2 Warning
-Phase alignment  
-Unsupported clocking topology used for OSERDESE2 i_framework/i_av_pipeline/i_digital_pipeline/GEN_HDMI_CLK/U_SER_S. This can result in corrupted data. The i_framework/i_av_pipeline/i_digital_pipeline/GEN_HDMI_CLK/U_SER_S/CLK / i_framework/i_av_pipeline/i_digital_pipeline/GEN_HDMI_CLK/U_SER_S/CLKDIV pins should be driven by the same source through the same buffer type or by a BUFIO / BUFR combination in order to have a proper phase relationship. Please refer to the Select I/O User Guide for supported clocking topologies of the chosen INTERFACE_TYPE mode.
-Related violations: <none>
-
-REQP-1580#3 Warning
-Phase alignment  
-Unsupported clocking topology used for OSERDESE2 i_framework/i_av_pipeline/i_digital_pipeline/GEN_HDMI_DATA[0].I_HDMI_DATA/U_SER_M. This can result in corrupted data. The i_framework/i_av_pipeline/i_digital_pipeline/GEN_HDMI_DATA[0].I_HDMI_DATA/U_SER_M/CLK / i_framework/i_av_pipeline/i_digital_pipeline/GEN_HDMI_DATA[0].I_HDMI_DATA/U_SER_M/CLKDIV pins should be driven by the same source through the same buffer type or by a BUFIO / BUFR combination in order to have a proper phase relationship. Please refer to the Select I/O User Guide for supported clocking topologies of the chosen INTERFACE_TYPE mode.
-Related violations: <none>
-
-REQP-1580#4 Warning
-Phase alignment  
-Unsupported clocking topology used for OSERDESE2 i_framework/i_av_pipeline/i_digital_pipeline/GEN_HDMI_DATA[0].I_HDMI_DATA/U_SER_S. This can result in corrupted data. The i_framework/i_av_pipeline/i_digital_pipeline/GEN_HDMI_DATA[0].I_HDMI_DATA/U_SER_S/CLK / i_framework/i_av_pipeline/i_digital_pipeline/GEN_HDMI_DATA[0].I_HDMI_DATA/U_SER_S/CLKDIV pins should be driven by the same source through the same buffer type or by a BUFIO / BUFR combination in order to have a proper phase relationship. Please refer to the Select I/O User Guide for supported clocking topologies of the chosen INTERFACE_TYPE mode.
-Related violations: <none>
-
-REQP-1580#5 Warning
-Phase alignment  
-Unsupported clocking topology used for OSERDESE2 i_framework/i_av_pipeline/i_digital_pipeline/GEN_HDMI_DATA[1].I_HDMI_DATA/U_SER_M. This can result in corrupted data. The i_framework/i_av_pipeline/i_digital_pipeline/GEN_HDMI_DATA[1].I_HDMI_DATA/U_SER_M/CLK / i_framework/i_av_pipeline/i_digital_pipeline/GEN_HDMI_DATA[1].I_HDMI_DATA/U_SER_M/CLKDIV pins should be driven by the same source through the same buffer type or by a BUFIO / BUFR combination in order to have a proper phase relationship. Please refer to the Select I/O User Guide for supported clocking topologies of the chosen INTERFACE_TYPE mode.
-Related violations: <none>
-
-REQP-1580#6 Warning
-Phase alignment  
-Unsupported clocking topology used for OSERDESE2 i_framework/i_av_pipeline/i_digital_pipeline/GEN_HDMI_DATA[1].I_HDMI_DATA/U_SER_S. This can result in corrupted data. The i_framework/i_av_pipeline/i_digital_pipeline/GEN_HDMI_DATA[1].I_HDMI_DATA/U_SER_S/CLK / i_framework/i_av_pipeline/i_digital_pipeline/GEN_HDMI_DATA[1].I_HDMI_DATA/U_SER_S/CLKDIV pins should be driven by the same source through the same buffer type or by a BUFIO / BUFR combination in order to have a proper phase relationship. Please refer to the Select I/O User Guide for supported clocking topologies of the chosen INTERFACE_TYPE mode.
-Related violations: <none>
-
-REQP-1580#7 Warning
-Phase alignment  
-Unsupported clocking topology used for OSERDESE2 i_framework/i_av_pipeline/i_digital_pipeline/GEN_HDMI_DATA[2].I_HDMI_DATA/U_SER_M. This can result in corrupted data. The i_framework/i_av_pipeline/i_digital_pipeline/GEN_HDMI_DATA[2].I_HDMI_DATA/U_SER_M/CLK / i_framework/i_av_pipeline/i_digital_pipeline/GEN_HDMI_DATA[2].I_HDMI_DATA/U_SER_M/CLKDIV pins should be driven by the same source through the same buffer type or by a BUFIO / BUFR combination in order to have a proper phase relationship. Please refer to the Select I/O User Guide for supported clocking topologies of the chosen INTERFACE_TYPE mode.
-Related violations: <none>
-
-REQP-1580#8 Warning
-Phase alignment  
-Unsupported clocking topology used for OSERDESE2 i_framework/i_av_pipeline/i_digital_pipeline/GEN_HDMI_DATA[2].I_HDMI_DATA/U_SER_S. This can result in corrupted data. The i_framework/i_av_pipeline/i_digital_pipeline/GEN_HDMI_DATA[2].I_HDMI_DATA/U_SER_S/CLK / i_framework/i_av_pipeline/i_digital_pipeline/GEN_HDMI_DATA[2].I_HDMI_DATA/U_SER_S/CLKDIV pins should be driven by the same source through the same buffer type or by a BUFIO / BUFR combination in order to have a proper phase relationship. Please refer to the Select I/O User Guide for supported clocking topologies of the chosen INTERFACE_TYPE mode.
-Related violations: <none>
-
-REQP-1839#1 Warning
-RAMB36 async control check  
-The RAMB36E1 CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0 has an input control pin CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0/ADDRARDADDR[0] (net: CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0_i_16_n_0) which is driven by a register (i_framework/i_clk_m2m/i_xpm_cdc_async_rst_audio/arststages_ff_reg[5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
-Related violations: <none>
-
-REQP-1839#2 Warning
-RAMB36 async control check  
-The RAMB36E1 CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0 has an input control pin CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0/ADDRARDADDR[10] (net: CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0_i_6_n_0) which is driven by a register (i_framework/i_clk_m2m/i_xpm_cdc_async_rst_audio/arststages_ff_reg[5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
-Related violations: <none>
-
-REQP-1839#3 Warning
-RAMB36 async control check  
-The RAMB36E1 CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0 has an input control pin CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0/ADDRARDADDR[11] (net: CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0_i_5_n_0) which is driven by a register (i_framework/i_clk_m2m/i_xpm_cdc_async_rst_audio/arststages_ff_reg[5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
-Related violations: <none>
-
-REQP-1839#4 Warning
-RAMB36 async control check  
-The RAMB36E1 CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0 has an input control pin CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0/ADDRARDADDR[12] (net: CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0_i_4_n_0) which is driven by a register (i_framework/i_clk_m2m/i_xpm_cdc_async_rst_audio/arststages_ff_reg[5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
-Related violations: <none>
-
-REQP-1839#5 Warning
-RAMB36 async control check  
-The RAMB36E1 CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0 has an input control pin CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0/ADDRARDADDR[13] (net: CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0_i_3_n_0) which is driven by a register (i_framework/i_clk_m2m/i_xpm_cdc_async_rst_audio/arststages_ff_reg[5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
-Related violations: <none>
-
-REQP-1839#6 Warning
-RAMB36 async control check  
-The RAMB36E1 CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0 has an input control pin CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0/ADDRARDADDR[14] (net: CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0_i_2_n_0) which is driven by a register (i_framework/i_clk_m2m/i_xpm_cdc_async_rst_audio/arststages_ff_reg[5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
-Related violations: <none>
-
-REQP-1839#7 Warning
-RAMB36 async control check  
-The RAMB36E1 CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0 has an input control pin CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0/ADDRARDADDR[1] (net: CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0_i_15_n_0) which is driven by a register (i_framework/i_clk_m2m/i_xpm_cdc_async_rst_audio/arststages_ff_reg[5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
-Related violations: <none>
-
-REQP-1839#8 Warning
-RAMB36 async control check  
-The RAMB36E1 CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0 has an input control pin CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0/ADDRARDADDR[2] (net: CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0_i_14_n_0) which is driven by a register (i_framework/i_clk_m2m/i_xpm_cdc_async_rst_audio/arststages_ff_reg[5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
-Related violations: <none>
-
-REQP-1839#9 Warning
-RAMB36 async control check  
-The RAMB36E1 CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0 has an input control pin CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0/ADDRARDADDR[3] (net: CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0_i_13_n_0) which is driven by a register (i_framework/i_clk_m2m/i_xpm_cdc_async_rst_audio/arststages_ff_reg[5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
-Related violations: <none>
-
-REQP-1839#10 Warning
-RAMB36 async control check  
-The RAMB36E1 CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0 has an input control pin CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0/ADDRARDADDR[4] (net: CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0_i_12_n_0) which is driven by a register (i_framework/i_clk_m2m/i_xpm_cdc_async_rst_audio/arststages_ff_reg[5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
-Related violations: <none>
-
-REQP-1839#11 Warning
-RAMB36 async control check  
-The RAMB36E1 CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0 has an input control pin CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0/ADDRARDADDR[5] (net: CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0_i_11_n_0) which is driven by a register (i_framework/i_clk_m2m/i_xpm_cdc_async_rst_audio/arststages_ff_reg[5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
-Related violations: <none>
-
-REQP-1839#12 Warning
-RAMB36 async control check  
-The RAMB36E1 CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0 has an input control pin CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0/ADDRARDADDR[6] (net: CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0_i_10_n_0) which is driven by a register (i_framework/i_clk_m2m/i_xpm_cdc_async_rst_audio/arststages_ff_reg[5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
-Related violations: <none>
-
-REQP-1839#13 Warning
-RAMB36 async control check  
-The RAMB36E1 CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0 has an input control pin CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0/ADDRARDADDR[7] (net: CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0_i_9_n_0) which is driven by a register (i_framework/i_clk_m2m/i_xpm_cdc_async_rst_audio/arststages_ff_reg[5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
-Related violations: <none>
-
-REQP-1839#14 Warning
-RAMB36 async control check  
-The RAMB36E1 CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0 has an input control pin CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0/ADDRARDADDR[8] (net: CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0_i_8_n_0) which is driven by a register (i_framework/i_clk_m2m/i_xpm_cdc_async_rst_audio/arststages_ff_reg[5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
-Related violations: <none>
-
-REQP-1839#15 Warning
-RAMB36 async control check  
-The RAMB36E1 CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0 has an input control pin CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0/ADDRARDADDR[9] (net: CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0_i_7_n_0) which is driven by a register (i_framework/i_clk_m2m/i_xpm_cdc_async_rst_audio/arststages_ff_reg[5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
-Related violations: <none>
-
-REQP-1839#16 Warning
-RAMB36 async control check  
-The RAMB36E1 CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0 has an input control pin CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0/ENARDEN (net: CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0_i_1_n_0) which is driven by a register (i_framework/i_clk_m2m/i_xpm_cdc_async_rst_audio/arststages_ff_reg[5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
-Related violations: <none>
-
-REQP-1839#17 Warning
-RAMB36 async control check  
-The RAMB36E1 CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_1 has an input control pin CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_1/ADDRARDADDR[11] (net: CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0_i_5_n_0) which is driven by a register (i_framework/i_clk_m2m/i_xpm_cdc_async_rst_audio/arststages_ff_reg[5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
-Related violations: <none>
-
-REQP-1839#18 Warning
-RAMB36 async control check  
-The RAMB36E1 CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_1 has an input control pin CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_1/ADDRARDADDR[12] (net: CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0_i_4_n_0) which is driven by a register (i_framework/i_clk_m2m/i_xpm_cdc_async_rst_audio/arststages_ff_reg[5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
-Related violations: <none>
-
-REQP-1839#19 Warning
-RAMB36 async control check  
-The RAMB36E1 CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_1 has an input control pin CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_1/ADDRARDADDR[13] (net: CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0_i_3_n_0) which is driven by a register (i_framework/i_clk_m2m/i_xpm_cdc_async_rst_audio/arststages_ff_reg[5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
-Related violations: <none>
-
-REQP-1839#20 Warning
-RAMB36 async control check  
-The RAMB36E1 CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_1 has an input control pin CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_1/ADDRARDADDR[14] (net: CORE/u_psx_m2m/u_audio/u_fir/coefficient_index_reg_rep_0_0_i_2_n_0) which is driven by a register (i_framework/i_clk_m2m/i_xpm_cdc_async_rst_audio/arststages_ff_reg[5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
-Related violations: <none>
-
-REQP-1840#1 Warning
-RAMB18 async control check  
-The RAMB18E1 CORE/u_psx_m2m/u_audio/u_fir/history_reg has an input control pin CORE/u_psx_m2m/u_audio/u_fir/history_reg/ENARDEN (net: CORE/u_psx_m2m/u_audio/u_fir/history_reg_i_1_n_0) which is driven by a register (i_framework/i_clk_m2m/i_xpm_cdc_async_rst_audio/arststages_ff_reg[5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
-Related violations: <none>
-
-REQP-1840#2 Warning
-RAMB18 async control check  
-The RAMB18E1 CORE/u_psx_m2m/u_audio/u_fir/history_reg has an input control pin CORE/u_psx_m2m/u_audio/u_fir/history_reg/RSTRAMARSTRAM (net: CORE/u_psx_m2m/u_audio/u_fir/aud_local_rst) which is driven by a register (i_framework/i_clk_m2m/i_xpm_cdc_async_rst_audio/arststages_ff_reg[5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
-Related violations: <none>
-
-REQP-1840#3 Warning
-RAMB18 async control check  
-The RAMB18E1 CORE/u_psx_m2m/u_audio/u_fir/history_reg has an input control pin CORE/u_psx_m2m/u_audio/u_fir/history_reg/WEBWE[0] (net: CORE/u_psx_m2m/u_audio/u_fir/p_1_in_0) which is driven by a register (i_framework/i_clk_m2m/i_xpm_cdc_async_rst_audio/arststages_ff_reg[5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
-Related violations: <none>
-
-REQP-1840#4 Warning
-RAMB18 async control check  
-The RAMB18E1 CORE/u_psx_m2m/u_audio/u_fir/history_reg has an input control pin CORE/u_psx_m2m/u_audio/u_fir/history_reg/WEBWE[1] (net: CORE/u_psx_m2m/u_audio/u_fir/p_1_in_0) which is driven by a register (i_framework/i_clk_m2m/i_xpm_cdc_async_rst_audio/arststages_ff_reg[5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
-Related violations: <none>
-
-REQP-1840#5 Warning
-RAMB18 async control check  
-The RAMB18E1 CORE/u_psx_m2m/u_audio/u_fir/history_reg has an input control pin CORE/u_psx_m2m/u_audio/u_fir/history_reg/WEBWE[2] (net: CORE/u_psx_m2m/u_audio/u_fir/p_1_in_0) which is driven by a register (i_framework/i_clk_m2m/i_xpm_cdc_async_rst_audio/arststages_ff_reg[5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
-Related violations: <none>
-
-REQP-1840#6 Warning
-RAMB18 async control check  
-The RAMB18E1 CORE/u_psx_m2m/u_audio/u_fir/history_reg has an input control pin CORE/u_psx_m2m/u_audio/u_fir/history_reg/WEBWE[3] (net: CORE/u_psx_m2m/u_audio/u_fir/p_1_in_0) which is driven by a register (i_framework/i_clk_m2m/i_xpm_cdc_async_rst_audio/arststages_ff_reg[5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 

@@ -40,6 +40,26 @@ def memcard_retry_fix(data: str, changes: dict) -> str:
     return data.replace(target, repl, 1)
 
 
+def memorymux_reset_fix(data: str, changes: dict) -> str:
+    """Clear readram/writeram in memorymux.vhd reset so SDRAM/core reset never wedges wait state."""
+    target = (
+        "         if (reset = '1') then\n\n"
+        "            state            <= IDLE;\n"
+    )
+    repl = (
+        "         if (reset = '1') then\n\n"
+        "            readram          <= '0';\n"
+        "            writeram         <= '0';\n"
+        "            state            <= IDLE;\n"
+    )
+    if data.count(target) != 1:
+        raise ValueError("Expected unique reset block in memorymux.vhd")
+    changes["memorymux_reset_ram"] = (
+        "Clear readram and writeram under reset='1' in memorymux.vhd for symmetric SDRAM lock-loss recovery"
+    )
+    return data.replace(target, repl, 1)
+
+
 def main() -> None:
     verify(SOURCE)
     if OUT.exists():
@@ -83,6 +103,8 @@ def main() -> None:
             changes["export_file_io"] = "Disabled export.vhd host file dumper when is_simu=1"
         if name == "memcard.vhd":
             data = memcard_retry_fix(data, changes)
+        if name == "memorymux.vhd":
+            data = memorymux_reset_fix(data, changes)
         if name in gpu_files:
             data = port_protect(name, data, changes)
         (rtl_dir / name).write_text(data)

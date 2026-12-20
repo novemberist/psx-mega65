@@ -72,6 +72,7 @@ class PhaseEFlowAndHygieneTest(unittest.TestCase):
         bld_txt = (PHASE / "flow" / "build_r6.tcl").read_text()
         self.assertIn("Post-route timing summary failed", bld_txt)
         self.assertIn("tns_fail != 0", bld_txt)
+        self.assertIn("file delete -force [file join $reports_dir done.txt] [file join $reports_dir endpoints.tsv]", bld_txt)
 
 
 class PhaseESimulationLogsTest(unittest.TestCase):
@@ -224,6 +225,7 @@ class PhaseEVivadoClosureTest(unittest.TestCase):
         for dom in ("clk", "qnice_clk", "hr_clk", "audio_clk", "hdmi_clk", "psx1", "psx2", "psx3", "pixel", "u44_logic"):
             self.assertGreater(ep_map[(f"reg_{dom}", "max")], 0.0)
             self.assertGreater(ep_map[(f"reg_{dom}", "min")], 0.0)
+        self.assertGreaterEqual(ep_map[("reg_u44_logic", "max")], 0.200)
 
         # Route status
         route_txt = (VDIR / "route_status.rpt").read_text()
@@ -258,17 +260,35 @@ class PhaseEVivadoClosureTest(unittest.TestCase):
             self.assertNotIn("phase-e", row)
             self.assertIn("src_arst", row)
 
-        # DRC check: 0 Errors / Critical Warnings
+        # DRC check: 0 Errors / Critical Warnings, and 0 REQP-1580 / REQP-1839 / REQP-1840
         drc_txt = (VDIR / "drc.rpt").read_text()
         self.assertEqual(re.findall(r"^\|\s*[A-Z0-9-]+\s*\|\s*(?:Error|Critical Warning)\b", drc_txt, re.M), [])
+        for code in ("REQP-1580", "REQP-1839", "REQP-1840"):
+            self.assertNotIn(code, drc_txt)
 
-        # CDC audit: 0 Critical inside CORE/, and rst_pipe_reg CDC-10 eliminated (<= 2 boundary criticals)
+        # CDC audit: 0 Critical inside CORE/, 0 CDC-7 touching CORE/, <= 2 reset-combiner boundary rows on i_ascal/*_reset_na_s1_reg/CLR
         cdc_lines = (VDIR / "cdc.rpt").read_text().splitlines()
         crit_rows = [ln for ln in cdc_lines if re.match(r"^\s*\d+\s+CDC-\d+\s+Critical\b", ln)]
         self.assertEqual([ln for ln in crit_rows if ln.count("CORE/") >= 2], [])
         boundary_rows = [ln for ln in crit_rows if ln.count("CORE/") == 1]
         self.assertLessEqual(len(boundary_rows), 2)
+        self.assertEqual([ln for ln in crit_rows if "CDC-7" in ln and "CORE/" in ln], [])
+        for ln in boundary_rows:
+            self.assertRegex(ln, r"i_ascal/(?:i|o|avl)_reset_na_s1_reg/CLR")
         self.assertEqual([ln for ln in crit_rows if "rst_pipe_reg" in ln], [])
+
+        # SD-SPI I/O timing: all 10 SD ports absent from HIGH no_input_delay / no_output_delay
+        ct_txt = (VDIR / "check-timing.rpt").read_text()
+        sd_ports = {
+            "sd_clk_o", "sd_mosi_o", "sd_reset_o", "sd_miso_i", "sd_cd_i",
+            "sd2_clk_o", "sd2_mosi_o", "sd2_reset_o", "sd2_miso_i", "sd2_cd_i",
+        }
+        m_high_in = re.search(r"There are \d+ input ports with no input delay specified\. \(HIGH\)(.*?)(?=There are |\Z)", ct_txt, re.S)
+        m_high_out = re.search(r"There are \d+ ports with no output delay specified\. \(HIGH\)(.*?)(?=There are |\Z)", ct_txt, re.S)
+        self.assertIsNotNone(m_high_in)
+        self.assertIsNotNone(m_high_out)
+        high_ports = set(m_high_in.group(1).split()) | set(m_high_out.group(1).split())
+        self.assertEqual(sd_ports & high_ports, set())
 
         # Utilization
         util_txt = (VDIR / "route" / "utilization.rpt").read_text()
@@ -283,6 +303,13 @@ class PhaseEVivadoClosureTest(unittest.TestCase):
         summary = json.loads((RES / "summary.json").read_text())
         self.assertTrue(summary["rtl_fixes"]["all_passed"])
         self.assertEqual(summary["vivado"]["drc"], {"errors": 0, "critical_warnings": 0})
+        self.assertEqual(summary["vivado"]["p1_hardening"]["reqp_1580"], 0)
+        self.assertEqual(summary["vivado"]["p1_hardening"]["reqp_1839"], 0)
+        self.assertEqual(summary["vivado"]["p1_hardening"]["reqp_1840"], 0)
+        self.assertEqual(summary["vivado"]["p1_hardening"]["vivado_12_4739"], 0)
+        self.assertEqual(summary["vivado"]["p1_hardening"]["sd_ports_unconstrained_high"], 0)
+        self.assertEqual(summary["vivado"]["p1_hardening"]["core_boundary_cdc7"], 0)
+        self.assertAlmostEqual(summary["vivado"]["p1_hardening"]["u44_logic_wns_ns"], ep_map[("reg_u44_logic", "max")], places=3)
         self.assertEqual(summary["vivado"]["done"], done)
         self.assertFalse(summary["vivado"]["bitstream_generated"])
         self.assertAlmostEqual(summary["vivado"]["timing"]["wns_ns"], wns, places=3)

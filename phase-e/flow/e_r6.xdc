@@ -24,3 +24,13 @@ set_input_delay  -clock u44_ck -max  6.40 $u44_dq
 set_input_delay  -clock u44_ck -min  2.50 $u44_dq
 
 set_multicycle_path 2 -setup -end -from [get_clocks u44_ck] -to [get_clocks u44_logic]
+
+# H3: MEGA65 R6 SD-SPI I/O timing (25 MHz sdcard_clk = 40 ns) and async card-detect inputs
+set sd_out [get_ports {sd_clk_o sd_mosi_o sd_reset_o sd2_clk_o sd2_mosi_o sd2_reset_o}]
+set sd_in  [get_ports {sd_miso_i sd2_miso_i}]
+set_output_delay -clock sdcard_clk -max  8.0 $sd_out
+set_output_delay -clock sdcard_clk -min -2.0 $sd_out
+set_input_delay  -clock sdcard_clk -max 12.0 $sd_in
+set_input_delay  -clock sdcard_clk -min  0.0 $sd_in
+set_false_path -from [get_ports {sd_cd_i sd2_cd_i}]
+

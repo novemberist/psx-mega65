@@ -31,8 +31,8 @@
     "writes": 1675,
     "reads": 11169,
     "cpu_mb_s": 48.009,
-    "bm0_elapsed_ms": 0.879,
-    "bm3_elapsed_ms": 0.862,
+    "bm0_elapsed_ms": 0.88,
+    "bm3_elapsed_ms": 0.866,
     "negative_control": true,
     "all_passed": true
   },
@@ -47,8 +47,8 @@
     "cd": "30444301",
     "mc": "a6a7a4a5",
     "cd_misses": 0,
-    "aud_valid": 5026,
-    "aud_nz": 4229,
+    "aud_valid": 5056,
+    "aud_nz": 4254,
     "aud_under": 0,
     "mc_gen": 1,
     "mc_crc": "a17230d7",
@@ -98,18 +98,18 @@
     "routed_dcp": "build/phase-e/vivado/mega65_r6_routed.dcp",
     "bitstream_generated": false,
     "timing": {
-      "wns_ns": 0.048,
+      "wns_ns": 0.179,
       "tns_ns": 0.0,
       "tns_failing_endpoints": 0,
-      "tns_total_endpoints": 130971,
-      "whs_ns": 0.031,
+      "tns_total_endpoints": 131242,
+      "whs_ns": 0.016,
       "ths_ns": 0.0,
       "ths_failing_endpoints": 0,
-      "ths_total_endpoints": 129918,
+      "ths_total_endpoints": 130188,
       "wpws_ns": 0.264,
       "tpws_ns": 0.0,
       "tpws_failing_endpoints": 0,
-      "tpws_total_endpoints": 45949
+      "tpws_total_endpoints": 46050
     },
     "endpoints": {
       "reg_violations_max": 0,
@@ -121,21 +121,21 @@
       "u44_out_max_ns": 3.573,
       "u44_out_min_ns": 0.562,
       "domains_ns": {
-        "clk": {"max": 3.067, "min": 0.116},
-        "qnice_clk": {"max": 1.182, "min": 0.049},
-        "hr_clk": {"max": 1.249, "min": 0.095},
-        "audio_clk": {"max": 61.361, "min": 0.066},
-        "hdmi_clk": {"max": 1.873, "min": 0.075},
-        "psx1": {"max": 5.088, "min": 0.036},
-        "psx2": {"max": 1.623, "min": 0.059},
-        "psx3": {"max": 3.427, "min": 0.078},
-        "pixel": {"max": 7.854, "min": 0.031},
-        "u44_logic": {"max": 0.048, "min": 0.081}
+        "clk": {"max": 3.06, "min": 0.132},
+        "qnice_clk": {"max": 1.302, "min": 0.073},
+        "hr_clk": {"max": 2.66, "min": 0.09},
+        "audio_clk": {"max": 62.371, "min": 0.098},
+        "hdmi_clk": {"max": 2.59, "min": 0.037},
+        "psx1": {"max": 4.901, "min": 0.036},
+        "psx2": {"max": 1.326, "min": 0.016},
+        "psx3": {"max": 2.159, "min": 0.087},
+        "pixel": {"max": 7.179, "min": 0.038},
+        "u44_logic": {"max": 0.991, "min": 0.088}
       }
     },
     "routing": {
-      "routable_nets": 97323,
-      "fully_routed_nets": 97323,
+      "routable_nets": 97410,
+      "fully_routed_nets": 97410,
       "routing_errors": 0
     },
     "bus_skew": {
@@ -146,6 +146,17 @@
     "drc": {
       "errors": 0,
       "critical_warnings": 0
+    },
+    "p1_hardening": {
+      "u44_logic_wns_ns": 0.991,
+      "reqp_1580": 0,
+      "reqp_1839": 0,
+      "reqp_1840": 0,
+      "vivado_12_4739": 0,
+      "sdcard_clk_wns_ns": 1.819,
+      "sdcard_clk_whs_ns": 0.218,
+      "sd_ports_unconstrained_high": 0,
+      "core_boundary_cdc7": 0
     },
     "dq_iob": {
       "total": 48,
@@ -158,18 +169,19 @@
       "core_or_phase_e": 0
     },
     "cdc": {
-      "total_critical_rows": 86,
+      "total_critical_rows": 107,
       "intra_core_critical": 0,
       "core_boundary_critical": 2,
-      "m2m_only_critical": 84,
+      "core_boundary_cdc7": 0,
+      "m2m_only_critical": 105,
       "by_rule": {
-        "CDC-1": {"severity": "Critical", "count": 53},
-        "CDC-3": {"severity": "Info", "count": 156},
+        "CDC-1": {"severity": "Critical", "count": 74},
+        "CDC-3": {"severity": "Info", "count": 157},
         "CDC-4": {"severity": "Critical", "count": 2},
         "CDC-6": {"severity": "Warning", "count": 16},
-        "CDC-7": {"severity": "Critical", "count": 4},
         "CDC-9": {"severity": "Info", "count": 2},
-        "CDC-10": {"severity": "Critical", "count": 3},
+        "CDC-10": {"severity": "Critical", "count": 5},
+        "CDC-12": {"severity": "Critical", "count": 2},
         "CDC-13": {"severity": "Critical", "count": 24},
         "CDC-15": {"severity": "Warning", "count": 1362},
         "CDC-17": {"severity": "Warning", "count": 3},
@@ -177,8 +189,8 @@
       }
     },
     "utilization": {
-      "slice_luts": {"used": 56320, "avail": 133800, "pct": 42.09},
-      "slice_registers": {"used": 42042, "avail": 267600, "pct": 15.71},
+      "slice_luts": {"used": 56295, "avail": 133800, "pct": 42.07},
+      "slice_registers": {"used": 42142, "avail": 267600, "pct": 15.75},
       "bram_tiles": {"used": 323.5, "avail": 365, "pct": 88.63},
       "ramb36": {"used": 299},
       "ramb18": {"used": 49},
@@ -188,25 +200,25 @@
       "bufgctrl": {"used": 20, "avail": 32, "pct": 62.5}
     },
     "hierarchy": {
-      "core": {"luts": 42162, "ffs": 30308, "ramb36": 252, "ramb18": 32, "dsps": 103},
-      "u_psx": {"luts": 37608, "ffs": 24701, "ramb36": 71, "ramb18": 31, "dsps": 100},
-      "u_spu_local": {"luts": 69, "ffs": 4, "ramb36": 112, "ramb18": 0, "dsps": 0},
+      "core": {"luts": 42148, "ffs": 30405, "ramb36": 252, "ramb18": 32, "dsps": 103},
+      "u_psx": {"luts": 37637, "ffs": 24701, "ramb36": 71, "ramb18": 31, "dsps": 100},
+      "u_spu_local": {"luts": 68, "ffs": 4, "ramb36": 112, "ramb18": 0, "dsps": 0},
       "u_memcard_store": {"luts": 156, "ffs": 208, "ramb36": 32, "ramb18": 0, "dsps": 0},
-      "u_cd_ring": {"luts": 758, "ffs": 1344, "ramb36": 19, "ramb18": 0, "dsps": 2},
-      "u_audio": {"luts": 378, "ffs": 464, "ramb36": 18, "ramb18": 1, "dsps": 1},
-      "u_qnice_bridge": {"luts": 1613, "ffs": 1667, "ramb36": 0, "ramb18": 0, "dsps": 0},
-      "u_vram_bridge": {"luts": 348, "ffs": 482, "ramb36": 0, "ramb18": 0, "dsps": 0},
-      "u_cpu_bridge": {"luts": 551, "ffs": 686, "ramb36": 0, "ramb18": 0, "dsps": 0},
-      "u_sdram_phy": {"luts": 411, "ffs": 427, "ramb36": 0, "ramb18": 0, "dsps": 0},
+      "u_cd_ring": {"luts": 761, "ffs": 1344, "ramb36": 19, "ramb18": 0, "dsps": 2},
+      "u_audio": {"luts": 374, "ffs": 468, "ramb36": 18, "ramb18": 1, "dsps": 1},
+      "u_qnice_bridge": {"luts": 1612, "ffs": 1667, "ramb36": 0, "ramb18": 0, "dsps": 0},
+      "u_vram_bridge": {"luts": 345, "ffs": 482, "ramb36": 0, "ramb18": 0, "dsps": 0},
+      "u_cpu_bridge": {"luts": 534, "ffs": 686, "ramb36": 0, "ramb18": 0, "dsps": 0},
+      "u_sdram_phy": {"luts": 391, "ffs": 521, "ramb36": 0, "ramb18": 0, "dsps": 0},
       "u_video_tap": {"luts": 127, "ffs": 187, "ramb36": 0, "ramb18": 0, "dsps": 0},
-      "i_framework": {"luts": 14116, "ffs": 11675, "ramb36": 47, "ramb18": 17, "dsps": 58}
+      "i_framework": {"luts": 14108, "ffs": 11678, "ramb36": 47, "ramb18": 17, "dsps": 58}
     }
   },
   "xc7a200t_headroom": {
-    "luts_free": 77480,
-    "luts_free_pct": 57.91,
-    "ffs_free": 225558,
-    "ffs_free_pct": 84.29,
+    "luts_free": 77505,
+    "luts_free_pct": 57.93,
+    "ffs_free": 225458,
+    "ffs_free_pct": 84.25,
     "bram_tiles_free": 41.5,
     "bram_tiles_free_pct": 11.37,
     "dsps_free": 579,

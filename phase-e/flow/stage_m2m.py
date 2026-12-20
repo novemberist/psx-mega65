@@ -38,6 +38,7 @@ _c_stage = _load_mod("phase_c_stage_core", ROOT / "phase-c" / "flow" / "stage_co
 _d_stage = _load_mod("phase_d_stage_core", ROOT / "phase-d" / "flow" / "stage_core.py")
 savestate_cdc = _c_stage.savestate_cdc
 memcard_retry_fix = _d_stage.memcard_retry_fix
+memorymux_reset_fix = _d_stage.memorymux_reset_fix
 
 M2M_SRC = ROOT / "build" / "phase-a" / "demo" / "m2m"
 PSX_SRC = ROOT / "build" / "phase-b1" / "psx"
@@ -100,6 +101,7 @@ def stage_psx_core() -> dict:
                 "memorymux bios icache fill",
             )
             changes["bios_icache_fill"] = "Propagate mem_isCache on KSEG0 BIOS instruction fetches"
+            data = memorymux_reset_fix(data, changes)
         if name == "dma.vhd":
             data = replace_once(
                 data,
@@ -303,6 +305,72 @@ def patch_top_r6(path: Path) -> None:
         "top_r6 CORE video field",
     )
     path.write_text(text)
+
+
+def patch_ascal_and_hdmi_and_xdc(m2m_root: Path) -> None:
+    """Eliminate ascal boundary CDC-7, HDMI REQP-1580, and common.xdc [Vivado 12-4739]."""
+    ascal_p = m2m_root / "vhdl" / "av_pipeline" / "ascal.vhd"
+    ascal = ascal_p.read_text()
+    ascal = replace_once(
+        ascal,
+        "  ATTRIBUTE ramstyle : string;\n",
+        "  ATTRIBUTE ramstyle : string;\n  ATTRIBUTE ASYNC_REG : string;\n",
+        "ascal ASYNC_REG attr decl",
+    )
+    for sig in ("i_reset_na", "avl_reset_na", "o_reset_na"):
+        ascal = replace_once(
+            ascal,
+            f"  SIGNAL {sig} : std_logic;\n",
+            f"  SIGNAL {sig}_s1 : std_logic;\n"
+            f"  SIGNAL {sig} : std_logic;\n"
+            f'  ATTRIBUTE ASYNC_REG OF {sig}_s1 : SIGNAL IS "TRUE";\n'
+            f'  ATTRIBUTE ASYNC_REG OF {sig} : SIGNAL IS "TRUE";\n',
+            f"ascal {sig} sync decl",
+        )
+    ascal = replace_once(
+        ascal,
+        "  i_reset_na<='0'   WHEN reset_na='0' ELSE '1' WHEN rising_edge(i_clk);\n"
+        "  o_reset_na<='0'   WHEN reset_na='0' ELSE '1' WHEN rising_edge(o_clk);\n"
+        "  avl_reset_na<='0' WHEN reset_na='0' ELSE '1' WHEN rising_edge(avl_clk);\n",
+        "  i_reset_na_s1   <= '0' WHEN reset_na='0' ELSE '1' WHEN rising_edge(i_clk);\n"
+        "  i_reset_na      <= '0' WHEN reset_na='0' ELSE i_reset_na_s1 WHEN rising_edge(i_clk);\n"
+        "  o_reset_na_s1   <= '0' WHEN reset_na='0' ELSE '1' WHEN rising_edge(o_clk);\n"
+        "  o_reset_na      <= '0' WHEN reset_na='0' ELSE o_reset_na_s1 WHEN rising_edge(o_clk);\n"
+        "  avl_reset_na_s1 <= '0' WHEN reset_na='0' ELSE '1' WHEN rising_edge(avl_clk);\n"
+        "  avl_reset_na    <= '0' WHEN reset_na='0' ELSE avl_reset_na_s1 WHEN rising_edge(avl_clk);\n",
+        "ascal 2-ff reset syncs",
+    )
+    ascal_p.write_text(ascal)
+
+    xdc_p = m2m_root / "common.xdc"
+    xdc = xdc_p.read_text()
+    xdc = replace_once(
+        xdc,
+        "set_false_path -through [get_pins i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/reset_na]\n",
+        "# Replaced post-synth by crossings.tcl on i_ascal/*_reset_na*_reg/CLR (avoids [Vivado 12-4739])\n",
+        "common.xdc ascal reset_na false_path",
+    )
+    xdc_p.write_text(xdc)
+
+    vclk_p = m2m_root / "vhdl" / "controllers" / "HDMI" / "video_out_clock.vhd"
+    vclk = vclk_p.read_text()
+    vclk = replace_once(
+        vclk,
+        "  U_BUFG_0: component bufg\n"
+        "    port map (\n"
+        "      i => clko_u_x5,\n"
+        "      o => clko_x5\n"
+        "    );\n",
+        "  U_BUFG_0: component bufgmux_ctrl\n"
+        "    port map (\n"
+        "      s  => clk_mux,\n"
+        "      i0 => clki_div,\n"
+        "      i1 => clko_u_x5,\n"
+        "      o  => clko_x5\n"
+        "    );\n",
+        "video_out_clock U_BUFG_0 bufgmux_ctrl",
+    )
+    vclk_p.write_text(vclk)
 
 
 def patch_interlace_video(m2m_root: Path) -> None:
@@ -627,6 +695,7 @@ def stage_m2m() -> None:
     patch_framework(M2M_STAGE / "M2M" / "vhdl" / "framework.vhd")
     patch_top_r6(M2M_STAGE / "M2M" / "vhdl" / "top_mega65-r6.vhd")
     patch_interlace_video(M2M_STAGE / "M2M")
+    patch_ascal_and_hdmi_and_xdc(M2M_STAGE / "M2M")
 
     # Install PSX QNICE host firmware and patch M2M ROM hooks, then assemble ROM
     patch_m2m_rom_sources(M2M_STAGE)

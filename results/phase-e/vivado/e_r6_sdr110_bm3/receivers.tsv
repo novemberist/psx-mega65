@@ -20,6 +20,7 @@ rst_vid_sync	1	1	cdc
 sdr_rst_1x	1	1	cdc
 sdr_rst_2x	1	1	cdc
 sdr_rst_3x	1	1	cdc
+aud_rst_1x	1	1	cdc
 phy_rst_pipe	1	1	cdc
 vram_cmd_w_gray	5	5	cdc
 vram_cmd_r_gray	5	5	cdc

@@ -56,18 +56,23 @@ module b2_arbiter #(
         end
     endfunction
 
-    reg       locked_valid;
-    reg       locked_is_cpu;
-    reg [3:0] cpu_credits;
-    reg [1:0] cmd_wait;
-    reg [3:0] wr_wait;
-    reg       last_was_write;
-    reg [3:0] short_streak;
-    reg [3:0] wr_streak;
-    reg [1:0] rd_bypass_cnt;
+    reg        out_valid;
+    reg        out_write;
+    reg        out_is_cpu;
+    reg [25:3] out_addr;
+    reg [63:0] out_wdata;
+    reg [7:0]  out_enables;
 
-    reg       sel_valid;
-    reg       sel_is_cpu;
+    reg [3:0]  cpu_credits;
+    reg [1:0]  cmd_wait;
+    reg [3:0]  wr_wait;
+    reg        last_was_write;
+    reg [3:0]  short_streak;
+    reg [3:0]  wr_streak;
+    reg [1:0]  rd_bypass_cnt;
+
+    reg        sel_valid;
+    reg        sel_is_cpu;
 
     wire vram_rd = vram_req_valid && !vram_req_write;
     wire vram_wr = vram_req_valid &&  vram_req_write;
@@ -78,10 +83,7 @@ module b2_arbiter #(
     always @* begin
         sel_valid  = 1'b0;
         sel_is_cpu = 1'b0;
-        if (locked_valid) begin
-            sel_valid  = 1'b1;
-            sel_is_cpu = locked_is_cpu;
-        end else if (ctrl_initialized && (cmd_wait == 2'd0)) begin
+        if (!out_valid && ctrl_initialized && (cmd_wait == 2'd0)) begin
             if (vram_rd && vram_req_is_short && (short_streak < 4'd4 || !cpu_req_valid)) begin
                 sel_valid  = 1'b1;
                 sel_is_cpu = 1'b0;
@@ -104,20 +106,24 @@ module b2_arbiter #(
         end
     end
 
-    assign ctrl_valid   = sel_valid;
-    assign ctrl_addr    = sel_is_cpu ? {2'b00, cpu_req_addr} : map_vram(vram_req_addr);
-    assign ctrl_write   = sel_is_cpu ? cpu_req_write : vram_req_write;
-    assign ctrl_wdata   = sel_is_cpu ? cpu_req_wdata : vram_req_wdata;
-    assign ctrl_enables = sel_is_cpu ? cpu_req_be    : vram_req_be;
+    wire arb_fire  = sel_valid;
+    wire sel_write = sel_is_cpu ? cpu_req_write : vram_req_write;
 
-    wire ctrl_fire = ctrl_valid && ctrl_ready;
-    assign vram_req_ready = ctrl_fire && !sel_is_cpu;
-    assign cpu_req_ready  = ctrl_fire &&  sel_is_cpu;
+    assign vram_req_ready = arb_fire && !sel_is_cpu;
+    assign cpu_req_ready  = arb_fire &&  sel_is_cpu;
+
+    assign ctrl_valid   = out_valid;
+    assign ctrl_addr    = out_addr;
+    assign ctrl_write   = out_write;
+    assign ctrl_wdata   = out_wdata;
+    assign ctrl_enables = out_enables;
+
+    wire ctrl_fire = out_valid && ctrl_ready;
 
     // Track in-order read owners (u44_controller has at most 3 reads in flight).
     reg [7:0] rd_owner_ring;
     reg [2:0] rd_wptr, rd_rptr;
-    wire      rd_push = ctrl_fire && !ctrl_write;
+    wire      rd_push = ctrl_fire && !out_write;
 
     // Track write completion pipeline (u44_controller completes writes 4 edges after WRIT).
     reg [3:0] vram_wr_pipe;
@@ -132,8 +138,12 @@ module b2_arbiter #(
 
     always @(posedge clk_sdr) begin
         if (rst_sdr) begin
-            locked_valid   <= 1'b0;
-            locked_is_cpu  <= 1'b0;
+            out_valid      <= 1'b0;
+            out_write      <= 1'b0;
+            out_is_cpu     <= 1'b0;
+            out_addr       <= 23'd0;
+            out_wdata      <= 64'd0;
+            out_enables    <= 8'd0;
             cpu_credits    <= 4'(CPU_QUOTA);
             cmd_wait       <= 2'd0;
             wr_wait        <= 4'd0;
@@ -147,29 +157,28 @@ module b2_arbiter #(
             vram_wr_pipe   <= 4'd0;
             cpu_wr_pipe    <= 4'd0;
         end else begin
-            if (ctrl_valid && !ctrl_ready) begin
-                locked_valid  <= 1'b1;
-                locked_is_cpu <= sel_is_cpu;
-            end else begin
-                locked_valid  <= 1'b0;
-            end
+            if (arb_fire) begin
+                out_valid   <= 1'b1;
+                out_is_cpu  <= sel_is_cpu;
+                out_addr    <= sel_is_cpu ? {2'b00, cpu_req_addr} : map_vram(vram_req_addr);
+                out_write   <= sel_write;
+                out_wdata   <= sel_is_cpu ? cpu_req_wdata : vram_req_wdata;
+                out_enables <= sel_is_cpu ? cpu_req_be    : vram_req_be;
 
-            if (ctrl_fire) begin
-                cmd_wait       <= 2'd3;
-                last_was_write <= ctrl_write;
-                if (!ctrl_write) begin
+                last_was_write <= sel_write;
+                if (!sel_write) begin
                     wr_wait <= 4'd8;
                 end else if (wr_wait != 4'd0) begin
                     wr_wait <= wr_wait - 4'd1;
                 end
 
-                if (!sel_is_cpu && !ctrl_write && vram_req_is_short) begin
+                if (!sel_is_cpu && !sel_write && vram_req_is_short) begin
                     if (short_streak != 4'd15) short_streak <= short_streak + 4'd1;
                 end else if (sel_is_cpu || !cpu_req_valid) begin
                     short_streak <= 4'd0;
                 end
 
-                if (ctrl_write) begin
+                if (sel_write) begin
                     if (wr_streak != 4'd15) wr_streak <= wr_streak + 4'd1;
                     rd_bypass_cnt <= 2'd0;
                 end else begin
@@ -178,17 +187,7 @@ module b2_arbiter #(
                         rd_bypass_cnt <= rd_bypass_cnt + 2'd1;
                     end
                 end
-            end else begin
-                if (cmd_wait != 2'd0) cmd_wait <= cmd_wait - 2'd1;
-                if (wr_wait  != 4'd0) wr_wait  <= wr_wait  - 4'd1;
-                if (!cpu_req_valid)   short_streak <= 4'd0;
-                if (!any_wr) begin
-                    if (!(vram_rd || cpu_rd)) wr_streak <= 4'd0;
-                    rd_bypass_cnt <= 2'd0;
-                end
-            end
 
-            if (ctrl_fire) begin
                 if (!sel_is_cpu) begin
                     cpu_credits <= 4'(CPU_QUOTA);
                 end else if (cpu_req_last) begin
@@ -198,20 +197,35 @@ module b2_arbiter #(
                         cpu_credits <= cpu_credits - 4'd1;
                     end
                 end
-            end else if (!vram_req_valid && !locked_valid) begin
-                cpu_credits <= 4'(CPU_QUOTA);
+            end else begin
+                if (ctrl_fire) begin
+                    out_valid <= 1'b0;
+                    cmd_wait  <= 2'd2;
+                end else if (!out_valid && (cmd_wait != 2'd0)) begin
+                    cmd_wait <= cmd_wait - 2'd1;
+                end
+
+                if (wr_wait != 4'd0) wr_wait <= wr_wait - 4'd1;
+                if (!out_valid) begin
+                    if (!cpu_req_valid) short_streak <= 4'd0;
+                    if (!any_wr) begin
+                        if (!(vram_rd || cpu_rd)) wr_streak <= 4'd0;
+                        rd_bypass_cnt <= 2'd0;
+                    end
+                    if (!vram_req_valid) cpu_credits <= 4'(CPU_QUOTA);
+                end
             end
 
             if (rd_push) begin
-                rd_owner_ring[rd_wptr] <= !sel_is_cpu;
+                rd_owner_ring[rd_wptr] <= !out_is_cpu;
                 rd_wptr                <= rd_wptr + 3'd1;
             end
             if (ctrl_read_done) begin
                 rd_rptr <= rd_rptr + 3'd1;
             end
 
-            vram_wr_pipe <= {vram_wr_pipe[2:0], ctrl_fire &&  ctrl_write && !sel_is_cpu};
-            cpu_wr_pipe  <= {cpu_wr_pipe[2:0],  ctrl_fire &&  ctrl_write &&  sel_is_cpu};
+            vram_wr_pipe <= {vram_wr_pipe[2:0], ctrl_fire && out_write && !out_is_cpu};
+            cpu_wr_pipe  <= {cpu_wr_pipe[2:0],  ctrl_fire && out_write &&  out_is_cpu};
         end
     end
 

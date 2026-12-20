@@ -128,12 +128,12 @@ proc constrain_ram_crossing {label dst_pat src_clk_name maxd} {
 }
 
 # Explicit async reset CLR exclusion for i_ascal (replacing M2M/common.xdc -through reset_na which dissolves post-synth)
-set ascal_clr [get_pins -quiet {i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/*_reset_na_reg/CLR}]
+set ascal_clr [get_pins -quiet {i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/*_reset_na*_reg/CLR}]
 if {[llength $ascal_clr]} {
     set_false_path -to $ascal_clr
 }
 
-# 4. Reset synchronizers inside e1_psx_m2m_core (psx1 -> psx2/psx3/pixel/u44_logic)
+# 4. Reset synchronizers inside e1_psx_m2m_core (psx1 -> psx2/psx3/pixel/u44_logic, audio -> psx1)
 foreach {label cell_name excl_pat} {
     rst_2x_sync  {CORE/u_psx_m2m/rst2x_sync_reg_reg[0]}                    {}
     rst_3x_sync  {CORE/u_psx_m2m/rst3x_sync_reg_reg[0]}                    {}
@@ -141,6 +141,7 @@ foreach {label cell_name excl_pat} {
     sdr_rst_1x   {CORE/u_psx_m2m/sdr_rst_1x_s1_reg*}                       {}
     sdr_rst_2x   {CORE/u_psx_m2m/sdr_rst_2x_s1_reg*}                       {}
     sdr_rst_3x   {CORE/u_psx_m2m/sdr_rst_3x_s1_reg*}                       {}
+    aud_rst_1x   {CORE/u_psx_m2m/u_audio/aud_rst_1x_s1_reg*}               {}
     phy_rst_pipe {CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.rst_pipe_reg[0]}   {*reset_m2m_n_o_reg*}
 } {
     set dst [get_cells -quiet $cell_name]

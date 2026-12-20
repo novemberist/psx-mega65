@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.2 (lin64) Build 6713330 Sat Nov 07 07:29:37 UTC 2026
-| Date         : Sun Dec 20 09:05:53 2026
+| Date         : Sun Dec 20 12:35:37 2026
 | Host         : fedora running 64-bit Arch Linux
 | Command      : check_timing -verbose -file /home/alex/Projects/psx-mega65/results/phase-e/vivado/e_r6_sdr110_bm3/route/check.rpt
 | Design       : mega65_r6
@@ -19,8 +19,8 @@ Table of Contents
 2. checking constant_clock (0)
 3. checking pulse_width_clock (0)
 4. checking unconstrained_internal_endpoints (0)
-5. checking no_input_delay (29)
-6. checking no_output_delay (58)
+5. checking no_input_delay (27)
+6. checking no_output_delay (52)
 7. checking multiple_clock (0)
 8. checking generated_clocks (0)
 9. checking loops (0)
@@ -50,9 +50,9 @@ Table of Contents
  There are 0 pins that are not constrained for maximum delay due to constant clock.
 
 
-5. checking no_input_delay (29)
+5. checking no_input_delay (27)
 -------------------------------
- There are 29 input ports with no input delay specified. (HIGH)
+ There are 25 input ports with no input delay specified. (HIGH)
 
 audio_scl_io
 audio_sda_io
@@ -76,20 +76,19 @@ i2c_scl_io
 i2c_sda_io
 kb_io2_i
 reset_button_i
-sd2_cd_i
-sd2_miso_i
-sd_cd_i
-sd_miso_i
 uart_rxd_i
 vga_scl_io
 vga_sda_io
 
- There are 0 input ports with no input delay but user has a false path constraint.
+ There are 2 input ports with no input delay but user has a false path constraint. (MEDIUM)
+
+sd2_cd_i
+sd_cd_i
 
 
-6. checking no_output_delay (58)
+6. checking no_output_delay (52)
 --------------------------------
- There are 56 ports with no output delay specified. (HIGH)
+ There are 50 ports with no output delay specified. (HIGH)
 
 audio_bick_o
 audio_lrclk_o
@@ -108,12 +107,6 @@ i2c_sda_io
 kb_io0_o
 kb_io1_o
 paddle_drain_o
-sd2_clk_o
-sd2_mosi_o
-sd2_reset_o
-sd_clk_o
-sd_mosi_o
-sd_reset_o
 tmds_clk_p_o
 tmds_data_p_o[0]
 tmds_data_p_o[1]

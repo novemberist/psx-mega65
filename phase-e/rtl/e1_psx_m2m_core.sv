@@ -146,10 +146,6 @@ module e1_psx_m2m_core #(
     wire rst3x   = rst3x_sync_reg[1];
     wire rst_vid = rst_vid_sync_reg[1];
 
-    // Registered copy of reset_hard_i in clk1x breaks M2M combinational OR -> u_sdram_phy CDC-10 Critical
-    (* DONT_TOUCH = "TRUE" *) reg reset_hard_1x_q = 1'b1;
-    always @(posedge clk1x) reset_hard_1x_q <= reset_hard_i;
-
     // Synchronize rst_sdr back to clk1x/clk2x/clk3x so an isolated SDRAM MMCM lock loss cleanly resets FIFO writers
     wire        clk_sdr, rst_sdr;
     (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *) reg sdr_rst_1x_s1 = 1'b1, sdr_rst_1x_s2 = 1'b1;
@@ -745,7 +741,7 @@ module e1_psx_m2m_core #(
         .PHY_SIM_BYPASS(PHY_SIM_BYPASS)
     ) u_sdram_phy (
         .clk100_i           (clk100_i),
-        .rst_i              (reset_hard_1x_q),
+        .rst_i              (b1_rst1x),
         .sim_clk_sdr_i      (sim_clk_sdr_i),
         .sim_rst_sdr_i      (sim_rst_sdr_i),
         .clk_sdr_o          (clk_sdr),

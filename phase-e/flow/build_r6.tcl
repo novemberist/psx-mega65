@@ -18,6 +18,7 @@ set synth_cwd [file join $m2m_stage CORE CORE-R6.runs synth_1]
 file mkdir $out_vdo
 file mkdir $reports_dir
 file mkdir $synth_cwd
+file delete -force [file join $reports_dir done.txt] [file join $reports_dir endpoints.tsv]
 
 set version_file [open [file join $reports_dir version.txt] w]
 puts $version_file [version]
