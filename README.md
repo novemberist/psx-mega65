@@ -2,6 +2,16 @@
 
 Die [Machbarkeitsstudie als PDF](feasibility-study.pdf) und der [Markdown-Report](feasibility-study.md) beschreiben den vorgeschlagenen Port für den XC7A200T. Die Studie empfiehlt einen R6-Prototyp mit separaten Datenpfaden für SDRAM, HyperRAM und lokalen Block-RAM.
 
+## Abgeschlossene Phase E
+
+**Phase E ist abgeschlossen (`mega65_r6` @ `110 MHz`, `BANK_MODE=3`, Full-Chip-Vivado-2026.2-Closure ohne Bitstream-Erzeugung).** Der komplette PSX-Core ist in das M2M-R6-System ([`mega65.vhd`](phase-e/m2m/mega65.vhd), [`e1_psx_m2m_core`](phase-e/rtl/e1_psx_m2m_core.sv)) inklusive [`e1_pad_mapper`](phase-e/rtl/e1_pad_mapper.sv), [`e1_vram_bridge`](phase-e/rtl/e1_vram_bridge.sv), [`e1_sdram_phy`](phase-e/rtl/e1_sdram_phy.sv) und der QNICE-MMIO-Bridge [`e2_qnice_bridge`](phase-e/rtl/e2_qnice_bridge.sv) (`DEV_ID = 0x0110`) integriert und Ende-zu-Ende verifiziert:
+
+- **E1 Pad Mapper & VRAM Bridge (Verilator `ALL_E1_PAD_PASSED`, `ALL_E1_VRAM_BRIDGE_PASSED`):** `keys=14`, `joy1=ok`, `osd_lock=ok`, `combo=4028`; VRAM-Bridge mit entkoppeltem Skid-Buffer bei `110 MHz` (`bank_mode=0` und `bank_mode=3`, `writes=1675`, `reads=11169`, `cpu_MB_s=48.009`) inkl. Negativkontrolle.
+- **E2 QNICE End-to-End (XSim `ALL_E2_QNICE_PASSED`):** BIOS-Load + IEEE-CRC-32 (`bios_crc=53954734`, `neg_crc=d711fbf2`), TOC (`400w`) + `16` CD-Sektoren (`cd_misses=0`), MemCard-1 Load/Abort/Commit (`mc_gen=1`, `mc_crc=a17230d7`) und PSX-Vollsystemtest (`magic=d4505001`, `flags=ff`, `pad=bfd7`, `gte=1400`, `cd=30444301`, `mc=a6a7a4a5`, `aud_valid=5026`, `aud_under=0`, `px=76800`, `lines=240`, `tap_crc=010bbc33`).
+- **Full-Chip-Vivado-2026.2-Closure (`xc7a200tfbg484-2`):** **`WNS = +0,023 ns`**, **`WHS = +0,036 ns`**, **`WPWS = +0,264 ns`**, `0` Register-/U44-I/O-Violations (`u44_in`: `+0,572 / +0,540 ns`, `u44_out`: `+3,573 / +0,562 ns`), **`48 / 48` U44-DQ-IOB-Register**, `96.943 / 96.943` geroutete Netze (`0` Fehler), **`31 / 31` Bus-Skew-Checks `MET`**, `0` interne `CORE/`-Critical-CDCs sowie `0` ignorierte `CORE/`-/`phase-e`-Exceptions bei **`56.040` LUTs (`41,88 %`)**, **`41.866` FFs (`15,64 %`)**, **`323,5 / 365` BRAM-Tiles (`88,63 %`, `41,5` frei)**, **`161` DSPs (`21,76 %`)**, `6` MMCMs, `1` PLL und `20` BUFGCTRL. Gerouteter Checkpoint: `build/phase-e/vivado/mega65_r6_routed.dcp`.
+
+[E-Bericht](results/phase-e/README.md) · [E-Zusammenfassung](results/phase-e/summary.json) · [QNICE-XSim-Log](results/phase-e/sim/e2_qnice.log)
+
 ## Abgeschlossene Phase D
 
 **Phase D ist abgeschlossen und für Phase E (MEGA65-R6-M2M-Vollintegration & QNICE-SD-Loader) freigegeben.** Auf Basis des vollständigen `psx_mister`-Cores ([`d_psx_core`](phase-d/rtl/d_psx_core.vhd) / [`d_subsystem`](phase-d/rtl/d_subsystem.sv)) sind nun alle fehlenden Konsolen-Subsysteme für `xc7a200tfbg484-2` @ `110 MHz` (`BANK_MODE=3`, `CPU_QUOTA=5`) funktional, in XSim und in Vivado 2026.2 verifiziert:
@@ -82,6 +92,7 @@ Die Arbeitsmappe trennt Sollwerte, Simulation und Messungen auf dem Board. Sie e
 | [phase-b3](phase-b3/) | Videoausgabepfad (Native-RGB-Tap, M2M-`ascal`/HyperRAM-Wrapper, HDMI-TMDS-Encoder, OOC-Subsystem) |
 | [phase-c](phase-c/) | Vollständiger PSX-Core (`stage_core.py`, `c_spu_local`, `c2_cpu_bridge`, `c_psx_core`, `c_subsystem`, Cold-Boot-TB) |
 | [phase-d](phase-d/) | Audio-FIR (`44,1->48 kHz`), P65CD-BRAM-Ring (`32` Sektoren), MemCard-1-Store (`128 KiB`), Vollsystem-XSim & Vivado-OOC |
+| [phase-e](phase-e/) | MEGA65-R6-M2M-Gesamtintegration, Pad-Mapper, QNICE-MMIO-Bridge (`0x0110`), Full-Chip-Vivado-Closure (bis Routed DCP) |
 | [tools](tools/) | PC-Konverter und Prüfer für P65CD, SDRAM-Adressmodell, Bandbreitenrechnung und PDF-Erzeugung |
 | [tests](tests/) | Unittests mit synthetischen Daten und Gegenproben zu den Messwerten |
 | [experiments](experiments/) | Isolierte RTL-Versuche, Testbenches und Syntheseskripte |

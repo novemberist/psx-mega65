@@ -1,0 +1,8 @@
+Vivado v2026.2 (64-bit)
+SW Build 6713330 on Sat Nov 07 07:29:37 UTC 2026
+IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+Tool Version Limit: 2026.11
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+

@@ -1,0 +1,6 @@
+PASS e1_pad keys=14 joy1=ok osd_lock=ok combo=4028
+ALL_E1_PAD_PASSED
+- phase-e/sim/e1_pad_tb.sv:122: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.055 devel
+- Verilator: $finish at 2ns; walltime 0.000 s; speed 16.782 us/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 4 MB

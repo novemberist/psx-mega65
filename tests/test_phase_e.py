@@ -1,0 +1,225 @@
+"""Independent regression checks for Phase E RTL/flow safety, E1/E2 simulations, Vivado full-chip closure, and CDC audit."""
+import csv
+import json
+from pathlib import Path
+import re
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+PHASE = ROOT / "phase-e"
+RES = ROOT / "results" / "phase-e"
+SIM = RES / "sim"
+VDIR = RES / "vivado" / "e_r6_sdr110_bm3"
+
+
+def read_tsv(path: Path) -> list[dict[str, str]]:
+    with path.open(newline="") as f:
+        return list(csv.DictReader(f, delimiter="\t"))
+
+
+def parse_kv_line(txt: str, prefix: str) -> dict[str, str]:
+    m = re.search(rf"(?m)^{re.escape(prefix)},(.*)$", txt)
+    assert m is not None, f"Missing {prefix} line"
+    return dict(item.split("=", 1) for item in m.group(1).split(","))
+
+
+class PhaseEFlowAndHygieneTest(unittest.TestCase):
+    def test_no_bitstream_or_hardware_commands_in_phase_e(self):
+        scripts = [*PHASE.rglob("*.tcl"), *PHASE.rglob("*.sh"), *PHASE.rglob("*.py")]
+        self.assertGreaterEqual(len(scripts), 8)
+        forbidden_re = (
+            r"\b("
+            + "|".join(
+                [
+                    "write_" + "bitstream",
+                    "connect_" + "hw_server",
+                    "program_" + "hw_devices",
+                    "open_" + "hw_target",
+                    "create_" + "hw_cfgmem",
+                ]
+            )
+            + r")\b"
+        )
+        for path in scripts:
+            text = path.read_text()
+            self.assertNotRegex(text, forbidden_re, msg=f"Disallowed hardware command in {path}")
+
+    def test_no_local_fixture_strings_in_phase_e(self):
+        forbidden = ("test" + "data", "sc" + "ph5502", "bapho" + "met")
+        targets = [
+            p
+            for base in (PHASE, RES)
+            for p in base.rglob("*")
+            if p.is_file()
+        ]
+        targets.append(Path(__file__))
+        self.assertGreater(len(targets), 15)
+        for path in targets:
+            lower = path.read_text(errors="ignore").lower()
+            for tok in forbidden:
+                self.assertNotIn(tok, lower, msg=f"Forbidden fixture token {tok!r} in {path}")
+
+
+class PhaseESimulationLogsTest(unittest.TestCase):
+    def test_e1_pad_log(self):
+        txt = (SIM / "e1_pad.log").read_text()
+        m = re.search(r"(?m)^PASS e1_pad (.*)$", txt)
+        self.assertIsNotNone(m)
+        kv = dict(item.split("=", 1) for item in m.group(1).split())
+        self.assertEqual(kv["keys"], "14")
+        self.assertEqual(kv["joy1"], "ok")
+        self.assertEqual(kv["osd_lock"], "ok")
+        self.assertEqual(kv["combo"], "4028")
+        self.assertIn("ALL_E1_PAD_PASSED", txt)
+
+    def test_e1_vram_bridge_log(self):
+        txt = (SIM / "e1_vram_bridge.log").read_text()
+        rows = re.findall(r"(?m)^PASS bridge_tb (.*)$", txt)
+        self.assertEqual(len(rows), 2)
+        seen_modes = set()
+        for row in rows:
+            kv = dict(item.split("=", 1) for item in row.split())
+            self.assertEqual(kv["mhz"], "110")
+            self.assertEqual(kv["writes"], "1675")
+            self.assertEqual(kv["reads"], "11169")
+            self.assertGreater(float(kv["cpu_MB_s"]), 45.0)
+            seen_modes.add(kv["bank_mode"])
+        self.assertEqual(seen_modes, {"0", "3"})
+        self.assertIn("PASS negative control caught injected mismatch", txt)
+        self.assertIn("ALL_E1_VRAM_BRIDGE_PASSED", txt)
+
+    def test_e2_qnice_log(self):
+        txt = (SIM / "e2_qnice.log").read_text()
+        self.assertEqual(re.findall(r"(?m)^(ERROR:|Fatal:)", txt), [])
+        kv = parse_kv_line(txt, "PASS_E2_QNICE")
+        self.assertEqual(kv["bios_crc"], "53954734")
+        self.assertEqual(kv["neg_crc"], "d711fbf2")
+        self.assertEqual(kv["magic"], "d4505001")
+        self.assertEqual(kv["flags"], "ff")
+        self.assertEqual(kv["pad"], "bfd7")
+        self.assertEqual(kv["gte"], "1400")
+        self.assertEqual(kv["cd"], "30444301")
+        self.assertEqual(kv["mc"], "a6a7a4a5")
+        self.assertEqual(kv["cd_misses"], "0")
+        self.assertGreaterEqual(int(kv["aud_valid"]), 300)
+        self.assertGreaterEqual(int(kv["aud_nz"]), 50)
+        self.assertEqual(kv["aud_under"], "0")
+        self.assertEqual(kv["mc_gen"], "1")
+        self.assertEqual(kv["mc_crc"], "a17230d7")
+        self.assertEqual(kv["px"], "76800")
+        self.assertEqual(kv["lines"], "240")
+        self.assertEqual(kv["tap_crc"], "010bbc33")
+        self.assertIn("ALL_E2_QNICE_PASSED", txt)
+
+
+class PhaseEVivadoClosureTest(unittest.TestCase):
+    def test_full_chip_closure_and_summary_match(self):
+        done = (VDIR / "done.txt").read_text().strip()
+        self.assertEqual(done, "mega65_r6 mhz=110 bank_mode=3 part=xc7a200tfbg484-2 io_valid=1")
+
+        # Setup / Hold / Pulse-Width summary from timing.rpt & timing_min.rpt
+        t_txt = (VDIR / "timing.rpt").read_text()
+        m_sum = re.search(
+            r"^\s*([-\d.]+)\s+([-\d.]+)\s+(\d+)\s+(\d+)\s+([-\d.]+)\s+([-\d.]+)\s+(\d+)\s+(\d+)\s+([-\d.]+)\s+([-\d.]+)\s+(\d+)\s+(\d+)\s*$",
+            t_txt,
+            re.M,
+        )
+        self.assertIsNotNone(m_sum, "Could not parse Design Timing Summary in timing.rpt")
+        wns, tns, tns_fail, tns_tot = float(m_sum.group(1)), float(m_sum.group(2)), int(m_sum.group(3)), int(m_sum.group(4))
+        whs, ths, ths_fail, ths_tot = float(m_sum.group(5)), float(m_sum.group(6)), int(m_sum.group(7)), int(m_sum.group(8))
+        wpws, tpws, tpws_fail, tpws_tot = float(m_sum.group(9)), float(m_sum.group(10)), int(m_sum.group(11)), int(m_sum.group(12))
+        self.assertGreaterEqual(wns, 0.0)
+        self.assertGreaterEqual(whs, 0.0)
+        self.assertGreaterEqual(wpws, 0.0)
+        self.assertEqual(tns_fail, 0)
+        self.assertEqual(ths_fail, 0)
+        self.assertEqual(tpws_fail, 0)
+
+        # Endpoints TSV
+        ep = read_tsv(VDIR / "endpoints.tsv")
+        self.assertEqual([r for r in ep if r["group"] in {"reg_violation", "u44_io_violation"}], [])
+        ep_map = {(r["group"], r["mode"]): float(r["SLACK"]) for r in ep if r["SLACK"]}
+        for io_grp in ("u44_in", "u44_out"):
+            self.assertGreater(ep_map[(io_grp, "max")], 0.0)
+            self.assertGreater(ep_map[(io_grp, "min")], 0.0)
+        for dom in ("clk", "qnice_clk", "hr_clk", "audio_clk", "hdmi_clk", "psx1", "psx2", "psx3", "pixel", "u44_logic"):
+            self.assertGreater(ep_map[(f"reg_{dom}", "max")], 0.0)
+            self.assertGreater(ep_map[(f"reg_{dom}", "min")], 0.0)
+
+        # Route status
+        route_txt = (VDIR / "route_status.rpt").read_text()
+        self.assertRegex(route_txt, r"# of nets with routing errors\.+\s*:\s*0\b")
+        m_routable = re.search(r"# of routable nets\.+\s*:\s*(\d+)", route_txt)
+        m_routed = re.search(r"# of fully routed nets\.+\s*:\s*(\d+)", route_txt)
+        self.assertIsNotNone(m_routable)
+        self.assertIsNotNone(m_routed)
+        self.assertEqual(m_routable.group(1), m_routed.group(1))
+
+        # Bus skew
+        skew_txt = (VDIR / "bus-skew.rpt").read_text()
+        self.assertNotIn("VIOLATED", skew_txt)
+        skew_met = len(re.findall(r"Slack \(MET\)", skew_txt))
+        self.assertGreater(skew_met, 0)
+
+        # 48/48 DQ IOB packing
+        dq_rows = read_tsv(VDIR / "dq-registers.tsv")
+        self.assertEqual(len(dq_rows), 48)
+        self.assertEqual(sum(1 for r in dq_rows if r["bel"] == "ILOGICE2.IFF"), 16)
+        self.assertEqual(sum(1 for r in dq_rows if r["bel"] == "OLOGICE2.OUTFF"), 16)
+        self.assertEqual(sum(1 for r in dq_rows if r["bel"] == "OLOGICE2.TFF"), 16)
+
+        # Ignored exceptions (0 inside CORE/ or phase-e; skip Vivado Command header line)
+        exc_rows = [
+            ln for ln in (VDIR / "exceptions.rpt").read_text().splitlines()
+            if re.match(r"^\d+\s+", ln)
+        ]
+        self.assertEqual(len(exc_rows), 3)
+        for row in exc_rows:
+            self.assertNotIn("CORE/", row)
+            self.assertNotIn("phase-e", row)
+            self.assertIn("src_arst", row)
+
+        # CDC audit: 0 Critical inside CORE/ (both endpoints inside CORE/)
+        cdc_lines = (VDIR / "cdc.rpt").read_text().splitlines()
+        crit_rows = [ln for ln in cdc_lines if re.match(r"^\s*\d+\s+CDC-\d+\s+Critical\b", ln)]
+        self.assertEqual([ln for ln in crit_rows if ln.count("CORE/") >= 2], [])
+
+        # Utilization
+        util_txt = (VDIR / "route" / "utilization.rpt").read_text()
+        m_lut = re.search(r"\|\s*Slice LUTs\s*\|\s*(\d+)\s*\|\s*\d+\s*\|\s*\d+\s*\|\s*(\d+)\s*\|\s*([\d.]+)\s*\|", util_txt)
+        m_ff = re.search(r"\|\s*Slice Registers\s*\|\s*(\d+)\s*\|\s*\d+\s*\|\s*\d+\s*\|\s*(\d+)\s*\|\s*([\d.]+)\s*\|", util_txt)
+        m_bram = re.search(r"\|\s*Block RAM Tile\s*\|\s*([\d.]+)\s*\|\s*\d+\s*\|\s*\d+\s*\|\s*(\d+)\s*\|\s*([\d.]+)\s*\|", util_txt)
+        m_dsp = re.search(r"\|\s*DSPs\s*\|\s*(\d+)\s*\|\s*\d+\s*\|\s*\d+\s*\|\s*(\d+)\s*\|\s*([\d.]+)\s*\|", util_txt)
+        self.assertTrue(all((m_lut, m_ff, m_bram, m_dsp)))
+        self.assertLessEqual(float(m_bram.group(1)), float(m_bram.group(2)))
+
+        # Compare summary.json against raw reports
+        summary = json.loads((RES / "summary.json").read_text())
+        self.assertEqual(summary["vivado"]["done"], done)
+        self.assertFalse(summary["vivado"]["bitstream_generated"])
+        self.assertAlmostEqual(summary["vivado"]["timing"]["wns_ns"], wns, places=3)
+        self.assertAlmostEqual(summary["vivado"]["timing"]["whs_ns"], whs, places=3)
+        self.assertAlmostEqual(summary["vivado"]["timing"]["wpws_ns"], wpws, places=3)
+        self.assertEqual(summary["vivado"]["timing"]["tns_total_endpoints"], tns_tot)
+        self.assertEqual(summary["vivado"]["timing"]["ths_total_endpoints"], ths_tot)
+        self.assertEqual(summary["vivado"]["timing"]["tpws_total_endpoints"], tpws_tot)
+        self.assertAlmostEqual(summary["vivado"]["endpoints"]["u44_in_max_ns"], ep_map[("u44_in", "max")], places=3)
+        self.assertAlmostEqual(summary["vivado"]["endpoints"]["u44_in_min_ns"], ep_map[("u44_in", "min")], places=3)
+        self.assertAlmostEqual(summary["vivado"]["endpoints"]["u44_out_max_ns"], ep_map[("u44_out", "max")], places=3)
+        self.assertAlmostEqual(summary["vivado"]["endpoints"]["u44_out_min_ns"], ep_map[("u44_out", "min")], places=3)
+        self.assertEqual(summary["vivado"]["routing"]["routable_nets"], int(m_routable.group(1)))
+        self.assertEqual(summary["vivado"]["routing"]["routing_errors"], 0)
+        self.assertEqual(summary["vivado"]["bus_skew"]["met"], skew_met)
+        self.assertEqual(summary["vivado"]["bus_skew"]["violated"], 0)
+        self.assertEqual(summary["vivado"]["dq_iob"]["total"], 48)
+        self.assertEqual(summary["vivado"]["cdc"]["total_critical_rows"], len(crit_rows))
+        self.assertEqual(summary["vivado"]["cdc"]["intra_core_critical"], 0)
+        self.assertEqual(summary["vivado"]["utilization"]["slice_luts"]["used"], int(m_lut.group(1)))
+        self.assertEqual(summary["vivado"]["utilization"]["slice_registers"]["used"], int(m_ff.group(1)))
+        self.assertAlmostEqual(summary["vivado"]["utilization"]["bram_tiles"]["used"], float(m_bram.group(1)), places=1)
+        self.assertEqual(summary["vivado"]["utilization"]["dsps"]["used"], int(m_dsp.group(1)))
+        self.assertTrue(summary["xc7a200t_headroom"]["full_chip_closed"])
+
+
+if __name__ == "__main__":
+    unittest.main()

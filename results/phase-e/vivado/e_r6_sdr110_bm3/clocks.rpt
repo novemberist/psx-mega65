@@ -1,0 +1,238 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.2 (lin64) Build 6713330 Sat Nov 07 07:29:37 UTC 2026
+| Date         : Sun Dec 20 01:39:38 2026
+| Host         : fedora running 64-bit Arch Linux
+| Command      : report_clocks -file /home/alex/Projects/psx-mega65/results/phase-e/vivado/e_r6_sdr110_bm3/clocks.rpt
+| Design       : mega65_r6
+| Device       : 7a200t-fbg484
+| Speed File   : -2  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Clock Report
+
+
+Attributes
+  P: Propagated
+  G: Generated
+  A: Auto-derived
+  R: Renamed
+  V: Virtual
+  I: Inverted
+  S: Pin phase-shifted with Latency mode
+
+Clock              Period(ns)  Waveform(ns)    Attributes  Sources
+clk                10.000      {0.000 5.000}   P           {clk_i}
+hr_rwds            10.000      {2.500 7.500}   P           {hr_rwds_io}
+div_clk            20.000      {0.000 10.000}  P,G         {i_framework/i_video_out_clock/clki_div_reg/Q}
+hr_ck              10.000      {2.500 7.500}   P,G         {hr_clk_p_o}
+sdcard_clk         40.000      {0.000 20.000}  P,G         {i_framework/i_qnice_wrapper/QNICE_SOC/sd_card/Slow_Clock_25MHz_reg/Q}
+u44_ck             9.091       {6.136 10.682}  P,G         {sdram_clk_o}
+CLKFBIN            10.000      {0.000 5.000}   P,G,A       {i_framework/i_clk_m2m/i_clk_qnice/CLKFBOUT}
+audio_clk          81.380      {0.000 40.690}  P,G,A,R     {i_framework/i_clk_m2m/i_clk_audio/CLKOUT0}
+audio_fb_mmcm      50.000      {0.000 25.000}  P,G,A       {i_framework/i_clk_m2m/i_clk_audio/CLKFBOUT}
+bridge80           12.401      {0.000 6.200}   P,G,A,R     {CORE/u_psx_m2m/gen_clocks.u_clocks/stage_a/CLKOUT0}
+clku_fb            50.000      {0.000 25.000}  P,G,A       {i_framework/i_video_out_clock/MMCM/CLKFBOUT}
+fb_a               50.000      {0.000 25.000}  P,G,A       {CORE/u_psx_m2m/gen_clocks.u_clocks/stage_a/CLKFBOUT}
+fb_b               62.004      {0.000 31.002}  P,G,A       {CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKFBOUT}
+fb_v               20.000      {0.000 10.000}  P,G,A       {CORE/u_psx_m2m/gen_clocks.u_clocks/stage_v/CLKFBOUT}
+gen_r6_phy.fb_raw  10.000      {0.000 5.000}   P,G,A       {CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKFBOUT}
+hdmi_clk           13.468      {0.000 6.734}   P,G,A,R     {i_framework/i_video_out_clock/MMCM/CLKOUT1}
+hr_clk             10.000      {0.000 5.000}   P,G,A,R     {i_framework/i_clk_m2m/i_clk_qnice/CLKOUT1}
+hr_clk_del         10.000      {2.500 7.500}   P,G,A,R     {i_framework/i_clk_m2m/i_clk_qnice/CLKOUT3}
+hr_delay_refclk    5.000       {0.000 2.500}   P,G,A,R     {i_framework/i_clk_m2m/i_clk_qnice/CLKOUT2}
+pixel              18.624      {0.000 9.312}   P,G,A,R     {CORE/u_psx_m2m/gen_clocks.u_clocks/stage_v/CLKOUT0}
+psx1               29.526      {0.000 14.763}  P,G,A,R     {CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKOUT0}
+psx2               14.763      {0.000 7.381}   P,G,A,R     {CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKOUT1}
+psx3               9.842       {0.000 4.921}   P,G,A,R     {CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKOUT2}
+qnice_clk          20.000      {0.000 10.000}  P,G,A,R     {i_framework/i_clk_m2m/i_clk_qnice/CLKOUT0}
+tmds_clk           2.694       {0.000 1.347}   P,G,A,R     {i_framework/i_video_out_clock/MMCM/CLKOUT0}
+u44_forward        9.091       {6.136 10.682}  P,G,A,R     {CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT1}
+u44_logic          9.091       {0.000 4.545}   P,G,A,R     {CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0}
+
+
+====================================================
+Generated Clocks
+====================================================
+
+Generated Clock     : div_clk
+Master Source       : clk_i
+Master Clock        : clk
+Divide By           : 2
+Generated Sources   : {i_framework/i_video_out_clock/clki_div_reg/Q}
+
+Generated Clock     : hr_ck
+Master Source       : i_framework/i_clk_m2m/i_clk_qnice/CLKOUT3
+Master Clock        : hr_clk_del
+Multiply By         : 1
+Generated Sources   : {hr_clk_p_o}
+
+Generated Clock     : sdcard_clk
+Master Source       : i_framework/i_clk_m2m/i_clk_qnice/CLKOUT0
+Master Clock        : qnice_clk
+Divide By           : 2
+Generated Sources   : {i_framework/i_qnice_wrapper/QNICE_SOC/sd_card/Slow_Clock_25MHz_reg/Q}
+
+Generated Clock     : u44_ck
+Master Source       : CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_ck/C
+Master Clock        : u44_forward
+Divide By           : 1
+Generated Sources   : {sdram_clk_o}
+
+Generated Clock     : CLKFBIN
+Master Source       : i_framework/i_clk_m2m/i_clk_qnice/CLKIN1
+Master Clock        : clk
+Multiply By         : 1
+Generated Sources   : {i_framework/i_clk_m2m/i_clk_qnice/CLKFBOUT}
+
+Generated Clock     : audio_clk
+Master Source       : i_framework/i_clk_m2m/i_clk_audio/CLKIN1
+Master Clock        : clk
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 35.690 71.380}
+Generated Sources   : {i_framework/i_clk_m2m/i_clk_audio/CLKOUT0}
+
+Generated Clock     : audio_fb_mmcm
+Master Source       : i_framework/i_clk_m2m/i_clk_audio/CLKIN1
+Master Clock        : clk
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 20.000 40.000}
+Generated Sources   : {i_framework/i_clk_m2m/i_clk_audio/CLKFBOUT}
+
+Generated Clock     : bridge80
+Master Source       : CORE/u_psx_m2m/gen_clocks.u_clocks/stage_a/CLKIN1
+Master Clock        : clk
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 1.200 2.401}
+Generated Sources   : {CORE/u_psx_m2m/gen_clocks.u_clocks/stage_a/CLKOUT0}
+
+Generated Clock     : clku_fb
+Master Source       : i_framework/i_video_out_clock/MMCM/CLKIN1
+Master Clock        : clk
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 20.000 40.000}
+Generated Sources   : {i_framework/i_video_out_clock/MMCM/CLKFBOUT}
+
+Generated Clock     : fb_a
+Master Source       : CORE/u_psx_m2m/gen_clocks.u_clocks/stage_a/CLKIN1
+Master Clock        : clk
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 20.000 40.000}
+Generated Sources   : {CORE/u_psx_m2m/gen_clocks.u_clocks/stage_a/CLKFBOUT}
+
+Generated Clock     : fb_b
+Master Source       : CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKIN1
+Master Clock        : bridge80
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 24.802 49.603}
+Generated Sources   : {CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKFBOUT}
+
+Generated Clock     : fb_v
+Master Source       : CORE/u_psx_m2m/gen_clocks.u_clocks/stage_v/CLKIN1
+Master Clock        : clk
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 5.000 10.000}
+Generated Sources   : {CORE/u_psx_m2m/gen_clocks.u_clocks/stage_v/CLKFBOUT}
+
+Generated Clock     : gen_r6_phy.fb_raw
+Master Source       : CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKIN1
+Master Clock        : clk
+Multiply By         : 1
+Generated Sources   : {CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKFBOUT}
+
+Generated Clock     : hdmi_clk
+Master Source       : i_framework/i_video_out_clock/MMCM/CLKIN1
+Master Clock        : clk
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 1.734 3.468}
+Generated Sources   : {i_framework/i_video_out_clock/MMCM/CLKOUT1}
+
+Generated Clock     : hr_clk
+Master Source       : i_framework/i_clk_m2m/i_clk_qnice/CLKIN1
+Master Clock        : clk
+Multiply By         : 1
+Generated Sources   : {i_framework/i_clk_m2m/i_clk_qnice/CLKOUT1}
+
+Generated Clock     : hr_clk_del
+Master Source       : i_framework/i_clk_m2m/i_clk_qnice/CLKIN1
+Master Clock        : clk
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {2.500 2.500 2.500}
+Generated Sources   : {i_framework/i_clk_m2m/i_clk_qnice/CLKOUT3}
+
+Generated Clock     : hr_delay_refclk
+Master Source       : i_framework/i_clk_m2m/i_clk_qnice/CLKIN1
+Master Clock        : clk
+Multiply By         : 2
+Generated Sources   : {i_framework/i_clk_m2m/i_clk_qnice/CLKOUT2}
+
+Generated Clock     : pixel
+Master Source       : CORE/u_psx_m2m/gen_clocks.u_clocks/stage_v/CLKIN1
+Master Clock        : clk
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 4.312 8.624}
+Generated Sources   : {CORE/u_psx_m2m/gen_clocks.u_clocks/stage_v/CLKOUT0}
+
+Generated Clock     : psx1
+Master Source       : CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKIN1
+Master Clock        : bridge80
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 8.562 17.125}
+Generated Sources   : {CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKOUT0}
+
+Generated Clock     : psx2
+Master Source       : CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKIN1
+Master Clock        : bridge80
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 1.181 2.362}
+Generated Sources   : {CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKOUT1}
+
+Generated Clock     : psx3
+Master Source       : CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKIN1
+Master Clock        : bridge80
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -1.279 -2.559}
+Generated Sources   : {CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKOUT2}
+
+Generated Clock     : qnice_clk
+Master Source       : i_framework/i_clk_m2m/i_clk_qnice/CLKIN1
+Master Clock        : clk
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 5.000 10.000}
+Generated Sources   : {i_framework/i_clk_m2m/i_clk_qnice/CLKOUT0}
+
+Generated Clock     : tmds_clk
+Master Source       : i_framework/i_video_out_clock/MMCM/CLKIN1
+Master Clock        : clk
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -3.653 -7.306}
+Generated Sources   : {i_framework/i_video_out_clock/MMCM/CLKOUT0}
+
+Generated Clock     : u44_forward
+Master Source       : CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKIN1
+Master Clock        : clk
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {6.136 5.682 5.227}
+Generated Sources   : {CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT1}
+
+Generated Clock     : u44_logic
+Master Source       : CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKIN1
+Master Clock        : clk
+Edges               : {1 2 3}
+Edge Shifts(ns)     : {0.000 -0.455 -0.909}
+Generated Sources   : {CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0}
+
+
+
+====================================================
+User Uncertainty
+====================================================
+
+
+
+====================================================
+User Jitter
+====================================================
+
+

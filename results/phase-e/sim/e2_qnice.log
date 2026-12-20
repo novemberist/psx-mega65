@@ -1,0 +1,48 @@
+
+****** xsim v2026.2 (64-bit)
+  **** SW Build 6713330 on Sat Nov 07 07:29:37 UTC 2026
+  **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+  **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+  **** Start of session at: Sun Dec 20 01:44:32 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/e2_qnice_sim/xsim_script.tcl
+# xsim {e2_qnice_sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+[E2_QNICE t=122290000] SDRAM & MMCMs locked (STATUS=0x8007)
+[E2_QNICE t=418170000] BIOS 512 QWORDs verified via QNICE CRC32=53954734 (neg_crc=d711fbf2)
+[E2_QNICE t=1274650000] TOC (400w) + 16 CD sectors streamed via QNICE MMIO
+[E2_QNICE t=10000000000] heartbeat flags=0x00000007
+[E2_QNICE t=18012210000] MemCard 1 loaded (128 sectors) via QNICE Window 0x0002
+[E2_QNICE t=18013090000] Bridges idle & drained (STATUS=0x8007)
+[E2_QNICE t=18016250000] Clean boot released via QNICE MMIO (newCDCounter cleared)
+[E2_QNICE t=18147216000] flags=0x00000001
+[E2_QNICE t=18224499000] flags=0x00000003
+[E2_QNICE t=18253075000] flags=0x00000007
+[E2_QNICE t=20000000000] heartbeat flags=0x00000007
+[E2_QNICE t=20920325000] flags=0x0000000f
+[E2_QNICE t=22156298000] flags=0x0000001f
+[E2_QNICE t=30000000000] heartbeat flags=0x0000001f
+[E2_QNICE t=39324362000] flags=0x0000003f
+[E2_QNICE t=40000000000] heartbeat flags=0x0000003f
+[E2_QNICE t=50000000000] heartbeat flags=0x0000003f
+[E2_QNICE t=60000000000] heartbeat flags=0x0000003f
+[E2_QNICE t=60755114000] flags=0x0000007f
+[E2_QNICE t=62524809000] flags=0x000000ff
+[E2_QNICE t=70000000000] heartbeat flags=0x000000ff
+[E2_QNICE t=80000000000] heartbeat flags=0x000000ff
+[E2_QNICE t=90000000000] heartbeat flags=0x000000ff
+[E2_QNICE t=100000000000] heartbeat flags=0x000000ff
+[E2_QNICE t=109667610000] Video 76800x240 crc=010bbc33 Audio valid=4398 nz=4227 -> starting MC save abort/commit
+[E2_QNICE t=110000000000] heartbeat flags=0x000000ff
+[E2_QNICE t=120000000000] heartbeat flags=0x000000ff
+PASS_E2_QNICE,bios_crc=53954734,neg_crc=d711fbf2,magic=d4505001,flags=ff,pad=bfd7,gte=1400,cd=30444301,mc=a6a7a4a5,cd_misses=0,aud_valid=5026,aud_nz=4229,aud_under=0,mc_gen=1,mc_crc=a17230d7,px=76800,lines=240,tap_crc=010bbc33
+$finish called at time : 122731810 ns : File "/home/alex/Projects/psx-mega65/phase-e/sim/e2_qnice_tb.sv" Line 597
+run: Time (s): cpu = 00:00:00.08 ; elapsed = 00:13:28 . Memory (MB): peak = 1162.043 ; gain = 0.000 ; free physical = 3270 ; free virtual = 12359
+exit
+INFO: Simulation Memory Usage: 373340 KB (Peak: 438876 KB)
+INFO: Simulation CPU Usage: 804130 ms
+INFO: [Common 17-206] Exiting xsim at Sun Dec 20 01:58:02 2026...
+ALL_E2_QNICE_PASSED

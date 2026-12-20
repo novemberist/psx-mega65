@@ -1,0 +1,389 @@
+#!/usr/bin/env python3
+"""Stage clean Phase E M2M R6 tree and Phase D PSX core inputs under build/phase-e/.
+
+Never modifies build/phase-a/demo/m2m/, phase-a/, phase-b1/, phase-b2/, phase-b3/,
+phase-c/, phase-d/, or external local fixtures.
+"""
+from __future__ import annotations
+
+from hashlib import sha256
+import importlib.util
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "phase-b1"))
+
+def _load_mod(name: str, path: Path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    assert spec and spec.loader
+    spec.loader.exec_module(mod)
+    return mod
+
+from line_bridge import bridge as line_bridge, check_consumer  # noqa: E402
+from port_guard import protect as port_protect  # noqa: E402
+from prepare import REV, adapt, verify  # noqa: E402
+from settings_bridge import bridge as settings_bridge  # noqa: E402
+from specialize import fixed_gpu  # noqa: E402
+
+sys.path.insert(0, str(ROOT / "phase-c" / "flow"))
+_c_stage = _load_mod("phase_c_stage_core", ROOT / "phase-c" / "flow" / "stage_core.py")
+_d_stage = _load_mod("phase_d_stage_core", ROOT / "phase-d" / "flow" / "stage_core.py")
+savestate_cdc = _c_stage.savestate_cdc
+memcard_retry_fix = _d_stage.memcard_retry_fix
+
+M2M_SRC = ROOT / "build" / "phase-a" / "demo" / "m2m"
+PSX_SRC = ROOT / "build" / "phase-b1" / "psx"
+
+STAGE_ROOT = ROOT / "build" / "phase-e"
+M2M_STAGE = STAGE_ROOT / "m2m-stage"
+PSX_STAGE = STAGE_ROOT / "psx-stage"
+
+
+def digest(path: Path) -> str:
+    return sha256(path.read_bytes()).hexdigest()
+
+
+def replace_once(text: str, old: str, new: str, label: str) -> str:
+    cnt = text.count(old)
+    if cnt != 1:
+        raise ValueError(f"{label}: expected 1 match for {old!r}, found {cnt}")
+    return text.replace(old, new, 1)
+
+
+def stage_psx_core() -> dict:
+    verify(PSX_SRC)
+    if PSX_STAGE.exists():
+        shutil.rmtree(PSX_STAGE)
+    staged = PSX_STAGE / "inputs"
+    rtl_dir = staged / "rtl"
+    rtl_dir.mkdir(parents=True, exist_ok=True)
+
+    qip = (PSX_SRC / "rtl" / "psx.qip").read_text()
+    names = re.findall(r" (\w+\.vhd) \]", qip)
+    if len(names) != 54 or names[:2] != ["dpram.vhd", "RamMLAB.vhd"]:
+        raise ValueError(f"Unexpected psx.qip layout: {names[:5]}")
+
+    changes: dict = {"library_bindings": {}, "unused_imports_removed": {}}
+    paths: list[str] = []
+    gpu_files = set(names[2 : names.index("gpu.vhd") + 1])
+    core_names = ["SyncFifoFallThroughMLAB.vhd"] + [n for n in names[2:] if n != "SyncFifoFallThroughMLAB.vhd"]
+
+    for name in core_names:
+        src = PSX_SRC / "rtl" / name
+        data = src.read_text()
+        if name in gpu_files:
+            data = fixed_gpu(name, data, changes)
+            if name == "gpu_videoout.vhd":
+                check_consumer(data)
+            if name == "gpu_videoout_async.vhd":
+                data = line_bridge(data)
+                data = settings_bridge(data)
+                data = savestate_cdc(data, changes)
+        data = adapt(name, data, changes)
+        if name == "psx_top.vhd":
+            data = replace_once(
+                data,
+                "   gexport : if is_simu = '1' generate",
+                "   gexport : if false generate",
+                "psx_top export",
+            )
+        if name == "memcard.vhd":
+            data = memcard_retry_fix(data, changes)
+        if name in gpu_files:
+            data = port_protect(name, data, changes)
+        (rtl_dir / name).write_text(data)
+        if name != "SyncFifoFallThroughMLAB.vhd":
+            paths.append(f"rtl/{name}")
+
+    (staged / "psx.lst").write_text("".join(p + "\n" for p in paths))
+    for name in ["rtl/memories.vhd", "rtl/fifos.vhd", "rtl/clocks.sv"]:
+        shutil.copyfile(ROOT / "phase-b1" / name, staged / name)
+
+    shutil.copyfile(ROOT / "phase-d" / "rtl" / "audio_coeff_112.hex", staged / "audio_coeff_112.hex")
+    return {"psx_files": len(paths), "changes": changes}
+
+
+def patch_framework(path: Path) -> None:
+    text = path.read_text()
+    text = replace_once(
+        text,
+        "   main_audio_l_i          : in    signed(15 downto 0);\n"
+        "   main_audio_r_i          : in    signed(15 downto 0);\n",
+        "   main_audio_l_i          : in    signed(15 downto 0);\n"
+        "   main_audio_r_i          : in    signed(15 downto 0);\n"
+        "   audio_clk_core_o        : out   std_logic;\n"
+        "   audio_rst_core_o        : out   std_logic;\n"
+        "   audio_clk_pcm_l_i       : in    signed(15 downto 0) := (others => '0');\n"
+        "   audio_clk_pcm_r_i       : in    signed(15 downto 0) := (others => '0');\n"
+        "   audio_clk_pcm_en_i      : in    std_logic := '0';\n"
+        "   main_osd_open_o         : out   std_logic;\n",
+        "framework ports",
+    )
+    text = replace_once(
+        text,
+        "signal audio_left             : std_logic_vector(15 downto 0);\n"
+        "signal audio_right            : std_logic_vector(15 downto 0);\n",
+        "signal audio_left             : std_logic_vector(15 downto 0);\n"
+        "signal audio_right            : std_logic_vector(15 downto 0);\n"
+        "signal audio_av_l             : std_logic_vector(15 downto 0);\n"
+        "signal audio_av_r             : std_logic_vector(15 downto 0);\n",
+        "framework signals",
+    )
+    text = replace_once(
+        text,
+        "   i_main2audio: entity work.cdc_stable\n",
+        "   audio_clk_core_o <= audio_clk;\n"
+        "   audio_rst_core_o <= audio_rst;\n"
+        "   main_osd_open_o  <= not main_csr_keyboard_on;\n"
+        "   audio_av_l       <= std_logic_vector(audio_clk_pcm_l_i) when audio_clk_pcm_en_i = '1' else audio_left;\n"
+        "   audio_av_r       <= std_logic_vector(audio_clk_pcm_r_i) when audio_clk_pcm_en_i = '1' else audio_right;\n\n"
+        "   i_main2audio: entity work.cdc_stable\n",
+        "framework audio/osd assign",
+    )
+    text = replace_once(
+        text,
+        "         audio_left_i            => audio_left,\n"
+        "         audio_right_i           => audio_right,\n",
+        "         audio_left_i            => audio_av_l,\n"
+        "         audio_right_i           => audio_av_r,\n",
+        "framework av_pipeline audio",
+    )
+    path.write_text(text)
+
+
+def patch_top_r6(path: Path) -> None:
+    text = path.read_text()
+    text = replace_once(
+        text,
+        "library work;\nuse work.video_modes_pkg.all;\n",
+        "library unisim;\nuse unisim.vcomponents.all;\n\nlibrary work;\nuse work.video_modes_pkg.all;\n",
+        "top_r6 unisim",
+    )
+    text = replace_once(
+        text,
+        "   signal audio_clk              : std_logic;\n"
+        "   signal audio_reset            : std_logic;\n"
+        "   signal audio_left             : signed(15 downto 0);\n"
+        "   signal audio_right            : signed(15 downto 0);\n",
+        "   signal clk100_buf             : std_logic;\n"
+        "   signal audio_clk              : std_logic;\n"
+        "   signal audio_reset            : std_logic;\n"
+        "   signal audio_left             : signed(15 downto 0);\n"
+        "   signal audio_right            : signed(15 downto 0);\n"
+        "   signal core_audio_clk         : std_logic;\n"
+        "   signal core_audio_rst         : std_logic;\n"
+        "   signal audio_pcm_l            : signed(15 downto 0);\n"
+        "   signal audio_pcm_r            : signed(15 downto 0);\n"
+        "   signal audio_pcm_en           : std_logic;\n"
+        "   signal main_osd_open          : std_logic;\n",
+        "top_r6 signals",
+    )
+    text = replace_once(
+        text,
+        "begin\n\n   -- Driver for the audio DAC (AK4432VT).\n",
+        "begin\n\n   u_clk100_bufg : BUFG port map (I => clk_i, O => clk100_buf);\n\n   -- Driver for the audio DAC (AK4432VT).\n",
+        "top_r6 clk100_bufg",
+    )
+    text = replace_once(
+        text,
+        "      -- Connect to I/O ports\n      clk_i                   => clk_i,\n",
+        "      -- Connect to I/O ports\n      clk_i                   => clk100_buf,\n",
+        "top_r6 framework clk_i",
+    )
+    text = replace_once(
+        text,
+        "      port map (\n         clk_i                   => clk_i,\n",
+        "      port map (\n         clk_i                   => clk100_buf,\n",
+        "top_r6 CORE clk_i",
+    )
+    lines = text.splitlines(keepends=True)
+    sdram_ties = [ln for ln in lines if re.match(r"^   sdram_\w+\s*<=", ln)]
+    if len(sdram_ties) != 11:
+        raise ValueError(f"Expected 11 R6 SDRAM tie-offs, found {len(sdram_ties)}")
+    text = replace_once(
+        text,
+        "".join(sdram_ties),
+        "   -- U44 SDRAM pins driven by CORE (e1_psx_m2m_core)\n",
+        "top_r6 sdram tie removal",
+    )
+    text = replace_once(
+        text,
+        "      main_audio_l_i          => main_audio_l,\n"
+        "      main_audio_r_i          => main_audio_r,\n",
+        "      main_audio_l_i          => main_audio_l,\n"
+        "      main_audio_r_i          => main_audio_r,\n"
+        "      audio_clk_core_o        => core_audio_clk,\n"
+        "      audio_rst_core_o        => core_audio_rst,\n"
+        "      audio_clk_pcm_l_i       => audio_pcm_l,\n"
+        "      audio_clk_pcm_r_i       => audio_pcm_r,\n"
+        "      audio_clk_pcm_en_i      => audio_pcm_en,\n"
+        "      main_osd_open_o         => main_osd_open,\n",
+        "top_r6 framework map",
+    )
+    text = replace_once(
+        text,
+        "         main_reset_m2m_i        => main_reset_m2m  or main_qnice_reset or main_rst,\n"
+        "         main_reset_core_i       => main_reset_core or main_qnice_reset,\n"
+        "         main_pause_core_i       => main_qnice_pause,\n",
+        "         main_reset_m2m_i        => main_reset_m2m  or main_qnice_reset,\n"
+        "         main_reset_core_i       => main_reset_core or main_qnice_reset,\n"
+        "         main_pause_core_i       => main_qnice_pause,\n"
+        "         main_osd_open_i         => main_osd_open,\n",
+        "top_r6 CORE reset/osd",
+    )
+    text = replace_once(
+        text,
+        "         -- Audio output (Signed PCM)\n"
+        "         main_audio_left_o       => main_audio_l,\n"
+        "         main_audio_right_o      => main_audio_r,\n",
+        "         audio_clk_i             => core_audio_clk,\n"
+        "         audio_rst_i             => core_audio_rst,\n"
+        "         audio_pcm_left_o        => audio_pcm_l,\n"
+        "         audio_pcm_right_o       => audio_pcm_r,\n"
+        "         audio_pcm_en_o          => audio_pcm_en,\n"
+        "         -- Audio output (Signed PCM)\n"
+        "         main_audio_left_o       => main_audio_l,\n"
+        "         main_audio_right_o      => main_audio_r,\n",
+        "top_r6 CORE audio",
+    )
+    text = replace_once(
+        text,
+        "         cart_a_o                => cart_a_out\n"
+        "      ); -- CORE\n",
+        "         cart_a_o                => cart_a_out,\n"
+        "         sdram_clk_o             => sdram_clk_o,\n"
+        "         sdram_cke_o             => sdram_cke_o,\n"
+        "         sdram_ras_n_o           => sdram_ras_n_o,\n"
+        "         sdram_cas_n_o           => sdram_cas_n_o,\n"
+        "         sdram_we_n_o            => sdram_we_n_o,\n"
+        "         sdram_cs_n_o            => sdram_cs_n_o,\n"
+        "         sdram_ba_o              => sdram_ba_o,\n"
+        "         sdram_a_o               => sdram_a_o,\n"
+        "         sdram_dqml_o            => sdram_dqml_o,\n"
+        "         sdram_dqmh_o            => sdram_dqmh_o,\n"
+        "         sdram_dq_io             => sdram_dq_io\n"
+        "      ); -- CORE\n",
+        "top_r6 CORE sdram",
+    )
+    path.write_text(text)
+
+
+def rebuild_m2m_rom(rom_dir: Path) -> str:
+    env = dict(os.environ)
+    env["LC_ALL"] = "C"
+    # Strip empty-font/demo lines? make_rom.sh reads ../vhdl/globals.vhd cleanly and invokes ../../M2M/QNICE/assembler/asm
+    res = subprocess.run(
+        ["bash", "./make_rom.sh"],
+        cwd=rom_dir,
+        env=env,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    rom_path = rom_dir / "m2m-rom.rom"
+    if not rom_path.is_file() or rom_path.stat().st_size < 1024:
+        raise RuntimeError(f"m2m-rom.rom build failed/empty:\n{res.stdout}\n{res.stderr}")
+    return digest(rom_path)
+
+
+def emit_sources_tcl(xpr_path: Path, out_tcl: Path) -> dict:
+    tree = ET.parse(xpr_path)
+    ppr_dir = xpr_path.parent
+    skip_suffixes = (
+        "CORE/vhdl/clk.vhd",
+        "CORE/vhdl/main.vhd",
+        "CORE/vhdl/keyboard.vhd",
+    )
+    lines = ["# Autogenerated by phase-e/flow/stage_m2m.py — M2M + CORE sources for mega65_r6\n"]
+    m2m_count = 0
+    for f in tree.findall('.//FileSet[@Name="sources_1"]/File'):
+        raw_path = f.attrib["Path"]
+        resolved = Path(raw_path.replace("$PPRDIR", str(ppr_dir))).resolve()
+        rel_posix = resolved.relative_to(M2M_STAGE).as_posix()
+        if rel_posix in skip_suffixes or "/democore/" in rel_posix:
+            continue
+        fi = f.find("FileInfo")
+        sftype = fi.attrib.get("SFType", "") if fi is not None else ""
+        if resolved.suffix == ".vhd" or resolved.suffix == ".vhdl":
+            flag = "-vhdl2008 " if sftype == "VHDL2008" or resolved.suffix == ".vhd" else ""
+            lines.append(f"read_vhdl {flag}{{{resolved}}}\n")
+        elif resolved.suffix == ".sv" or sftype == "SVerilog":
+            lines.append(f"read_verilog -sv {{{resolved}}}\n")
+        elif resolved.suffix == ".v":
+            lines.append(f"read_verilog {{{resolved}}}\n")
+        else:
+            raise ValueError(f"Unhandled M2M source type: {resolved}")
+        m2m_count += 1
+
+    # Add Phase E M2M CORE VHDL overrides/units? Already replaced in m2m-stage/CORE/vhdl/!
+    # Check constraints: include MEGA65-R6.xdc and common.xdc (exclude CORE.xdc -> replaced by e_r6.xdc)
+    constrs = []
+    for f in tree.findall('.//FileSet[@Name="constrs_1"]/File'):
+        raw_path = f.attrib["Path"]
+        resolved = Path(raw_path.replace("$PPRDIR", str(ppr_dir))).resolve()
+        if resolved.name == "CORE.xdc":
+            continue
+        constrs.append(resolved)
+        lines.append(f"read_xdc {{{resolved}}}\n")
+
+    out_tcl.write_text("".join(lines))
+    return {"m2m_source_files": m2m_count, "m2m_xdc_files": [c.name for c in constrs]}
+
+
+def stage_m2m() -> None:
+    if not M2M_SRC.is_dir():
+        raise FileNotFoundError(f"Missing archived M2M demo tree at {M2M_SRC}")
+
+    psx_info = stage_psx_core()
+
+    if M2M_STAGE.exists():
+        shutil.rmtree(M2M_STAGE)
+    shutil.copytree(
+        M2M_SRC,
+        M2M_STAGE,
+        ignore=shutil.ignore_patterns("*.runs", "*.cache", "*.ip_user_files", "*.sim", "*.hw"),
+    )
+
+    # Copy our clean Phase E M2M CORE VHDL overrides
+    for name in ("globals.vhd", "config.vhd", "mega65.vhd"):
+        shutil.copyfile(ROOT / "phase-e" / "m2m" / name, M2M_STAGE / "CORE" / "vhdl" / name)
+
+    # Patch staged M2M framework & top_mega65-r6
+    patch_framework(M2M_STAGE / "M2M" / "vhdl" / "framework.vhd")
+    patch_top_r6(M2M_STAGE / "M2M" / "vhdl" / "top_mega65-r6.vhd")
+
+    # Rebuild M2M QNICE ROM for updated globals.vhd (C_VDNUM=0, etc.)
+    rom_sha256 = rebuild_m2m_rom(M2M_STAGE / "CORE" / "m2m-rom")
+    rom_size = (M2M_STAGE / "CORE" / "m2m-rom" / "m2m-rom.rom").stat().st_size
+
+    # Emit ordered Tcl source loader
+    tcl_info = emit_sources_tcl(
+        M2M_STAGE / "CORE" / "CORE-R6.xpr",
+        STAGE_ROOT / "m2m_sources.tcl",
+    )
+
+    manifest = {
+        "phase": "phase-e",
+        "revision": REV,
+        "psx": psx_info,
+        "m2m_rom_sha256": rom_sha256,
+        "m2m_rom_bytes": rom_size,
+        **tcl_info,
+    }
+    (STAGE_ROOT / "stage_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    print(
+        f"Staged Phase E cleanly: psx={psx_info['psx_files']} files, "
+        f"m2m={tcl_info['m2m_source_files']} files, rom={rom_size} bytes (sha256={rom_sha256[:12]})"
+    )
+
+
+if __name__ == "__main__":
+    stage_m2m()

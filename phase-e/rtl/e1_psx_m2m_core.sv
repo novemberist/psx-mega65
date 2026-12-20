@@ -1,0 +1,761 @@
+// Full MEGA65 R6 M2M PlayStation Core Subsystem (Phase E).
+// Integrates:
+//   - b1_clocks (clk100 -> clk1x=33.8688MHz, clk2x=67.7376MHz, clk3x=101.6064MHz, clkvid=53.69MHz)
+//   - d_psx_core (full Phase D PSX core) + c_spu_local (448 KiB SPU BRAM)
+//   - c2_cpu_bridge (Bank 0 CPU/DMA/Loader) + e1_vram_bridge (skid-pipelined VRAM bridge)
+//   - e1_sdram_phy (b2_arbiter BANK_MODE=3 + u44_controller 110 MHz + R6 MMCM/ODDR/IOBUF)
+//   - d1_audio_path (44.1 kHz -> 48 kHz polyphase FIR in audio_clk = 12.288 MHz)
+//   - d2_cd_ring (32-sector P65CD BRAM ring in qnice_clk = 50 MHz)
+//   - d3_memcard_store (128 KiB MemCard 1 BRAM + persistence/CRC-32 guard)
+//   - b3_video_tap (pre-scaler RGB tap telemetry) + e1_pad_mapper + e2_qnice_bridge
+module e1_psx_m2m_core #(
+    parameter integer PAL            = 0,
+    parameter integer MHZ            = 110,
+    parameter integer BANK_MODE      = 3,
+    parameter integer CPU_QUOTA      = 5,
+    parameter integer IS_SIMU        = 0,
+    parameter integer PHY_SIM_BYPASS = 0,
+    parameter [15:0]  QNICE_DEV_ID   = 16'h0110,
+    parameter         AUDIO_COEFF_HEX = "audio_coeff_112.hex"
+) (
+    // Board 100 MHz clock & M2M resets
+    input  wire        clk100_i,
+    input  wire        reset_hard_i,
+    input  wire        reset_soft_i,
+    input  wire        pause_i,
+
+    // Exported core & video clocks for M2M framework
+    output wire        clk1x_o,
+    output wire        rst1x_o,
+    output wire        clk2x_o,
+    output wire        clk3x_o,
+    output wire        clkvid_o,
+    output wire        rstvid_o,
+    output wire        clk_sdr_o,
+    output wire        rst_sdr_o,
+
+    // QNICE MMIO bus (50 MHz)
+    input  wire        qnice_clk_i,
+    input  wire        qnice_rst_i,
+    input  wire [15:0] qnice_dev_id_i,
+    input  wire [27:0] qnice_dev_addr_i,
+    input  wire [15:0] qnice_dev_data_i,
+    output wire [15:0] qnice_dev_data_o,
+    input  wire        qnice_dev_ce_i,
+    input  wire        qnice_dev_we_i,
+    output wire        qnice_dev_wait_o,
+
+    // Native video output for M2M av_pipeline (clkvid domain)
+    output wire        video_ce_o,
+    output wire        video_hsync_o,
+    output wire        video_vsync_o,
+    output wire        video_hblank_o,
+    output wire        video_vblank_o,
+    output wire [7:0]  video_r_o,
+    output wire [7:0]  video_g_o,
+    output wire [7:0]  video_b_o,
+
+    // Resampled 48 kHz stereo PCM for M2M audio DAC & HDMI (audio_clk = 12.288 MHz)
+    input  wire        audio_clk_i,
+    input  wire        audio_rst_i,
+    output wire [15:0] audio_left_o,
+    output wire [15:0] audio_right_o,
+    output wire        audio_valid_o,
+
+    // M2M Keyboard, Joystick 1 & OSD menu lock (clk1x domain)
+    input  wire        osd_open_i,
+    input  wire [6:0]  kb_key_num_i,
+    input  wire        kb_key_pressed_n_i,
+    input  wire        joy1_up_n_i,
+    input  wire        joy1_down_n_i,
+    input  wire        joy1_left_n_i,
+    input  wire        joy1_right_n_i,
+    input  wire        joy1_fire_n_i,
+
+    // Status LEDs (clk1x)
+    output wire        activity_led_o,
+    output wire        ctrl_initialized_o,
+
+    // Physical R6 U44 SDRAM pins
+    output wire        sdram_clk_o,
+    output wire        sdram_cke_o,
+    output wire        sdram_ras_n_o,
+    output wire        sdram_cas_n_o,
+    output wire        sdram_we_n_o,
+    output wire        sdram_cs_n_o,
+    output wire [1:0]  sdram_ba_o,
+    output wire [12:0] sdram_a_o,
+    output wire        sdram_dqml_o,
+    output wire        sdram_dqmh_o,
+    inout  wire [15:0] sdram_dq_io,
+
+    // Simulation-only hooks when PHY_SIM_BYPASS=1
+    input  wire        sim_clk_sdr_i,
+    input  wire        sim_rst_sdr_i,
+    input  wire        sim_clk1x_i,
+    input  wire        sim_clk2x_i,
+    input  wire        sim_clk3x_i,
+    input  wire        sim_clkvid_i,
+    input  wire        sim_rst1x_i,
+    input  wire [15:0] sim_dq_in_i,
+    output wire [15:0] sim_dq_out_o,
+    output wire [15:0] sim_dq_oe_o
+);
+    // -------------------------------------------------------------------------
+    // Clocks & Resets (b1_clocks: 3 MMCMs for 1x/2x/3x/vid; bypassed in sim)
+    // -------------------------------------------------------------------------
+    wire clk1x, clk2x, clk3x, clkvid, b1_rst1x;
+    wire clk2x_index_unused;
+
+    generate
+        if (PHY_SIM_BYPASS == 0) begin : gen_clocks
+            b1_clocks #(
+                .PAL         (PAL),
+                .BUFFER_INPUT(0)
+            ) u_clocks (
+                .clk100       (clk100_i),
+                .reset_request(reset_hard_i),
+                .clk1x        (clk1x),
+                .clk2x        (clk2x),
+                .clk3x        (clk3x),
+                .clkvid       (clkvid),
+                .reset        (b1_rst1x),
+                .clk2x_index  (clk2x_index_unused)
+            );
+        end else begin : gen_sim_clocks
+            assign clk1x    = sim_clk1x_i;
+            assign clk2x    = sim_clk2x_i;
+            assign clk3x    = sim_clk3x_i;
+            assign clkvid   = sim_clkvid_i;
+            assign b1_rst1x = sim_rst1x_i;
+            assign clk2x_index_unused = 1'b0;
+        end
+    endgenerate
+
+    // Synchronize b1_rst1x cleanly into clk2x, clk3x, clkvid
+    (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *) reg [1:0] rst2x_sync_reg  = 2'b11;
+    (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *) reg [1:0] rst3x_sync_reg  = 2'b11;
+    (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *) reg [1:0] rst_vid_sync_reg = 2'b11;
+    always @(posedge clk2x)  rst2x_sync_reg   <= {rst2x_sync_reg[0],   b1_rst1x};
+    always @(posedge clk3x)  rst3x_sync_reg   <= {rst3x_sync_reg[0],   b1_rst1x};
+    always @(posedge clkvid) rst_vid_sync_reg <= {rst_vid_sync_reg[0], b1_rst1x};
+
+    wire rst1x   = b1_rst1x;
+    wire rst2x   = rst2x_sync_reg[1];
+    wire rst3x   = rst3x_sync_reg[1];
+    wire rst_vid = rst_vid_sync_reg[1];
+
+    assign clk1x_o  = clk1x;
+    assign rst1x_o  = rst1x;
+    assign clk2x_o  = clk2x;
+    assign clk3x_o  = clk3x;
+    assign clkvid_o = clkvid;
+    assign rstvid_o = rst_vid;
+
+    // -------------------------------------------------------------------------
+    // Pad Mapper (clk1x)
+    // -------------------------------------------------------------------------
+    wire [15:0] pad1_buttons;
+    wire        pad_menu_lock = osd_open_i || pause_i;
+
+    e1_pad_mapper u_pad_mapper (
+        .clk1x             (clk1x),
+        .rst1x             (rst1x),
+        .pad_menu_lock_i   (pad_menu_lock),
+        .kb_key_num_i      (kb_key_num_i),
+        .kb_key_pressed_n_i(kb_key_pressed_n_i),
+        .joy1_up_n_i       (joy1_up_n_i),
+        .joy1_down_n_i     (joy1_down_n_i),
+        .joy1_left_n_i     (joy1_left_n_i),
+        .joy1_right_n_i    (joy1_right_n_i),
+        .joy1_fire_n_i     (joy1_fire_n_i),
+        .pad1_buttons_o    (pad1_buttons)
+    );
+
+    // -------------------------------------------------------------------------
+    // QNICE Bridge Control & Status Signals
+    // -------------------------------------------------------------------------
+    wire        qnice_core_rst_req;
+    wire [1:0]  biosregion, cd_region_in, cd_region_out;
+    wire        is_pal, has_cd, lid_open, pad1_enable;
+    wire        reset_from_cd, is_paused;
+
+    wire        clk_sdr, rst_sdr;
+    wire        ctrl_initialized, refresh_late;
+    wire [10:0] max_refresh_gap;
+    assign clk_sdr_o          = clk_sdr;
+    assign rst_sdr_o          = rst_sdr;
+    assign ctrl_initialized_o = ctrl_initialized;
+
+    wire        loader_active, loader_req_valid, loader_req_write, loader_req_last;
+    wire [23:3] loader_req_addr;
+    wire [63:0] loader_req_wdata, loader_rsp_data;
+    wire [7:0]  loader_req_be;
+    wire        loader_req_ready, loader_rsp_valid, loader_wr_done;
+
+    wire        cd_dma_wr_en, cd_host_commit_req, cd_host_commit_invalidate, cd_host_commit_busy;
+    wire        cd_host_toc_req, cd_host_toc_busy, cd_host_miss_valid, cd_host_consume_pulse, cd_host_replay_busy;
+    wire [4:0]  cd_dma_wr_slot, cd_host_commit_slot, cd_host_last_slot;
+    wire [10:0] cd_dma_wr_idx;
+    wire [15:0] cd_dma_wr_data;
+    wire [23:0] cd_host_commit_lba, cd_host_miss_lba, cd_host_last_lba;
+    wire [3:0]  cd_host_commit_gen;
+    wire [8:0]  cd_host_toc_addr;
+    wire [31:0] cd_host_toc_data;
+
+    wire        mc1_mounted, mc1_available, mc1_host_load_req, mc1_host_save_req;
+    wire        mc1_host_save_commit, mc1_host_save_abort, mc1_export_word_valid;
+    wire [15:0] mc1_export_word_data;
+    wire        mc1_rd, mc1_wr, mc1_ack, mc1_write;
+    wire [6:0]  mc1_lba;
+    wire [8:0]  mc1_addr;
+    wire [15:0] mc1_data_in, mc1_data_out;
+    wire        mc1_dirty, mc1_active_copy, mc1_saving, mc_changed_w, mc_saving_w;
+    wire [31:0] mc1_generation, mc1_committed_crc, mc1_export_crc;
+    wire [16:0] mc1_export_word_cnt;
+
+    wire        aud_active;
+    wire [6:0]  aud_fifo_level;
+    wire [31:0] aud_underrun_cnt, aud_overrun_cnt;
+
+    wire        tap_frame_valid, tap_frame_field, tap_frame_pal;
+    wire [15:0] tap_frame_count;
+    wire [31:0] tap_frame_crc32, tap_frame_pixels, tap_frame_vsync_clks_unused;
+    wire [11:0] tap_frame_lines, tap_min_px_unused, tap_max_px_unused;
+    wire [15:0] tap_h_off_unused;
+
+    wire        bridge_idle, vram_drained;
+    wire        core_rst_1x = rst1x || reset_soft_i || qnice_core_rst_req;
+
+    e2_qnice_bridge #(
+        .DEV_ID(QNICE_DEV_ID)
+    ) u_qnice_bridge (
+        .qnice_clk               (qnice_clk_i),
+        .qnice_rst               (qnice_rst_i),
+        .dev_id_i                (qnice_dev_id_i),
+        .addr_i                  (qnice_dev_addr_i),
+        .data_i                  (qnice_dev_data_i),
+        .data_o                  (qnice_dev_data_o),
+        .ce_i                    (qnice_dev_ce_i),
+        .we_i                    (qnice_dev_we_i),
+        .wait_o                  (qnice_dev_wait_o),
+        .clk1x                   (clk1x),
+        .rst1x                   (rst1x),
+        .b1_locked_i             (!b1_rst1x),
+        .core_reset_req_o        (qnice_core_rst_req),
+        .biosregion_o            (biosregion),
+        .is_pal_o                (is_pal),
+        .has_cd_o                (has_cd),
+        .lid_open_o              (lid_open),
+        .cd_region_in_o          (cd_region_in),
+        .pad1_enable_o           (pad1_enable),
+        .cd_region_out_i         (cd_region_out),
+        .reset_from_cd_i         (reset_from_cd),
+        .is_paused_i             (is_paused),
+        .clk3x                   (clk3x),
+        .rst3x                   (rst3x),
+        .bridge_idle_i           (bridge_idle),
+        .clk_sdr                 (clk_sdr),
+        .rst_sdr                 (rst_sdr),
+        .ctrl_initialized_i      (ctrl_initialized),
+        .refresh_late_i          (refresh_late),
+        .max_refresh_gap_i       (max_refresh_gap),
+        .loader_active_o         (loader_active),
+        .loader_req_valid_o      (loader_req_valid),
+        .loader_req_write_o      (loader_req_write),
+        .loader_req_last_o       (loader_req_last),
+        .loader_req_addr_o       (loader_req_addr),
+        .loader_req_wdata_o      (loader_req_wdata),
+        .loader_req_be_o         (loader_req_be),
+        .loader_req_ready_i      (loader_req_ready),
+        .loader_rsp_valid_i      (loader_rsp_valid),
+        .loader_rsp_data_i       (loader_rsp_data),
+        .loader_wr_done_i        (loader_wr_done),
+        .cd_dma_wr_en_o          (cd_dma_wr_en),
+        .cd_dma_wr_slot_o        (cd_dma_wr_slot),
+        .cd_dma_wr_idx_o         (cd_dma_wr_idx),
+        .cd_dma_wr_data_o        (cd_dma_wr_data),
+        .cd_host_commit_req_o    (cd_host_commit_req),
+        .cd_host_commit_slot_o   (cd_host_commit_slot),
+        .cd_host_commit_lba_o    (cd_host_commit_lba),
+        .cd_host_commit_gen_o    (cd_host_commit_gen),
+        .cd_host_commit_invalidate_o(cd_host_commit_invalidate),
+        .cd_host_commit_busy_i   (cd_host_commit_busy),
+        .cd_host_toc_req_o       (cd_host_toc_req),
+        .cd_host_toc_addr_o      (cd_host_toc_addr),
+        .cd_host_toc_data_o      (cd_host_toc_data),
+        .cd_host_toc_busy_i      (cd_host_toc_busy),
+        .cd_host_miss_valid_i    (cd_host_miss_valid),
+        .cd_host_miss_lba_i      (cd_host_miss_lba),
+        .cd_host_consume_pulse_i (cd_host_consume_pulse),
+        .cd_host_last_lba_i      (cd_host_last_lba),
+        .cd_host_last_slot_i     (cd_host_last_slot),
+        .cd_host_replay_busy_i   (cd_host_replay_busy),
+        .clk2x                   (clk2x),
+        .rst2x                   (rst2x),
+        .vram_drained_i          (vram_drained),
+        .mc1_mounted_o           (mc1_mounted),
+        .mc1_available_o         (mc1_available),
+        .mc1_host_load_req_o     (mc1_host_load_req),
+        .mc1_host_save_req_o     (mc1_host_save_req),
+        .mc1_host_save_commit_o  (mc1_host_save_commit),
+        .mc1_host_save_abort_o   (mc1_host_save_abort),
+        .mc1_export_word_valid_o (mc1_export_word_valid),
+        .mc1_export_word_data_o  (mc1_export_word_data),
+        .mc1_rd_i                (mc1_rd),
+        .mc1_wr_i                (mc1_wr),
+        .mc1_lba_i               (mc1_lba),
+        .mc1_ack_o               (mc1_ack),
+        .mc1_write_o             (mc1_write),
+        .mc1_addr_o              (mc1_addr),
+        .mc1_data_in_o           (mc1_data_in),
+        .mc1_data_out_i          (mc1_data_out),
+        .mc1_dirty_i             (mc1_dirty),
+        .mc1_active_copy_i       (mc1_active_copy),
+        .mc1_generation_i        (mc1_generation),
+        .mc1_committed_crc_i     (mc1_committed_crc),
+        .mc1_export_crc_i        (mc1_export_crc),
+        .mc1_export_word_cnt_i   (mc1_export_word_cnt),
+        .mc1_saving_i            (mc1_saving || mc_saving_w),
+        .clk_aud                 (audio_clk_i),
+        .rst_aud                 (audio_rst_i),
+        .aud_active_i            (aud_active),
+        .aud_fifo_level_i        (aud_fifo_level),
+        .aud_underrun_cnt_i      (aud_underrun_cnt),
+        .aud_overrun_cnt_i       (aud_overrun_cnt),
+        .clkvid                  (clkvid),
+        .rst_vid                 (rst_vid),
+        .tap_frame_valid_i       (tap_frame_valid),
+        .tap_frame_count_i       (tap_frame_count),
+        .tap_frame_crc32_i       (tap_frame_crc32),
+        .tap_frame_pixels_i      (tap_frame_pixels),
+        .tap_frame_lines_i       (tap_frame_lines),
+        .tap_frame_field_i       (tap_frame_field),
+        .tap_frame_pal_i         (tap_frame_pal),
+        .activity_led_o          (activity_led_o)
+    );
+
+    // -------------------------------------------------------------------------
+    // Full Phase D PSX Core + SPU Local BRAM
+    // -------------------------------------------------------------------------
+    wire [31:0] ram_dataWrite, ram_dataRead32, ram_dmafifo_data, cache_data, dma_data;
+    wire [24:0] ram_Adr;
+    wire [1:0]  ram_cntDMA;
+    wire [3:0]  ram_be, cache_wr;
+    wire        ram_rnw, ram_ena, ram_dma, ram_cache, ram_done;
+    wire [22:0] ram_dmafifo_adr;
+    wire        ram_dmafifo_empty, ram_dmafifo_read, dma_wr, dma_reqprocessed;
+    wire [7:0]  cache_addr;
+
+    wire        vram_busy, vram_rd, vram_we, vram_dout_ready;
+    wire [7:0]  vram_burstcnt, vram_be;
+    wire [27:0] vram_addr;
+    wire [63:0] vram_dout, vram_din;
+
+    wire        mc_busy, mc_rd, mc_we, mc_dout_ready;
+    wire [7:0]  mc_burstcnt, mc_be;
+    wire [16:3] mc_addr;
+    wire [63:0] mc_dout, mc_din;
+    wire        mc_core_load, mc_core_save;
+
+    wire [31:0] spuram_dataWrite, spuram_dataRead;
+    wire [18:0] spuram_Adr;
+    wire [3:0]  spuram_be;
+    wire        spuram_rnw, spuram_ena, spuram_done;
+
+    wire        cd_hps_req, cd_hps_ack, cd_hps_write;
+    wire [31:0] cd_hps_lba;
+    wire [15:0] cd_hps_data;
+    wire        trackinfo_write, cd_slow_unused;
+    wire [8:0]  trackinfo_addr;
+    wire [31:0] trackinfo_data;
+
+    wire        video_interlace_w, video_pal_w;
+    wire [15:0] sound_out_left, sound_out_right;
+
+`ifdef SYNTHESIS
+    d_psx_core u_psx (
+`else
+    d_psx_core #(
+        .IS_SIMU(IS_SIMU)
+    ) u_psx (
+`endif
+        .clk1x             (clk1x),
+        .clk2x             (clk2x),
+        .clk3x             (clk3x),
+        .clkvid            (clkvid),
+        .reset             (core_rst_1x),
+        .biosregion        (biosregion),
+        .isPal_in          (is_pal),
+        .isPaused          (is_paused),
+        .pad1_enable       (pad1_enable),
+        .pad_menu_lock     (pad_menu_lock),
+        .pad1_buttons      (pad1_buttons),
+        .ram_dataWrite     (ram_dataWrite),
+        .ram_dataRead32    (ram_dataRead32),
+        .ram_Adr           (ram_Adr),
+        .ram_cntDMA        (ram_cntDMA),
+        .ram_be            (ram_be),
+        .ram_rnw           (ram_rnw),
+        .ram_ena           (ram_ena),
+        .ram_dma           (ram_dma),
+        .ram_cache         (ram_cache),
+        .ram_done          (ram_done),
+        .ram_dmafifo_adr   (ram_dmafifo_adr),
+        .ram_dmafifo_data  (ram_dmafifo_data),
+        .ram_dmafifo_empty (ram_dmafifo_empty),
+        .ram_dmafifo_read  (ram_dmafifo_read),
+        .cache_wr          (cache_wr),
+        .cache_data        (cache_data),
+        .cache_addr        (cache_addr),
+        .dma_wr            (dma_wr),
+        .dma_reqprocessed  (dma_reqprocessed),
+        .dma_data          (dma_data),
+        .vram_busy         (vram_busy),
+        .vram_burstcnt     (vram_burstcnt),
+        .vram_addr         (vram_addr),
+        .vram_dout         (vram_dout),
+        .vram_dout_ready   (vram_dout_ready),
+        .vram_rd           (vram_rd),
+        .vram_din          (vram_din),
+        .vram_be           (vram_be),
+        .vram_we           (vram_we),
+        .mc_busy           (mc_busy),
+        .mc_burstcnt       (mc_burstcnt),
+        .mc_addr           (mc_addr),
+        .mc_dout           (mc_dout),
+        .mc_dout_ready     (mc_dout_ready),
+        .mc_rd             (mc_rd),
+        .mc_din            (mc_din),
+        .mc_be             (mc_be),
+        .mc_we             (mc_we),
+        .spuram_dataWrite  (spuram_dataWrite),
+        .spuram_Adr        (spuram_Adr),
+        .spuram_be         (spuram_be),
+        .spuram_rnw        (spuram_rnw),
+        .spuram_ena        (spuram_ena),
+        .spuram_dataRead   (spuram_dataRead),
+        .spuram_done       (spuram_done),
+        .cd_region_in      (cd_region_in),
+        .cd_region_out     (cd_region_out),
+        .hasCD             (has_cd),
+        .LIDopen           (lid_open),
+        .fastCD            (1'b0),
+        .pauseOnCDSlow     (1'b1),
+        .trackinfo_data    (trackinfo_data),
+        .trackinfo_addr    (trackinfo_addr),
+        .trackinfo_write   (trackinfo_write),
+        .resetFromCD       (reset_from_cd),
+        .cd_hps_req        (cd_hps_req),
+        .cd_hps_lba        (cd_hps_lba),
+        .cd_hps_ack        (cd_hps_ack),
+        .cd_hps_write      (cd_hps_write),
+        .cd_hps_data       (cd_hps_data),
+        .cd_slow           (cd_slow_unused),
+        .memcard_changed   (mc_changed_w),
+        .saving_memcard    (mc_saving_w),
+        .memcard1_load     (mc_core_load),
+        .memcard_save      (mc_core_save),
+        .memcard1_mounted  (mc1_mounted),
+        .memcard1_available(mc1_available),
+        .memcard1_rd       (mc1_rd),
+        .memcard1_wr       (mc1_wr),
+        .memcard1_lba      (mc1_lba),
+        .memcard1_ack      (mc1_ack),
+        .memcard1_write    (mc1_write),
+        .memcard1_addr     (mc1_addr),
+        .memcard1_dataIn   (mc1_data_in),
+        .memcard1_dataOut  (mc1_data_out),
+        .hsync             (video_hsync_o),
+        .vsync             (video_vsync_o),
+        .hblank            (video_hblank_o),
+        .vblank            (video_vblank_o),
+        .video_ce          (video_ce_o),
+        .video_interlace   (video_interlace_w),
+        .video_isPal       (video_pal_w),
+        .video_r           (video_r_o),
+        .video_g           (video_g_o),
+        .video_b           (video_b_o),
+        .sound_out_left    (sound_out_left),
+        .sound_out_right   (sound_out_right)
+    );
+
+    c_spu_local u_spu_local (
+        .clk1x           (clk1x),
+        .reset           (core_rst_1x),
+        .spuram_Adr      (spuram_Adr),
+        .spuram_dataWrite(spuram_dataWrite),
+        .spuram_be       (spuram_be),
+        .spuram_rnw      (spuram_rnw),
+        .spuram_ena      (spuram_ena),
+        .spuram_dataRead (spuram_dataRead),
+        .spuram_done     (spuram_done)
+    );
+
+    // -------------------------------------------------------------------------
+    // Audio Resampler (D1), CD Ring (D2), MemCard Store (D3), Video Tap (B3)
+    // -------------------------------------------------------------------------
+    d1_audio_path #(
+        .TAPS      (112),
+        .COEFF_FILE(AUDIO_COEFF_HEX)
+    ) u_audio (
+        .clk1x            (clk1x),
+        .rst_1x           (core_rst_1x),
+        .core_paused      (is_paused),
+        .sound_left       (sound_out_left),
+        .sound_right      (sound_out_right),
+        .sample_strobe_en (1'b0),
+        .sample_strobe_ext(1'b0),
+        .clk_aud          (audio_clk_i),
+        .rst_aud          (audio_rst_i),
+        .aud_left         (audio_left_o),
+        .aud_right        (audio_right_o),
+        .aud_valid        (audio_valid_o),
+        .underrun_cnt     (aud_underrun_cnt),
+        .overrun_cnt      (aud_overrun_cnt),
+        .fifo_level       (aud_fifo_level),
+        .active           (aud_active)
+    );
+
+    d2_cd_ring u_cd_ring (
+        .dma_clk               (qnice_clk_i),
+        .dma_rst               (qnice_rst_i),
+        .dma_wr_en             (cd_dma_wr_en),
+        .dma_wr_slot           (cd_dma_wr_slot),
+        .dma_wr_idx            (cd_dma_wr_idx),
+        .dma_wr_data           (cd_dma_wr_data),
+        .host_commit_req       (cd_host_commit_req),
+        .host_commit_slot      (cd_host_commit_slot),
+        .host_commit_lba       (cd_host_commit_lba),
+        .host_commit_gen       (cd_host_commit_gen),
+        .host_commit_invalidate(cd_host_commit_invalidate),
+        .host_commit_busy      (cd_host_commit_busy),
+        .host_toc_req          (cd_host_toc_req),
+        .host_toc_addr         (cd_host_toc_addr),
+        .host_toc_data         (cd_host_toc_data),
+        .host_toc_busy         (cd_host_toc_busy),
+        .host_miss_valid       (cd_host_miss_valid),
+        .host_miss_lba         (cd_host_miss_lba),
+        .host_consume_pulse    (cd_host_consume_pulse),
+        .host_last_lba         (cd_host_last_lba),
+        .host_last_slot        (cd_host_last_slot),
+        .host_replay_busy      (cd_host_replay_busy),
+        .clk1x                 (clk1x),
+        .rst_1x                (rst1x),
+        .cd_hps_req            (cd_hps_req),
+        .cd_hps_lba            (cd_hps_lba),
+        .cd_hps_ack            (cd_hps_ack),
+        .cd_hps_write          (cd_hps_write),
+        .cd_hps_data           (cd_hps_data),
+        .trackinfo_write       (trackinfo_write),
+        .trackinfo_addr        (trackinfo_addr),
+        .trackinfo_data        (trackinfo_data)
+    );
+
+    d3_memcard_store u_memcard_store (
+        .clk2x            (clk2x),
+        .rst_2x           (rst2x),
+        .mc_we            (mc_we),
+        .mc_rd            (mc_rd),
+        .mc_addr          (mc_addr),
+        .mc_burstcnt      (mc_burstcnt),
+        .mc_din           (mc_din),
+        .mc_be            (mc_be),
+        .mc_busy          (mc_busy),
+        .mc_dout          (mc_dout),
+        .mc_dout_ready    (mc_dout_ready),
+        .memcard_changed  (mc_changed_w),
+        .saving_memcard   (mc_saving_w),
+        .host_load_req    (mc1_host_load_req),
+        .host_save_req    (mc1_host_save_req),
+        .host_save_commit (mc1_host_save_commit),
+        .host_save_abort  (mc1_host_save_abort),
+        .export_word_valid(mc1_export_word_valid),
+        .export_word_data (mc1_export_word_data),
+        .core_memcard_load(mc_core_load),
+        .core_memcard_save(mc_core_save),
+        .dirty_latched    (mc1_dirty),
+        .active_copy      (mc1_active_copy),
+        .generation       (mc1_generation),
+        .committed_crc    (mc1_committed_crc),
+        .export_crc       (mc1_export_crc),
+        .export_word_cnt  (mc1_export_word_cnt),
+        .save_in_progress (mc1_saving)
+    );
+
+    b3_video_tap u_video_tap (
+        .clkvid           (clkvid),
+        .rst_vid          (rst_vid),
+        .video_ce         (video_ce_o),
+        .video_hsync      (video_hsync_o),
+        .video_vsync      (video_vsync_o),
+        .video_hblank     (video_hblank_o),
+        .video_vblank     (video_vblank_o),
+        .video_interlace  (video_interlace_w),
+        .video_pal        (video_pal_w),
+        .video_r          (video_r_o),
+        .video_g          (video_g_o),
+        .video_b          (video_b_o),
+        .frame_valid      (tap_frame_valid),
+        .frame_count      (tap_frame_count),
+        .frame_crc32      (tap_frame_crc32),
+        .frame_pixels     (tap_frame_pixels),
+        .frame_lines      (tap_frame_lines),
+        .frame_line_min_px(tap_min_px_unused),
+        .frame_line_max_px(tap_max_px_unused),
+        .frame_field      (tap_frame_field),
+        .frame_pal        (tap_frame_pal),
+        .frame_vsync_clks (tap_frame_vsync_clks_unused),
+        .frame_h_offset   (tap_h_off_unused)
+    );
+
+    // -------------------------------------------------------------------------
+    // SDRAM Bridges & R6 U44 Controller/PHY
+    // -------------------------------------------------------------------------
+    wire        cpu_req_valid, cpu_req_write, cpu_req_last, cpu_req_ready;
+    wire [23:3] cpu_req_addr;
+    wire [63:0] cpu_req_wdata, cpu_rsp_data;
+    wire [7:0]  cpu_req_be;
+    wire        cpu_rsp_valid, cpu_wr_done;
+
+    // Local pipeline flop for loader_active near c2_cpu_bridge to meet 110 MHz IOB setup
+    (* DONT_TOUCH = "TRUE" *) reg loader_active_sdr_q;
+    always @(posedge clk_sdr) begin
+        if (rst_sdr) loader_active_sdr_q <= 1'b0;
+        else         loader_active_sdr_q <= loader_active;
+    end
+
+    c2_cpu_bridge u_cpu_bridge (
+        .clk1x            (clk1x),
+        .clk3x            (clk3x),
+        .rst_psx          (rst1x),
+        .ram_ena          (ram_ena),
+        .ram_rnw          (ram_rnw),
+        .ram_dma          (ram_dma),
+        .ram_cache        (ram_cache),
+        .ram_cntDMA       (ram_cntDMA),
+        .ram_Adr          (ram_Adr),
+        .ram_be           (ram_be),
+        .ram_dataWrite    (ram_dataWrite),
+        .ram_done         (ram_done),
+        .ram_dataRead32   (ram_dataRead32),
+        .cache_wr         (cache_wr),
+        .cache_data       (cache_data),
+        .cache_addr       (cache_addr),
+        .ram_dmafifo_adr  (ram_dmafifo_adr),
+        .ram_dmafifo_data (ram_dmafifo_data),
+        .ram_dmafifo_empty(ram_dmafifo_empty),
+        .ram_dmafifo_read (ram_dmafifo_read),
+        .dma_wr           (dma_wr),
+        .dma_reqprocessed (dma_reqprocessed),
+        .dma_data         (dma_data),
+        .loader_active    (loader_active_sdr_q),
+        .loader_req_valid (loader_req_valid),
+        .loader_req_write (loader_req_write),
+        .loader_req_last  (loader_req_last),
+        .loader_req_addr  (loader_req_addr),
+        .loader_req_wdata (loader_req_wdata),
+        .loader_req_be    (loader_req_be),
+        .loader_req_ready (loader_req_ready),
+        .loader_rsp_valid (loader_rsp_valid),
+        .loader_rsp_data  (loader_rsp_data),
+        .loader_wr_done   (loader_wr_done),
+        .clk_sdr          (clk_sdr),
+        .rst_sdr          (rst_sdr),
+        .cpu_req_valid    (cpu_req_valid),
+        .cpu_req_write    (cpu_req_write),
+        .cpu_req_last     (cpu_req_last),
+        .cpu_req_addr     (cpu_req_addr),
+        .cpu_req_wdata    (cpu_req_wdata),
+        .cpu_req_be       (cpu_req_be),
+        .cpu_req_ready    (cpu_req_ready),
+        .cpu_rsp_valid    (cpu_rsp_valid),
+        .cpu_rsp_data     (cpu_rsp_data),
+        .cpu_wr_done      (cpu_wr_done),
+        .bridge_idle      (bridge_idle)
+    );
+
+    wire        vram_req_valid, vram_req_write, vram_req_is_short, vram_req_ready;
+    wire [19:3] vram_req_addr;
+    wire [63:0] vram_req_wdata, vram_rsp_data;
+    wire [7:0]  vram_req_be;
+    wire        vram_rsp_valid, vram_wr_done;
+
+    e1_vram_bridge u_vram_bridge (
+        .clk2x          (clk2x),
+        .rst2x          (rst2x),
+        .vram_rd        (vram_rd),
+        .vram_we        (vram_we),
+        .vram_addr      (vram_addr),
+        .vram_burstcnt  (vram_burstcnt),
+        .vram_be        (vram_be),
+        .vram_din       (vram_din),
+        .vram_busy      (vram_busy),
+        .vram_dout      (vram_dout),
+        .vram_dout_ready(vram_dout_ready),
+        .bridge_drained (vram_drained),
+        .clk_sdr        (clk_sdr),
+        .rst_sdr        (rst_sdr),
+        .req_valid      (vram_req_valid),
+        .req_write      (vram_req_write),
+        .req_is_short   (vram_req_is_short),
+        .req_addr       (vram_req_addr),
+        .req_wdata      (vram_req_wdata),
+        .req_be         (vram_req_be),
+        .req_ready      (vram_req_ready),
+        .rsp_valid      (vram_rsp_valid),
+        .rsp_data       (vram_rsp_data),
+        .wr_done        (vram_wr_done)
+    );
+
+    e1_sdram_phy #(
+        .MHZ           (MHZ),
+        .BANK_MODE     (BANK_MODE),
+        .CPU_QUOTA     (CPU_QUOTA),
+        .PHY_SIM_BYPASS(PHY_SIM_BYPASS)
+    ) u_sdram_phy (
+        .clk100_i           (clk100_i),
+        .rst_i              (reset_hard_i),
+        .sim_clk_sdr_i      (sim_clk_sdr_i),
+        .sim_rst_sdr_i      (sim_rst_sdr_i),
+        .clk_sdr_o          (clk_sdr),
+        .rst_sdr_o          (rst_sdr),
+        .ctrl_initialized_o (ctrl_initialized),
+        .refresh_late_o     (refresh_late),
+        .max_refresh_gap_o  (max_refresh_gap),
+        .cpu_req_valid      (cpu_req_valid),
+        .cpu_req_write      (cpu_req_write),
+        .cpu_req_last       (cpu_req_last),
+        .cpu_req_addr       (cpu_req_addr),
+        .cpu_req_wdata      (cpu_req_wdata),
+        .cpu_req_be         (cpu_req_be),
+        .cpu_req_ready      (cpu_req_ready),
+        .cpu_rsp_valid      (cpu_rsp_valid),
+        .cpu_rsp_data       (cpu_rsp_data),
+        .cpu_wr_done        (cpu_wr_done),
+        .vram_req_valid     (vram_req_valid),
+        .vram_req_write     (vram_req_write),
+        .vram_req_is_short  (vram_req_is_short),
+        .vram_req_addr      (vram_req_addr),
+        .vram_req_wdata     (vram_req_wdata),
+        .vram_req_be        (vram_req_be),
+        .vram_req_ready     (vram_req_ready),
+        .vram_rsp_valid     (vram_rsp_valid),
+        .vram_rsp_data      (vram_rsp_data),
+        .vram_wr_done       (vram_wr_done),
+        .sdram_clk_o        (sdram_clk_o),
+        .sdram_cke_o        (sdram_cke_o),
+        .sdram_ras_n_o      (sdram_ras_n_o),
+        .sdram_cas_n_o      (sdram_cas_n_o),
+        .sdram_we_n_o       (sdram_we_n_o),
+        .sdram_cs_n_o       (sdram_cs_n_o),
+        .sdram_ba_o         (sdram_ba_o),
+        .sdram_a_o          (sdram_a_o),
+        .sdram_dqml_o       (sdram_dqml_o),
+        .sdram_dqmh_o       (sdram_dqmh_o),
+        .sdram_dq_io        (sdram_dq_io),
+        .sim_dq_in_i        (sim_dq_in_i),
+        .sim_dq_out_o       (sim_dq_out_o),
+        .sim_dq_oe_o        (sim_dq_oe_o)
+    );
+endmodule

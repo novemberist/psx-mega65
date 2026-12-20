@@ -1,0 +1,188 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.2 (lin64) Build 6713330 Sat Nov 07 07:29:37 UTC 2026
+| Date         : Sun Dec 20 01:39:51 2026
+| Host         : fedora running 64-bit Arch Linux
+| Command      : check_timing -verbose -file /home/alex/Projects/psx-mega65/results/phase-e/vivado/e_r6_sdr110_bm3/check-timing.rpt
+| Design       : mega65_r6
+| Device       : 7a200t-fbg484
+| Speed File   : -2  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (29)
+6. checking no_output_delay (58)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (29)
+-------------------------------
+ There are 29 input ports with no input delay specified. (HIGH)
+
+audio_scl_io
+audio_sda_io
+fa_down_n_i
+fa_fire_n_i
+fa_left_n_i
+fa_right_n_i
+fa_up_n_i
+fb_down_n_i
+fb_fire_n_i
+fb_left_n_i
+fb_right_n_i
+fb_up_n_i
+fpga_scl_io
+fpga_sda_io
+grove_scl_io
+grove_sda_io
+hdmi_scl_io
+hdmi_sda_io
+i2c_scl_io
+i2c_sda_io
+kb_io2_i
+reset_button_i
+sd2_cd_i
+sd2_miso_i
+sd_cd_i
+sd_miso_i
+uart_rxd_i
+vga_scl_io
+vga_sda_io
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (58)
+--------------------------------
+ There are 56 ports with no output delay specified. (HIGH)
+
+audio_bick_o
+audio_lrclk_o
+audio_pdn_n_o
+audio_scl_io
+audio_sda_io
+audio_sdti_o
+fpga_scl_io
+fpga_sda_io
+grove_scl_io
+grove_sda_io
+hdmi_scl_io
+hdmi_sda_io
+i2c_scl_io
+i2c_sda_io
+kb_io0_o
+kb_io1_o
+paddle_drain_o
+sd2_clk_o
+sd2_mosi_o
+sd2_reset_o
+sd_clk_o
+sd_mosi_o
+sd_reset_o
+tmds_clk_p_o
+tmds_data_p_o[0]
+tmds_data_p_o[1]
+tmds_data_p_o[2]
+uart_txd_o
+vga_blue_o[0]
+vga_blue_o[1]
+vga_blue_o[2]
+vga_blue_o[3]
+vga_blue_o[4]
+vga_blue_o[5]
+vga_blue_o[6]
+vga_blue_o[7]
+vga_green_o[0]
+vga_green_o[1]
+vga_green_o[2]
+vga_green_o[3]
+vga_green_o[4]
+vga_green_o[5]
+vga_green_o[6]
+vga_green_o[7]
+vga_hs_o
+vga_red_o[0]
+vga_red_o[1]
+vga_red_o[2]
+vga_red_o[3]
+vga_red_o[4]
+vga_red_o[5]
+vga_red_o[6]
+vga_red_o[7]
+vga_scl_io
+vga_sda_io
+vga_vs_o
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 2 ports with no output delay but with a timing clock defined on it or propagating through it (LOW)
+
+hr_clk_p_o
+sdram_clk_o
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
