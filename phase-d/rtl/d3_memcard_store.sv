@@ -25,6 +25,11 @@ module d3_memcard_store (
     input  wire        host_save_abort,
     input  wire        export_word_valid,
     input  wire [15:0] export_word_data,
+    input  wire        host_direct_we   = 1'b0,
+    input  wire [13:0] host_direct_addr = 14'd0,
+    input  wire [63:0] host_direct_din  = 64'd0,
+    input  wire        host_direct_done = 1'b0,
+    input  wire        host_direct_copy = 1'b0,
 
     output reg         core_memcard_load,
     output reg         core_memcard_save,
@@ -45,21 +50,23 @@ module d3_memcard_store (
     reg        state_read;
     reg        pipe_valid;
 
-    assign mc_busy = state_read;
+    assign mc_busy = state_read || host_direct_we;
 
-    wire [13:0] mem_rw_addr = state_read ? rd_addr : mc_addr[16:3];
-    wire        mem_we_en   = !state_read && mc_we;
+    wire [13:0] mem_rw_addr = state_read ? rd_addr : (host_direct_we ? host_direct_addr : mc_addr[16:3]);
+    wire        mem_we_en   = !state_read && (host_direct_we || mc_we);
+    wire [63:0] mem_din_mux = host_direct_we ? host_direct_din : mc_din;
+    wire [7:0]  mem_be_mux  = host_direct_we ? 8'hFF : mc_be;
 
     always @(posedge clk2x) begin
         if (mem_we_en) begin
-            if (mc_be[0]) mem[mem_rw_addr][ 7: 0] <= mc_din[ 7: 0];
-            if (mc_be[1]) mem[mem_rw_addr][15: 8] <= mc_din[15: 8];
-            if (mc_be[2]) mem[mem_rw_addr][23:16] <= mc_din[23:16];
-            if (mc_be[3]) mem[mem_rw_addr][31:24] <= mc_din[31:24];
-            if (mc_be[4]) mem[mem_rw_addr][39:32] <= mc_din[39:32];
-            if (mc_be[5]) mem[mem_rw_addr][47:40] <= mc_din[47:40];
-            if (mc_be[6]) mem[mem_rw_addr][55:48] <= mc_din[55:48];
-            if (mc_be[7]) mem[mem_rw_addr][63:56] <= mc_din[63:56];
+            if (mem_be_mux[0]) mem[mem_rw_addr][ 7: 0] <= mem_din_mux[ 7: 0];
+            if (mem_be_mux[1]) mem[mem_rw_addr][15: 8] <= mem_din_mux[15: 8];
+            if (mem_be_mux[2]) mem[mem_rw_addr][23:16] <= mem_din_mux[23:16];
+            if (mem_be_mux[3]) mem[mem_rw_addr][31:24] <= mem_din_mux[31:24];
+            if (mem_be_mux[4]) mem[mem_rw_addr][39:32] <= mem_din_mux[39:32];
+            if (mem_be_mux[5]) mem[mem_rw_addr][47:40] <= mem_din_mux[47:40];
+            if (mem_be_mux[6]) mem[mem_rw_addr][55:48] <= mem_din_mux[55:48];
+            if (mem_be_mux[7]) mem[mem_rw_addr][63:56] <= mem_din_mux[63:56];
         end
         bram_q <= mem[mem_rw_addr];
     end
@@ -132,7 +139,7 @@ module d3_memcard_store (
     wire [16:0] next_word_cnt = (export_word_valid && (export_word_cnt < 17'd65536))
                               ? (export_word_cnt + 17'd1)
                               : export_word_cnt;
-    wire load_done_pulse = load_in_progress && mem_we_en && (mem_rw_addr == 14'h3FFF);
+    wire load_done_pulse = load_in_progress && !host_direct_we && mem_we_en && (mem_rw_addr == 14'h3FFF);
 
     always @(posedge clk2x) begin
         core_memcard_load <= 1'b0;
@@ -150,6 +157,12 @@ module d3_memcard_store (
             if (host_load_req && !save_in_progress && !saving_memcard) begin
                 core_memcard_load <= 1'b1;
                 load_in_progress  <= 1'b1;
+            end else if (host_direct_done && !save_in_progress && !saving_memcard) begin
+                load_in_progress <= 1'b0;
+                active_copy      <= host_direct_copy;
+                if (!memcard_changed) begin
+                    dirty_latched <= 1'b0;
+                end
             end else if (load_done_pulse) begin
                 load_in_progress <= 1'b0;
                 if (!memcard_changed) begin

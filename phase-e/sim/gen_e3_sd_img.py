@@ -66,8 +66,20 @@ def build_boot_p65_bytes() -> tuple[bytes, int, int]:
         return raw, w0, crc
 
 
-def build_mc_bytes() -> tuple[bytes, int, int]:
+def build_mc_bytes(pattern: str = "e3") -> tuple[bytes, int, int]:
     # 128 KiB = 16,384 QWORDs deterministic pattern
+    if pattern == "e4":
+        buf = bytearray(
+            ((37 * idx + (idx // 83) + (idx // 257) + 19) & 0xFF)
+            for idx in range(131072)
+        )
+        init_crc = zlib.crc32(buf) & 0xFFFFFFFF
+        mod = bytearray(buf)
+        for i in range(128):
+            mod[i] = i ^ 0xA5
+        mod_crc = zlib.crc32(mod) & 0xFFFFFFFF
+        return bytes(buf), init_crc, mod_crc
+
     buf = bytearray()
     for q in range(16384):
         lo = ((q * 0x1021) ^ 0xA55A0000 | (q & 0xFFFF)) & 0xFFFFFFFF
@@ -80,7 +92,7 @@ def build_mc_bytes() -> tuple[bytes, int, int]:
     return bytes(buf), init_crc, mod_crc
 
 
-def build_fat32_image(no_bios: bool = False) -> tuple[bytes, dict]:
+def build_fat32_image(no_bios: bool = False, mc_pattern: str = "e3") -> tuple[bytes, dict]:
     disk = bytearray(TOTAL_SECTORS * SECTOR_SIZE)
     fat = [0] * (FAT_SECS * SECTOR_SIZE // 4)
     fat[0] = 0x0FFFFFF8
@@ -113,7 +125,7 @@ def build_fat32_image(no_bios: bool = False) -> tuple[bytes, dict]:
     bios_w0 = struct.unpack_from("<Q", bios_bytes, 0)[0]
     bios_wlast = struct.unpack_from("<Q", bios_bytes, len(bios_bytes) - 8)[0]
     p65_bytes, lba180_w0, lba180_crc = build_boot_p65_bytes()
-    mc_bytes, mc_init_crc, mc_mod_crc = build_mc_bytes()
+    mc_bytes, mc_init_crc, mc_mod_crc = build_mc_bytes(mc_pattern)
 
     if not no_bios:
         bios_clus = alloc_chain((len(bios_bytes) + SECTOR_SIZE - 1) // SECTOR_SIZE)
@@ -206,6 +218,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("-o", "--out-hex", type=Path)
     ap.add_argument("--no-bios", action="store_true")
+    ap.add_argument("--mc-pattern", choices=("e3", "e4"), default="e3")
     ap.add_argument("--self-test", action="store_true")
     args = ap.parse_args()
     if args.self_test:
@@ -213,7 +226,7 @@ def main() -> int:
         return 0
     if not args.out_hex:
         ap.error("--out-hex is required unless --self-test is given")
-    img, info = build_fat32_image(no_bios=args.no_bios)
+    img, info = build_fat32_image(no_bios=args.no_bios, mc_pattern=args.mc_pattern)
     write_hex(img, args.out_hex)
     print(",".join(f"{k}={v}" for k, v in info.items()))
     return 0

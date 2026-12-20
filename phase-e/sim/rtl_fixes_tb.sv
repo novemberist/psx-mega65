@@ -405,6 +405,9 @@ module rtl_fixes_tb;
     wire [31:0] e2_cd_toc_data;
     wire        e2_mc_mounted, e2_mc_avail, e2_mc_load_req, e2_mc_save_req, e2_mc_comm_req;
     wire        e2_mc_write, e2_act_led;
+    wire        e2_mc_dir_we, e2_mc_dir_done, e2_mc_dir_copy;
+    wire [13:0] e2_mc_dir_addr;
+    wire [63:0] e2_mc_dir_din;
     wire [8:0]  e2_mc_addr;
     wire [15:0] e2_mc_din;
     /* verilator lint_on UNUSEDSIGNAL */
@@ -495,6 +498,11 @@ module rtl_fixes_tb;
         .mc1_host_save_abort_o(e2_mc_abrt_req),
         .mc1_export_word_valid_o(e2_mc_exp_val),
         .mc1_export_word_data_o(e2_mc_exp_data),
+        .mc1_direct_we_o(e2_mc_dir_we),
+        .mc1_direct_addr_o(e2_mc_dir_addr),
+        .mc1_direct_din_o(e2_mc_dir_din),
+        .mc1_direct_done_o(e2_mc_dir_done),
+        .mc1_direct_copy_o(e2_mc_dir_copy),
         .mc1_rd_i(1'b0),
         .mc1_wr_i(e2_mc_wr),
         .mc1_lba_i(7'd0),

@@ -233,6 +233,8 @@ foreach {label dst_pat} {
     q_2x_comm    {CORE/u_psx_m2m/u_qnice_bridge/q2_2x_comm_s1_reg*}
     q_2x_abrt    {CORE/u_psx_m2m/u_qnice_bridge/q2_2x_abrt_s1_reg*}
     q_2x_xfer    {CORE/u_psx_m2m/u_qnice_bridge/q2_2x_xfer_s1_reg*}
+    q_2x_dir     {CORE/u_psx_m2m/u_qnice_bridge/q2_2x_dir_s1_reg*}
+    q_2x_ddone   {CORE/u_psx_m2m/u_qnice_bridge/q2_2x_ddone_s1_reg*}
     q_2x_xack    {CORE/u_psx_m2m/u_qnice_bridge/c2x2q_xfer_s1_reg*}
     q_2x_sack    {CORE/u_psx_m2m/u_qnice_bridge/q2_2x_stat_ack_s1_reg*}
     q_2x_stat    {CORE/u_psx_m2m/u_qnice_bridge/c2x2q_stat_s1_reg*}
@@ -249,6 +251,10 @@ foreach {label src_pats dst_pats dir} {
                   {CORE/u_psx_m2m/u_qnice_bridge/ctrl_pay_1x_reg*} qnice->psx1
     q_pay_ctrl2x  {CORE/u_psx_m2m/u_qnice_bridge/reg_ctrl_reg*}
                   {CORE/u_psx_m2m/u_qnice_bridge/ctrl_pay_2x_reg*} qnice->psx2
+    q_pay_mc_dlba {CORE/u_psx_m2m/u_qnice_bridge/mc_direct_lba_q_reg*}
+                  {CORE/u_psx_m2m/u_qnice_bridge/mc_direct_lba_2x_reg*} qnice->psx2
+    q_pay_mc_dcpy {CORE/u_psx_m2m/u_qnice_bridge/mc_direct_copy_q_reg*}
+                  {CORE/u_psx_m2m/u_qnice_bridge/mc1_direct_copy_o_reg*} qnice->psx2
     q_pay_ldr_req {CORE/u_psx_m2m/u_qnice_bridge/ldr_pending_write_q_reg* CORE/u_psx_m2m/u_qnice_bridge/ldr_pay_*_reg*}
                   {CORE/u_psx_m2m/u_qnice_bridge/loader_req_write_o_reg* CORE/u_psx_m2m/u_qnice_bridge/loader_req_addr_o_reg* CORE/u_psx_m2m/u_qnice_bridge/loader_req_wdata_o_reg*} qnice->u44
     q_pay_ldr_rsp {CORE/u_psx_m2m/u_qnice_bridge/sdr_pay_rdata_reg*}

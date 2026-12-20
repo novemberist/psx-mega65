@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.2 (lin64) Build 6713330 Sat Nov 07 07:29:37 UTC 2026
-| Date         : Sun Dec 20 06:05:57 2026
+| Date         : Sun Dec 20 09:04:59 2026
 | Host         : fedora running 64-bit Arch Linux
 | Command      : report_methodology -file /home/alex/Projects/psx-mega65/results/phase-e/vivado/e_r6_sdr110_bm3/route/methodology.rpt
 | Design       : mega65_r6
@@ -23,7 +23,7 @@ Table of Contents
           Floorplan: design_1
       Design limits: <entire design considered>
              Max checks: <unlimited>
-             Checks found: 529
+             Checks found: 530
 +-----------+----------+-------------------------------------------------------------------------------------------------------+--------+
 | Rule      | Severity | Description                                                                                           | Checks |
 +-----------+----------+-------------------------------------------------------------------------------------------------------+--------+
@@ -39,7 +39,7 @@ Table of Contents
 | TIMING-18 | Warning  | Missing input or output delay                                                                         | 1      |
 | TIMING-24 | Warning  | Overridden Max delay datapath only                                                                    | 1      |
 | TIMING-28 | Warning  | Auto-derived clock referenced by a timing constraint                                                  | 7      |
-| TIMING-34 | Warning  | Bus skew constraint with unrealistic value                                                            | 28     |
+| TIMING-34 | Warning  | Bus skew constraint with unrealistic value                                                            | 29     |
 | TIMING-39 | Warning  | Invalid bus skew constraint on paths that have too many levels of logic                               | 1      |
 | TIMING-47 | Warning  | False path, asynchronous clock group or max delay datapath only constraint between synchronous clocks | 1      |
 | XDCH-1    | Warning  | Hold option missing in multicycle path constraint                                                     | 1      |
@@ -166,17 +166,17 @@ Related violations: <none>
 
 PDRC-190#1 Warning
 Suboptimally placed synchronized register chain  
-The FDCE cell CORE/u_psx_m2m/gen_clocks.u_clocks/supervisor/m_a/present_reg[1] in site SLICE_X81Y137 is part of a synchronized register chain that is suboptimally placed as the load FDRE cell CORE/u_psx_m2m/gen_clocks.u_clocks/supervisor/m_a/synced_reg[0] is not placed in the same (SLICE) site.
+The FDCE cell CORE/u_psx_m2m/gen_clocks.u_clocks/supervisor/m_a/present_reg[1] in site SLICE_X96Y150 is part of a synchronized register chain that is suboptimally placed as the load FDRE cell CORE/u_psx_m2m/gen_clocks.u_clocks/supervisor/m_a/synced_reg[0] is not placed in the same (SLICE) site.
 Related violations: <none>
 
 PDRC-190#2 Warning
 Suboptimally placed synchronized register chain  
-The FDCE cell CORE/u_psx_m2m/gen_clocks.u_clocks/supervisor/m_b/present_reg[1] in site SLICE_X80Y141 is part of a synchronized register chain that is suboptimally placed as the load FDRE cell CORE/u_psx_m2m/gen_clocks.u_clocks/supervisor/m_b/synced_reg[0] is not placed in the same (SLICE) site.
+The FDCE cell CORE/u_psx_m2m/gen_clocks.u_clocks/supervisor/m_b/present_reg[1] in site SLICE_X93Y150 is part of a synchronized register chain that is suboptimally placed as the load FDRE cell CORE/u_psx_m2m/gen_clocks.u_clocks/supervisor/m_b/synced_reg[0] is not placed in the same (SLICE) site.
 Related violations: <none>
 
 PDRC-190#3 Warning
 Suboptimally placed synchronized register chain  
-The FDCE cell CORE/u_psx_m2m/gen_clocks.u_clocks/supervisor/m_v/present_reg[1] in site SLICE_X75Y137 is part of a synchronized register chain that is suboptimally placed as the load FDRE cell CORE/u_psx_m2m/gen_clocks.u_clocks/supervisor/m_v/synced_reg[0] is not placed in the same (SLICE) site.
+The FDCE cell CORE/u_psx_m2m/gen_clocks.u_clocks/supervisor/m_v/present_reg[1] in site SLICE_X91Y150 is part of a synchronized register chain that is suboptimally placed as the load FDRE cell CORE/u_psx_m2m/gen_clocks.u_clocks/supervisor/m_v/synced_reg[0] is not placed in the same (SLICE) site.
 Related violations: <none>
 
 SYNTH-5#1 Warning
@@ -2651,50 +2651,55 @@ Related violations: <none>
 
 TIMING-34#19 Warning
 Bus skew constraint with unrealistic value  
-Bus Skew constraint with unrealistic value (< min of half source and destination clock period) or < 1 ns requirement (see constraint position 189 in the Timing Constraint window in Vivado IDE). Setting a very aggressive value results in increased runtime. First endpoint covered by the constraint: CORE/u_psx_m2m/u_qnice_bridge/ctrl_pay_1x_reg_reg[10]/D
+Bus Skew constraint with unrealistic value (< min of half source and destination clock period) or < 1 ns requirement (see constraint position 191 in the Timing Constraint window in Vivado IDE). Setting a very aggressive value results in increased runtime. First endpoint covered by the constraint: CORE/u_psx_m2m/u_qnice_bridge/ctrl_pay_1x_reg_reg[10]/D
 Related violations: <none>
 
 TIMING-34#20 Warning
 Bus skew constraint with unrealistic value  
-Bus Skew constraint with unrealistic value (< min of half source and destination clock period) or < 1 ns requirement (see constraint position 191 in the Timing Constraint window in Vivado IDE). Setting a very aggressive value results in increased runtime. First endpoint covered by the constraint: CORE/u_psx_m2m/u_qnice_bridge/ctrl_pay_2x_reg_reg[11]/D
+Bus Skew constraint with unrealistic value (< min of half source and destination clock period) or < 1 ns requirement (see constraint position 193 in the Timing Constraint window in Vivado IDE). Setting a very aggressive value results in increased runtime. First endpoint covered by the constraint: CORE/u_psx_m2m/u_qnice_bridge/ctrl_pay_2x_reg_reg[11]/D
 Related violations: <none>
 
 TIMING-34#21 Warning
 Bus skew constraint with unrealistic value  
-Bus Skew constraint with unrealistic value (< min of half source and destination clock period) or < 1 ns requirement (see constraint position 193 in the Timing Constraint window in Vivado IDE). Setting a very aggressive value results in increased runtime. First endpoint covered by the constraint: CORE/u_psx_m2m/u_qnice_bridge/loader_req_addr_o_reg[10]/D
+Bus Skew constraint with unrealistic value (< min of half source and destination clock period) or < 1 ns requirement (see constraint position 195 in the Timing Constraint window in Vivado IDE). Setting a very aggressive value results in increased runtime. First endpoint covered by the constraint: CORE/u_psx_m2m/u_qnice_bridge/mc_direct_lba_2x_reg[0]/D
 Related violations: <none>
 
 TIMING-34#22 Warning
 Bus skew constraint with unrealistic value  
-Bus Skew constraint with unrealistic value (< min of half source and destination clock period) or < 1 ns requirement (see constraint position 195 in the Timing Constraint window in Vivado IDE). Setting a very aggressive value results in increased runtime. First endpoint covered by the constraint: CORE/u_psx_m2m/u_qnice_bridge/ldr_rdata_q_reg[0]/D
+Bus Skew constraint with unrealistic value (< min of half source and destination clock period) or < 1 ns requirement (see constraint position 198 in the Timing Constraint window in Vivado IDE). Setting a very aggressive value results in increased runtime. First endpoint covered by the constraint: CORE/u_psx_m2m/u_qnice_bridge/loader_req_addr_o_reg[10]/D
 Related violations: <none>
 
 TIMING-34#23 Warning
 Bus skew constraint with unrealistic value  
-Bus Skew constraint with unrealistic value (< min of half source and destination clock period) or < 1 ns requirement (see constraint position 197 in the Timing Constraint window in Vivado IDE). Setting a very aggressive value results in increased runtime. First endpoint covered by the constraint: CORE/u_psx_m2m/u_qnice_bridge/ctrl_initialized_q_reg/D
+Bus Skew constraint with unrealistic value (< min of half source and destination clock period) or < 1 ns requirement (see constraint position 200 in the Timing Constraint window in Vivado IDE). Setting a very aggressive value results in increased runtime. First endpoint covered by the constraint: CORE/u_psx_m2m/u_qnice_bridge/ldr_rdata_q_reg[0]/D
 Related violations: <none>
 
 TIMING-34#24 Warning
 Bus skew constraint with unrealistic value  
-Bus Skew constraint with unrealistic value (< min of half source and destination clock period) or < 1 ns requirement (see constraint position 199 in the Timing Constraint window in Vivado IDE). Setting a very aggressive value results in increased runtime. First endpoint covered by the constraint: CORE/u_psx_m2m/u_qnice_bridge/b1_locked_q_reg/D
+Bus Skew constraint with unrealistic value (< min of half source and destination clock period) or < 1 ns requirement (see constraint position 202 in the Timing Constraint window in Vivado IDE). Setting a very aggressive value results in increased runtime. First endpoint covered by the constraint: CORE/u_psx_m2m/u_qnice_bridge/ctrl_initialized_q_reg/D
 Related violations: <none>
 
 TIMING-34#25 Warning
 Bus skew constraint with unrealistic value  
-Bus Skew constraint with unrealistic value (< min of half source and destination clock period) or < 1 ns requirement (see constraint position 201 in the Timing Constraint window in Vivado IDE). Setting a very aggressive value results in increased runtime. First endpoint covered by the constraint: CORE/u_psx_m2m/u_qnice_bridge/mc1_active_copy_q_reg/D
+Bus Skew constraint with unrealistic value (< min of half source and destination clock period) or < 1 ns requirement (see constraint position 204 in the Timing Constraint window in Vivado IDE). Setting a very aggressive value results in increased runtime. First endpoint covered by the constraint: CORE/u_psx_m2m/u_qnice_bridge/b1_locked_q_reg/D
 Related violations: <none>
 
 TIMING-34#26 Warning
 Bus skew constraint with unrealistic value  
-Bus Skew constraint with unrealistic value (< min of half source and destination clock period) or < 1 ns requirement (see constraint position 203 in the Timing Constraint window in Vivado IDE). Setting a very aggressive value results in increased runtime. First endpoint covered by the constraint: CORE/u_psx_m2m/u_qnice_bridge/aud_active_q_reg/D
+Bus Skew constraint with unrealistic value (< min of half source and destination clock period) or < 1 ns requirement (see constraint position 206 in the Timing Constraint window in Vivado IDE). Setting a very aggressive value results in increased runtime. First endpoint covered by the constraint: CORE/u_psx_m2m/u_qnice_bridge/mc1_active_copy_q_reg/D
 Related violations: <none>
 
 TIMING-34#27 Warning
 Bus skew constraint with unrealistic value  
-Bus Skew constraint with unrealistic value (< min of half source and destination clock period) or < 1 ns requirement (see constraint position 205 in the Timing Constraint window in Vivado IDE). Setting a very aggressive value results in increased runtime. First endpoint covered by the constraint: CORE/u_psx_m2m/u_qnice_bridge/tap_frame_count_q_reg[0]/D
+Bus Skew constraint with unrealistic value (< min of half source and destination clock period) or < 1 ns requirement (see constraint position 208 in the Timing Constraint window in Vivado IDE). Setting a very aggressive value results in increased runtime. First endpoint covered by the constraint: CORE/u_psx_m2m/u_qnice_bridge/aud_active_q_reg/D
 Related violations: <none>
 
 TIMING-34#28 Warning
+Bus skew constraint with unrealistic value  
+Bus Skew constraint with unrealistic value (< min of half source and destination clock period) or < 1 ns requirement (see constraint position 210 in the Timing Constraint window in Vivado IDE). Setting a very aggressive value results in increased runtime. First endpoint covered by the constraint: CORE/u_psx_m2m/u_qnice_bridge/tap_frame_count_q_reg[0]/D
+Related violations: <none>
+
+TIMING-34#29 Warning
 Bus skew constraint with unrealistic value  
 Bus Skew constraint with unrealistic value (< min of half source and destination clock period) or < 1 ns requirement (see constraint position 92 in the Timing Constraint window in Vivado IDE). Setting a very aggressive value results in increased runtime. First endpoint covered by the constraint: CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/igpu/igpu_videoout/igpu_videoout_async/videoout_reports_s1_reg[GPUSTAT_DrawingOddline]/D
 Related violations: <none>

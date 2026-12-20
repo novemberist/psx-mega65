@@ -4,6 +4,7 @@
 // + Real config.vhd + Real e2_qnice_bridge + c2_cpu_bridge + d2_cd_ring + d3_memcard_store
 // backed by a live FAT32 SD image (e3_sdcard_sim.vhd).
 module e3_firmware_tb #(
+    parameter        G_FIRMWARE      = "m2m-rom.rom",
     parameter [31:0] EXP_BIOS_CRC    = 32'h00000000,
     parameter [63:0] EXP_BIOS_W0     = 64'h0000000000000000,
     parameter [63:0] EXP_BIOS_WLAST  = 64'h0000000000000000,
@@ -61,7 +62,7 @@ module e3_firmware_tb #(
     wire        q_wait_mux  = (q_dev_id == 16'h0110) ? e2_wait  : 1'b0;
 
     QNICE #(
-        .G_FIRMWARE("/home/alex/Projects/psx-mega65/build/phase-e/m2m-stage/CORE/m2m-rom/m2m-rom.rom"),
+        .G_FIRMWARE(G_FIRMWARE),
         .G_VGA_DX(720),
         .G_VGA_DY(576),
         .G_FONT_DX(16),
@@ -131,12 +132,23 @@ module e3_firmware_tb #(
     reg [8*128-1:0] uart_line_buf = 0;
     integer         uart_len = 0;
     reg             saw_uart_boot = 1'b0;
-    reg             saw_uart_nobios = 1'b0;
+    reg             saw_uart_nobios_msg = 1'b0;
+    reg             saw_uart_e101 = 1'b0;
 
     task automatic check_uart_str(input string s);
+        integer k;
         begin
             if (s == "PSX: BIOS/MC/CD ready; boot released") saw_uart_boot = 1'b1;
-            if (s == "FATAL ERROR:" || (s.len() >= 21 && s.substr(0, 20) == "Missing /psx/bios.bin")) saw_uart_nobios = 1'b1;
+            if (s.len() >= 21) begin
+                for (k = 0; k <= s.len() - 21; k = k + 1) begin
+                    if (s.substr(k, k + 20) == "Missing /psx/bios.bin") saw_uart_nobios_msg = 1'b1;
+                end
+            end
+            if (s.len() >= 4) begin
+                for (k = 0; k <= s.len() - 4; k = k + 1) begin
+                    if (s.substr(k, k + 3) == "E101") saw_uart_e101 = 1'b1;
+                end
+            end
         end
     endtask
 
@@ -191,6 +203,9 @@ module e3_firmware_tb #(
 
     wire        mc_mounted, mc_avail, mc_load_req, mc_save_req, mc_comm_req, mc_abrt_req, mc_exp_val;
     wire [15:0] mc_exp_data;
+    wire        mc_dir_we, mc_dir_done, mc_dir_copy;
+    wire [13:0] mc_dir_addr;
+    wire [63:0] mc_dir_din;
     reg         mc1_rd = 1'b0, mc1_wr = 1'b0, mc1_saving = 1'b0;
     reg  [6:0]  mc1_lba = 7'd0;
     wire        mc1_ack, mc1_write;
@@ -243,6 +258,8 @@ module e3_firmware_tb #(
         .mc1_host_load_req_o(mc_load_req), .mc1_host_save_req_o(mc_save_req),
         .mc1_host_save_commit_o(mc_comm_req), .mc1_host_save_abort_o(mc_abrt_req),
         .mc1_export_word_valid_o(mc_exp_val), .mc1_export_word_data_o(mc_exp_data),
+        .mc1_direct_we_o(mc_dir_we), .mc1_direct_addr_o(mc_dir_addr),
+        .mc1_direct_din_o(mc_dir_din), .mc1_direct_done_o(mc_dir_done), .mc1_direct_copy_o(mc_dir_copy),
         .mc1_rd_i(mc1_rd), .mc1_wr_i(mc1_wr), .mc1_lba_i(mc1_lba),
         .mc1_ack_o(mc1_ack), .mc1_write_o(mc1_write), .mc1_addr_o(mc1_addr),
         .mc1_data_in_o(mc1_din), .mc1_data_out_i(mc1_dout),
@@ -281,18 +298,23 @@ module e3_firmware_tb #(
     );
 
     reg [63:0] bios_sdram [0:1023];
+    reg        jp_slot_written = 1'b0;
     always @(posedge clk_sdr) begin
         c2_cpu_rsp_val <= 1'b0;
         c2_cpu_wr_done <= 1'b0;
-        if (!rst_hi && c2_cpu_req_val) begin
+        if (rst_hi) begin
+            jp_slot_written <= 1'b0;
+        end else if (c2_cpu_req_val) begin
             if (c2_cpu_req_wr) begin
-                if (c2_cpu_req_addr[23:13] == 11'h400) begin // 0x800000 >> 3 = 0x100000
+                if (c2_cpu_req_addr[23:13] == 11'h480) begin // 0x900000 >> 3 = 0x120000 (EU BIOS slot)
                     bios_sdram[c2_cpu_req_addr[12:3]] <= c2_cpu_req_wdata;
+                end else if (c2_cpu_req_addr[23:13] == 11'h400) begin
+                    jp_slot_written <= 1'b1;
                 end
                 c2_cpu_wr_done <= 1'b1;
             end else begin
                 c2_cpu_rsp_val  <= 1'b1;
-                c2_cpu_rsp_data <= (c2_cpu_req_addr[23:13] == 11'h400) ? bios_sdram[c2_cpu_req_addr[12:3]] : 64'd0;
+                c2_cpu_rsp_data <= (c2_cpu_req_addr[23:13] == 11'h480) ? bios_sdram[c2_cpu_req_addr[12:3]] : 64'd0;
             end
         end
     end
@@ -354,6 +376,8 @@ module e3_firmware_tb #(
         .host_load_req(mc_load_req), .host_save_req(mc_save_req),
         .host_save_commit(mc_comm_req), .host_save_abort(mc_abrt_req),
         .export_word_valid(mc_exp_val), .export_word_data(mc_exp_data),
+        .host_direct_we(mc_dir_we), .host_direct_addr(mc_dir_addr),
+        .host_direct_din(mc_dir_din), .host_direct_done(mc_dir_done), .host_direct_copy(mc_dir_copy),
         .core_memcard_load(core_mc_load), .core_memcard_save(core_mc_save),
         .dirty_latched(mc1_dirty), .active_copy(mc1_active_copy),
         .generation(mc1_gen), .committed_crc(mc1_comm_crc),
@@ -370,6 +394,12 @@ module e3_firmware_tb #(
             mc_push_qaddr <= 14'd0;
             mc1_dout      <= 16'd0;
         end else begin
+            if (mc_dir_we) begin
+                mc_mirror[{mc_dir_addr, 2'd0}] <= mc_dir_din[15:0];
+                mc_mirror[{mc_dir_addr, 2'd1}] <= mc_dir_din[31:16];
+                mc_mirror[{mc_dir_addr, 2'd2}] <= mc_dir_din[47:32];
+                mc_mirror[{mc_dir_addr, 2'd3}] <= mc_dir_din[63:48];
+            end
             if (mc1_write) begin
                 mc_mirror[{mc1_lba, mc1_addr}] <= mc1_din;
             end
@@ -451,8 +481,8 @@ module e3_firmware_tb #(
     end
 
     // Main test orchestration
-    integer i, tmo, cd_wcnt;
-    reg [31:0] cd_crc;
+    integer i, bi, tmo, cd_wcnt;
+    reg [31:0] cd_crc, bios_crc_got;
     reg [15:0] cd_w0_got;
 
     initial begin
@@ -461,14 +491,17 @@ module e3_firmware_tb #(
         rst_n = 1'b1;
 
         if (neg_no_bios) begin
-            // Expect core_reset_req to stay 1 forever and UART to emit missing BIOS error
+            // Expect core_reset_req to stay 1 forever and UART to emit exact Missing BIOS + E101
             tmo = 0;
-            while (!saw_uart_nobios && tmo < 3_000_000) begin
+            while (!(saw_uart_nobios_msg && saw_uart_e101) && tmo < 4_000_000) begin
                 @(posedge clk50);
                 tmo = tmo + 1;
                 if (!core_rst_req) $fatal(1, "NEG_NO_BIOS failed: core_reset_req was released!");
             end
-            if (!saw_uart_nobios) $fatal(1, "NEG_NO_BIOS failed: missing BIOS message not seen on UART");
+            if (!saw_uart_nobios_msg || !saw_uart_e101) begin
+                $fatal(1, "NEG_NO_BIOS failed: missing exact 'Missing /psx/bios.bin' + 'E101' on UART (msg=%0b e101=%0b)",
+                       saw_uart_nobios_msg, saw_uart_e101);
+            end
             repeat (5000) begin
                 @(posedge clk50);
                 if (!core_rst_req) $fatal(1, "NEG_NO_BIOS failed: core_reset_req dropped after FATAL!");
@@ -486,9 +519,19 @@ module e3_firmware_tb #(
         if (core_rst_req) $fatal(1, "POS failed: QNICE firmware never released core_reset_req (t=%0t)", $time);
         repeat (50) @(posedge clk1x);
 
-        if (bios_sdram[0] !== EXP_BIOS_W0 || bios_sdram[511] !== EXP_BIOS_WLAST) begin
-            $fatal(1, "BIOS SDRAM mismatch: w0=%016X (exp %016X) w511=%016X (exp %016X)",
-                   bios_sdram[0], EXP_BIOS_W0, bios_sdram[511], EXP_BIOS_WLAST);
+        if (jp_slot_written || biosregion !== 2'b10) begin
+            $fatal(1, "BIOS region/slot mismatch: biosregion=%b jp_slot_written=%0b", biosregion, jp_slot_written);
+        end
+        bios_crc_got = 32'hFFFFFFFF;
+        for (i = 0; i < 512; i = i + 1) begin
+            for (bi = 0; bi < 4; bi = bi + 1) begin
+                bios_crc_got = crc32_hw(bios_crc_got, bios_sdram[i][bi*16 +: 16]);
+            end
+        end
+        bios_crc_got = ~bios_crc_got;
+        if (bios_sdram[0] !== EXP_BIOS_W0 || bios_sdram[511] !== EXP_BIOS_WLAST || bios_crc_got !== EXP_BIOS_CRC) begin
+            $fatal(1, "BIOS SDRAM EU slot (0x120000) mismatch: w0=%016X(exp %016X) w511=%016X(exp %016X) crc=%08X(exp %08X)",
+                   bios_sdram[0], EXP_BIOS_W0, bios_sdram[511], EXP_BIOS_WLAST, bios_crc_got, EXP_BIOS_CRC);
         end
         if (toc_wr_cnt != 400) $fatal(1, "Expected 400 TOC writes, got %0d", toc_wr_cnt);
         if (!has_cd || !mc_mounted || !mc_avail || mc1_dirty) begin

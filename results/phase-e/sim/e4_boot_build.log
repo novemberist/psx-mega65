@@ -1,0 +1,456 @@
+=== Compiling full Phase D VHDL + d_psx_core ===
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/memories.vhd" into library mem
+INFO: [VRFC 10-3107] analyzing entity 'dpram'
+INFO: [VRFC 10-3107] analyzing entity 'b1_wide_ram'
+INFO: [VRFC 10-3107] analyzing entity 'dpram_dif'
+INFO: [VRFC 10-3107] analyzing entity 'RamMLAB'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/fifos.vhd" into library mem
+INFO: [VRFC 10-3107] analyzing entity 'b1_queue'
+INFO: [VRFC 10-3107] analyzing entity 'SyncFifo'
+INFO: [VRFC 10-3107] analyzing entity 'SyncFifoFallThrough'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/SyncFifoFallThroughMLAB.vhd" into library mem
+INFO: [VRFC 10-3107] analyzing entity 'SyncFifoFallThroughMLAB'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/export.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'export'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/divider.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'divider'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/pGPU.vhd" into library work
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/mul32u.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'mul32u'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/mul9s.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'mul9s'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/cheats.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'cheats'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/gpu_fillVram.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gpu_fillVram'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/gpu_cpu2vram.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gpu_cpu2vram'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/gpu_vram2vram.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gpu_vram2vram'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/gpu_vram2cpu.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gpu_vram2cpu'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/gpu_line.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gpu_line'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/gpu_rect.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gpu_rect'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/gpu_poly.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gpu_poly'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/gpu_pixelpipeline.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gpu_pixelpipeline'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/gpu_overlay.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gpu_overlay'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/gpu_dither.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gpu_dither'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/gpu_videoout_async.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gpu_videoout_async'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/gpu_videoout_sync.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gpu_videoout_sync'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/gpu_crosshair.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gpu_crosshair'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/justifier_sensor.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'justifier_sensor'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/gpu_videoout.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gpu_videoout'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/gpu.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gpu'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/irq.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'irq'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/pJoypad.vhd" into library work
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/joypad_pad.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'joypad_pad'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/joypad_mem.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'joypad_mem'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/joypad.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'joypad'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/timer.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'timer'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/dma.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'dma'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/exp2.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'exp2'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/pGTE.vhd" into library work
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/gte_mac0.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gte_mac0'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/gte_mac123.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gte_mac123'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/gte_UNRDivide.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gte_UNRDivide'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/gte.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'gte'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/mdec.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'mdec'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/cd_xa_zigzag.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'cd_xa_zigzag'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/cd_xa.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'cd_xa'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/cd_top.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'cd_top'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/memctrl.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'memctrl'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/sio.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'sio'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/spu_ram.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'spu_ram'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/spu_gauss.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'spu_gauss'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/spu.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'spu'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/datacache.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'datacache'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/cpu.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'cpu'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/memorymux.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'memorymux'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/memcard.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'memcard'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/statemanager.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'statemanager'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/savestates.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'savestates'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/psx_top.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'psx_top'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/psx_mister.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'psx_mister'
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/phase-d/rtl/d_psx_core.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'd_psx_core'
+=== Compiling QNICE SoC + config.vhd + e3_sdcard_sim ===
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/e4_boot_xsim/cycle_counter.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'cycle_counter'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/m2m-stage/M2M/QNICE/vhdl/EAE.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'EAE'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/m2m-stage/M2M/QNICE/vhdl/cpu_constants.vhd" into library work
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/m2m-stage/M2M/QNICE/vhdl/tools.vhd" into library work
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/m2m-stage/M2M/vhdl/QNICE/qnice_globals.vhd" into library work
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/m2m-stage/M2M/vhdl/av_pipeline/video_modes_pkg.vhd" into library work
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/m2m-stage/CORE/vhdl/globals.vhd" into library work
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/m2m-stage/CORE/vhdl/config.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'config'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/m2m-stage/M2M/QNICE/vhdl/alu_shifter.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'alu_shifter'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/m2m-stage/M2M/QNICE/vhdl/alu.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'alu'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/m2m-stage/M2M/QNICE/vhdl/basic_uart.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'basic_uart'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/m2m-stage/M2M/QNICE/vhdl/block_ram.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'BRAM'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/m2m-stage/M2M/QNICE/vhdl/block_rom.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'BROM'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/m2m-stage/M2M/QNICE/vhdl/bus_uart.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'bus_uart'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/m2m-stage/M2M/QNICE/vhdl/fifo.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'ring_buffer'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/e4_boot_xsim/register_file.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'register_file'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/m2m-stage/M2M/QNICE/vhdl/qnice_cpu.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'QNICE_CPU'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/e4_boot_xsim/sdmux.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'sdmux'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/phase-e/sim/e3_sdcard_sim.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'sdcard'
+INFO: [VRFC 10-3107] analyzing entity 'e3_cfg_shim'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/m2m-stage/M2M/vhdl/QNICE/qnice_mmio.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'mmio_mux'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/m2m-stage/M2M/vhdl/QNICE/qnice.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'QNICE'
+=== Compiling Phase E SV subsystem & Joint E4 TB ===
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-a/rtl/u44_controller.sv" into library work
+INFO: [VRFC 10-311] analyzing module u44_controller
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-b1/rtl/clocks.sv" into library work
+INFO: [VRFC 10-311] analyzing module b1_clocks
+INFO: [VRFC 10-311] analyzing module b1_lock_monitor
+INFO: [VRFC 10-311] analyzing module b1_supervisor
+INFO: [VRFC 10-311] analyzing module b1_release
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-b2/rtl/b2_async_fifo.sv" into library work
+INFO: [VRFC 10-311] analyzing module b2_async_fifo
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-b2/rtl/b2_arbiter.sv" into library work
+INFO: [VRFC 10-311] analyzing module b2_arbiter
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-b3/rtl/b3_video_tap.sv" into library work
+INFO: [VRFC 10-311] analyzing module b3_video_tap
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-c/rtl/c_spu_local.sv" into library work
+INFO: [VRFC 10-311] analyzing module c_spu_local
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-c/rtl/c2_cpu_bridge.sv" into library work
+INFO: [VRFC 10-311] analyzing module c2_cpu_bridge
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-c/sim/c_sdram_model.sv" into library work
+INFO: [VRFC 10-311] analyzing module c_sdram_model
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-d/rtl/d1_audio_fir.sv" into library work
+INFO: [VRFC 10-311] analyzing module d1_audio_fir
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-d/rtl/d1_audio_path.sv" into library work
+INFO: [VRFC 10-311] analyzing module d1_audio_path
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-d/rtl/d2_cd_ring.sv" into library work
+INFO: [VRFC 10-311] analyzing module d2_cd_ring
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-d/rtl/d3_memcard_store.sv" into library work
+INFO: [VRFC 10-311] analyzing module d3_memcard_store
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-e/rtl/e1_vram_bridge.sv" into library work
+INFO: [VRFC 10-311] analyzing module e1_vram_bridge
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-e/rtl/e1_pad_mapper.sv" into library work
+INFO: [VRFC 10-311] analyzing module e1_pad_mapper
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-e/rtl/e1_sdram_phy.sv" into library work
+INFO: [VRFC 10-311] analyzing module e1_sdram_phy
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-e/rtl/e2_qnice_bridge.sv" into library work
+INFO: [VRFC 10-311] analyzing module e2_qnice_bridge
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-e/rtl/e1_psx_m2m_core.sv" into library work
+INFO: [VRFC 10-311] analyzing module e1_psx_m2m_core
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-e/sim/e4_boot_tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module e4_boot_tb
+Warning: OS 'arch' is not a recognized/supported host OS.
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/alex/Downloads/AMD/2026.2/data/verilog/src/glbl.v" into library work
+INFO: [VRFC 10-311] analyzing module glbl
+=== Elaborating e4_boot_tb ===
+Warning: OS 'arch' is not a recognized/supported host OS.
+Vivado Simulator v2026.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /home/alex/Downloads/AMD/2026.2/Vivado/bin/unwrapped/lnx64.o/xelab -mt off -L unisims_ver -L unimacro_ver -L secureip work.e4_boot_tb work.glbl -s e4_boot_sim --debug off -generic_top EXP_BIOS_CRC=32'h53954734 -generic_top EXP_MC_INIT_CRC=32'h6a5aad3c -generic_top EXP_MC_MOD_CRC=32'ha17230d7 
+Turned off multi-threading.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+WARNING: [VRFC 10-3532] module 'glbl' does not have a parameter named 'EXP_BIOS_CRC' to override [/home/alex/Downloads/AMD/2026.2/data/verilog/src/glbl.v:6]
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package std.standard
+Compiling package std.textio
+Compiling package ieee.std_logic_1164
+Compiling package ieee.numeric_std
+Compiling package work.env1_globals
+Compiling package work.qnice_tools
+Compiling package ieee.std_logic_arith
+Compiling package ieee.std_logic_unsigned
+Compiling package work.cpu_constants
+Compiling package work.pexport
+Compiling package work.pjoypad
+Compiling package work.pgpu
+Compiling package ieee.math_real
+Compiling package work.pgte
+Compiling architecture beh of entity work.register_file [register_file_default]
+Compiling architecture behavioral of entity work.alu_shifter [alu_shifter_default]
+Compiling architecture beh of entity work.alu [alu_default]
+Compiling architecture beh of entity work.QNICE_CPU [qnice_cpu_default]
+Compiling architecture beh of entity work.BROM [\BROM(file_name="m2m-rom.rom")(1...]
+Compiling architecture beh of entity work.BRAM [bram_default]
+Compiling architecture beh of entity work.basic_uart [\basic_uart(divisor=27)\]
+Compiling architecture rtl of entity work.ring_buffer [\ring_buffer(ram_width=8,ram_dep...]
+Compiling architecture beh of entity work.bus_uart [\bus_uart(divisor=27)\]
+Compiling architecture beh of entity work.EAE [eae_default]
+Compiling architecture beh of entity work.sdmux [sdmux_default]
+Compiling architecture sim of entity work.sdcard [sdcard_default]
+Compiling architecture beh of entity work.cycle_counter [cycle_counter_default]
+Compiling architecture behavioral of entity work.mmio_mux [\mmio_mux(gd_til=false,gd_pore=f...]
+Compiling architecture beh of entity work.QNICE [\QNICE(g_firmware="m2m-rom.rom",...]
+Compiling architecture beh of entity work.config [config_default]
+Compiling architecture rtl of entity work.e3_cfg_shim [e3_cfg_shim_default]
+Compiling module work.e1_pad_mapper
+Compiling module work.e2_qnice_bridge
+Compiling architecture arch of entity work.memctrl [memctrl_default]
+Compiling architecture arch of entity work.joypad_pad [joypad_pad_default]
+Compiling architecture rtl of entity mem.b1_wide_ram [\b1_wide_ram(wide_addr=4,wide_bi...]
+Compiling architecture rtl of entity mem.dpram_dif [\dpram_dif(addr_width_a=7,addr_w...]
+Compiling architecture arch of entity work.joypad_mem [joypad_mem_default]
+Compiling architecture arch of entity work.joypad [joypad_default]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=32,bits=128,high...]
+Compiling architecture rtl of entity mem.SyncFifo [\SyncFifo(size=32,datawidth=128,...]
+Compiling architecture arch of entity work.cheats [cheats_default]
+Compiling architecture arch of entity work.sio [sio_default]
+Compiling architecture arch of entity work.irq [irq_default]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=64,bits=32,high_...]
+Compiling architecture rtl of entity mem.SyncFifo [\SyncFifo(size=64,datawidth=32,n...]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=64,bits=53,high_...]
+Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=64,dat...]
+Compiling architecture arch of entity work.dma [dma_default]
+Compiling architecture arch of entity work.timer [timer_default]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=4096,bits=8,high...]
+Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=4096,d...]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=32,bits=8,high_m...]
+Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=32,dat...]
+Compiling architecture rtl of entity mem.dpram [\dpram(addr_width=10,data_width=...]
+Compiling architecture rtl of entity mem.dpram [\dpram(addr_width=13,data_width=...]
+Compiling architecture rtl of entity mem.b1_wide_ram [\b1_wide_ram(wide_addr=10,wide_b...]
+Compiling architecture rtl of entity mem.dpram_dif [\dpram_dif(addr_width_a=10,data_...]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=4096,bits=16,hig...]
+Compiling architecture rtl of entity mem.SyncFifo [\SyncFifo(size=4096,datawidth=16...]
+Compiling architecture arch of entity work.cd_xa_zigzag [cd_xa_zigzag_default]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=1024,bits=32,hig...]
+Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=1024,d...]
+Compiling architecture arch of entity work.cd_xa [cd_xa_default]
+Compiling architecture rtl of entity mem.dpram [\dpram(addr_width=7,data_width=5...]
+Compiling architecture arch of entity work.cd_top [cd_top_default]
+Compiling architecture arch of entity work.divider [\divider(44,0)(24,0)(44,0)(24,0)...]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=256,bits=32,high...]
+Compiling architecture rtl of entity mem.SyncFifo [\SyncFifo(size=256,datawidth=32,...]
+Compiling architecture arch of entity work.gpu_fillVram [gpu_fillvram_default]
+Compiling architecture arch of entity work.gpu_cpu2vram [gpu_cpu2vram_default]
+Compiling architecture arch of entity work.gpu_vram2vram [gpu_vram2vram_default]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=1024,bits=32,hig...]
+Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=1024,d...]
+Compiling architecture arch of entity work.gpu_vram2cpu [gpu_vram2cpu_default]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=64,bits=98,high_...]
+Compiling architecture rtl of entity mem.SyncFifo [\SyncFifo(size=64,datawidth=98,n...]
+Compiling architecture arch of entity work.gpu_line [gpu_line_default]
+Compiling architecture arch of entity work.gpu_rect [gpu_rect_default]
+Compiling architecture arch of entity work.mul9s [mul9s_default]
+Compiling architecture arch of entity work.mul32u [mul32u_default]
+Compiling architecture arch of entity work.gpu_poly [gpu_poly_default]
+Compiling architecture rtl of entity mem.RamMLAB [\RamMLAB(width=10,widthad=8)\]
+Compiling architecture rtl of entity mem.dpram [\dpram(data_width=64)\]
+Compiling architecture rtl of entity mem.b1_wide_ram [\b1_wide_ram(wide_addr=6,wide_bi...]
+Compiling architecture rtl of entity mem.dpram_dif [\dpram_dif(addr_width_a=6,data_w...]
+Compiling architecture arch of entity work.gpu_pixelpipeline [gpu_pixelpipeline_default]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=256,bits=86,high...]
+Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=256,da...]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=256,bits=64,high...]
+Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=256,da...]
+Compiling architecture rtl of entity mem.b1_wide_ram [\b1_wide_ram(wide_addr=8,wide_bi...]
+Compiling architecture rtl of entity mem.dpram_dif [\dpram_dif(data_width_a=64,addr_...]
+Compiling architecture arch of entity work.gpu_videoout_sync [gpu_videoout_sync_default]
+Compiling architecture rtl of entity mem.dpram [\dpram(addr_width=10,data_width=...]
+Compiling architecture arch of entity work.gpu_dither [gpu_dither_default]
+Compiling architecture arch of entity work.gpu_videoout_async [gpu_videoout_async_default]
+Compiling architecture rtl of entity mem.b1_wide_ram [\b1_wide_ram(wide_addr=9,wide_bi...]
+Compiling architecture rtl of entity mem.dpram_dif [\dpram_dif(addr_width_a=9,data_w...]
+Compiling architecture arch of entity work.gpu_overlay [\gpu_overlay(cols=2,backgroundon...]
+Compiling architecture arch of entity work.gpu_overlay [\gpu_overlay(cols=2,backgroundon...]
+Compiling architecture arch of entity work.gpu_overlay [\gpu_overlay(cols=2,backgroundon...]
+Compiling architecture arch of entity work.gpu_overlay [\gpu_overlay(cols=5,backgroundon...]
+Compiling architecture arch of entity work.gpu_overlay [\gpu_overlay(cols=3,backgroundon...]
+Compiling architecture arch of entity work.gpu_crosshair [gpu_crosshair_default]
+Compiling architecture arch of entity work.justifier_sensor [justifier_sensor_default]
+Compiling architecture arch of entity work.gpu_videoout [gpu_videoout_default]
+Compiling architecture arch of entity work.gpu [gpu_default]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=512,bits=32,high...]
+Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=512,da...]
+Compiling architecture rtl of entity mem.b1_wide_ram [\b1_wide_ram(wide_addr=5,wide_bi...]
+Compiling architecture rtl of entity mem.dpram_dif [\dpram_dif(addr_width_a=5,data_w...]
+Compiling architecture rtl of entity mem.dpram [\dpram(addr_width=6,data_width=3...]
+Compiling architecture rtl of entity mem.dpram_dif [\dpram_dif(addr_width_a=6,data_w...]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=512,bits=22,high...]
+Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=512,da...]
+Compiling architecture rtl of entity mem.dpram [\dpram(addr_width=6,data_width=1...]
+Compiling architecture rtl of entity mem.dpram [\dpram(addr_width=6,data_width=1...]
+Compiling architecture rtl of entity mem.dpram [\dpram(addr_width=6,data_width=3...]
+Compiling architecture rtl of entity mem.dpram [\dpram(addr_width=10)\]
+Compiling architecture rtl of entity mem.dpram [\dpram(data_width=24)\]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=256,bits=32,high...]
+Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=256,da...]
+Compiling architecture arch of entity work.mdec [mdec_default]
+Compiling architecture rtl of entity mem.RamMLAB [\RamMLAB(width=16,widthad=8)\]
+Compiling architecture rtl of entity mem.RamMLAB [\RamMLAB(width=16,widthad=6)\]
+Compiling architecture rtl of entity mem.RamMLAB [\RamMLAB(width=103,widthad=5)\]
+Compiling architecture rtl of entity mem.dpram [\dpram(data_width=16)\]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=128,bits=16,high...]
+Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=128,da...]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=64,bits=16,high_...]
+Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=64,dat...]
+Compiling architecture arch of entity work.spu_gauss [spu_gauss_default]
+Compiling architecture rtl of entity mem.RamMLAB [\RamMLAB(width=25,widthad=6)\]
+Compiling architecture rtl of entity mem.dpram [\dpram(addr_width=11,data_width=...]
+Compiling architecture rtl of entity mem.dpram [\dpram(addr_width=15,data_width=...]
+Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=32,bits=84,high_...]
+Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=32,dat...]
+Compiling architecture arch of entity work.spu_ram [spu_ram_default]
+Compiling architecture arch of entity work.spu [spu_default]
+Compiling architecture arch of entity work.exp2 [exp2_default]
+Compiling architecture rtl of entity mem.RamMLAB [\RamMLAB(width=70,widthad=3)\]
+Compiling architecture arch of entity mem.SyncFifoFallThroughMLAB [\SyncFifoFallThroughMLAB(size=8,...]
+Compiling architecture arch of entity work.memorymux [memorymux_default]
+Compiling architecture rtl of entity mem.dpram [\dpram(data_width=32)\]
+Compiling architecture rtl of entity mem.dpram [dpram_default]
+Compiling architecture rtl of entity mem.RamMLAB [\RamMLAB(width=32,widthad=5)\]
+Compiling architecture rtl of entity mem.RamMLAB [\RamMLAB(width=24,widthad=8)\]
+Compiling architecture rtl of entity mem.dpram [\dpram(addr_width=14,data_width=...]
+Compiling architecture rtl of entity mem.dpram [\dpram(addr_width=14,data_width=...]
+Compiling architecture arch of entity work.datacache [\datacache(size=16384,sizebasebi...]
+Compiling architecture arch of entity work.divider [\divider(32,0)(32,0)(32,0)(32,0)...]
+Compiling architecture arch of entity work.cpu [cpu_default]
+Compiling architecture arch of entity work.gte_mac0 [gte_mac0_default]
+Compiling architecture arch of entity work.gte_mac123 [gte_mac123_default]
+Compiling architecture arch of entity work.gte_UNRDivide [gte_unrdivide_default]
+Compiling architecture arch of entity work.gte [gte_default]
+Compiling architecture rtl of entity mem.b1_wide_ram [\b1_wide_ram(wide_addr=7,wide_bi...]
+Compiling architecture rtl of entity mem.dpram_dif [\dpram_dif(addr_width_a=7,data_w...]
+Compiling architecture arch of entity work.memcard [memcard_default]
+Compiling architecture arch of entity work.savestates [\savestates(fastsim='1',softmap_...]
+Compiling architecture arch of entity work.statemanager [\statemanager(softmap_savestate_...]
+Compiling architecture arch of entity work.psx_top [\psx_top(is_simu='1')\]
+Compiling architecture arch of entity work.psx_mister [\psx_mister(is_simu='1')\]
+Compiling architecture arch of entity work.d_psx_core [\d_psx_core(is_simu=1)\]
+Compiling module work.c_spu_local
+Compiling module work.b2_async_fifo(WIDTH=32,DEPTH_LOG...
+Compiling module work.d1_audio_fir_default
+Compiling module work.d1_audio_path
+Compiling module work.d2_cd_ring_default
+Compiling module work.d3_memcard_store
+Compiling module work.b3_video_tap
+Compiling module work.b2_async_fifo(WIDTH=95,ALMOST_FU...
+Compiling module work.b2_async_fifo(DEPTH_LOG2=5,ALMOS...
+Compiling module work.c2_cpu_bridge_default
+Compiling module work.b2_async_fifo(WIDTH=99,REG_OUT=1...
+Compiling module work.b2_async_fifo(DEPTH_LOG2=5)
+Compiling module work.e1_vram_bridge_default
+Compiling module work.b2_arbiter(BANK_MODE=3)
+Compiling module work.u44_controller(MHZ=110)
+Compiling module work.e1_sdram_phy(PHY_SIM_BYPASS=1)
+Compiling module work.e1_psx_m2m_core(IS_SIMU=1,PHY_SI...
+Compiling module work.c_sdram_model
+Compiling module work.e4_boot_tb(EXP_BIOS_CRC=32'b0101...
+Compiling module work.glbl
+/home/alex/Downloads/AMD/2026.2/Vivado/lib/lnx64.o/../../tps/lnx64/gcc-12.2.0/bin/../../binutils-2.44/bin/ld: error in /lib/../lib64/crt1.o(.sframe); no .sframe will be created
+Built simulation snapshot e4_boot_sim

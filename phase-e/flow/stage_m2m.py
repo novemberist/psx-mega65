@@ -546,9 +546,18 @@ def rebuild_m2m_rom(rom_dir: Path) -> str:
     heap_addr = int(m_heap.group(1), 16)
     if eor_addr >= 0x7000:
         raise RuntimeError(f"QNICE ROM overflow: END_OF_ROM=0x{eor_addr:04X} >= 0x7000")
-    ram_top = heap_addr + 28672 + 1536
+    def _sym_int(name: str, default: int) -> int:
+        m = re.search(rf"\b{name}\s*:\s*0x([0-9A-Fa-f]+)", lis_txt)
+        return int(m.group(1), 16) if m else default
+
+    menu_heap_sz = _sym_int("MENU_HEAP_SIZE", 1024)
+    heap_sz = _sym_int("HEAP_SIZE", 28672)
+    stack_sz = _sym_int("STACK_SIZE", 1536)
+    ram_top = heap_addr + menu_heap_sz + heap_sz + stack_sz
     if ram_top > 0xFEE0:
-        raise RuntimeError(f"QNICE RAM overflow: HEAP(0x{heap_addr:04X})+28672+1536 = 0x{ram_top:04X} > 0xFEE0")
+        raise RuntimeError(
+            f"QNICE RAM overflow: HEAP(0x{heap_addr:04X})+MENU({menu_heap_sz})+HEAP({heap_sz})+STACK({stack_sz}) = 0x{ram_top:04X} > 0xFEE0"
+        )
     return digest(rom_path)
 
 

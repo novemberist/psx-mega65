@@ -38,6 +38,33 @@ architecture sim of sdcard is
    signal reg_data_pos : std_logic_vector(15 downto 0) := (others => '0');
    signal busy_cnt     : integer range 0 to 7 := 0;
    signal wr_cnt       : integer := 0;
+   signal first_wr_lba : integer := 0;
+
+   function to_hex8(v : std_logic_vector(31 downto 0)) return string is
+      constant HEX : string(1 to 16) := "0123456789abcdef";
+      variable res : string(1 to 8);
+      variable nib : integer;
+   begin
+      for i in 0 to 7 loop
+         nib := to_integer(unsigned(v(31 - i * 4 downto 28 - i * 4)));
+         res(i + 1) := HEX(nib + 1);
+      end loop;
+      return res;
+   end function to_hex8;
+
+   function crc32_step(c : std_logic_vector(31 downto 0); b : std_logic_vector(7 downto 0)) return std_logic_vector is
+      variable x : std_logic_vector(31 downto 0);
+   begin
+      x := c xor (x"000000" & b);
+      for k in 0 to 7 loop
+         if x(0) = '1' then
+            x := ('0' & x(31 downto 1)) xor x"EDB88320";
+         else
+            x := '0' & x(31 downto 1);
+         end if;
+      end loop;
+      return x;
+   end function crc32_step;
 begin
    sd_reset <= '0';
    sd_clk   <= '0';
@@ -77,6 +104,8 @@ begin
       variable sec      : integer;
       variable pos_i    : integer;
       variable lba_i    : integer;
+      variable start_l  : integer;
+      variable sd_crc   : std_logic_vector(31 downto 0);
    begin
       if not loaded then
          disk_mem := (others => (others => '0'));
@@ -131,10 +160,26 @@ begin
                            for b in 0 to 511 loop
                               disk_mem(lba_i * 512 + b) := sec_buf(b);
                            end loop;
+                           if wr_cnt = 0 then
+                              first_wr_lba <= lba_i;
+                              start_l := lba_i;
+                           else
+                              start_l := first_wr_lba;
+                           end if;
                            if wr_cnt = 0 or wr_cnt = 255 then
                               report "E3_SD_WRITE lba=" & integer'image(lba_i) &
                                      " w0=" & integer'image(to_integer(unsigned(sec_buf(33))) * 256 + to_integer(unsigned(sec_buf(32)))) &
                                      " wr_cnt=" & integer'image(wr_cnt + 1);
+                           end if;
+                           if wr_cnt = 255 then
+                              sd_crc := x"FFFFFFFF";
+                              for s_off in 0 to 255 loop
+                                 for b in 0 to 511 loop
+                                    sd_crc := crc32_step(sd_crc, disk_mem((start_l + s_off) * 512 + b));
+                                 end loop;
+                              end loop;
+                              report "E3_SD_WRITE_CRC wr_cnt=256 lba=" & integer'image(start_l) &
+                                     " crc=" & to_hex8(not sd_crc);
                            end if;
                            wr_cnt <= wr_cnt + 1;
                         end if;

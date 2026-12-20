@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.2 (lin64) Build 6713330 Sat Nov 07 07:29:37 UTC 2026
-| Date         : Sun Dec 20 06:08:01 2026
+| Date         : Sun Dec 20 09:07:07 2026
 | Host         : fedora running 64-bit Arch Linux
 | Command      : report_timing -to [get_ports {{sdram_a_o[*]} {sdram_ba_o[*]} sdram_we_n_o sdram_cas_n_o sdram_ras_n_o sdram_cke_o sdram_cs_n_o sdram_dqml_o sdram_dqmh_o {sdram_dq_io[*]}}] -delay_type min -max_paths 80 -file /home/alex/Projects/psx-mega65/results/phase-e/vivado/e_r6_sdr110_bm3/u44-output-min.rpt
 | Design       : mega65_r6
@@ -46,7 +46,7 @@ Slack (MET) :             0.562ns  (arrival time - required time)
                                                      -2.927    10.997 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.452    12.449    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    12.526 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1429, routed)        1.413    13.940    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1426, routed)        1.413    13.940    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     OLOGIC_X1Y126        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[2]/C
   -------------------------------------------------------------------    -------------------
     OLOGIC_X1Y126        FDRE (Prop_fdre_C_Q)         0.423    14.363 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[2]/Q
@@ -117,7 +117,7 @@ Slack (MET) :             0.564ns  (arrival time - required time)
                                                      -2.927    10.997 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.452    12.449    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    12.526 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1429, routed)        1.416    13.942    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1426, routed)        1.416    13.942    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     OLOGIC_X1Y127        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[10]/C
   -------------------------------------------------------------------    -------------------
     OLOGIC_X1Y127        FDRE (Prop_fdre_C_Q)         0.423    14.365 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[10]/Q
@@ -188,7 +188,7 @@ Slack (MET) :             0.564ns  (arrival time - required time)
                                                      -2.927    10.997 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.452    12.449    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    12.526 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1429, routed)        1.416    13.942    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1426, routed)        1.416    13.942    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     OLOGIC_X1Y119        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[13]/C
   -------------------------------------------------------------------    -------------------
     OLOGIC_X1Y119        FDRE (Prop_fdre_C_Q)         0.423    14.365 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[13]/Q
@@ -259,7 +259,7 @@ Slack (MET) :             0.567ns  (arrival time - required time)
                                                      -2.927    10.997 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.452    12.449    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    12.526 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1429, routed)        1.418    13.945    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1426, routed)        1.418    13.945    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     OLOGIC_X1Y117        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[0]/C
   -------------------------------------------------------------------    -------------------
     OLOGIC_X1Y117        FDRE (Prop_fdre_C_Q)         0.423    14.368 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[0]/Q
@@ -330,7 +330,7 @@ Slack (MET) :             0.567ns  (arrival time - required time)
                                                      -2.927    10.997 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.452    12.449    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    12.526 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1429, routed)        1.418    13.945    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1426, routed)        1.418    13.945    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     OLOGIC_X1Y132        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[15]/C
   -------------------------------------------------------------------    -------------------
     OLOGIC_X1Y132        FDRE (Prop_fdre_C_Q)         0.423    14.368 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[15]/Q
@@ -401,7 +401,7 @@ Slack (MET) :             0.567ns  (arrival time - required time)
                                                      -2.927    10.997 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.452    12.449    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    12.526 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1429, routed)        1.418    13.945    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1426, routed)        1.418    13.945    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     OLOGIC_X1Y118        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[6]/C
   -------------------------------------------------------------------    -------------------
     OLOGIC_X1Y118        FDRE (Prop_fdre_C_Q)         0.423    14.368 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[6]/Q
@@ -472,7 +472,7 @@ Slack (MET) :             0.567ns  (arrival time - required time)
                                                      -2.927    10.997 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.452    12.449    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    12.526 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1429, routed)        1.418    13.945    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1426, routed)        1.418    13.945    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     OLOGIC_X1Y131        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[9]/C
   -------------------------------------------------------------------    -------------------
     OLOGIC_X1Y131        FDRE (Prop_fdre_C_Q)         0.423    14.368 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[9]/Q
@@ -543,7 +543,7 @@ Slack (MET) :             0.570ns  (arrival time - required time)
                                                      -2.927    10.997 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.452    12.449    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    12.526 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1429, routed)        1.422    13.948    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1426, routed)        1.422    13.948    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     OLOGIC_X1Y113        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[12]/C
   -------------------------------------------------------------------    -------------------
     OLOGIC_X1Y113        FDRE (Prop_fdre_C_Q)         0.423    14.371 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[12]/Q
@@ -614,7 +614,7 @@ Slack (MET) :             0.570ns  (arrival time - required time)
                                                      -2.927    10.997 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.452    12.449    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    12.526 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1429, routed)        1.422    13.948    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1426, routed)        1.422    13.948    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     OLOGIC_X1Y115        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[7]/C
   -------------------------------------------------------------------    -------------------
     OLOGIC_X1Y115        FDRE (Prop_fdre_C_Q)         0.423    14.371 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[7]/Q
@@ -685,7 +685,7 @@ Slack (MET) :             0.572ns  (arrival time - required time)
                                                      -2.927    10.997 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.452    12.449    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    12.526 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1429, routed)        1.423    13.950    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1426, routed)        1.423    13.950    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     OLOGIC_X1Y112        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[11]/C
   -------------------------------------------------------------------    -------------------
     OLOGIC_X1Y112        FDRE (Prop_fdre_C_Q)         0.423    14.373 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[11]/Q
@@ -756,7 +756,7 @@ Slack (MET) :             0.572ns  (arrival time - required time)
                                                      -2.927    10.997 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.452    12.449    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    12.526 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1429, routed)        1.423    13.950    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1426, routed)        1.423    13.950    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     OLOGIC_X1Y111        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[8]/C
   -------------------------------------------------------------------    -------------------
     OLOGIC_X1Y111        FDRE (Prop_fdre_C_Q)         0.423    14.373 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[8]/Q
@@ -827,7 +827,7 @@ Slack (MET) :             0.574ns  (arrival time - required time)
                                                      -2.927    10.997 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.452    12.449    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    12.526 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1429, routed)        1.426    13.952    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1426, routed)        1.426    13.952    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     OLOGIC_X1Y109        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[14]/C
   -------------------------------------------------------------------    -------------------
     OLOGIC_X1Y109        FDRE (Prop_fdre_C_Q)         0.423    14.375 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[14]/Q
@@ -898,7 +898,7 @@ Slack (MET) :             0.576ns  (arrival time - required time)
                                                      -2.927    10.997 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.452    12.449    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    12.526 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1429, routed)        1.428    13.954    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1426, routed)        1.428    13.954    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     OLOGIC_X1Y148        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[1]/C
   -------------------------------------------------------------------    -------------------
     OLOGIC_X1Y148        FDRE (Prop_fdre_C_Q)         0.423    14.377 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[1]/Q
@@ -969,7 +969,7 @@ Slack (MET) :             0.576ns  (arrival time - required time)
                                                      -2.927    10.997 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.452    12.449    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    12.526 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1429, routed)        1.428    13.954    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1426, routed)        1.428    13.954    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     OLOGIC_X1Y146        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[3]/C
   -------------------------------------------------------------------    -------------------
     OLOGIC_X1Y146        FDRE (Prop_fdre_C_Q)         0.423    14.377 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[3]/Q
@@ -1040,7 +1040,7 @@ Slack (MET) :             0.576ns  (arrival time - required time)
                                                      -2.927    10.997 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.452    12.449    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    12.526 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1429, routed)        1.428    13.954    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1426, routed)        1.428    13.954    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     OLOGIC_X1Y145        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[4]/C
   -------------------------------------------------------------------    -------------------
     OLOGIC_X1Y145        FDRE (Prop_fdre_C_Q)         0.423    14.377 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[4]/Q
@@ -1111,7 +1111,7 @@ Slack (MET) :             0.576ns  (arrival time - required time)
                                                      -2.927    10.997 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.452    12.449    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    12.526 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1429, routed)        1.428    13.954    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1426, routed)        1.428    13.954    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     OLOGIC_X1Y147        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[5]/C
   -------------------------------------------------------------------    -------------------
     OLOGIC_X1Y147        FDRE (Prop_fdre_C_Q)         0.423    14.377 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/tristate_reg[5]/Q
@@ -1182,7 +1182,7 @@ Slack (MET) :             1.089ns  (arrival time - required time)
                                                      -1.160     9.670 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           0.531    10.201    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.026    10.227 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1429, routed)        0.630    10.857    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1426, routed)        0.630    10.857    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     OLOGIC_X1Y177        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/cs_n_reg/C
   -------------------------------------------------------------------    -------------------
     OLOGIC_X1Y177        FDRE (Prop_fdre_C_Q)         0.177    11.034 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/cs_n_reg/Q
@@ -1252,7 +1252,7 @@ Slack (MET) :             1.101ns  (arrival time - required time)
                                                      -1.160     9.670 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           0.531    10.201    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.026    10.227 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1429, routed)        0.631    10.858    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1426, routed)        0.631    10.858    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     OLOGIC_X1Y123        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/a_reg[0]/C
   -------------------------------------------------------------------    -------------------
     OLOGIC_X1Y123        FDRE (Prop_fdre_C_Q)         0.177    11.035 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/a_reg[0]/Q
@@ -1322,7 +1322,7 @@ Slack (MET) :             1.105ns  (arrival time - required time)
                                                      -1.160     9.670 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           0.531    10.201    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.026    10.227 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1429, routed)        0.631    10.858    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1426, routed)        0.631    10.858    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     OLOGIC_X1Y124        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/ba_reg[1]/C
   -------------------------------------------------------------------    -------------------
     OLOGIC_X1Y124        FDRE (Prop_fdre_C_Q)         0.177    11.035 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/ba_reg[1]/Q
@@ -1392,7 +1392,7 @@ Slack (MET) :             1.106ns  (arrival time - required time)
                                                      -1.160     9.670 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           0.531    10.201    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.026    10.227 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1429, routed)        0.636    10.863    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1426, routed)        0.636    10.863    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     OLOGIC_X1Y190        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/command_reg[0]/C
   -------------------------------------------------------------------    -------------------
     OLOGIC_X1Y190        FDRE (Prop_fdre_C_Q)         0.177    11.040 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/command_reg[0]/Q
@@ -1462,7 +1462,7 @@ Slack (MET) :             1.106ns  (arrival time - required time)
                                                      -1.160     9.670 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           0.531    10.201    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.026    10.227 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1429, routed)        0.640    10.867    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1426, routed)        0.640    10.867    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     OLOGIC_X1Y100        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/a_reg[7]/C
   -------------------------------------------------------------------    -------------------
     OLOGIC_X1Y100        FDRE (Prop_fdre_C_Q)         0.177    11.044 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/a_reg[7]/Q
@@ -1532,7 +1532,7 @@ Slack (MET) :             1.106ns  (arrival time - required time)
                                                      -1.160     9.670 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           0.531    10.201    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.026    10.227 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1429, routed)        0.632    10.859    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1426, routed)        0.632    10.859    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     OLOGIC_X1Y121        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/cke_reg/C
   -------------------------------------------------------------------    -------------------
     OLOGIC_X1Y121        FDRE (Prop_fdre_C_Q)         0.177    11.036 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/cke_reg/Q
@@ -1602,7 +1602,7 @@ Slack (MET) :             1.109ns  (arrival time - required time)
                                                      -1.160     9.670 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           0.531    10.201    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.026    10.227 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1429, routed)        0.632    10.859    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1426, routed)        0.632    10.859    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     OLOGIC_X1Y122        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/command_reg[2]/C
   -------------------------------------------------------------------    -------------------
     OLOGIC_X1Y122        FDRE (Prop_fdre_C_Q)         0.177    11.036 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/command_reg[2]/Q
@@ -1672,7 +1672,7 @@ Slack (MET) :             1.113ns  (arrival time - required time)
                                                      -1.160     9.670 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           0.531    10.201    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.026    10.227 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1429, routed)        0.636    10.863    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1426, routed)        0.636    10.863    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     OLOGIC_X1Y116        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/a_reg[10]/C
   -------------------------------------------------------------------    -------------------
     OLOGIC_X1Y116        FDRE (Prop_fdre_C_Q)         0.177    11.040 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/a_reg[10]/Q
@@ -1742,7 +1742,7 @@ Slack (MET) :             1.120ns  (arrival time - required time)
                                                      -1.160     9.670 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           0.531    10.201    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.026    10.227 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1429, routed)        0.638    10.865    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1426, routed)        0.638    10.865    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     OLOGIC_X1Y144        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/a_reg[2]/C
   -------------------------------------------------------------------    -------------------
     OLOGIC_X1Y144        FDRE (Prop_fdre_C_Q)         0.177    11.042 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/a_reg[2]/Q
@@ -1812,7 +1812,7 @@ Slack (MET) :             1.121ns  (arrival time - required time)
                                                      -1.160     9.670 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           0.531    10.201    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.026    10.227 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1429, routed)        0.638    10.865    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1426, routed)        0.638    10.865    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     OLOGIC_X1Y143        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/a_reg[1]/C
   -------------------------------------------------------------------    -------------------
     OLOGIC_X1Y143        FDRE (Prop_fdre_C_Q)         0.177    11.042 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/a_reg[1]/Q
@@ -1882,7 +1882,7 @@ Slack (MET) :             1.121ns  (arrival time - required time)
                                                      -1.160     9.670 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           0.531    10.201    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.026    10.227 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1429, routed)        0.638    10.865    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1426, routed)        0.638    10.865    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     OLOGIC_X1Y138        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/ba_reg[0]/C
   -------------------------------------------------------------------    -------------------
     OLOGIC_X1Y138        FDRE (Prop_fdre_C_Q)         0.177    11.042 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/ba_reg[0]/Q
@@ -1952,7 +1952,7 @@ Slack (MET) :             1.124ns  (arrival time - required time)
                                                      -1.160     9.670 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           0.531    10.201    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.026    10.227 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1429, routed)        0.633    10.860    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1426, routed)        0.633    10.860    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     OLOGIC_X1Y120        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/a_reg[5]/C
   -------------------------------------------------------------------    -------------------
     OLOGIC_X1Y120        FDRE (Prop_fdre_C_Q)         0.177    11.037 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/a_reg[5]/Q
@@ -2022,7 +2022,7 @@ Slack (MET) :             1.125ns  (arrival time - required time)
                                                      -1.160     9.670 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           0.531    10.201    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.026    10.227 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1429, routed)        0.631    10.858    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1426, routed)        0.631    10.858    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     OLOGIC_X1Y125        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/a_reg[6]/C
   -------------------------------------------------------------------    -------------------
     OLOGIC_X1Y125        FDRE (Prop_fdre_C_Q)         0.177    11.035 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/a_reg[6]/Q
@@ -2092,7 +2092,7 @@ Slack (MET) :             1.126ns  (arrival time - required time)
                                                      -1.160     9.670 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           0.531    10.201    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.026    10.227 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1429, routed)        0.640    10.867    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1426, routed)        0.640    10.867    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     OLOGIC_X1Y101        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/a_reg[12]/C
   -------------------------------------------------------------------    -------------------
     OLOGIC_X1Y101        FDRE (Prop_fdre_C_Q)         0.177    11.044 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/a_reg[12]/Q
@@ -2162,7 +2162,7 @@ Slack (MET) :             1.127ns  (arrival time - required time)
                                                      -1.160     9.670 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           0.531    10.201    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.026    10.227 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1429, routed)        0.636    10.863    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1426, routed)        0.636    10.863    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     OLOGIC_X1Y114        FDSE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/dqm_reg[1]/C
   -------------------------------------------------------------------    -------------------
     OLOGIC_X1Y114        FDSE (Prop_fdse_C_Q)         0.177    11.040 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/dqm_reg[1]/Q
@@ -2232,7 +2232,7 @@ Slack (MET) :             1.129ns  (arrival time - required time)
                                                      -1.160     9.670 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           0.531    10.201    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.026    10.227 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1429, routed)        0.639    10.866    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1426, routed)        0.639    10.866    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     OLOGIC_X1Y103        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/a_reg[11]/C
   -------------------------------------------------------------------    -------------------
     OLOGIC_X1Y103        FDRE (Prop_fdre_C_Q)         0.177    11.043 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/a_reg[11]/Q
@@ -2302,7 +2302,7 @@ Slack (MET) :             1.132ns  (arrival time - required time)
                                                      -1.160     9.670 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           0.531    10.201    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.026    10.227 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1429, routed)        0.640    10.867    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1426, routed)        0.640    10.867    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     OLOGIC_X1Y149        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/a_reg[3]/C
   -------------------------------------------------------------------    -------------------
     OLOGIC_X1Y149        FDRE (Prop_fdre_C_Q)         0.177    11.044 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/a_reg[3]/Q
@@ -2372,7 +2372,7 @@ Slack (MET) :             1.133ns  (arrival time - required time)
                                                      -1.160     9.670 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           0.531    10.201    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.026    10.227 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1429, routed)        0.638    10.865    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1426, routed)        0.638    10.865    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     OLOGIC_X1Y137        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/command_reg[1]/C
   -------------------------------------------------------------------    -------------------
     OLOGIC_X1Y137        FDRE (Prop_fdre_C_Q)         0.177    11.042 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/command_reg[1]/Q
@@ -2442,7 +2442,7 @@ Slack (MET) :             1.134ns  (arrival time - required time)
                                                      -1.160     9.670 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           0.531    10.201    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.026    10.227 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1429, routed)        0.632    10.859    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1426, routed)        0.632    10.859    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     OLOGIC_X1Y128        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/a_reg[4]/C
   -------------------------------------------------------------------    -------------------
     OLOGIC_X1Y128        FDRE (Prop_fdre_C_Q)         0.177    11.036 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/a_reg[4]/Q
@@ -2512,7 +2512,7 @@ Slack (MET) :             1.136ns  (arrival time - required time)
                                                      -1.160     9.670 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           0.531    10.201    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.026    10.227 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1429, routed)        0.638    10.865    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1426, routed)        0.638    10.865    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     OLOGIC_X1Y106        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/a_reg[8]/C
   -------------------------------------------------------------------    -------------------
     OLOGIC_X1Y106        FDRE (Prop_fdre_C_Q)         0.177    11.042 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/a_reg[8]/Q
@@ -2582,7 +2582,7 @@ Slack (MET) :             1.142ns  (arrival time - required time)
                                                      -1.160     9.670 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           0.531    10.201    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.026    10.227 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1429, routed)        0.638    10.865    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1426, routed)        0.638    10.865    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     OLOGIC_X1Y142        FDSE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/dqm_reg[0]/C
   -------------------------------------------------------------------    -------------------
     OLOGIC_X1Y142        FDSE (Prop_fdse_C_Q)         0.177    11.042 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/dqm_reg[0]/Q
@@ -2652,7 +2652,7 @@ Slack (MET) :             1.150ns  (arrival time - required time)
                                                      -1.160     9.670 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           0.531    10.201    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.026    10.227 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1429, routed)        0.638    10.865    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_5
+                         net (fo=1426, routed)        0.638    10.865    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     OLOGIC_X1Y141        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/a_reg[9]/C
   -------------------------------------------------------------------    -------------------
     OLOGIC_X1Y141        FDRE (Prop_fdre_C_Q)         0.177    11.042 r  CORE/u_psx_m2m/u_sdram_phy/u_controller/a_reg[9]/Q

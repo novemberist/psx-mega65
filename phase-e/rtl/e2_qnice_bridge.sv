@@ -90,6 +90,11 @@ module e2_qnice_bridge #(
     output reg         mc1_host_save_abort_o,
     output reg         mc1_export_word_valid_o,
     output reg  [15:0] mc1_export_word_data_o,
+    output reg         mc1_direct_we_o,
+    output reg  [13:0] mc1_direct_addr_o,
+    output reg  [63:0] mc1_direct_din_o,
+    output reg         mc1_direct_done_o,
+    output reg         mc1_direct_copy_o,
     input  wire        mc1_rd_i,
     input  wire        mc1_wr_i,
     input  wire [6:0]  mc1_lba_i,
@@ -212,6 +217,10 @@ module e2_qnice_bridge #(
     reg        mc_commit_tog_q;
     reg        mc_abort_tog_q;
     reg        mc_xfer_tog_q;
+    reg        mc_direct_tog_q;
+    reg [6:0]  mc_direct_lba_q;
+    reg        mc_direct_done_tog_q;
+    reg        mc_direct_copy_q;
     reg        mc_xfer_busy_q;
     reg [15:0] mc_host_rd_q;
 
@@ -278,6 +287,8 @@ module e2_qnice_bridge #(
     (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *) reg q2_2x_comm_s1_reg, q2_2x_comm_s2_reg, q2_2x_comm_s3_reg;
     (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *) reg q2_2x_abrt_s1_reg, q2_2x_abrt_s2_reg, q2_2x_abrt_s3_reg;
     (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *) reg q2_2x_xfer_s1_reg, q2_2x_xfer_s2_reg, q2_2x_xfer_s3_reg;
+    (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *) reg q2_2x_dir_s1_reg, q2_2x_dir_s2_reg, q2_2x_dir_s3_reg;
+    (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *) reg q2_2x_ddone_s1_reg, q2_2x_ddone_s2_reg, q2_2x_ddone_s3_reg;
 
     reg        mc_xfer_ack_tog_reg;
     (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *) reg c2x2q_xfer_s1_reg, c2x2q_xfer_s2_reg, c2x2q_xfer_s3_reg;
@@ -363,6 +374,10 @@ module e2_qnice_bridge #(
             mc_commit_tog_q       <= 1'b0;
             mc_abort_tog_q        <= 1'b0;
             mc_xfer_tog_q         <= 1'b0;
+            mc_direct_tog_q       <= 1'b0;
+            mc_direct_lba_q       <= 7'd0;
+            mc_direct_done_tog_q  <= 1'b0;
+            mc_direct_copy_q      <= 1'b0;
             mc_xfer_busy_q        <= 1'b0;
             mc_host_rd_q          <= 16'd0;
 
@@ -500,7 +515,7 @@ module e2_qnice_bridge #(
 
             // Registered read of bounce RAM on negedge qnice_clk (available before next posedge)
             if (dev_hit && !we_i && (win_sel == 16'h0002)) begin
-                mc_host_rd_q <= mc_to_host[win_off[8:0]];
+                mc_host_rd_q <= (win_off < 12'd512) ? mc_to_host[win_off[8:0]] : 16'h0000;
             end
 
             // QNICE MMIO writes
@@ -573,17 +588,28 @@ module e2_qnice_bridge #(
                                     mc_xfer_busy_q <= 1'b1;
                                     mc_xfer_tog_q  <= ~mc_xfer_tog_q;
                                 end
+                                if (data_i[5] && !mc_xfer_busy_q) begin
+                                    mc_xfer_busy_q  <= 1'b1;
+                                    mc_direct_lba_q <= data_i[15:9];
+                                    mc_direct_tog_q <= ~mc_direct_tog_q;
+                                end
+                                if (data_i[6]) begin
+                                    mc_direct_copy_q     <= data_i[8];
+                                    mc_direct_done_tog_q <= ~mc_direct_done_tog_q;
+                                end
                             end
                             default: ;
                         endcase
                     end
                     16'h0001: begin
-                        cd_dma_wr_en_o   <= (win_off[10:0] < 11'd1176);
+                        cd_dma_wr_en_o   <= (win_off < 12'd1176);
                         cd_dma_wr_idx_o  <= win_off[10:0];
                         cd_dma_wr_data_o <= data_i;
                     end
                     16'h0002: begin
-                        mc_to_core[win_off[8:0]] <= data_i;
+                        if (win_off < 12'd512) begin
+                            mc_to_core[win_off[8:0]] <= data_i;
+                        end
                     end
                     default: ;
                 endcase
@@ -793,6 +819,10 @@ module e2_qnice_bridge #(
                     if (loader_req_ready_i) begin
                         loader_req_valid_o <= 1'b0;
                         sdr_ldr_fsm        <= LDR_WAIT_RSP;
+                    end else if (!loader_active_o) begin
+                        loader_req_valid_o <= 1'b0;
+                        sdr_ack_tog_reg    <= ~sdr_ack_tog_reg;
+                        sdr_ldr_fsm        <= LDR_IDLE;
                     end
                 end
                 LDR_WAIT_RSP: begin
@@ -836,16 +866,21 @@ module e2_qnice_bridge #(
     /* verilator lint_on UNUSEDSIGNAL */
     reg        mc_drain_abort_2x;
     reg        mc_host_xfer_active_2x;
+    reg        mc_xfer_pend_2x;
+    reg        mc_direct_pend_2x;
+    reg [6:0]  mc_direct_lba_2x;
     reg [15:0] stat2x_hold_cnt;
     reg        stat2x_pend_reg;
 
     localparam [2:0]
-        MC_ST_IDLE     = 3'd0,
-        MC_ST_RD_FETCH = 3'd1,
-        MC_ST_RD_PUSH  = 3'd2,
-        MC_ST_WR_WAIT  = 3'd3,
-        MC_ST_WR_CAP   = 3'd4,
-        MC_ST_DONE     = 3'd5;
+        MC_ST_IDLE      = 3'd0,
+        MC_ST_RD_FETCH  = 3'd1,
+        MC_ST_RD_PUSH   = 3'd2,
+        MC_ST_WR_WAIT   = 3'd3,
+        MC_ST_WR_CAP    = 3'd4,
+        MC_ST_DONE      = 3'd5,
+        MC_ST_DIR_FETCH = 3'd6,
+        MC_ST_DIR_PUSH  = 3'd7;
 
     always @(posedge clk2x) begin
         mc1_host_load_req_o     <= 1'b0;
@@ -854,6 +889,8 @@ module e2_qnice_bridge #(
         mc1_host_save_abort_o   <= 1'b0;
         mc1_export_word_valid_o <= 1'b0;
         mc1_write_o             <= 1'b0;
+        mc1_direct_we_o         <= 1'b0;
+        mc1_direct_done_o       <= 1'b0;
 
         if (rst2x) begin
             q2_2x_ctrl_s1_reg <= 1'b0; q2_2x_ctrl_s2_reg <= 1'b0; q2_2x_ctrl_s3_reg <= 1'b0;
@@ -862,6 +899,8 @@ module e2_qnice_bridge #(
             q2_2x_comm_s1_reg <= 1'b0; q2_2x_comm_s2_reg <= 1'b0; q2_2x_comm_s3_reg <= 1'b0;
             q2_2x_abrt_s1_reg <= 1'b0; q2_2x_abrt_s2_reg <= 1'b0; q2_2x_abrt_s3_reg <= 1'b0;
             q2_2x_xfer_s1_reg <= 1'b0; q2_2x_xfer_s2_reg <= 1'b0; q2_2x_xfer_s3_reg <= 1'b0;
+            q2_2x_dir_s1_reg  <= 1'b0; q2_2x_dir_s2_reg  <= 1'b0; q2_2x_dir_s3_reg  <= 1'b0;
+            q2_2x_ddone_s1_reg<= 1'b0; q2_2x_ddone_s2_reg<= 1'b0; q2_2x_ddone_s3_reg<= 1'b0;
             q2_2x_stat_ack_s1_reg <= 1'b0; q2_2x_stat_ack_s2_reg <= 1'b0;
             ctrl_pay_2x_reg   <= 16'h0784;
             mc1_mounted_o     <= 1'b0;
@@ -870,6 +909,9 @@ module e2_qnice_bridge #(
             mc1_addr_o        <= 9'd0;
             mc1_data_in_o     <= 16'd0;
             mc1_export_word_data_o <= 16'd0;
+            mc1_direct_addr_o <= 14'd0;
+            mc1_direct_din_o  <= 64'd0;
+            mc1_direct_copy_o <= 1'b0;
             mc_xfer_ack_tog_reg <= 1'b0;
             mc_state          <= MC_ST_IDLE;
             mc_idx_2x         <= 9'd0;
@@ -878,6 +920,9 @@ module e2_qnice_bridge #(
             mc_dir_wr_2x      <= 1'b0;
             mc_drain_abort_2x <= 1'b0;
             mc_host_xfer_active_2x <= 1'b0;
+            mc_xfer_pend_2x   <= 1'b0;
+            mc_direct_pend_2x <= 1'b0;
+            mc_direct_lba_2x  <= 7'd0;
             stat2x_tog_reg    <= 1'b0;
             stat2x_pay_reg    <= 126'd0;
             stat2x_pend_reg   <= 1'b0;
@@ -897,11 +942,20 @@ module e2_qnice_bridge #(
             q2_2x_comm_s1_reg <= mc_commit_tog_q; q2_2x_comm_s2_reg <= q2_2x_comm_s1_reg; q2_2x_comm_s3_reg <= q2_2x_comm_s2_reg;
             q2_2x_abrt_s1_reg <= mc_abort_tog_q;  q2_2x_abrt_s2_reg <= q2_2x_abrt_s1_reg; q2_2x_abrt_s3_reg <= q2_2x_abrt_s2_reg;
             q2_2x_xfer_s1_reg <= mc_xfer_tog_q;   q2_2x_xfer_s2_reg <= q2_2x_xfer_s1_reg; q2_2x_xfer_s3_reg <= q2_2x_xfer_s2_reg;
+            q2_2x_dir_s1_reg  <= mc_direct_tog_q; q2_2x_dir_s2_reg  <= q2_2x_dir_s1_reg;  q2_2x_dir_s3_reg  <= q2_2x_dir_s2_reg;
+            q2_2x_ddone_s1_reg<= mc_direct_done_tog_q; q2_2x_ddone_s2_reg <= q2_2x_ddone_s1_reg; q2_2x_ddone_s3_reg <= q2_2x_ddone_s2_reg;
             q2_2x_stat_ack_s1_reg <= q_2x_stat_ack_reg; q2_2x_stat_ack_s2_reg <= q2_2x_stat_ack_s1_reg;
 
             if (q2_2x_load_s2_reg ^ q2_2x_load_s3_reg) mc1_host_load_req_o    <= 1'b1;
             if (q2_2x_save_s2_reg ^ q2_2x_save_s3_reg) mc1_host_save_req_o    <= 1'b1;
             if (q2_2x_comm_s2_reg ^ q2_2x_comm_s3_reg) mc1_host_save_commit_o <= 1'b1;
+            if (q2_2x_ddone_s2_reg ^ q2_2x_ddone_s3_reg) begin
+                mc1_direct_copy_o <= mc_direct_copy_q;
+                mc1_direct_done_o <= 1'b1;
+            end
+            if (q2_2x_xfer_s2_reg ^ q2_2x_xfer_s3_reg) mc_xfer_pend_2x   <= 1'b1;
+            if (q2_2x_dir_s2_reg  ^ q2_2x_dir_s3_reg)  mc_direct_pend_2x <= 1'b1;
+
             if (q2_2x_abrt_s2_reg ^ q2_2x_abrt_s3_reg) begin
                 mc1_host_save_abort_o <= 1'b1;
                 if (mc1_saving_i || mc1_wr_i || (mc_state == MC_ST_WR_WAIT) || (mc_state == MC_ST_WR_CAP)) begin
@@ -914,14 +968,27 @@ module e2_qnice_bridge #(
             case (mc_state)
                 MC_ST_IDLE: begin
                     mc1_ack_o <= 1'b0;
-                    if (mc_drain_abort_2x && mc1_wr_i) begin
-                        mc1_ack_o    <= 1'b1;
-                        mc_dir_wr_2x <= 1'b1;
-                        mc_wait_2x   <= 2'd2;
-                        mc_host_xfer_active_2x <= 1'b0;
-                        mc_state     <= MC_ST_DONE;
-                    end else if (q2_2x_xfer_s2_reg ^ q2_2x_xfer_s3_reg) begin
-                        mc_idx_2x <= 9'd0;
+                    if (mc_drain_abort_2x) begin
+                        if (mc_xfer_pend_2x) begin
+                            mc_xfer_ack_tog_reg <= ~mc_xfer_ack_tog_reg;
+                            mc_xfer_pend_2x     <= 1'b0;
+                        end
+                        if (mc1_wr_i) begin
+                            mc1_ack_o    <= 1'b1;
+                            mc_dir_wr_2x <= 1'b1;
+                            mc_wait_2x   <= 2'd2;
+                            mc_host_xfer_active_2x <= 1'b0;
+                            mc_state     <= MC_ST_DONE;
+                        end
+                    end else if (mc_direct_pend_2x) begin
+                        mc_direct_pend_2x      <= 1'b0;
+                        mc_direct_lba_2x       <= mc_direct_lba_q;
+                        mc_idx_2x              <= 9'd0;
+                        mc_host_xfer_active_2x <= 1'b1;
+                        mc_state               <= MC_ST_DIR_FETCH;
+                    end else if (mc_xfer_pend_2x) begin
+                        mc_xfer_pend_2x <= 1'b0;
+                        mc_idx_2x       <= 9'd0;
                         if (mc1_rd_i) begin
                             mc1_ack_o    <= 1'b1;
                             mc_dir_wr_2x <= 1'b0;
@@ -938,6 +1005,29 @@ module e2_qnice_bridge #(
                             mc_xfer_ack_tog_reg    <= ~mc_xfer_ack_tog_reg;
                             mc_host_xfer_active_2x <= 1'b0;
                         end
+                    end
+                end
+                MC_ST_DIR_FETCH: begin
+                    mc_rd_word_2x <= mc_to_core[mc_idx_2x];
+                    mc_state      <= MC_ST_DIR_PUSH;
+                end
+                MC_ST_DIR_PUSH: begin
+                    case (mc_idx_2x[1:0])
+                        2'd0: mc1_direct_din_o[15: 0] <= mc_rd_word_2x;
+                        2'd1: mc1_direct_din_o[31:16] <= mc_rd_word_2x;
+                        2'd2: mc1_direct_din_o[47:32] <= mc_rd_word_2x;
+                        2'd3: begin
+                            mc1_direct_din_o[63:48] <= mc_rd_word_2x;
+                            mc1_direct_addr_o       <= {mc_direct_lba_2x, mc_idx_2x[8:2]};
+                            mc1_direct_we_o         <= 1'b1;
+                        end
+                    endcase
+                    if (mc_idx_2x == 9'd511) begin
+                        mc_wait_2x <= 2'd2;
+                        mc_state   <= MC_ST_DONE;
+                    end else begin
+                        mc_idx_2x <= mc_idx_2x + 9'd1;
+                        mc_state  <= MC_ST_DIR_FETCH;
                     end
                 end
                 MC_ST_RD_FETCH: begin
@@ -1004,7 +1094,7 @@ module e2_qnice_bridge #(
             end else if ((stat2x_hold_cnt < 16'd64) && !(mc1_rd_i || mc1_wr_i)) begin
                 stat2x_hold_cnt <= stat2x_hold_cnt + 16'd1;
             end else begin
-                stat2x_pay_reg <= {vram_drained_i, mc1_rd_i, mc1_wr_i, mc1_dirty_i, mc1_saving_i, mc1_active_copy_i,
+                stat2x_pay_reg <= {vram_drained_i, mc1_rd_i, mc1_wr_i, mc1_dirty_i, (mc1_saving_i || mc_drain_abort_2x), mc1_active_copy_i,
                                    mc1_lba_i, mc1_generation_i, mc1_committed_crc_i, mc1_export_crc_i, mc1_export_word_cnt_i};
                 stat2x_tog_reg  <= ~stat2x_tog_reg;
                 stat2x_pend_reg <= 1'b1;

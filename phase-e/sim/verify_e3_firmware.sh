@@ -18,6 +18,7 @@ fi
 rm -rf "$XSIM_DIR"
 mkdir -p "$XSIM_DIR/pos" "$XSIM_DIR/neg" "$LOG_DIR"
 export TMPDIR="$XSIM_DIR"
+cp "$M2M_STAGE/CORE/m2m-rom/m2m-rom.rom" "$XSIM_DIR/m2m-rom.rom"
 
 python3 "$ROOT/phase-e/sim/gen_e3_sd_img.py" --self-test
 POS_META="$(python3 "$ROOT/phase-e/sim/gen_e3_sd_img.py" -o "$XSIM_DIR/pos/e3_sd.hex")"
@@ -89,6 +90,8 @@ PYEOF
 
 ln -s "$XSIM_DIR/xsim.dir" "$XSIM_DIR/pos/xsim.dir"
 ln -s "$XSIM_DIR/xsim.dir" "$XSIM_DIR/neg/xsim.dir"
+cp "$M2M_STAGE/CORE/m2m-rom/m2m-rom.rom" "$XSIM_DIR/pos/m2m-rom.rom"
+cp "$M2M_STAGE/CORE/m2m-rom/m2m-rom.rom" "$XSIM_DIR/neg/m2m-rom.rom"
 
 LOG="$LOG_DIR/e3_firmware.log"
 : > "$LOG"
@@ -98,6 +101,7 @@ LOG="$LOG_DIR/e3_firmware.log"
 ) | tee -a "$LOG"
 grep -q "^PASS_E3_FIRMWARE," "$LOG"
 grep -q "E3_SD_WRITE lba=${META_mc_start_lba}" "$LOG"
+grep -q "E3_SD_WRITE_CRC wr_cnt=256 lba=${META_mc_start_lba} crc=${META_mc_mod_crc}" "$LOG"
 
 (
     cd "$XSIM_DIR/neg"

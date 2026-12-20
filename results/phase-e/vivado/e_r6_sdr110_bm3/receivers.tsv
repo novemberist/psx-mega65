@@ -72,6 +72,8 @@ q_2x_save	1	1	cdc
 q_2x_comm	1	1	cdc
 q_2x_abrt	1	1	cdc
 q_2x_xfer	1	1	cdc
+q_2x_dir	1	1	cdc
+q_2x_ddone	1	1	cdc
 q_2x_xack	1	1	cdc
 q_2x_sack	1	1	cdc
 q_2x_stat	1	1	cdc
@@ -81,6 +83,8 @@ q_vid_sack	1	1	cdc
 q_vid_stat	1	1	cdc
 q_pay_ctrl1x	9	13	qnice->psx1
 q_pay_ctrl2x	2	13	qnice->psx2
+q_pay_mc_dlba	7	7	qnice->psx2
+q_pay_mc_dcpy	1	1	qnice->psx2
 q_pay_ldr_req	86	86	qnice->u44
 q_pay_ldr_rsp	64	64	u44->qnice
 q_pay_sdr_st	13	13	u44->qnice

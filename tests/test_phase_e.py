@@ -151,8 +151,15 @@ class PhaseESimulationLogsTest(unittest.TestCase):
         self.assertEqual(kv["mc_gen"], "1")
         self.assertEqual(kv["mc_crc"], "585764d6")
         self.assertIn("E3_SD_WRITE lba=1067", txt)
+        self.assertIn("E3_SD_WRITE_CRC wr_cnt=256 lba=1067 crc=585764d6", txt)
+        self.assertIn("Missing /psx/bios.bin", txt)
+        self.assertIn("E101", txt)
         self.assertIn("PASS_E3_NEG_NO_BIOS,reset_kept=1,uart_err=1", txt)
         self.assertIn("ALL_E3_FIRMWARE_PASSED", txt)
+
+        for tb_name in ("e3_firmware_tb.sv", "e4_boot_tb.sv"):
+            tb_txt = (PHASE / "sim" / tb_name).read_text()
+            self.assertNotIn("/home/", tb_txt, msg=f"Hardcoded host path in {tb_name}")
 
         summary = json.loads((RES / "summary.json").read_text())
         self.assertTrue(summary["e3_firmware"]["all_passed"])
@@ -161,6 +168,27 @@ class PhaseESimulationLogsTest(unittest.TestCase):
         self.assertEqual(summary["e3_firmware"]["bios_crc"], kv["bios_crc"])
         self.assertEqual(summary["e3_firmware"]["lba180_crc"], kv["lba180_crc"])
         self.assertEqual(summary["e3_firmware"]["mc_crc"], kv["mc_crc"])
+
+    def test_e4_joint_boot_log_and_summary(self):
+        txt = (SIM / "e4_boot.log").read_text()
+        self.assertEqual(re.findall(r"(?m)^(ERROR:|Fatal:)", txt), [])
+        kv = parse_kv_line(txt, "PASS_E4_JOINT_BOOT")
+        self.assertEqual(kv["bios_crc"], "53954734")
+        self.assertEqual(kv["flags"], "ff")
+        self.assertEqual(kv["cd"], "30444301")
+        self.assertEqual(kv["mc"], "a6a7a4a5")
+        self.assertGreaterEqual(int(kv["cd_misses"]), 1)
+        self.assertEqual(kv["mc_gen"], "1")
+        self.assertEqual(kv["mc_crc"], "a17230d7")
+        self.assertIn("E3_SD_WRITE_CRC wr_cnt=256 lba=1067 crc=a17230d7", txt)
+        self.assertIn("ALL_E4_JOINT_BOOT_PASSED", txt)
+
+        summary = json.loads((RES / "summary.json").read_text())
+        self.assertTrue(summary["e4_joint_boot"]["all_passed"])
+        self.assertEqual(summary["e4_joint_boot"]["bios_crc"], kv["bios_crc"])
+        self.assertEqual(summary["e4_joint_boot"]["flags"], kv["flags"])
+        self.assertEqual(summary["e4_joint_boot"]["mc_crc"], kv["mc_crc"])
+        self.assertGreaterEqual(summary["e4_joint_boot"]["cd_misses"], 1)
 
 
 class PhaseEVivadoClosureTest(unittest.TestCase):

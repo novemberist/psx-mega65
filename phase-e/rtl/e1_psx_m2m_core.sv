@@ -219,6 +219,9 @@ module e1_psx_m2m_core #(
     wire        mc1_mounted, mc1_available, mc1_host_load_req, mc1_host_save_req;
     wire        mc1_host_save_commit, mc1_host_save_abort, mc1_export_word_valid;
     wire [15:0] mc1_export_word_data;
+    wire        mc1_direct_we, mc1_direct_done, mc1_direct_copy;
+    wire [13:0] mc1_direct_addr;
+    wire [63:0] mc1_direct_din;
     wire        mc1_rd, mc1_wr, mc1_ack, mc1_write;
     wire [6:0]  mc1_lba;
     wire [8:0]  mc1_addr;
@@ -317,6 +320,11 @@ module e1_psx_m2m_core #(
         .mc1_host_save_abort_o   (mc1_host_save_abort),
         .mc1_export_word_valid_o (mc1_export_word_valid),
         .mc1_export_word_data_o  (mc1_export_word_data),
+        .mc1_direct_we_o         (mc1_direct_we),
+        .mc1_direct_addr_o       (mc1_direct_addr),
+        .mc1_direct_din_o        (mc1_direct_din),
+        .mc1_direct_done_o       (mc1_direct_done),
+        .mc1_direct_copy_o       (mc1_direct_copy),
         .mc1_rd_i                (mc1_rd),
         .mc1_wr_i                (mc1_wr),
         .mc1_lba_i               (mc1_lba),
@@ -587,6 +595,11 @@ module e1_psx_m2m_core #(
         .host_save_abort  (mc1_host_save_abort),
         .export_word_valid(mc1_export_word_valid),
         .export_word_data (mc1_export_word_data),
+        .host_direct_we   (mc1_direct_we),
+        .host_direct_addr (mc1_direct_addr),
+        .host_direct_din  (mc1_direct_din),
+        .host_direct_done (mc1_direct_done),
+        .host_direct_copy (mc1_direct_copy),
         .core_memcard_load(mc_core_load),
         .core_memcard_save(mc_core_save),
         .dirty_latched    (mc1_dirty),
