@@ -47,6 +47,7 @@ module e1_psx_m2m_core #(
 
     // Native video output for M2M av_pipeline (clkvid domain)
     output wire        video_ce_o,
+    output wire        video_field_o,
     output wire        video_hsync_o,
     output wire        video_vsync_o,
     output wire        video_hblank_o,
@@ -145,6 +146,19 @@ module e1_psx_m2m_core #(
     wire rst3x   = rst3x_sync_reg[1];
     wire rst_vid = rst_vid_sync_reg[1];
 
+    // Registered copy of reset_hard_i in clk1x breaks M2M combinational OR -> u_sdram_phy CDC-10 Critical
+    (* DONT_TOUCH = "TRUE" *) reg reset_hard_1x_q = 1'b1;
+    always @(posedge clk1x) reset_hard_1x_q <= reset_hard_i;
+
+    // Synchronize rst_sdr back to clk1x/clk2x/clk3x so an isolated SDRAM MMCM lock loss cleanly resets FIFO writers
+    wire        clk_sdr, rst_sdr;
+    (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *) reg sdr_rst_1x_s1 = 1'b1, sdr_rst_1x_s2 = 1'b1;
+    (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *) reg sdr_rst_2x_s1 = 1'b1, sdr_rst_2x_s2 = 1'b1;
+    (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *) reg sdr_rst_3x_s1 = 1'b1, sdr_rst_3x_s2 = 1'b1;
+    always @(posedge clk1x) {sdr_rst_1x_s2, sdr_rst_1x_s1} <= {sdr_rst_1x_s1, rst_sdr};
+    always @(posedge clk2x) {sdr_rst_2x_s2, sdr_rst_2x_s1} <= {sdr_rst_2x_s1, rst_sdr};
+    always @(posedge clk3x) {sdr_rst_3x_s2, sdr_rst_3x_s1} <= {sdr_rst_3x_s1, rst_sdr};
+
     assign clk1x_o  = clk1x;
     assign rst1x_o  = rst1x;
     assign clk2x_o  = clk2x;
@@ -180,7 +194,6 @@ module e1_psx_m2m_core #(
     wire        is_pal, has_cd, lid_open, pad1_enable;
     wire        reset_from_cd, is_paused;
 
-    wire        clk_sdr, rst_sdr;
     wire        ctrl_initialized, refresh_late;
     wire [10:0] max_refresh_gap;
     assign clk_sdr_o          = clk_sdr;
@@ -225,7 +238,9 @@ module e1_psx_m2m_core #(
     wire [15:0] tap_h_off_unused;
 
     wire        bridge_idle, vram_drained;
-    wire        core_rst_1x = rst1x || reset_soft_i || qnice_core_rst_req;
+    wire        core_rst_1x = rst1x || reset_soft_i || qnice_core_rst_req || sdr_rst_1x_s2;
+    wire        bridge_rst_3x = rst3x || sdr_rst_3x_s2;
+    wire        bridge_rst_2x = rst2x || sdr_rst_2x_s2;
 
     e2_qnice_bridge #(
         .DEV_ID(QNICE_DEV_ID)
@@ -583,6 +598,8 @@ module e1_psx_m2m_core #(
         .save_in_progress (mc1_saving)
     );
 
+    assign video_field_o = video_interlace_w;
+
     b3_video_tap u_video_tap (
         .clkvid           (clkvid),
         .rst_vid          (rst_vid),
@@ -628,7 +645,7 @@ module e1_psx_m2m_core #(
     c2_cpu_bridge u_cpu_bridge (
         .clk1x            (clk1x),
         .clk3x            (clk3x),
-        .rst_psx          (rst1x),
+        .rst_psx          (bridge_rst_3x),
         .ram_ena          (ram_ena),
         .ram_rnw          (ram_rnw),
         .ram_dma          (ram_dma),
@@ -683,7 +700,7 @@ module e1_psx_m2m_core #(
 
     e1_vram_bridge u_vram_bridge (
         .clk2x          (clk2x),
-        .rst2x          (rst2x),
+        .rst2x          (bridge_rst_2x),
         .vram_rd        (vram_rd),
         .vram_we        (vram_we),
         .vram_addr      (vram_addr),
@@ -715,7 +732,7 @@ module e1_psx_m2m_core #(
         .PHY_SIM_BYPASS(PHY_SIM_BYPASS)
     ) u_sdram_phy (
         .clk100_i           (clk100_i),
-        .rst_i              (reset_hard_i),
+        .rst_i              (reset_hard_1x_q),
         .sim_clk_sdr_i      (sim_clk_sdr_i),
         .sim_rst_sdr_i      (sim_rst_sdr_i),
         .clk_sdr_o          (clk_sdr),

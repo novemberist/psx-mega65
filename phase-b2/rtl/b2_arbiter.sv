@@ -89,7 +89,8 @@ module b2_arbiter #(
                 sel_valid = 1'b1;
                 if (vram_rd && cpu_rd) sel_is_cpu = (cpu_credits != 4'd0);
                 else                   sel_is_cpu = cpu_rd;
-            end else if (wr_wait == 4'd0 && last_was_write && wr_streak < 4'd8 && any_wr) begin
+            end else if (wr_wait == 4'd0 && last_was_write && wr_streak < 4'd8 && any_wr &&
+                       (vram_wr || !vram_rd || (cpu_credits != 4'd0))) begin
                 sel_valid = 1'b1;
                 if (vram_wr && cpu_wr) sel_is_cpu = (cpu_credits != 4'd0);
                 else                   sel_is_cpu = cpu_wr;
@@ -182,7 +183,7 @@ module b2_arbiter #(
                 if (wr_wait  != 4'd0) wr_wait  <= wr_wait  - 4'd1;
                 if (!cpu_req_valid)   short_streak <= 4'd0;
                 if (!any_wr) begin
-                    wr_streak     <= 4'd0;
+                    if (!(vram_rd || cpu_rd)) wr_streak <= 4'd0;
                     rd_bypass_cnt <= 2'd0;
                 end
             end

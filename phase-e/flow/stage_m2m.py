@@ -88,6 +88,28 @@ def stage_psx_core() -> dict:
                 data = settings_bridge(data)
                 data = savestate_cdc(data, changes)
         data = adapt(name, data, changes)
+        if name == "memorymux.vhd":
+            data = replace_once(
+                data,
+                "elsif (mem_addressInstr(28 downto 0) >= 16#1FC00000# and mem_addressInstr(28 downto 0) < 16#1FC80000#) then -- BIOS\n"
+                "                           ram_ena         <= '1';\n"
+                "                           ram_cache       <= '0';",
+                "elsif (mem_addressInstr(28 downto 0) >= 16#1FC00000# and mem_addressInstr(28 downto 0) < 16#1FC80000#) then -- BIOS\n"
+                "                           ram_ena         <= '1';\n"
+                "                           ram_cache       <= mem_isCache;",
+                "memorymux bios icache fill",
+            )
+            changes["bios_icache_fill"] = "Propagate mem_isCache on KSEG0 BIOS instruction fetches"
+        if name == "dma.vhd":
+            data = replace_once(
+                data,
+                '   ram_cnt <= "00" when (directionNeg = \'1\' and ram_adr(9 downto 2) = x"01") else\n'
+                '              "01" when (directionNeg = \'1\' and ram_adr(9 downto 2) = x"02") else\n'
+                '              "10" when (directionNeg = \'1\' and ram_adr(9 downto 2) = x"03") else\n',
+                '   ram_cnt <= "00" when (directionNeg = \'1\') else\n',
+                "dma descending single word",
+            )
+            changes["dma_desc_read"] = "Restrict directionNeg=1 DMA reads to 1-word requests so c2_cpu_bridge preserves descending order"
         if name == "psx_top.vhd":
             data = replace_once(
                 data,
@@ -273,7 +295,142 @@ def patch_top_r6(path: Path) -> None:
         "      ); -- CORE\n",
         "top_r6 CORE sdram",
     )
+    text = replace_once(
+        text,
+        "         video_ce_o              => video_ce,\n",
+        "         video_ce_o              => video_ce,\n"
+        "         video_field_o           => video_field,\n",
+        "top_r6 CORE video field",
+    )
     path.write_text(text)
+
+
+def patch_interlace_video(m2m_root: Path) -> None:
+    """Wire PSX interlace field polarity through crop -> digital_pipeline -> ascal (INTER=true)."""
+    crop_p = m2m_root / "vhdl" / "av_pipeline" / "crop.vhd"
+    crop = crop_p.read_text()
+    crop = replace_once(
+        crop,
+        "      video_ce_i        : in  std_logic;\n",
+        "      video_ce_i        : in  std_logic;\n      video_field_i     : in  std_logic;\n",
+        "crop field in",
+    )
+    crop = replace_once(
+        crop,
+        "      video_ce_o        : out std_logic;\n",
+        "      video_ce_o        : out std_logic;\n      video_field_o     : out std_logic;\n",
+        "crop field out",
+    )
+    crop = replace_once(
+        crop,
+        "         video_ce_o    <= video_ce_i;\n",
+        "         video_ce_o    <= video_ce_i;\n         video_field_o <= video_field_i;\n",
+        "crop field reg",
+    )
+    crop_p.write_text(crop)
+
+    dig_p = m2m_root / "vhdl" / "av_pipeline" / "digital_pipeline.vhd"
+    dig = dig_p.read_text()
+    dig = replace_once(
+        dig,
+        "      video_ce_i               : in  std_logic;\n",
+        "      video_ce_i               : in  std_logic;\n      video_field_i            : in  std_logic;\n",
+        "digital_pipeline field port",
+    )
+    dig = replace_once(
+        dig,
+        "         INTER     => false,        -- Not needed: Progressive input only\n",
+        "         INTER     => true,         -- PSX 480i/576i interlaced field reconstruction\n",
+        "digital_pipeline ascal INTER",
+    )
+    dig = replace_once(
+        dig,
+        "         i_fl              => '0',                          -- input\n",
+        "         i_fl              => video_field_i,                -- input\n",
+        "digital_pipeline ascal i_fl",
+    )
+    dig_p.write_text(dig)
+
+    av_p = m2m_root / "vhdl" / "av_pipeline" / "av_pipeline.vhd"
+    av = av_p.read_text()
+    av = replace_once(
+        av,
+        "      video_ce_i              : in  std_logic;\n",
+        "      video_ce_i              : in  std_logic;\n      video_field_i           : in  std_logic;\n",
+        "av_pipeline field port",
+    )
+    av = replace_once(
+        av,
+        "signal video_crop_ce          : std_logic;\n",
+        "signal video_crop_ce          : std_logic;\nsignal video_crop_field       : std_logic;\n",
+        "av_pipeline crop_field signal",
+    )
+    av = replace_once(
+        av,
+        "         video_ce_i        => video_ce_i,\n"
+        "         video_red_i       => video_red_i,\n",
+        "         video_ce_i        => video_ce_i,\n"
+        "         video_field_i     => video_field_i,\n"
+        "         video_red_i       => video_red_i,\n",
+        "av_pipeline crop field in",
+    )
+    av = replace_once(
+        av,
+        "         video_ce_o        => video_crop_ce,\n"
+        "         video_red_o       => video_crop_red,\n",
+        "         video_ce_o        => video_crop_ce,\n"
+        "         video_field_o     => video_crop_field,\n"
+        "         video_red_o       => video_crop_red,\n",
+        "av_pipeline crop field out",
+    )
+    av = replace_once(
+        av,
+        "         video_ce_i               => video_crop_ce,\n"
+        "         video_red_i              => video_crop_red,\n",
+        "         video_ce_i               => video_crop_ce,\n"
+        "         video_field_i            => video_crop_field,\n"
+        "         video_red_i              => video_crop_red,\n",
+        "av_pipeline digital_pipeline field",
+    )
+    av_p.write_text(av)
+
+    fw_p = m2m_root / "vhdl" / "framework.vhd"
+    fw = fw_p.read_text()
+    fw = replace_once(
+        fw,
+        "   video_ce_i              : in    std_logic;\n",
+        "   video_ce_i              : in    std_logic;\n   video_field_i           : in    std_logic := '0';\n",
+        "framework field port",
+    )
+    fw = replace_once(
+        fw,
+        "         video_ce_i              => video_ce_i,\n"
+        "         video_ce_ovl_i          => video_ce_ovl_i,\n",
+        "         video_ce_i              => video_ce_i,\n"
+        "         video_field_i           => video_field_i,\n"
+        "         video_ce_ovl_i          => video_ce_ovl_i,\n",
+        "framework av_pipeline field",
+    )
+    fw_p.write_text(fw)
+
+    top_p = m2m_root / "vhdl" / "top_mega65-r6.vhd"
+    top = top_p.read_text()
+    top = replace_once(
+        top,
+        "   signal video_ce               : std_logic;\n",
+        "   signal video_ce               : std_logic;\n   signal video_field            : std_logic;\n",
+        "top_r6 video_field signal",
+    )
+    top = replace_once(
+        top,
+        "      video_ce_i              => video_ce,\n"
+        "      video_ce_ovl_i          => video_ce_ovl,\n",
+        "      video_ce_i              => video_ce,\n"
+        "      video_field_i           => video_field,\n"
+        "      video_ce_ovl_i          => video_ce_ovl,\n",
+        "top_r6 framework video_field",
+    )
+    top_p.write_text(top)
 
 
 def rebuild_m2m_rom(rom_dir: Path) -> str:
@@ -356,9 +513,10 @@ def stage_m2m() -> None:
     for name in ("globals.vhd", "config.vhd", "mega65.vhd"):
         shutil.copyfile(ROOT / "phase-e" / "m2m" / name, M2M_STAGE / "CORE" / "vhdl" / name)
 
-    # Patch staged M2M framework & top_mega65-r6
+    # Patch staged M2M framework & top_mega65-r6 & 480i interlace path
     patch_framework(M2M_STAGE / "M2M" / "vhdl" / "framework.vhd")
     patch_top_r6(M2M_STAGE / "M2M" / "vhdl" / "top_mega65-r6.vhd")
+    patch_interlace_video(M2M_STAGE / "M2M")
 
     # Rebuild M2M QNICE ROM for updated globals.vhd (C_VDNUM=0, etc.)
     rom_sha256 = rebuild_m2m_rom(M2M_STAGE / "CORE" / "m2m-rom")

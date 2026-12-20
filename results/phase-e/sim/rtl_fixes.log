@@ -1,0 +1,14 @@
+PASS T1a: B2 cached BIOS I-cache single-word read (odd+even)
+PASS T1b/T1d: F04 ownership rings & F05 bridge_idle SDRAM-write wait
+PASS T1c: R01 dma_fifo_will_full zero-drop 40-word back-to-back DMA
+PASS T2: F07 arbiter fairness (cpu=84, vram=16 under cmd_wait gaps)
+PASS T3: AUD-01 rst_1x propagated cleanly to clk_aud
+PASS T4: D2 CD Ring idx>=1176 guard & toggle slot-fill lock
+PASS T5: D3 MemCard deferred dirty clear & same-cycle 65536th commit
+PASS T6a: E2 QNICE CRC-reset blocked while ldr_busy_q==1 (crc=5030d32e)
+PASS T6b: E2 QNICE MemCard mid-save abort drained 2 blocks cleanly (xfer_busy=0)
+ALL_RTL_FIXES_PASSED
+- phase-e/sim/rtl_fixes_tb.sv:1125: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.055 devel
+- Verilator: $finish at 1ms; walltime 0.297 s; speed 3.918 ms/s
+- Verilator: cpu 0.295 s on 1 threads; allocated 5 MB

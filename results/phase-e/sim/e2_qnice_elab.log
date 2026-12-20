@@ -5,6 +5,7 @@ Running: /home/alex/Downloads/AMD/2026.2/Vivado/bin/unwrapped/lnx64.o/xelab -mt 
 Turned off multi-threading.
 Starting static elaboration
 Pass Through NonSizing Optimizer
+WARNING: [VRFC 10-3645] port 'video_field_o' remains unconnected for this instance [/home/alex/Projects/psx-mega65/phase-e/sim/e2_qnice_tb.sv:79]
 Completed static elaboration
 Starting simulation data flow analysis
 Completed simulation data flow analysis

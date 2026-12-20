@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.2 (lin64) Build 6713330 Sat Nov 07 07:29:37 UTC 2026
-| Date         : Sun Dec 20 01:39:50 2026
+| Date         : Sun Dec 20 04:04:14 2026
 | Host         : fedora running 64-bit Arch Linux
 | Command      : report_drc -file /home/alex/Projects/psx-mega65/results/phase-e/vivado/e_r6_sdr110_bm3/drc.rpt
 | Design       : mega65_r6
@@ -1901,32 +1901,32 @@ Related violations: <none>
 
 REQP-1840#1 Warning
 RAMB18 async control check  
-The RAMB18E1 CORE/u_psx_m2m/u_audio/u_fir/history_reg has an input control pin CORE/u_psx_m2m/u_audio/u_fir/history_reg/ENARDEN (net: CORE/u_psx_m2m/u_audio/u_fir/history_reg_0) which is driven by a register (i_framework/i_clk_m2m/i_xpm_cdc_async_rst_audio/arststages_ff_reg[5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+The RAMB18E1 CORE/u_psx_m2m/u_audio/u_fir/history_reg has an input control pin CORE/u_psx_m2m/u_audio/u_fir/history_reg/ENARDEN (net: CORE/u_psx_m2m/u_audio/u_fir/history_reg_i_1_n_0) which is driven by a register (i_framework/i_clk_m2m/i_xpm_cdc_async_rst_audio/arststages_ff_reg[5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 REQP-1840#2 Warning
 RAMB18 async control check  
-The RAMB18E1 CORE/u_psx_m2m/u_audio/u_fir/history_reg has an input control pin CORE/u_psx_m2m/u_audio/u_fir/history_reg/RSTRAMARSTRAM (net: CORE/u_psx_m2m/u_audio/u_fir/audio_rst_o) which is driven by a register (i_framework/i_clk_m2m/i_xpm_cdc_async_rst_audio/arststages_ff_reg[5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+The RAMB18E1 CORE/u_psx_m2m/u_audio/u_fir/history_reg has an input control pin CORE/u_psx_m2m/u_audio/u_fir/history_reg/RSTRAMARSTRAM (net: CORE/u_psx_m2m/u_audio/u_fir/aud_local_rst) which is driven by a register (i_framework/i_clk_m2m/i_xpm_cdc_async_rst_audio/arststages_ff_reg[5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 REQP-1840#3 Warning
 RAMB18 async control check  
-The RAMB18E1 CORE/u_psx_m2m/u_audio/u_fir/history_reg has an input control pin CORE/u_psx_m2m/u_audio/u_fir/history_reg/WEBWE[0] (net: CORE/u_psx_m2m/u_audio/u_fir/p_1_in) which is driven by a register (i_framework/i_clk_m2m/i_xpm_cdc_async_rst_audio/arststages_ff_reg[5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+The RAMB18E1 CORE/u_psx_m2m/u_audio/u_fir/history_reg has an input control pin CORE/u_psx_m2m/u_audio/u_fir/history_reg/WEBWE[0] (net: CORE/u_psx_m2m/u_audio/u_fir/p_1_in_0) which is driven by a register (i_framework/i_clk_m2m/i_xpm_cdc_async_rst_audio/arststages_ff_reg[5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 REQP-1840#4 Warning
 RAMB18 async control check  
-The RAMB18E1 CORE/u_psx_m2m/u_audio/u_fir/history_reg has an input control pin CORE/u_psx_m2m/u_audio/u_fir/history_reg/WEBWE[1] (net: CORE/u_psx_m2m/u_audio/u_fir/p_1_in) which is driven by a register (i_framework/i_clk_m2m/i_xpm_cdc_async_rst_audio/arststages_ff_reg[5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+The RAMB18E1 CORE/u_psx_m2m/u_audio/u_fir/history_reg has an input control pin CORE/u_psx_m2m/u_audio/u_fir/history_reg/WEBWE[1] (net: CORE/u_psx_m2m/u_audio/u_fir/p_1_in_0) which is driven by a register (i_framework/i_clk_m2m/i_xpm_cdc_async_rst_audio/arststages_ff_reg[5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 REQP-1840#5 Warning
 RAMB18 async control check  
-The RAMB18E1 CORE/u_psx_m2m/u_audio/u_fir/history_reg has an input control pin CORE/u_psx_m2m/u_audio/u_fir/history_reg/WEBWE[2] (net: CORE/u_psx_m2m/u_audio/u_fir/p_1_in) which is driven by a register (i_framework/i_clk_m2m/i_xpm_cdc_async_rst_audio/arststages_ff_reg[5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+The RAMB18E1 CORE/u_psx_m2m/u_audio/u_fir/history_reg has an input control pin CORE/u_psx_m2m/u_audio/u_fir/history_reg/WEBWE[2] (net: CORE/u_psx_m2m/u_audio/u_fir/p_1_in_0) which is driven by a register (i_framework/i_clk_m2m/i_xpm_cdc_async_rst_audio/arststages_ff_reg[5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 REQP-1840#6 Warning
 RAMB18 async control check  
-The RAMB18E1 CORE/u_psx_m2m/u_audio/u_fir/history_reg has an input control pin CORE/u_psx_m2m/u_audio/u_fir/history_reg/WEBWE[3] (net: CORE/u_psx_m2m/u_audio/u_fir/p_1_in) which is driven by a register (i_framework/i_clk_m2m/i_xpm_cdc_async_rst_audio/arststages_ff_reg[5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+The RAMB18E1 CORE/u_psx_m2m/u_audio/u_fir/history_reg has an input control pin CORE/u_psx_m2m/u_audio/u_fir/history_reg/WEBWE[3] (net: CORE/u_psx_m2m/u_audio/u_fir/p_1_in_0) which is driven by a register (i_framework/i_clk_m2m/i_xpm_cdc_async_rst_audio/arststages_ff_reg[5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 Related violations: <none>
 
 

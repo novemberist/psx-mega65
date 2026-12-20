@@ -33,6 +33,8 @@ module d1_audio_path #(
     (* DONT_TOUCH = "TRUE" *) reg push_tog_1x;
     (* DONT_TOUCH = "TRUE" *) reg overrun_tog_1x;
     (* DONT_TOUCH = "TRUE" *) reg paused_1x;
+    reg [2:0] rst1x_stretch_cnt;
+    (* DONT_TOUCH = "TRUE" *) reg rst1x_aud_req;
 
     wire        fifo_w_full;
     wire        fifo_w_almost_full;
@@ -44,17 +46,38 @@ module d1_audio_path #(
     wire        fifo_r_empty;
     wire        fifo_r_en;
 
+    (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *) reg rst1x_aud_s1, rst1x_aud_s2;
+    always @(posedge clk_aud) begin
+        if (rst_aud) begin
+            rst1x_aud_s1 <= 1'b1;
+            rst1x_aud_s2 <= 1'b1;
+        end else begin
+            rst1x_aud_s1 <= rst1x_aud_req;
+            rst1x_aud_s2 <= rst1x_aud_s1;
+        end
+    end
+    wire aud_local_rst = rst_aud || rst1x_aud_s2;
+
     wire strobe_44k = sample_strobe_en ? sample_strobe_ext : (div44k_cnt == 10'd767);
 
     always @(posedge clk1x) begin
         push_en <= 1'b0;
         if (rst_1x) begin
-            div44k_cnt     <= 10'd0;
-            push_data      <= 32'd0;
-            push_tog_1x    <= 1'b0;
-            overrun_tog_1x <= 1'b0;
-            paused_1x      <= 1'b0;
+            div44k_cnt        <= 10'd0;
+            push_data         <= 32'd0;
+            push_tog_1x       <= 1'b0;
+            overrun_tog_1x    <= 1'b0;
+            paused_1x         <= 1'b0;
+            rst1x_stretch_cnt <= 3'd5;
+            rst1x_aud_req     <= 1'b1;
         end else begin
+            paused_1x  <= core_paused;
+            if (rst1x_stretch_cnt != 3'd0) begin
+                rst1x_stretch_cnt <= rst1x_stretch_cnt - 3'd1;
+                rst1x_aud_req     <= 1'b1;
+            end else begin
+                rst1x_aud_req     <= 1'b0;
+            end
             paused_1x  <= core_paused;
             div44k_cnt <= (div44k_cnt == 10'd767) ? 10'd0 : (div44k_cnt + 10'd1);
             if (strobe_44k && !core_paused) begin
@@ -84,7 +107,7 @@ module d1_audio_path #(
         .w_empty      (fifo_w_empty),
         .w_used       (fifo_w_used),
         .r_clk        (clk_aud),
-        .r_rst        (rst_aud),
+        .r_rst        (aud_local_rst),
         .r_en         (fifo_r_en),
         .r_data       (fifo_r_data),
         .r_empty      (fifo_r_empty)
@@ -125,7 +148,7 @@ module d1_audio_path #(
         .COEFF_FILE(COEFF_FILE)
     ) u_fir (
         .clk      (clk_aud),
-        .reset    (rst_aud),
+        .reset    (aud_local_rst),
         .tick     (fir_tick),
         .pcm_in   (fifo_r_empty ? last_pcm : fifo_r_data),
         .available(1'b1),
@@ -138,7 +161,7 @@ module d1_audio_path #(
 
     always @(posedge clk_aud) begin
         aud_valid <= 1'b0;
-        if (rst_aud) begin
+        if (aud_local_rst) begin
             push_s1      <= 1'b0;
             push_s2      <= 1'b0;
             push_d       <= 1'b0;

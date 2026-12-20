@@ -123,7 +123,16 @@ module d3_memcard_store (
     endfunction
 
     reg [31:0] running_crc;
+    reg        load_in_progress;
     assign export_crc = ~running_crc;
+
+    wire [31:0] next_crc = (export_word_valid && (export_word_cnt < 17'd65536))
+                         ? crc32_halfword(running_crc, export_word_data)
+                         : running_crc;
+    wire [16:0] next_word_cnt = (export_word_valid && (export_word_cnt < 17'd65536))
+                              ? (export_word_cnt + 17'd1)
+                              : export_word_cnt;
+    wire load_done_pulse = load_in_progress && mem_we_en && (mem_rw_addr == 14'h3FFF);
 
     always @(posedge clk2x) begin
         core_memcard_load <= 1'b0;
@@ -136,35 +145,39 @@ module d3_memcard_store (
             running_crc      <= 32'hFFFFFFFF;
             export_word_cnt  <= 17'd0;
             save_in_progress <= 1'b0;
+            load_in_progress <= 1'b0;
         end else begin
-            if (host_load_req) begin
+            if (host_load_req && !save_in_progress && !saving_memcard) begin
                 core_memcard_load <= 1'b1;
-                dirty_latched     <= 1'b0;
+                load_in_progress  <= 1'b1;
+            end else if (load_done_pulse) begin
+                load_in_progress <= 1'b0;
+                if (!memcard_changed) begin
+                    dirty_latched <= 1'b0;
+                end
             end
 
             if (memcard_changed) begin
                 dirty_latched <= 1'b1;
             end
 
-            if (host_save_req && dirty_latched && !save_in_progress && !saving_memcard) begin
+            if (host_save_req && dirty_latched && !load_in_progress && !save_in_progress && !saving_memcard) begin
                 core_memcard_save <= 1'b1;
                 save_in_progress  <= 1'b1;
                 running_crc       <= 32'hFFFFFFFF;
                 export_word_cnt   <= 17'd0;
             end else if (save_in_progress) begin
-                if (export_word_valid && (export_word_cnt < 17'd65536)) begin
-                    running_crc     <= crc32_halfword(running_crc, export_word_data);
-                    export_word_cnt <= export_word_cnt + 17'd1;
-                end
+                running_crc     <= next_crc;
+                export_word_cnt <= next_word_cnt;
 
                 if (host_save_abort) begin
                     // Keep dirty_latched, active_copy, generation, and committed_crc untouched
                     save_in_progress <= 1'b0;
                     export_word_cnt  <= 17'd0;
-                end else if (host_save_commit && (export_word_cnt == 17'd65536)) begin
+                end else if (host_save_commit && (next_word_cnt == 17'd65536)) begin
                     active_copy      <= ~active_copy;
                     generation       <= generation + 32'd1;
-                    committed_crc    <= ~running_crc;
+                    committed_crc    <= ~next_crc;
                     save_in_progress <= 1'b0;
                     if (!memcard_changed) begin
                         dirty_latched <= 1'b0;

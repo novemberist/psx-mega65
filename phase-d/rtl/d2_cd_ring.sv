@@ -70,6 +70,15 @@ module d2_cd_ring (
     reg [23:0] tag_lba [0:SECTORS-1];
     reg [3:0]  cur_gen_1x;
 
+    // Host slot-fill lock (prevents reading stale tag while host overwrites same slot)
+    reg        fill_busy_host;
+    (* DONT_TOUCH = "TRUE" *) reg       fill_tog_host;
+    (* DONT_TOUCH = "TRUE" *) reg [4:0] fill_slot_host;
+    (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *) reg fill_tog_s1, fill_tog_s2;
+    reg        fill_tog_s3;
+    reg        fill_active_1x;
+    reg [4:0]  fill_slot_1x;
+
     // Combinational 32-way tag lookup in clk1x (33.87 MHz)
     reg        hit_found;
     reg [4:0]  hit_slot;
@@ -79,6 +88,7 @@ module d2_cd_ring (
         hit_slot  = 5'd0;
         for (ti = 0; ti < SECTORS; ti = ti + 1) begin
             if (tag_valid[ti] && (tag_gen[ti] == cur_gen_1x) &&
+                !(fill_active_1x && (5'(ti) == fill_slot_1x)) &&
                 (cd_hps_lba[31:24] == 8'd0) && (tag_lba[ti] == cd_hps_lba[23:0])) begin
                 hit_found = 1'b1;
                 hit_slot  = 5'(ti);
@@ -98,7 +108,8 @@ module d2_cd_ring (
             (* ram_style = "block" *) reg [15:0] mem [0:2047];
             reg [15:0] q_reg;
             always @(posedge dma_clk) begin
-                if (dma_wr_en && (wr_word < 16'(TOTAL_WORDS)) && (wr_word[15:11] == 5'(j))) begin
+                if (dma_wr_en && (dma_wr_idx < 11'(SECTOR_WORDS)) &&
+                    (wr_word < 16'(TOTAL_WORDS)) && (wr_word[15:11] == 5'(j))) begin
                     mem[wr_word[10:0]] <= dma_wr_data;
                 end
             end
@@ -189,7 +200,18 @@ module d2_cd_ring (
             host_miss_lba       <= 24'd0;
             host_last_lba       <= 24'd0;
             host_last_slot      <= 5'd0;
+            fill_busy_host      <= 1'b0;
+            fill_tog_host       <= 1'b0;
+            fill_slot_host      <= 5'd0;
         end else begin
+            if (host_commit_req && !commit_busy_host) begin
+                fill_busy_host <= 1'b0;
+            end else if (dma_wr_en && (dma_wr_idx < 11'(SECTOR_WORDS)) &&
+                         (!fill_busy_host || (fill_slot_host != dma_wr_slot))) begin
+                fill_busy_host <= 1'b1;
+                fill_tog_host  <= ~fill_tog_host;
+                fill_slot_host <= dma_wr_slot;
+            end
             commit_ack_s1 <= commit_ack_tog_1x;
             commit_ack_s2 <= commit_ack_s1;
             commit_ack_d  <= commit_ack_s2;
@@ -217,7 +239,8 @@ module d2_cd_ring (
                 pending_clear_lba   <= host_commit_lba;
             end else if (commit_ack_s2 ^ commit_ack_d) begin
                 commit_busy_host    <= 1'b0;
-                if (pending_clear_match && (commit_pay_host[33] || (host_miss_lba == pending_clear_lba))) begin
+                if ((pending_clear_match && (commit_pay_host[33] || (host_miss_lba == pending_clear_lba))) ||
+                    (host_miss_valid && (commit_pay_host[33] || (host_miss_lba == commit_pay_host[23:0])))) begin
                     host_miss_valid <= 1'b0;
                 end
                 pending_clear_match <= 1'b0;
@@ -291,7 +314,15 @@ module d2_cd_ring (
             last_slot_1x      <= 5'd0;
             consume_tog_1x    <= 1'b0;
             replay_busy_1x    <= 1'b0;
+            fill_tog_s1       <= 1'b0;
+            fill_tog_s2       <= 1'b0;
+            fill_tog_s3       <= 1'b0;
+            fill_active_1x    <= 1'b0;
+            fill_slot_1x      <= 5'd0;
         end else begin
+            fill_tog_s1 <= fill_tog_host;
+            fill_tog_s2 <= fill_tog_s1;
+            fill_tog_s3 <= fill_tog_s2;
             commit_req_s1 <= commit_req_tog_host;
             commit_req_s2 <= commit_req_s1;
             commit_req_d  <= commit_req_s2;
@@ -324,15 +355,21 @@ module d2_cd_ring (
                 end
                 miss_latched_1x   <= 1'b0;
                 commit_ack_tog_1x <= ~commit_ack_tog_1x;
+                fill_active_1x    <= 1'b0;
             end else if (!cd_hps_req) begin
                 miss_latched_1x <= 1'b0;
+            end
+
+            if (fill_tog_s2 ^ fill_tog_s3) begin
+                fill_active_1x <= 1'b1;
+                fill_slot_1x   <= fill_slot_host;
             end
 
             case (state)
                 ST_IDLE: begin
                     cd_hps_ack     <= 1'b0;
                     replay_busy_1x <= 1'b0;
-                    if (cd_hps_req) begin
+                    if (cd_hps_req && !(commit_req_s2 ^ commit_req_d) && !commit_apply_1x) begin
                         if (hit_found) begin
                             state          <= ST_SEND;
                             cd_hps_ack     <= 1'b1;
@@ -343,7 +380,7 @@ module d2_cd_ring (
                             pointer        <= first_word + 16'd1;
                             word_idx       <= 11'd0;
                             miss_latched_1x <= 1'b0;
-                        end else if (!miss_latched_1x && !(commit_req_s2 ^ commit_req_d) && !commit_apply_1x) begin
+                        end else if (!miss_latched_1x) begin
                             miss_latched_1x <= 1'b1;
                             miss_lba_1x     <= cd_hps_lba[23:0];
                             miss_tog_1x     <= ~miss_tog_1x;

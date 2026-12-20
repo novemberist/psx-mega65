@@ -59,8 +59,29 @@ class PhaseEFlowAndHygieneTest(unittest.TestCase):
             for tok in forbidden:
                 self.assertNotIn(tok, lower, msg=f"Forbidden fixture token {tok!r} in {path}")
 
+    def test_flow_hardening_guards(self):
+        rev_txt = (PHASE / "flow" / "review.tcl").read_text()
+        self.assertIn("reg_violation", rev_txt)
+        self.assertIn("u44_io_violation", rev_txt)
+        self.assertIn("error \"Timing violation", rev_txt)
+
+        run_txt = (PHASE / "flow" / "run_r6_build.sh").read_text()
+        self.assertIn("d_psx_core_ooc.sha256", run_txt)
+        self.assertIn("CUR_OOC_HASH", run_txt)
+
+        bld_txt = (PHASE / "flow" / "build_r6.tcl").read_text()
+        self.assertIn("Post-route timing summary failed", bld_txt)
+        self.assertIn("tns_fail != 0", bld_txt)
+
 
 class PhaseESimulationLogsTest(unittest.TestCase):
+    def test_rtl_fixes_log(self):
+        txt = (SIM / "rtl_fixes.log").read_text()
+        self.assertEqual(re.findall(r"(?m)^(FAIL:|ERROR:|Fatal:)", txt), [])
+        for tag in ("T1a", "T1b/T1d", "T1c", "T2", "T3", "T4", "T5", "T6a", "T6b"):
+            self.assertRegex(txt, rf"(?m)^PASS {re.escape(tag)}:")
+        self.assertIn("ALL_RTL_FIXES_PASSED", txt)
+
     def test_e1_pad_log(self):
         txt = (SIM / "e1_pad.log").read_text()
         m = re.search(r"(?m)^PASS e1_pad (.*)$", txt)
@@ -179,10 +200,17 @@ class PhaseEVivadoClosureTest(unittest.TestCase):
             self.assertNotIn("phase-e", row)
             self.assertIn("src_arst", row)
 
-        # CDC audit: 0 Critical inside CORE/ (both endpoints inside CORE/)
+        # DRC check: 0 Errors / Critical Warnings
+        drc_txt = (VDIR / "drc.rpt").read_text()
+        self.assertEqual(re.findall(r"^\|\s*[A-Z0-9-]+\s*\|\s*(?:Error|Critical Warning)\b", drc_txt, re.M), [])
+
+        # CDC audit: 0 Critical inside CORE/, and rst_pipe_reg CDC-10 eliminated (<= 2 boundary criticals)
         cdc_lines = (VDIR / "cdc.rpt").read_text().splitlines()
         crit_rows = [ln for ln in cdc_lines if re.match(r"^\s*\d+\s+CDC-\d+\s+Critical\b", ln)]
         self.assertEqual([ln for ln in crit_rows if ln.count("CORE/") >= 2], [])
+        boundary_rows = [ln for ln in crit_rows if ln.count("CORE/") == 1]
+        self.assertLessEqual(len(boundary_rows), 2)
+        self.assertEqual([ln for ln in crit_rows if "rst_pipe_reg" in ln], [])
 
         # Utilization
         util_txt = (VDIR / "route" / "utilization.rpt").read_text()
@@ -195,6 +223,8 @@ class PhaseEVivadoClosureTest(unittest.TestCase):
 
         # Compare summary.json against raw reports
         summary = json.loads((RES / "summary.json").read_text())
+        self.assertTrue(summary["rtl_fixes"]["all_passed"])
+        self.assertEqual(summary["vivado"]["drc"], {"errors": 0, "critical_warnings": 0})
         self.assertEqual(summary["vivado"]["done"], done)
         self.assertFalse(summary["vivado"]["bitstream_generated"])
         self.assertAlmostEqual(summary["vivado"]["timing"]["wns_ns"], wns, places=3)
@@ -214,6 +244,7 @@ class PhaseEVivadoClosureTest(unittest.TestCase):
         self.assertEqual(summary["vivado"]["dq_iob"]["total"], 48)
         self.assertEqual(summary["vivado"]["cdc"]["total_critical_rows"], len(crit_rows))
         self.assertEqual(summary["vivado"]["cdc"]["intra_core_critical"], 0)
+        self.assertEqual(summary["vivado"]["cdc"]["core_boundary_critical"], len(boundary_rows))
         self.assertEqual(summary["vivado"]["utilization"]["slice_luts"]["used"], int(m_lut.group(1)))
         self.assertEqual(summary["vivado"]["utilization"]["slice_registers"]["used"], int(m_ff.group(1)))
         self.assertAlmostEqual(summary["vivado"]["utilization"]["bram_tiles"]["used"], float(m_bram.group(1)), places=1)

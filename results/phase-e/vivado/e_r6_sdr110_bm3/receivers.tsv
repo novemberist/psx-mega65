@@ -17,7 +17,10 @@ ss_timing_read	26	33	pixel
 rst_2x_sync	1	1	cdc
 rst_3x_sync	1	1	cdc
 rst_vid_sync	1	1	cdc
-phy_rst_pipe	1	2	cdc
+sdr_rst_1x	1	1	cdc
+sdr_rst_2x	1	1	cdc
+sdr_rst_3x	1	1	cdc
+phy_rst_pipe	1	1	cdc
 vram_cmd_w_gray	5	5	cdc
 vram_cmd_r_gray	5	5	cdc
 vram_rsp_w_gray	6	6	cdc
@@ -29,6 +32,7 @@ cpu_cmd_w_gray	5	5	cdc
 cpu_cmd_r_gray	5	5	cdc
 cpu_rsp_w_gray	6	6	cdc
 cpu_rsp_r_gray	6	6	cdc
+cpu_sdr_idle	1	1	cdc
 cpu_cmd_mem	95	95	psx3
 cpu_rsp_mem	64	64	u44_logic
 aud_w_gray	7	7	cdc
@@ -36,6 +40,7 @@ aud_r_gray	7	7	cdc
 aud_push_s1	1	1	cdc
 aud_ovr_s1	1	1	cdc
 aud_pause_s1	1	1	cdc
+aud_rst1x_s1	1	1	cdc
 aud_fifo_mem	32	32	psx1->audio_clk
 cd_commit_req_s1	1	1	cdc
 cd_toc_req_s1	1	1	cdc
@@ -44,7 +49,9 @@ cd_toc_ack_s1	1	1	cdc
 cd_miss_s1	1	1	cdc
 cd_consume_s1	1	1	cdc
 cd_replay_s1	1	1	cdc
+cd_fill_tog_s1	1	1	cdc
 cd_commit_pay	34	34	qnice->psx1
+cd_fill_slot	5	5	qnice->psx1
 cd_toc_pay	41	41	qnice->psx1
 cd_miss_lba	24	24	psx1->qnice
 cd_last_info	29	29	psx1->qnice

@@ -158,7 +158,15 @@ module c2_cpu_bridge #(
     wire [7:0]              b_cmd_be    = cmd_rdata[0 +: 8];
 
     reg  [RSP_DEPTH_LOG2:0] bridge_rd_inflight;
-    wire                    rsp_fifo_wr = cpu_rsp_valid && !loader_active && (bridge_rd_inflight != {(RSP_DEPTH_LOG2+1){1'b0}});
+    reg  [3:0]              sdr_wr_inflight;
+    reg  [7:0]              rd_owner_is_ldr;
+    reg  [2:0]              rd_own_wptr, rd_own_rptr;
+    reg  [7:0]              wr_owner_is_ldr;
+    reg  [2:0]              wr_own_wptr, wr_own_rptr;
+
+    wire                    rsp_is_ldr  = rd_owner_is_ldr[rd_own_rptr];
+    wire                    wr_is_ldr   = wr_owner_is_ldr[wr_own_rptr];
+    wire                    rsp_fifo_wr = cpu_rsp_valid && !rsp_is_ldr && (bridge_rd_inflight != {(RSP_DEPTH_LOG2+1){1'b0}});
 
     b2_async_fifo #(
         .WIDTH(64),
@@ -181,18 +189,61 @@ module c2_cpu_bridge #(
         .r_empty      (rsp_r_empty)
     );
 
-    // clk_sdr side: registered response-FIFO backpressure + loader mux
+    // clk_sdr side: registered response-FIFO backpressure + per-transaction loader/CPU owner tracking
     reg rsp_can_accept_reg;
+    reg sdr_idle_sdr_reg;
     wire bridge_rd_issue = cmd_pop && !b_cmd_write;
+    wire bridge_wr_issue = cmd_pop &&  b_cmd_write;
+    wire cpu_req_fire    = cpu_req_valid && cpu_req_ready;
+    wire bridge_wr_done  = cpu_wr_done && !wr_is_ldr && (sdr_wr_inflight != 4'd0);
     wire [RSP_DEPTH_LOG2+1:0] rsp_reserved = {1'b0, rsp_w_used} + {1'b0, bridge_rd_inflight};
     always @(posedge clk_sdr) begin
         if (rst_sdr) begin
             bridge_rd_inflight <= {(RSP_DEPTH_LOG2+1){1'b0}};
+            sdr_wr_inflight    <= 4'd0;
             rsp_can_accept_reg <= 1'b1;
+            sdr_idle_sdr_reg   <= 1'b1;
+            rd_owner_is_ldr    <= 8'd0;
+            rd_own_wptr        <= 3'd0;
+            rd_own_rptr        <= 3'd0;
+            wr_owner_is_ldr    <= 8'd0;
+            wr_own_wptr        <= 3'd0;
+            wr_own_rptr        <= 3'd0;
         end else begin
             bridge_rd_inflight <= bridge_rd_inflight + {{RSP_DEPTH_LOG2{1'b0}}, bridge_rd_issue}
                                                      - {{RSP_DEPTH_LOG2{1'b0}}, rsp_fifo_wr};
+            sdr_wr_inflight    <= sdr_wr_inflight + {3'd0, bridge_wr_issue} - {3'd0, bridge_wr_done};
             rsp_can_accept_reg <= (rsp_reserved <= RSP_ACCEPT_LIMIT);
+            sdr_idle_sdr_reg   <= cmd_r_empty &&
+                                  (bridge_rd_inflight == {(RSP_DEPTH_LOG2+1){1'b0}}) &&
+                                  (sdr_wr_inflight == 4'd0) && !rsp_fifo_wr;
+
+            if (cpu_req_fire && !cpu_req_write) begin
+                rd_owner_is_ldr[rd_own_wptr] <= loader_active;
+                rd_own_wptr                  <= rd_own_wptr + 3'd1;
+            end
+            if (cpu_rsp_valid) begin
+                rd_own_rptr <= rd_own_rptr + 3'd1;
+            end
+
+            if (cpu_req_fire && cpu_req_write) begin
+                wr_owner_is_ldr[wr_own_wptr] <= loader_active;
+                wr_own_wptr                  <= wr_own_wptr + 3'd1;
+            end
+            if (cpu_wr_done) begin
+                wr_own_rptr <= wr_own_rptr + 3'd1;
+            end
+        end
+    end
+
+    (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *) reg sdr_idle_s1_reg, sdr_idle_s2_reg;
+    always @(posedge clk3x) begin
+        if (rst_psx) begin
+            sdr_idle_s1_reg <= 1'b0;
+            sdr_idle_s2_reg <= 1'b0;
+        end else begin
+            sdr_idle_s1_reg <= sdr_idle_sdr_reg;
+            sdr_idle_s2_reg <= sdr_idle_s1_reg;
         end
     end
 
@@ -207,9 +258,9 @@ module c2_cpu_bridge #(
     assign cpu_req_be    = loader_active ? loader_req_be    : b_cmd_be;
 
     assign loader_req_ready = loader_active ? cpu_req_ready : 1'b0;
-    assign loader_rsp_valid = loader_active ? cpu_rsp_valid : 1'b0;
+    assign loader_rsp_valid = cpu_rsp_valid && rsp_is_ldr;
     assign loader_rsp_data  = cpu_rsp_data;
-    assign loader_wr_done   = loader_active ? cpu_wr_done   : 1'b0;
+    assign loader_wr_done   = cpu_wr_done && wr_is_ldr;
 
     // -------------------------------------------------------------------------
     // 3. Synchronous Read Expectation FIFO (meta_fifo, clk3x) & DMA Word FIFO
@@ -269,6 +320,8 @@ module c2_cpu_bridge #(
     reg         dma_fifo_push;
     reg [32:0]  dma_fifo_wdata;
     wire        dma_fifo_pop;
+    wire        dma_fifo_will_full = dma_fifo_full ||
+                                     ((dma_fifo_cnt == 5'(DMA_FIFO_DEPTH - 1)) && dma_fifo_push && !dma_fifo_pop);
 
     always @(posedge clk3x) begin
         if (rst_psx) begin
@@ -364,8 +417,22 @@ module c2_cpu_bridge #(
                                 {pend_wdata, pend_wdata},
                                 (pend_adr[2] ? {pend_be, 4'h0} : {4'h0, pend_be})
                             };
+                        end else if (pend_cache && pend_adr[23]) begin
+                            // Cached BIOS instruction fetch (1 single 32-bit word into I-Cache)
+                            cmd_push  = 1'b1;
+                            cmd_wdata = {1'b0, 1'b1, map_psx_word_addr(1'b1, pend_adr[20:3]), 64'd0, 8'hFF};
+                            meta_push  = 1'b1;
+                            meta_wdata = {
+                                KIND_ICACHE,
+                                !pend_adr[2],
+                                pend_adr[2],
+                                1'b1,
+                                1'b1,
+                                pend_adr[3:2],
+                                pend_adr[11:4]
+                            };
                         end else if (pend_cache) begin
-                            // CPU I-Cache fill beat 0: w0=0/1 -> 64b beat at addr[3]=0; w0=2/3 -> 64b beat at addr[3]=1
+                            // CPU RAM I-Cache fill beat 0: w0=0/1 -> 64b beat at addr[3]=0; w0=2/3 -> 64b beat at addr[3]=1
                             cmd_push  = 1'b1;
                             cmd_wdata = {
                                 1'b0, (pend_adr[3] ? 1'b1 : 1'b0),
@@ -475,7 +542,7 @@ module c2_cpu_bridge #(
             case (iss_state)
                 ISS_IDLE: begin
                     if (accept_new_pend) begin
-                        if (pend_rnw && pend_cache && (pend_adr[3] == 1'b0)) begin
+                        if (pend_rnw && pend_cache && !pend_adr[23] && (pend_adr[3] == 1'b0)) begin
                             act_qaddr   <= {pend_adr[23], 2'b00, pend_adr[20:4], 1'b1};
                             act_ic_addr <= pend_adr[11:4];
                             act_ic_w0   <= pend_adr[3:2];
@@ -541,7 +608,7 @@ module c2_cpu_bridge #(
     wire [7:0] h_ic_addr   = meta_head[7:0];
 
     wire can_pop_rsp = (rsp_state == RSP_IDLE) && !rsp_r_empty && !meta_empty &&
-                       ((h_kind != KIND_DMA) || !dma_fifo_full);
+                       ((h_kind != KIND_DMA) || !dma_fifo_will_full);
 
     assign rsp_pop  = can_pop_rsp;
     assign meta_pop = can_pop_rsp;
@@ -641,7 +708,7 @@ module c2_cpu_bridge #(
                 end
 
                 RSP_DMA_HI: begin
-                    if (!dma_fifo_full) begin
+                    if (!dma_fifo_will_full) begin
                         dma_fifo_push  <= 1'b1;
                         dma_fifo_wdata <= {rsp_hi_final, rsp_hi_hold};
                         rsp_state      <= RSP_IDLE;
@@ -699,7 +766,20 @@ module c2_cpu_bridge #(
         end
     end
 
-    assign bridge_idle = (iss_state == ISS_IDLE) && !pend_valid && cmd_w_empty &&
-                         meta_empty && dma_fifo_empty && !wr_done_pend && !cpu32_done_pend &&
-                         (dma_ack_pend_cnt == 4'd0) && !dma_wr && !ram_done && ram_dmafifo_empty;
+    reg [1:0] idle_quiet_cnt;
+    always @(posedge clk3x) begin
+        if (rst_psx) begin
+            idle_quiet_cnt <= 2'd0;
+        end else if (cmd_push || !cmd_w_empty) begin
+            idle_quiet_cnt <= 2'd0;
+        end else if (idle_quiet_cnt != 2'd3) begin
+            idle_quiet_cnt <= idle_quiet_cnt + 2'd1;
+        end
+    end
+
+    assign bridge_idle = (iss_state == ISS_IDLE) && !pend_valid && cmd_w_empty && (idle_quiet_cnt == 2'd3) &&
+                         meta_empty && (rsp_state == RSP_IDLE) && rsp_r_empty && !dma_fifo_push &&
+                         dma_fifo_empty && !wr_done_pend && !cpu32_done_pend &&
+                         (dma_ack_pend_cnt == 4'd0) && !dma_wr && !ram_done && ram_dmafifo_empty &&
+                         sdr_idle_s2_reg;
 endmodule

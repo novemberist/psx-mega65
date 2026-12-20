@@ -267,17 +267,25 @@ module e1_vram_bridge #(
     end
 
     (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *) reg sdr_idle_s1, sdr_idle_s2;
+    reg [1:0] drain_quiet_cnt;
     always @(posedge clk2x) begin
         if (rst2x) begin
-            sdr_idle_s1 <= 1'b0;
-            sdr_idle_s2 <= 1'b0;
+            sdr_idle_s1     <= 1'b0;
+            sdr_idle_s2     <= 1'b0;
+            drain_quiet_cnt <= 2'd0;
         end else begin
             sdr_idle_s1 <= sdr_idle_reg;
             sdr_idle_s2 <= sdr_idle_s1;
+            if (cmd_push || !cmd_w_empty) begin
+                drain_quiet_cnt <= 2'd0;
+            end else if (drain_quiet_cnt != 2'd3) begin
+                drain_quiet_cnt <= drain_quiet_cnt + 2'd1;
+            end
         end
     end
 
-    assign bridge_drained = !cmd_push && cmd_w_empty && rsp_r_empty && !vram_dout_ready && sdr_idle_s2;
+    assign bridge_drained = !cmd_push && cmd_w_empty && (drain_quiet_cnt == 2'd3) &&
+                            rsp_r_empty && !vram_dout_ready && sdr_idle_s2;
 
 `ifndef SYNTHESIS
     always @(posedge clk2x) begin

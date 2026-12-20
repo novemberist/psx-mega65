@@ -138,6 +138,9 @@ foreach {label cell_name excl_pat} {
     rst_2x_sync  {CORE/u_psx_m2m/rst2x_sync_reg_reg[0]}                    {}
     rst_3x_sync  {CORE/u_psx_m2m/rst3x_sync_reg_reg[0]}                    {}
     rst_vid_sync {CORE/u_psx_m2m/rst_vid_sync_reg_reg[0]}                  {}
+    sdr_rst_1x   {CORE/u_psx_m2m/sdr_rst_1x_s1_reg*}                       {}
+    sdr_rst_2x   {CORE/u_psx_m2m/sdr_rst_2x_s1_reg*}                       {}
+    sdr_rst_3x   {CORE/u_psx_m2m/sdr_rst_3x_s1_reg*}                       {}
     phy_rst_pipe {CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.rst_pipe_reg[0]}   {*reset_m2m_n_o_reg*}
 } {
     set dst [get_cells -quiet $cell_name]
@@ -167,6 +170,7 @@ constrain_sync_group cpu_cmd_w_gray  {CORE/u_psx_m2m/u_cpu_bridge/u_cmd_fifo/w_g
 constrain_sync_group cpu_cmd_r_gray  {CORE/u_psx_m2m/u_cpu_bridge/u_cmd_fifo/r_gray_w1_reg*} 6.000 2.500
 constrain_sync_group cpu_rsp_w_gray  {CORE/u_psx_m2m/u_cpu_bridge/u_rsp_fifo/w_gray_r1_reg*} 6.000 2.500
 constrain_sync_group cpu_rsp_r_gray  {CORE/u_psx_m2m/u_cpu_bridge/u_rsp_fifo/r_gray_w1_reg*} 6.000 2.500
+constrain_sync_group cpu_sdr_idle    {CORE/u_psx_m2m/u_cpu_bridge/sdr_idle_s1_reg*}          6.000 0.000
 constrain_ram_crossing cpu_cmd_mem   {CORE/u_psx_m2m/u_cpu_bridge/u_cmd_fifo/*out_data_reg*} psx3      8.000
 constrain_ram_crossing cpu_rsp_mem   {CORE/u_psx_m2m/u_cpu_bridge/u_rsp_fifo/*out_data_reg*} u44_logic 8.000
 
@@ -176,6 +180,7 @@ constrain_sync_group aud_r_gray      {CORE/u_psx_m2m/u_audio/u_aud_fifo/r_gray_w
 constrain_sync_group aud_push_s1     {CORE/u_psx_m2m/u_audio/push_s1_reg*}              6.000 0.000
 constrain_sync_group aud_ovr_s1      {CORE/u_psx_m2m/u_audio/overrun_s1_reg*}           6.000 0.000
 constrain_sync_group aud_pause_s1    {CORE/u_psx_m2m/u_audio/paused_s1_reg*}            6.000 0.000
+constrain_sync_group aud_rst1x_s1    {CORE/u_psx_m2m/u_audio/rst1x_aud_s1_reg*}         6.000 0.000
 constrain_ram_crossing aud_fifo_mem  {CORE/u_psx_m2m/u_audio/u_aud_fifo/*out_data_reg*} psx1->audio_clk 8.000
 
 # 8. D2 CD Ring CDCs (qnice_clk <-> psx1)
@@ -187,12 +192,14 @@ foreach {label dst_pat} {
     cd_miss_s1       {CORE/u_psx_m2m/u_cd_ring/miss_s1_reg*}
     cd_consume_s1    {CORE/u_psx_m2m/u_cd_ring/consume_s1_reg*}
     cd_replay_s1     {CORE/u_psx_m2m/u_cd_ring/replay_s1_reg*}
+    cd_fill_tog_s1   {CORE/u_psx_m2m/u_cd_ring/fill_tog_s1_reg*}
 } {
     constrain_sync_group $label $dst_pat 6.000 0.000
 }
 
 foreach {label src_pats dst_pats dir} {
     cd_commit_pay {CORE/u_psx_m2m/u_cd_ring/commit_pay_host_reg*} {CORE/u_psx_m2m/u_cd_ring/commit_pay_1x_reg*} qnice->psx1
+    cd_fill_slot  {CORE/u_psx_m2m/u_cd_ring/fill_slot_host_reg*}  {CORE/u_psx_m2m/u_cd_ring/fill_slot_1x_reg*}  qnice->psx1
     cd_toc_pay    {CORE/u_psx_m2m/u_cd_ring/toc_pay_host_reg*}    {CORE/u_psx_m2m/u_cd_ring/trackinfo_addr_reg* CORE/u_psx_m2m/u_cd_ring/trackinfo_data_reg*} qnice->psx1
     cd_miss_lba   {CORE/u_psx_m2m/u_cd_ring/miss_lba_1x_reg*}     {CORE/u_psx_m2m/u_cd_ring/host_miss_lba_reg*} psx1->qnice
     cd_last_info  {CORE/u_psx_m2m/u_cd_ring/last_lba_1x_reg* CORE/u_psx_m2m/u_cd_ring/last_slot_1x_reg*} {CORE/u_psx_m2m/u_cd_ring/host_last_lba_reg* CORE/u_psx_m2m/u_cd_ring/host_last_slot_reg*} psx1->qnice

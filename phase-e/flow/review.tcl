@@ -16,7 +16,10 @@ proc paths {group mode limit allow_empty args} {
     global properties fd
     set results [get_timing_paths -quiet -delay_type $mode -nworst 1 -max_paths $limit {*}$args]
     if {$group eq "reg_violation" || $group eq "u44_io_violation"} {
-        if {[llength $results] == $limit} {error "Path count limit reached on $group"}
+        if {[llength $results] > 0} {
+            set worst [get_property -quiet SLACK [lindex $results 0]]
+            error "Timing violation ($mode) on $group ([llength $results] paths, worst SLACK=$worst)"
+        }
     } elseif {!$allow_empty && ![llength $results]} {
         error "No $mode path for $group"
     }

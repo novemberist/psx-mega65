@@ -140,6 +140,27 @@ foreach side {min max} {
     }
 }
 
+foreach dt {max min} {
+    set wpath [lindex [get_timing_paths -quiet -delay_type $dt -nworst 1 -max_paths 1] 0]
+    if {$wpath eq ""} {
+        error "Missing post-route $dt timing path"
+    }
+    set ws [get_property -quiet SLACK $wpath]
+    if {$ws < 0.0} {
+        error "Post-route $dt timing failed: SLACK=$ws"
+    }
+}
+
+set tf_fd [open [file join $reports_dir timing.rpt] r]
+set tf_txt [read $tf_fd]
+close $tf_fd
+if {![regexp {(?m)^\s*([-\d.]+)\s+[-\d.]+\s+(\d+)\s+\d+\s+([-\d.]+)\s+[-\d.]+\s+(\d+)\s+\d+\s+([-\d.]+)\s+[-\d.]+\s+(\d+)\s+\d+\s*$} $tf_txt -> wns_val tns_fail whs_val ths_fail wpws_val tpws_fail]} {
+    error "Failed to parse Design Timing Summary in $reports_dir/timing.rpt"
+}
+if {$wns_val < 0.0 || $whs_val < 0.0 || $wpws_val < 0.0 || $tns_fail != 0 || $ths_fail != 0 || $tpws_fail != 0} {
+    error "Post-route timing summary failed: WNS=$wns_val ($tns_fail) WHS=$whs_val ($ths_fail) WPWS=$wpws_val ($tpws_fail)"
+}
+
 set done_file [open [file join $reports_dir done.txt] w]
 puts $done_file "mega65_r6 mhz=110 bank_mode=3 part=$part io_valid=$io_valid"
 close $done_file

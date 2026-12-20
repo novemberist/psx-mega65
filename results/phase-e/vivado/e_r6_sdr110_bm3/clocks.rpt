@@ -1,13 +1,13 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.2 (lin64) Build 6713330 Sat Nov 07 07:29:37 UTC 2026
-| Date         : Sun Dec 20 01:39:38 2026
+| Date         : Sun Dec 20 04:04:03 2026
 | Host         : fedora running 64-bit Arch Linux
 | Command      : report_clocks -file /home/alex/Projects/psx-mega65/results/phase-e/vivado/e_r6_sdr110_bm3/clocks.rpt
 | Design       : mega65_r6
 | Device       : 7a200t-fbg484
 | Speed File   : -2  PRODUCTION 1.23 2018-06-13
-| Design State : Routed
+| Design State : Physopt postRoute
 ---------------------------------------------------------------------------------------------------------------------------------------------
 
 Clock Report

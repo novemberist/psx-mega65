@@ -6,9 +6,7 @@ STAGE_IN="$ROOT/build/phase-e/psx-stage/inputs"
 XSIM_DIR="$ROOT/build/phase-e/e2_qnice_xsim"
 LOG_DIR="$ROOT/results/phase-e/sim"
 
-if [[ ! -f "$STAGE_IN/psx.lst" ]]; then
-    python3 "$ROOT/phase-e/flow/stage_m2m.py"
-fi
+python3 "$ROOT/phase-e/flow/stage_m2m.py"
 
 source "$ROOT/phase-b1/flow/environment.sh"
 compat="${XILINX_VIVADO:-}/lib/lnx64.o/Rhel/10"

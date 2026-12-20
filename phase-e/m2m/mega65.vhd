@@ -68,6 +68,7 @@ port (
    video_rst_o             : out std_logic;
    video_ce_o              : out std_logic;
    video_ce_ovl_o          : out std_logic;
+   video_field_o           : out std_logic;
    video_red_o             : out std_logic_vector(7 downto 0);
    video_green_o           : out std_logic_vector(7 downto 0);
    video_blue_o            : out std_logic_vector(7 downto 0);
@@ -247,6 +248,7 @@ architecture synthesis of MEGA65_Core is
          qnice_dev_we_i     : in    std_logic;
          qnice_dev_wait_o   : out   std_logic;
          video_ce_o         : out   std_logic;
+         video_field_o      : out   std_logic;
          video_hsync_o      : out   std_logic;
          video_vsync_o      : out   std_logic;
          video_hblank_o     : out   std_logic;
@@ -400,6 +402,7 @@ begin
          qnice_dev_we_i     => qnice_psx_we,
          qnice_dev_wait_o   => qnice_psx_wait_o,
          video_ce_o         => video_ce_o,
+         video_field_o      => video_field_o,
          video_hsync_o      => video_hs_o,
          video_vsync_o      => video_vs_o,
          video_hblank_o     => video_hblank_o,
