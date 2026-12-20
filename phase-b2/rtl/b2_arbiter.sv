@@ -166,11 +166,6 @@ module b2_arbiter #(
                 out_enables <= sel_is_cpu ? cpu_req_be    : vram_req_be;
 
                 last_was_write <= sel_write;
-                if (!sel_write) begin
-                    wr_wait <= 4'd8;
-                end else if (wr_wait != 4'd0) begin
-                    wr_wait <= wr_wait - 4'd1;
-                end
 
                 if (!sel_is_cpu && !sel_write && vram_req_is_short) begin
                     if (short_streak != 4'd15) short_streak <= short_streak + 4'd1;
@@ -205,7 +200,6 @@ module b2_arbiter #(
                     cmd_wait <= cmd_wait - 2'd1;
                 end
 
-                if (wr_wait != 4'd0) wr_wait <= wr_wait - 4'd1;
                 if (!out_valid) begin
                     if (!cpu_req_valid) short_streak <= 4'd0;
                     if (!any_wr) begin
@@ -214,6 +208,13 @@ module b2_arbiter #(
                     end
                     if (!vram_req_valid) cpu_credits <= 4'(CPU_QUOTA);
                 end
+            end
+
+            // Align read->write turnaround timer to actual controller RD acceptance (M1)
+            if (ctrl_fire && !out_write) begin
+                wr_wait <= 4'd7;
+            end else if (wr_wait != 4'd0) begin
+                wr_wait <= wr_wait - 4'd1;
             end
 
             if (rd_push) begin

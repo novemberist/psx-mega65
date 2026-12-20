@@ -133,7 +133,7 @@ if {[llength $ascal_clr]} {
     set_false_path -to $ascal_clr
 }
 
-# 4. Reset synchronizers inside e1_psx_m2m_core (psx1 -> psx2/psx3/pixel/u44_logic, audio -> psx1)
+# 4. Reset synchronizers inside e1_psx_m2m_core & digital_pipeline (psx1 <-> u44/psx2/psx3/pixel/audio, video_rst -> hr_clk, domain rst -> qnice)
 foreach {label cell_name excl_pat} {
     rst_2x_sync  {CORE/u_psx_m2m/rst2x_sync_reg_reg[0]}                    {}
     rst_3x_sync  {CORE/u_psx_m2m/rst3x_sync_reg_reg[0]}                    {}
@@ -142,6 +142,9 @@ foreach {label cell_name excl_pat} {
     sdr_rst_2x   {CORE/u_psx_m2m/sdr_rst_2x_s1_reg*}                       {}
     sdr_rst_3x   {CORE/u_psx_m2m/sdr_rst_3x_s1_reg*}                       {}
     aud_rst_1x   {CORE/u_psx_m2m/u_audio/aud_rst_1x_s1_reg*}               {}
+    q2_sdr_rst   {CORE/u_psx_m2m/u_qnice_bridge/sdr_rst_q_s1_reg*}         {}
+    q2_c2x_rst   {CORE/u_psx_m2m/u_qnice_bridge/c2x_rst_q_s1_reg*}         {}
+    vid_rst_hr   {i_framework/i_av_pipeline/i_digital_pipeline/vid_rst_hr_s1_reg*} {}
     phy_rst_pipe {CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.rst_pipe_reg[0]}   {*reset_m2m_n_o_reg*}
 } {
     set dst [get_cells -quiet $cell_name]

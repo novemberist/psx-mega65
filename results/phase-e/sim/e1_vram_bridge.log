@@ -1,5 +1,5 @@
-PASS bridge_tb mhz=110 bank_mode=0 writes=1675 reads=11169 cpu_MB_s=48.008 elapsed_ms=0.880
-PASS bridge_tb mhz=110 bank_mode=3 writes=1675 reads=11169 cpu_MB_s=48.010 elapsed_ms=0.866
+PASS bridge_tb mhz=110 bank_mode=0 writes=1675 reads=11169 cpu_MB_s=48.006 elapsed_ms=0.878
+PASS bridge_tb mhz=110 bank_mode=3 writes=1675 reads=11169 cpu_MB_s=48.006 elapsed_ms=0.864
 Running negative control...
 PASS negative control caught injected mismatch
 ALL_E1_VRAM_BRIDGE_PASSED

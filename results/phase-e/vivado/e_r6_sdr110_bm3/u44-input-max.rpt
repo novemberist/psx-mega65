@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.2 (lin64) Build 6713330 Sat Nov 07 07:29:37 UTC 2026
-| Date         : Sun Dec 20 12:36:50 2026
+| Date         : Sun Dec 20 21:51:59 2026
 | Host         : fedora running 64-bit Arch Linux
 | Command      : report_timing -from [get_ports {sdram_dq_io[*]}] -delay_type max -max_paths 32 -file /home/alex/Projects/psx-mega65/results/phase-e/vivado/e_r6_sdr110_bm3/u44-input-max.rpt
 | Design       : mega65_r6
@@ -41,7 +41,7 @@ Slack (MET) :             0.572ns  (required time - arrival time)
     V13                  IBUF (Prop_ibuf_I_O)         1.430     7.567 r  clk_i_IBUF_inst/O
                          net (fo=1, routed)           2.100     9.667    clk_i_IBUF
     BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.081     9.748 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.500    11.247    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+                         net (fo=252, routed)         1.500    11.247    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
     MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
                                                      -3.104     8.143 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT1
                          net (fo=1, routed)           1.524     9.667    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.forward_raw
@@ -67,12 +67,12 @@ Slack (MET) :             0.572ns  (required time - arrival time)
     V13                  IBUF (Prop_ibuf_I_O)         1.364    19.546 r  clk_i_IBUF_inst/O
                          net (fo=1, routed)           1.994    21.540    clk_i_IBUF
     BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.077    21.617 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.398    23.015    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+                         net (fo=252, routed)         1.398    23.015    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
     MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
                                                      -2.927    20.087 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.452    21.540    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    21.617 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1520, routed)        1.418    23.035    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
+                         net (fo=1522, routed)        1.418    23.035    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     ILOGIC_X1Y131        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/sample_reg[9]/C
                          clock pessimism              0.101    23.136    
                          clock uncertainty           -0.190    22.947    
@@ -112,7 +112,7 @@ Slack (MET) :             0.574ns  (required time - arrival time)
     V13                  IBUF (Prop_ibuf_I_O)         1.430     7.567 r  clk_i_IBUF_inst/O
                          net (fo=1, routed)           2.100     9.667    clk_i_IBUF
     BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.081     9.748 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.500    11.247    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+                         net (fo=252, routed)         1.500    11.247    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
     MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
                                                      -3.104     8.143 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT1
                          net (fo=1, routed)           1.524     9.667    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.forward_raw
@@ -138,12 +138,12 @@ Slack (MET) :             0.574ns  (required time - arrival time)
     V13                  IBUF (Prop_ibuf_I_O)         1.364    19.546 r  clk_i_IBUF_inst/O
                          net (fo=1, routed)           1.994    21.540    clk_i_IBUF
     BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.077    21.617 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.398    23.015    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+                         net (fo=252, routed)         1.398    23.015    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
     MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
                                                      -2.927    20.087 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.452    21.540    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    21.617 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1520, routed)        1.416    23.032    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
+                         net (fo=1522, routed)        1.416    23.032    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     ILOGIC_X1Y127        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/sample_reg[10]/C
                          clock pessimism              0.101    23.133    
                          clock uncertainty           -0.190    22.944    
@@ -183,7 +183,7 @@ Slack (MET) :             0.575ns  (required time - arrival time)
     V13                  IBUF (Prop_ibuf_I_O)         1.430     7.567 r  clk_i_IBUF_inst/O
                          net (fo=1, routed)           2.100     9.667    clk_i_IBUF
     BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.081     9.748 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.500    11.247    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+                         net (fo=252, routed)         1.500    11.247    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
     MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
                                                      -3.104     8.143 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT1
                          net (fo=1, routed)           1.524     9.667    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.forward_raw
@@ -209,12 +209,12 @@ Slack (MET) :             0.575ns  (required time - arrival time)
     V13                  IBUF (Prop_ibuf_I_O)         1.364    19.546 r  clk_i_IBUF_inst/O
                          net (fo=1, routed)           1.994    21.540    clk_i_IBUF
     BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.077    21.617 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.398    23.015    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+                         net (fo=252, routed)         1.398    23.015    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
     MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
                                                      -2.927    20.087 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.452    21.540    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    21.617 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1520, routed)        1.418    23.035    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
+                         net (fo=1522, routed)        1.418    23.035    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     ILOGIC_X1Y132        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/sample_reg[15]/C
                          clock pessimism              0.101    23.136    
                          clock uncertainty           -0.190    22.947    
@@ -254,7 +254,7 @@ Slack (MET) :             0.584ns  (required time - arrival time)
     V13                  IBUF (Prop_ibuf_I_O)         1.430     7.567 r  clk_i_IBUF_inst/O
                          net (fo=1, routed)           2.100     9.667    clk_i_IBUF
     BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.081     9.748 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.500    11.247    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+                         net (fo=252, routed)         1.500    11.247    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
     MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
                                                      -3.104     8.143 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT1
                          net (fo=1, routed)           1.524     9.667    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.forward_raw
@@ -280,12 +280,12 @@ Slack (MET) :             0.584ns  (required time - arrival time)
     V13                  IBUF (Prop_ibuf_I_O)         1.364    19.546 r  clk_i_IBUF_inst/O
                          net (fo=1, routed)           1.994    21.540    clk_i_IBUF
     BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.077    21.617 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.398    23.015    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+                         net (fo=252, routed)         1.398    23.015    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
     MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
                                                      -2.927    20.087 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.452    21.540    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    21.617 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1520, routed)        1.413    23.030    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
+                         net (fo=1522, routed)        1.413    23.030    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     ILOGIC_X1Y126        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/sample_reg[2]/C
                          clock pessimism              0.101    23.131    
                          clock uncertainty           -0.190    22.942    
@@ -325,7 +325,7 @@ Slack (MET) :             0.589ns  (required time - arrival time)
     V13                  IBUF (Prop_ibuf_I_O)         1.430     7.567 r  clk_i_IBUF_inst/O
                          net (fo=1, routed)           2.100     9.667    clk_i_IBUF
     BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.081     9.748 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.500    11.247    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+                         net (fo=252, routed)         1.500    11.247    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
     MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
                                                      -3.104     8.143 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT1
                          net (fo=1, routed)           1.524     9.667    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.forward_raw
@@ -351,12 +351,12 @@ Slack (MET) :             0.589ns  (required time - arrival time)
     V13                  IBUF (Prop_ibuf_I_O)         1.364    19.546 r  clk_i_IBUF_inst/O
                          net (fo=1, routed)           1.994    21.540    clk_i_IBUF
     BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.077    21.617 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.398    23.015    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+                         net (fo=252, routed)         1.398    23.015    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
     MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
                                                      -2.927    20.087 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.452    21.540    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    21.617 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1520, routed)        1.416    23.032    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
+                         net (fo=1522, routed)        1.416    23.032    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     ILOGIC_X1Y119        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/sample_reg[13]/C
                          clock pessimism              0.101    23.133    
                          clock uncertainty           -0.190    22.944    
@@ -396,7 +396,7 @@ Slack (MET) :             0.590ns  (required time - arrival time)
     V13                  IBUF (Prop_ibuf_I_O)         1.430     7.567 r  clk_i_IBUF_inst/O
                          net (fo=1, routed)           2.100     9.667    clk_i_IBUF
     BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.081     9.748 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.500    11.247    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+                         net (fo=252, routed)         1.500    11.247    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
     MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
                                                      -3.104     8.143 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT1
                          net (fo=1, routed)           1.524     9.667    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.forward_raw
@@ -422,12 +422,12 @@ Slack (MET) :             0.590ns  (required time - arrival time)
     V13                  IBUF (Prop_ibuf_I_O)         1.364    19.546 r  clk_i_IBUF_inst/O
                          net (fo=1, routed)           1.994    21.540    clk_i_IBUF
     BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.077    21.617 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.398    23.015    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+                         net (fo=252, routed)         1.398    23.015    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
     MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
                                                      -2.927    20.087 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.452    21.540    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    21.617 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1520, routed)        1.426    23.042    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
+                         net (fo=1522, routed)        1.426    23.042    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     ILOGIC_X1Y109        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/sample_reg[14]/C
                          clock pessimism              0.101    23.143    
                          clock uncertainty           -0.190    22.954    
@@ -467,7 +467,7 @@ Slack (MET) :             0.591ns  (required time - arrival time)
     V13                  IBUF (Prop_ibuf_I_O)         1.430     7.567 r  clk_i_IBUF_inst/O
                          net (fo=1, routed)           2.100     9.667    clk_i_IBUF
     BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.081     9.748 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.500    11.247    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+                         net (fo=252, routed)         1.500    11.247    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
     MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
                                                      -3.104     8.143 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT1
                          net (fo=1, routed)           1.524     9.667    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.forward_raw
@@ -493,12 +493,12 @@ Slack (MET) :             0.591ns  (required time - arrival time)
     V13                  IBUF (Prop_ibuf_I_O)         1.364    19.546 r  clk_i_IBUF_inst/O
                          net (fo=1, routed)           1.994    21.540    clk_i_IBUF
     BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.077    21.617 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.398    23.015    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+                         net (fo=252, routed)         1.398    23.015    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
     MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
                                                      -2.927    20.087 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.452    21.540    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    21.617 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1520, routed)        1.422    23.038    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
+                         net (fo=1522, routed)        1.422    23.038    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     ILOGIC_X1Y113        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/sample_reg[12]/C
                          clock pessimism              0.101    23.139    
                          clock uncertainty           -0.190    22.950    
@@ -538,7 +538,7 @@ Slack (MET) :             0.592ns  (required time - arrival time)
     V13                  IBUF (Prop_ibuf_I_O)         1.430     7.567 r  clk_i_IBUF_inst/O
                          net (fo=1, routed)           2.100     9.667    clk_i_IBUF
     BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.081     9.748 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.500    11.247    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+                         net (fo=252, routed)         1.500    11.247    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
     MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
                                                      -3.104     8.143 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT1
                          net (fo=1, routed)           1.524     9.667    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.forward_raw
@@ -564,12 +564,12 @@ Slack (MET) :             0.592ns  (required time - arrival time)
     V13                  IBUF (Prop_ibuf_I_O)         1.364    19.546 r  clk_i_IBUF_inst/O
                          net (fo=1, routed)           1.994    21.540    clk_i_IBUF
     BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.077    21.617 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.398    23.015    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+                         net (fo=252, routed)         1.398    23.015    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
     MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
                                                      -2.927    20.087 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.452    21.540    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    21.617 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1520, routed)        1.428    23.044    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
+                         net (fo=1522, routed)        1.428    23.044    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     ILOGIC_X1Y145        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/sample_reg[4]/C
                          clock pessimism              0.101    23.145    
                          clock uncertainty           -0.190    22.956    
@@ -609,7 +609,7 @@ Slack (MET) :             0.596ns  (required time - arrival time)
     V13                  IBUF (Prop_ibuf_I_O)         1.430     7.567 r  clk_i_IBUF_inst/O
                          net (fo=1, routed)           2.100     9.667    clk_i_IBUF
     BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.081     9.748 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.500    11.247    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+                         net (fo=252, routed)         1.500    11.247    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
     MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
                                                      -3.104     8.143 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT1
                          net (fo=1, routed)           1.524     9.667    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.forward_raw
@@ -635,12 +635,12 @@ Slack (MET) :             0.596ns  (required time - arrival time)
     V13                  IBUF (Prop_ibuf_I_O)         1.364    19.546 r  clk_i_IBUF_inst/O
                          net (fo=1, routed)           1.994    21.540    clk_i_IBUF
     BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.077    21.617 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.398    23.015    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+                         net (fo=252, routed)         1.398    23.015    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
     MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
                                                      -2.927    20.087 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.452    21.540    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    21.617 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1520, routed)        1.428    23.044    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
+                         net (fo=1522, routed)        1.428    23.044    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     ILOGIC_X1Y147        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/sample_reg[5]/C
                          clock pessimism              0.101    23.145    
                          clock uncertainty           -0.190    22.956    
@@ -680,7 +680,7 @@ Slack (MET) :             0.597ns  (required time - arrival time)
     V13                  IBUF (Prop_ibuf_I_O)         1.430     7.567 r  clk_i_IBUF_inst/O
                          net (fo=1, routed)           2.100     9.667    clk_i_IBUF
     BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.081     9.748 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.500    11.247    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+                         net (fo=252, routed)         1.500    11.247    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
     MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
                                                      -3.104     8.143 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT1
                          net (fo=1, routed)           1.524     9.667    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.forward_raw
@@ -706,12 +706,12 @@ Slack (MET) :             0.597ns  (required time - arrival time)
     V13                  IBUF (Prop_ibuf_I_O)         1.364    19.546 r  clk_i_IBUF_inst/O
                          net (fo=1, routed)           1.994    21.540    clk_i_IBUF
     BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.077    21.617 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.398    23.015    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+                         net (fo=252, routed)         1.398    23.015    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
     MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
                                                      -2.927    20.087 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.452    21.540    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    21.617 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1520, routed)        1.423    23.040    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
+                         net (fo=1522, routed)        1.423    23.040    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     ILOGIC_X1Y112        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/sample_reg[11]/C
                          clock pessimism              0.101    23.141    
                          clock uncertainty           -0.190    22.952    
@@ -751,7 +751,7 @@ Slack (MET) :             0.597ns  (required time - arrival time)
     V13                  IBUF (Prop_ibuf_I_O)         1.430     7.567 r  clk_i_IBUF_inst/O
                          net (fo=1, routed)           2.100     9.667    clk_i_IBUF
     BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.081     9.748 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.500    11.247    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+                         net (fo=252, routed)         1.500    11.247    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
     MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
                                                      -3.104     8.143 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT1
                          net (fo=1, routed)           1.524     9.667    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.forward_raw
@@ -777,12 +777,12 @@ Slack (MET) :             0.597ns  (required time - arrival time)
     V13                  IBUF (Prop_ibuf_I_O)         1.364    19.546 r  clk_i_IBUF_inst/O
                          net (fo=1, routed)           1.994    21.540    clk_i_IBUF
     BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.077    21.617 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.398    23.015    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+                         net (fo=252, routed)         1.398    23.015    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
     MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
                                                      -2.927    20.087 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.452    21.540    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    21.617 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1520, routed)        1.423    23.040    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
+                         net (fo=1522, routed)        1.423    23.040    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     ILOGIC_X1Y111        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/sample_reg[8]/C
                          clock pessimism              0.101    23.141    
                          clock uncertainty           -0.190    22.952    
@@ -822,7 +822,7 @@ Slack (MET) :             0.598ns  (required time - arrival time)
     V13                  IBUF (Prop_ibuf_I_O)         1.430     7.567 r  clk_i_IBUF_inst/O
                          net (fo=1, routed)           2.100     9.667    clk_i_IBUF
     BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.081     9.748 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.500    11.247    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+                         net (fo=252, routed)         1.500    11.247    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
     MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
                                                      -3.104     8.143 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT1
                          net (fo=1, routed)           1.524     9.667    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.forward_raw
@@ -848,12 +848,12 @@ Slack (MET) :             0.598ns  (required time - arrival time)
     V13                  IBUF (Prop_ibuf_I_O)         1.364    19.546 r  clk_i_IBUF_inst/O
                          net (fo=1, routed)           1.994    21.540    clk_i_IBUF
     BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.077    21.617 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.398    23.015    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+                         net (fo=252, routed)         1.398    23.015    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
     MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
                                                      -2.927    20.087 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.452    21.540    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    21.617 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1520, routed)        1.428    23.044    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
+                         net (fo=1522, routed)        1.428    23.044    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     ILOGIC_X1Y146        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/sample_reg[3]/C
                          clock pessimism              0.101    23.145    
                          clock uncertainty           -0.190    22.956    
@@ -893,7 +893,7 @@ Slack (MET) :             0.603ns  (required time - arrival time)
     V13                  IBUF (Prop_ibuf_I_O)         1.430     7.567 r  clk_i_IBUF_inst/O
                          net (fo=1, routed)           2.100     9.667    clk_i_IBUF
     BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.081     9.748 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.500    11.247    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+                         net (fo=252, routed)         1.500    11.247    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
     MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
                                                      -3.104     8.143 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT1
                          net (fo=1, routed)           1.524     9.667    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.forward_raw
@@ -919,12 +919,12 @@ Slack (MET) :             0.603ns  (required time - arrival time)
     V13                  IBUF (Prop_ibuf_I_O)         1.364    19.546 r  clk_i_IBUF_inst/O
                          net (fo=1, routed)           1.994    21.540    clk_i_IBUF
     BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.077    21.617 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.398    23.015    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+                         net (fo=252, routed)         1.398    23.015    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
     MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
                                                      -2.927    20.087 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.452    21.540    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    21.617 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1520, routed)        1.428    23.044    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
+                         net (fo=1522, routed)        1.428    23.044    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     ILOGIC_X1Y148        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/sample_reg[1]/C
                          clock pessimism              0.101    23.145    
                          clock uncertainty           -0.190    22.956    
@@ -964,7 +964,7 @@ Slack (MET) :             0.608ns  (required time - arrival time)
     V13                  IBUF (Prop_ibuf_I_O)         1.430     7.567 r  clk_i_IBUF_inst/O
                          net (fo=1, routed)           2.100     9.667    clk_i_IBUF
     BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.081     9.748 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.500    11.247    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+                         net (fo=252, routed)         1.500    11.247    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
     MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
                                                      -3.104     8.143 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT1
                          net (fo=1, routed)           1.524     9.667    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.forward_raw
@@ -990,12 +990,12 @@ Slack (MET) :             0.608ns  (required time - arrival time)
     V13                  IBUF (Prop_ibuf_I_O)         1.364    19.546 r  clk_i_IBUF_inst/O
                          net (fo=1, routed)           1.994    21.540    clk_i_IBUF
     BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.077    21.617 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.398    23.015    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+                         net (fo=252, routed)         1.398    23.015    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
     MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
                                                      -2.927    20.087 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.452    21.540    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    21.617 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1520, routed)        1.418    23.035    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
+                         net (fo=1522, routed)        1.418    23.035    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     ILOGIC_X1Y118        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/sample_reg[6]/C
                          clock pessimism              0.101    23.136    
                          clock uncertainty           -0.190    22.947    
@@ -1035,7 +1035,7 @@ Slack (MET) :             0.609ns  (required time - arrival time)
     V13                  IBUF (Prop_ibuf_I_O)         1.430     7.567 r  clk_i_IBUF_inst/O
                          net (fo=1, routed)           2.100     9.667    clk_i_IBUF
     BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.081     9.748 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.500    11.247    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+                         net (fo=252, routed)         1.500    11.247    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
     MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
                                                      -3.104     8.143 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT1
                          net (fo=1, routed)           1.524     9.667    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.forward_raw
@@ -1061,12 +1061,12 @@ Slack (MET) :             0.609ns  (required time - arrival time)
     V13                  IBUF (Prop_ibuf_I_O)         1.364    19.546 r  clk_i_IBUF_inst/O
                          net (fo=1, routed)           1.994    21.540    clk_i_IBUF
     BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.077    21.617 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.398    23.015    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+                         net (fo=252, routed)         1.398    23.015    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
     MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
                                                      -2.927    20.087 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.452    21.540    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    21.617 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1520, routed)        1.418    23.035    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
+                         net (fo=1522, routed)        1.418    23.035    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     ILOGIC_X1Y117        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/sample_reg[0]/C
                          clock pessimism              0.101    23.136    
                          clock uncertainty           -0.190    22.947    
@@ -1106,7 +1106,7 @@ Slack (MET) :             0.614ns  (required time - arrival time)
     V13                  IBUF (Prop_ibuf_I_O)         1.430     7.567 r  clk_i_IBUF_inst/O
                          net (fo=1, routed)           2.100     9.667    clk_i_IBUF
     BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.081     9.748 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.500    11.247    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+                         net (fo=252, routed)         1.500    11.247    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
     MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
                                                      -3.104     8.143 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT1
                          net (fo=1, routed)           1.524     9.667    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.forward_raw
@@ -1132,12 +1132,12 @@ Slack (MET) :             0.614ns  (required time - arrival time)
     V13                  IBUF (Prop_ibuf_I_O)         1.364    19.546 r  clk_i_IBUF_inst/O
                          net (fo=1, routed)           1.994    21.540    clk_i_IBUF
     BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.077    21.617 r  u_clk100_bufg/O
-                         net (fo=251, routed)         1.398    23.015    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
+                         net (fo=252, routed)         1.398    23.015    CORE/u_psx_m2m/u_sdram_phy/clk100_buf
     MMCME2_ADV_X1Y2      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
                                                      -2.927    20.087 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           1.452    21.540    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.077    21.617 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1520, routed)        1.422    23.038    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
+                         net (fo=1522, routed)        1.422    23.038    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
     ILOGIC_X1Y115        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/sample_reg[7]/C
                          clock pessimism              0.101    23.139    
                          clock uncertainty           -0.190    22.950    

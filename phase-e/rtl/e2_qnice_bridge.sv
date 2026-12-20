@@ -94,7 +94,7 @@ module e2_qnice_bridge #(
     output reg  [13:0] mc1_direct_addr_o,
     output reg  [63:0] mc1_direct_din_o,
     output reg         mc1_direct_done_o,
-    output reg         mc1_direct_copy_o,
+    (* EXTRACT_ENABLE = "yes" *) output reg         mc1_direct_copy_o,
     input  wire        mc1_rd_i,
     input  wire        mc1_wr_i,
     input  wire [6:0]  mc1_lba_i,
@@ -324,11 +324,20 @@ module e2_qnice_bridge #(
     reg [31:0] tap_frame_crc32_q, tap_frame_pixels_q;
     reg [11:0] tap_frame_lines_q;
 
+    // Reset-status indicators & release alignment so isolated domain resets never wedge toggles or synthesize phantom ACKs
+    reg        sdr_in_rst_q, c2x_in_rst_q;
+    (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *) reg sdr_rst_q_s1_reg, sdr_rst_q_s2_reg;
+    (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *) reg c2x_rst_q_s1_reg, c2x_rst_q_s2_reg;
+    reg [1:0]  sdr_rst_q_hold, c2x_rst_q_hold;
+    reg [1:0]  rst1x_age, rst_sdr_age, rst2x_age;
+
     // -------------------------------------------------------------------------
     // QNICE Clock Domain (negedge qnice_clk)
     // -------------------------------------------------------------------------
-    wire sdr_ack_pulse_q = (sdr2q_ack_s2_reg ^ sdr2q_ack_s3_reg);
-    wire mc_xfer_done_q  = (c2x2q_xfer_s2_reg ^ c2x2q_xfer_s3_reg);
+    wire sdr_ack_masked  = sdr_rst_q_s2_reg || (sdr_rst_q_hold != 2'd0);
+    wire c2x_ack_masked  = c2x_rst_q_s2_reg || (c2x_rst_q_hold != 2'd0);
+    wire sdr_ack_pulse_q = !sdr_ack_masked && (sdr2q_ack_s2_reg ^ sdr2q_ack_s3_reg);
+    wire mc_xfer_done_q  = !c2x_ack_masked && (c2x2q_xfer_s2_reg ^ c2x2q_xfer_s3_reg);
 
     always @(negedge qnice_clk) begin
         cd_dma_wr_en_o       <= 1'b0;
@@ -384,9 +393,15 @@ module e2_qnice_bridge #(
             sdr2q_ack_s1_reg      <= 1'b0;
             sdr2q_ack_s2_reg      <= 1'b0;
             sdr2q_ack_s3_reg      <= 1'b0;
+            sdr_rst_q_s1_reg      <= 1'b1;
+            sdr_rst_q_s2_reg      <= 1'b1;
+            sdr_rst_q_hold        <= 2'd3;
             c2x2q_xfer_s1_reg     <= 1'b0;
             c2x2q_xfer_s2_reg     <= 1'b0;
             c2x2q_xfer_s3_reg     <= 1'b0;
+            c2x_rst_q_s1_reg      <= 1'b1;
+            c2x_rst_q_s2_reg      <= 1'b1;
+            c2x_rst_q_hold        <= 2'd3;
 
             sdr2q_stat_s1_reg     <= 1'b0; sdr2q_stat_s2_reg <= 1'b0; sdr2q_stat_s3_reg <= 1'b0;
             q_sdr_stat_ack_reg    <= 1'b0;
@@ -417,7 +432,17 @@ module e2_qnice_bridge #(
             tap_frame_count_q     <= 16'd0; tap_frame_crc32_q <= 32'd0;
             tap_frame_pixels_q    <= 32'd0; tap_frame_lines_q <= 12'd0;
         end else begin
-            // CDC synchronizers
+            // Domain reset monitors & CDC synchronizers
+            sdr_rst_q_s1_reg <= sdr_in_rst_q;
+            sdr_rst_q_s2_reg <= sdr_rst_q_s1_reg;
+            if (sdr_rst_q_s2_reg)              sdr_rst_q_hold <= 2'd3;
+            else if (sdr_rst_q_hold != 2'd0)   sdr_rst_q_hold <= sdr_rst_q_hold - 2'd1;
+
+            c2x_rst_q_s1_reg <= c2x_in_rst_q;
+            c2x_rst_q_s2_reg <= c2x_rst_q_s1_reg;
+            if (c2x_rst_q_s2_reg)              c2x_rst_q_hold <= 2'd3;
+            else if (c2x_rst_q_hold != 2'd0)   c2x_rst_q_hold <= c2x_rst_q_hold - 2'd1;
+
             sdr2q_ack_s1_reg  <= sdr_ack_tog_reg;
             sdr2q_ack_s2_reg  <= sdr2q_ack_s1_reg;
             sdr2q_ack_s3_reg  <= sdr2q_ack_s2_reg;
@@ -485,7 +510,11 @@ module e2_qnice_bridge #(
             end
 
             // Stage 2 of loader readback: compute CRC-32 wholly inside qnice_clk (20 ns)
-            if (ldr_rd_crc_pend_q) begin
+            if (sdr_ack_masked) begin
+                // Abort interrupted loader request cleanly without emitting a phantom ACK or advancing CRCs
+                ldr_busy_q        <= 1'b0;
+                ldr_rd_crc_pend_q <= 1'b0;
+            end else if (ldr_rd_crc_pend_q) begin
                 ldr_rd_crc_pend_q <= 1'b0;
                 ldr_busy_q        <= 1'b0;
                 ldr_rsp_seen_q    <= 1'b1;
@@ -508,8 +537,8 @@ module e2_qnice_bridge #(
                 end
             end
 
-            // MemCard sector transfer completion
-            if (mc_xfer_done_q) begin
+            // MemCard sector transfer completion (or clean abort on clk2x reset)
+            if (c2x_ack_masked || mc_xfer_done_q) begin
                 mc_xfer_busy_q <= 1'b0;
             end
 
@@ -544,7 +573,7 @@ module e2_qnice_bridge #(
                                         ldr_wr_done_seen_q <= 1'b0;
                                         ldr_rsp_seen_q     <= 1'b0;
                                     end
-                                end else if (reg_ctrl[1] && !ldr_busy_q && !ldr_rd_crc_pend_q) begin
+                                end else if (reg_ctrl[1] && !ldr_busy_q && !ldr_rd_crc_pend_q && !sdr_ack_masked) begin
                                     ldr_busy_q          <= 1'b1;
                                     ldr_pending_write_q <= data_i[0];
                                     ldr_pending_inc_q   <= data_i[1];
@@ -584,11 +613,11 @@ module e2_qnice_bridge #(
                                 if (data_i[1] && reg_ctrl[11]) mc_save_tog_q <= ~mc_save_tog_q;
                                 if (data_i[2]) mc_commit_tog_q <= ~mc_commit_tog_q;
                                 if (data_i[3]) mc_abort_tog_q  <= ~mc_abort_tog_q;
-                                if (data_i[4] && !mc_xfer_busy_q) begin
+                                if (data_i[4] && !mc_xfer_busy_q && !c2x_ack_masked) begin
                                     mc_xfer_busy_q <= 1'b1;
                                     mc_xfer_tog_q  <= ~mc_xfer_tog_q;
                                 end
-                                if (data_i[5] && !mc_xfer_busy_q) begin
+                                if (data_i[5] && !mc_xfer_busy_q && !c2x_ack_masked) begin
                                     mc_xfer_busy_q  <= 1'b1;
                                     mc_direct_lba_q <= data_i[15:9];
                                     mc_direct_tog_q <= ~mc_direct_tog_q;
@@ -700,6 +729,7 @@ module e2_qnice_bridge #(
 
     always @(posedge clk1x) begin
         if (rst1x) begin
+            rst1x_age <= 2'd0;
             q2_1x_ctrl_s1_reg <= 1'b0; q2_1x_ctrl_s2_reg <= 1'b0; q2_1x_ctrl_s3_reg <= 1'b0;
             q2_1x_rstp_s1_reg <= 1'b0; q2_1x_rstp_s2_reg <= 1'b0; q2_1x_rstp_s3_reg <= 1'b0;
             q2_1x_stat_ack_s1_reg <= 1'b0; q2_1x_stat_ack_s2_reg <= 1'b0;
@@ -719,6 +749,9 @@ module e2_qnice_bridge #(
             stat1x_hold_cnt   <= 16'd0;
             activity_led_o    <= 1'b0;
         end else begin
+            if (rst1x_age != 2'd3) begin
+                rst1x_age <= rst1x_age + 2'd1;
+            end
             q2_1x_ctrl_s1_reg <= q2_ctrl_tog_q;
             q2_1x_ctrl_s2_reg <= q2_1x_ctrl_s1_reg;
             q2_1x_ctrl_s3_reg <= q2_1x_ctrl_s2_reg;
@@ -733,11 +766,12 @@ module e2_qnice_bridge #(
             q2_1x_mc_dirty_s1_reg <= mc1_dirty_i;
             q2_1x_mc_dirty_s2_reg <= q2_1x_mc_dirty_s1_reg;
 
-            if (q2_1x_ctrl_s2_reg ^ q2_1x_ctrl_s3_reg) begin
+            // On rst1x release (age==2), recover live reg_ctrl snapshot regardless of toggle parity
+            if ((rst1x_age == 2'd2) || ((rst1x_age == 2'd3) && (q2_1x_ctrl_s2_reg ^ q2_1x_ctrl_s3_reg))) begin
                 ctrl_pay_1x_reg <= reg_ctrl;
             end
 
-            if (q2_1x_rstp_s2_reg ^ q2_1x_rstp_s3_reg) begin
+            if ((rst1x_age == 2'd3) && (q2_1x_rstp_s2_reg ^ q2_1x_rstp_s3_reg)) begin
                 rst_pulse_cnt_1x <= 5'd31;
             end else if (rst_pulse_cnt_1x != 5'd0) begin
                 rst_pulse_cnt_1x <= rst_pulse_cnt_1x - 5'd1;
@@ -749,7 +783,8 @@ module e2_qnice_bridge #(
             biosregion_o     <= ctrl_pay_1x_reg[7:6];
             cd_region_in_o   <= ctrl_pay_1x_reg[9:8];
             pad1_enable_o    <= ctrl_pay_1x_reg[10];
-            core_reset_req_o <= ctrl_pay_1x_reg[2] ||
+            core_reset_req_o <= (rst1x_age != 2'd3) ||
+                                ctrl_pay_1x_reg[2] ||
                                 (rst_pulse_cnt_1x != 5'd0) ||
                                 (q2_1x_rstp_s2_reg ^ q2_1x_rstp_s3_reg);
             activity_led_o   <= q2_1x_mc_dirty_s2_reg;
@@ -777,6 +812,8 @@ module e2_qnice_bridge #(
 
     always @(posedge clk_sdr) begin
         if (rst_sdr) begin
+            sdr_in_rst_q       <= 1'b1;
+            rst_sdr_age        <= 2'd0;
             q2_sdr_act_s1_reg  <= 1'b0; q2_sdr_act_s2_reg <= 1'b0;
             q2_sdr_req_s1_reg  <= 1'b0; q2_sdr_req_s2_reg <= 1'b0; q2_sdr_req_s3_reg <= 1'b0;
             q2_sdr_stat_ack_s1_reg <= 1'b0; q2_sdr_stat_ack_s2_reg <= 1'b0;
@@ -793,6 +830,10 @@ module e2_qnice_bridge #(
             sdr_stat_pend_reg  <= 1'b0;
             sdr_stat_hold_cnt  <= 16'd0;
         end else begin
+            sdr_in_rst_q <= 1'b0;
+            if (rst_sdr_age != 2'd3) begin
+                rst_sdr_age <= rst_sdr_age + 2'd1;
+            end
             q2_sdr_act_s1_reg <= reg_ctrl[1];
             q2_sdr_act_s2_reg <= q2_sdr_act_s1_reg;
             loader_active_o   <= q2_sdr_act_s2_reg;
@@ -807,7 +848,7 @@ module e2_qnice_bridge #(
             case (sdr_ldr_fsm)
                 LDR_IDLE: begin
                     loader_req_valid_o <= 1'b0;
-                    if (q2_sdr_req_s2_reg ^ q2_sdr_req_s3_reg) begin
+                    if ((rst_sdr_age == 2'd3) && (q2_sdr_req_s2_reg ^ q2_sdr_req_s3_reg)) begin
                         loader_req_valid_o <= 1'b1;
                         loader_req_write_o <= ldr_pending_write_q;
                         loader_req_addr_o  <= ldr_pay_addr_q;
@@ -857,7 +898,7 @@ module e2_qnice_bridge #(
     // clk2x Domain (MemCard 1 sector streamer + persistence/VRAM telemetry)
     // -------------------------------------------------------------------------
     /* verilator lint_off UNUSEDSIGNAL */
-    reg [15:0] ctrl_pay_2x_reg;
+    (* EXTRACT_ENABLE = "yes" *) reg [15:0] ctrl_pay_2x_reg;
     reg [2:0]  mc_state;
     reg [8:0]  mc_idx_2x;
     reg [15:0] mc_rd_word_2x;
@@ -893,6 +934,8 @@ module e2_qnice_bridge #(
         mc1_direct_done_o       <= 1'b0;
 
         if (rst2x) begin
+            c2x_in_rst_q      <= 1'b1;
+            rst2x_age         <= 2'd0;
             q2_2x_ctrl_s1_reg <= 1'b0; q2_2x_ctrl_s2_reg <= 1'b0; q2_2x_ctrl_s3_reg <= 1'b0;
             q2_2x_load_s1_reg <= 1'b0; q2_2x_load_s2_reg <= 1'b0; q2_2x_load_s3_reg <= 1'b0;
             q2_2x_save_s1_reg <= 1'b0; q2_2x_save_s2_reg <= 1'b0; q2_2x_save_s3_reg <= 1'b0;
@@ -928,35 +971,41 @@ module e2_qnice_bridge #(
             stat2x_pend_reg   <= 1'b0;
             stat2x_hold_cnt   <= 16'd0;
         end else begin
+            c2x_in_rst_q <= 1'b0;
+            if (rst2x_age != 2'd3) begin
+                rst2x_age <= rst2x_age + 2'd1;
+            end
             q2_2x_ctrl_s1_reg <= q2_ctrl_tog_q;
             q2_2x_ctrl_s2_reg <= q2_2x_ctrl_s1_reg;
             q2_2x_ctrl_s3_reg <= q2_2x_ctrl_s2_reg;
-            if (q2_2x_ctrl_s2_reg ^ q2_2x_ctrl_s3_reg) begin
+            if ((rst2x_age == 2'd2) || ((rst2x_age == 2'd3) && (q2_2x_ctrl_s2_reg ^ q2_2x_ctrl_s3_reg))) begin
                 ctrl_pay_2x_reg <= reg_ctrl;
             end
             mc1_mounted_o   <= ctrl_pay_2x_reg[11];
             mc1_available_o <= ctrl_pay_2x_reg[12];
 
-            q2_2x_load_s1_reg <= mc_load_tog_q;   q2_2x_load_s2_reg <= q2_2x_load_s1_reg; q2_2x_load_s3_reg <= q2_2x_load_s2_reg;
-            q2_2x_save_s1_reg <= mc_save_tog_q;   q2_2x_save_s2_reg <= q2_2x_save_s1_reg; q2_2x_save_s3_reg <= q2_2x_save_s2_reg;
-            q2_2x_comm_s1_reg <= mc_commit_tog_q; q2_2x_comm_s2_reg <= q2_2x_comm_s1_reg; q2_2x_comm_s3_reg <= q2_2x_comm_s2_reg;
-            q2_2x_abrt_s1_reg <= mc_abort_tog_q;  q2_2x_abrt_s2_reg <= q2_2x_abrt_s1_reg; q2_2x_abrt_s3_reg <= q2_2x_abrt_s2_reg;
-            q2_2x_xfer_s1_reg <= mc_xfer_tog_q;   q2_2x_xfer_s2_reg <= q2_2x_xfer_s1_reg; q2_2x_xfer_s3_reg <= q2_2x_xfer_s2_reg;
-            q2_2x_dir_s1_reg  <= mc_direct_tog_q; q2_2x_dir_s2_reg  <= q2_2x_dir_s1_reg;  q2_2x_dir_s3_reg  <= q2_2x_dir_s2_reg;
+            q2_2x_load_s1_reg <= mc_load_tog_q;   q2_2x_load_s2_reg <= q2_2x_load_s1_reg;   q2_2x_load_s3_reg <= q2_2x_load_s2_reg;
+            q2_2x_save_s1_reg <= mc_save_tog_q;   q2_2x_save_s2_reg <= q2_2x_save_s1_reg;   q2_2x_save_s3_reg <= q2_2x_save_s2_reg;
+            q2_2x_comm_s1_reg <= mc_commit_tog_q; q2_2x_comm_s2_reg <= q2_2x_comm_s1_reg;   q2_2x_comm_s3_reg <= q2_2x_comm_s2_reg;
+            q2_2x_abrt_s1_reg <= mc_abort_tog_q;  q2_2x_abrt_s2_reg <= q2_2x_abrt_s1_reg;   q2_2x_abrt_s3_reg <= q2_2x_abrt_s2_reg;
+            q2_2x_xfer_s1_reg <= mc_xfer_tog_q;   q2_2x_xfer_s2_reg <= q2_2x_xfer_s1_reg;   q2_2x_xfer_s3_reg <= q2_2x_xfer_s2_reg;
+            q2_2x_dir_s1_reg  <= mc_direct_tog_q; q2_2x_dir_s2_reg  <= q2_2x_dir_s1_reg;    q2_2x_dir_s3_reg  <= q2_2x_dir_s2_reg;
             q2_2x_ddone_s1_reg<= mc_direct_done_tog_q; q2_2x_ddone_s2_reg <= q2_2x_ddone_s1_reg; q2_2x_ddone_s3_reg <= q2_2x_ddone_s2_reg;
             q2_2x_stat_ack_s1_reg <= q_2x_stat_ack_reg; q2_2x_stat_ack_s2_reg <= q2_2x_stat_ack_s1_reg;
 
-            if (q2_2x_load_s2_reg ^ q2_2x_load_s3_reg) mc1_host_load_req_o    <= 1'b1;
-            if (q2_2x_save_s2_reg ^ q2_2x_save_s3_reg) mc1_host_save_req_o    <= 1'b1;
-            if (q2_2x_comm_s2_reg ^ q2_2x_comm_s3_reg) mc1_host_save_commit_o <= 1'b1;
-            if (q2_2x_ddone_s2_reg ^ q2_2x_ddone_s3_reg) begin
-                mc1_direct_copy_o <= mc_direct_copy_q;
-                mc1_direct_done_o <= 1'b1;
+            if (rst2x_age == 2'd3) begin
+                if (q2_2x_load_s2_reg ^ q2_2x_load_s3_reg) mc1_host_load_req_o    <= 1'b1;
+                if (q2_2x_save_s2_reg ^ q2_2x_save_s3_reg) mc1_host_save_req_o    <= 1'b1;
+                if (q2_2x_comm_s2_reg ^ q2_2x_comm_s3_reg) mc1_host_save_commit_o <= 1'b1;
+                if (q2_2x_ddone_s2_reg ^ q2_2x_ddone_s3_reg) begin
+                    mc1_direct_copy_o <= mc_direct_copy_q;
+                    mc1_direct_done_o <= 1'b1;
+                end
+                if (q2_2x_xfer_s2_reg ^ q2_2x_xfer_s3_reg) mc_xfer_pend_2x   <= 1'b1;
+                if (q2_2x_dir_s2_reg  ^ q2_2x_dir_s3_reg)  mc_direct_pend_2x <= 1'b1;
             end
-            if (q2_2x_xfer_s2_reg ^ q2_2x_xfer_s3_reg) mc_xfer_pend_2x   <= 1'b1;
-            if (q2_2x_dir_s2_reg  ^ q2_2x_dir_s3_reg)  mc_direct_pend_2x <= 1'b1;
 
-            if (q2_2x_abrt_s2_reg ^ q2_2x_abrt_s3_reg) begin
+            if ((rst2x_age == 2'd3) && (q2_2x_abrt_s2_reg ^ q2_2x_abrt_s3_reg)) begin
                 mc1_host_save_abort_o <= 1'b1;
                 if (mc1_saving_i || mc1_wr_i || (mc_state == MC_ST_WR_WAIT) || (mc_state == MC_ST_WR_CAP)) begin
                     mc_drain_abort_2x <= 1'b1;

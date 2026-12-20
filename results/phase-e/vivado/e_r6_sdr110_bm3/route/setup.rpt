@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.2 (lin64) Build 6713330 Sat Nov 07 07:29:37 UTC 2026
-| Date         : Sun Dec 20 12:35:39 2026
+| Date         : Sun Dec 20 21:50:45 2026
 | Host         : fedora running 64-bit Arch Linux
 | Command      : report_timing -max_paths 15 -nworst 1 -delay_type max -file /home/alex/Projects/psx-mega65/results/phase-e/vivado/e_r6_sdr110_bm3/route/setup.rpt
 | Design       : mega65_r6
@@ -12,7 +12,7 @@ Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanc
 
 Timing Report
 
-Slack (MET) :             0.179ns  (required time - arrival time)
+Slack (MET) :             0.200ns  (required time - arrival time)
   Source:                 i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_6_11/RAMA/CLK
                             (rising edge-triggered cell RAMD32 clocked by hr_rwds'  {rise@2.500ns fall@7.500ns period=10.000ns})
   Destination:            i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[6]/D
@@ -20,28 +20,28 @@ Slack (MET) :             0.179ns  (required time - arrival time)
   Path Group:             hr_clk
   Path Type:              Setup (Max at Slow Process Corner)
   Requirement:            2.000ns  (MaxDelay Path 2.000ns)
-  Data Path Delay:        1.603ns  (logic 1.113ns (69.418%)  route 0.490ns (30.582%))
+  Data Path Delay:        1.602ns  (logic 1.113ns (69.462%)  route 0.489ns (30.538%))
   Logic Levels:           0  
   Timing Exception:       MaxDelay Path 2.000ns -datapath_only
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
-    SLICE_X6Y204                                      0.000     0.000 r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_6_11/RAMA/CLK
-    SLICE_X6Y204         RAMD32 (Prop_ramd32_CLK_O)
+    SLICE_X2Y204                                      0.000     0.000 r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_6_11/RAMA/CLK
+    SLICE_X2Y204         RAMD32 (Prop_ramd32_CLK_O)
                                                       1.113     1.113 r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_6_11/RAMA/O
-                         net (fo=1, routed)           0.490     1.603    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o0[6]
-    SLICE_X7Y204         FDRE                                         r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[6]/D
+                         net (fo=1, routed)           0.489     1.602    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o0[6]
+    SLICE_X3Y204         FDRE                                         r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[6]/D
   -------------------------------------------------------------------    -------------------
 
                          max delay                    2.000     2.000    
-    SLICE_X7Y204         FDRE (Setup_fdre_C_D)       -0.218     1.782    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[6]
+    SLICE_X3Y204         FDRE (Setup_fdre_C_D)       -0.198     1.802    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[6]
   -------------------------------------------------------------------
-                         required time                          1.782    
-                         arrival time                          -1.603    
+                         required time                          1.802    
+                         arrival time                          -1.602    
   -------------------------------------------------------------------
-                         slack                                  0.179    
+                         slack                                  0.200    
 
-Slack (MET) :             0.250ns  (required time - arrival time)
+Slack (MET) :             0.265ns  (required time - arrival time)
   Source:                 i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[3].iddr_dq_inst/C
                             (rising edge-triggered cell IDDR clocked by hr_rwds'  {rise@2.500ns fall@7.500ns period=10.000ns})
   Destination:            i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_6_11/RAMC_D1/I
@@ -49,7 +49,7 @@ Slack (MET) :             0.250ns  (required time - arrival time)
   Path Group:             hr_rwds
   Path Type:              Setup (Max at Slow Process Corner)
   Requirement:            2.000ns  (MaxDelay Path 2.000ns)
-  Data Path Delay:        1.498ns  (logic 0.448ns (29.911%)  route 1.050ns (70.089%))
+  Data Path Delay:        1.483ns  (logic 0.448ns (30.216%)  route 1.035ns (69.784%))
   Logic Levels:           0  
   Timing Exception:       MaxDelay Path 2.000ns -datapath_only
 
@@ -57,49 +57,20 @@ Slack (MET) :             0.250ns  (required time - arrival time)
   -------------------------------------------------------------------    -------------------
     ILOGIC_X0Y217                                     0.000     0.000 r  i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[3].iddr_dq_inst/C
     ILOGIC_X0Y217        IDDR (Prop_iddr_C_Q2)        0.448     0.448 r  i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[3].iddr_dq_inst/Q2
-                         net (fo=1, routed)           1.050     1.498    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_6_11/DIC1
-    SLICE_X6Y204         RAMD32                                       r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_6_11/RAMC_D1/I
+                         net (fo=1, routed)           1.035     1.483    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_6_11/DIC1
+    SLICE_X2Y204         RAMD32                                       r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_6_11/RAMC_D1/I
   -------------------------------------------------------------------    -------------------
 
                          max delay                    2.000     2.000    
-    SLICE_X6Y204         RAMD32 (Setup_ramd32_CLK_I)
+    SLICE_X2Y204         RAMD32 (Setup_ramd32_CLK_I)
                                                      -0.252     1.748    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_6_11/RAMC_D1
   -------------------------------------------------------------------
                          required time                          1.748    
-                         arrival time                          -1.498    
-  -------------------------------------------------------------------
-                         slack                                  0.250    
-
-Slack (MET) :             0.259ns  (required time - arrival time)
-  Source:                 i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[5].iddr_dq_inst/C
-                            (rising edge-triggered cell IDDR clocked by hr_rwds'  {rise@2.500ns fall@7.500ns period=10.000ns})
-  Destination:            i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_12_15/RAMA_D1/I
-                            (falling edge-triggered cell RAMD32 clocked by hr_rwds  {rise@2.500ns fall@7.500ns period=10.000ns})
-  Path Group:             hr_rwds
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            2.000ns  (MaxDelay Path 2.000ns)
-  Data Path Delay:        1.483ns  (logic 0.448ns (30.218%)  route 1.035ns (69.782%))
-  Logic Levels:           0  
-  Timing Exception:       MaxDelay Path 2.000ns -datapath_only
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-    ILOGIC_X0Y215                                     0.000     0.000 r  i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[5].iddr_dq_inst/C
-    ILOGIC_X0Y215        IDDR (Prop_iddr_C_Q2)        0.448     0.448 r  i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[5].iddr_dq_inst/Q2
-                         net (fo=1, routed)           1.035     1.483    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_12_15/DIA1
-    SLICE_X2Y202         RAMD32                                       r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_12_15/RAMA_D1/I
-  -------------------------------------------------------------------    -------------------
-
-                         max delay                    2.000     2.000    
-    SLICE_X2Y202         RAMD32 (Setup_ramd32_CLK_I)
-                                                     -0.258     1.742    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_12_15/RAMA_D1
-  -------------------------------------------------------------------
-                         required time                          1.742    
                          arrival time                          -1.483    
   -------------------------------------------------------------------
-                         slack                                  0.259    
+                         slack                                  0.265    
 
-Slack (MET) :             0.281ns  (required time - arrival time)
+Slack (MET) :             0.298ns  (required time - arrival time)
   Source:                 i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_12_15/RAMB/CLK
                             (rising edge-triggered cell RAMD32 clocked by hr_rwds'  {rise@2.500ns fall@7.500ns period=10.000ns})
   Destination:            i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[14]/D
@@ -113,51 +84,22 @@ Slack (MET) :             0.281ns  (required time - arrival time)
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
-    SLICE_X2Y202                                      0.000     0.000 r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_12_15/RAMB/CLK
-    SLICE_X2Y202         RAMD32 (Prop_ramd32_CLK_O)
+    SLICE_X2Y205                                      0.000     0.000 r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_12_15/RAMB/CLK
+    SLICE_X2Y205         RAMD32 (Prop_ramd32_CLK_O)
                                                       1.111     1.111 r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_12_15/RAMB/O
                          net (fo=1, routed)           0.371     1.482    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o0[14]
-    SLICE_X3Y201         FDRE                                         r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[14]/D
+    SLICE_X3Y204         FDRE                                         r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[14]/D
   -------------------------------------------------------------------    -------------------
 
                          max delay                    2.000     2.000    
-    SLICE_X3Y201         FDRE (Setup_fdre_C_D)       -0.237     1.763    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[14]
+    SLICE_X3Y204         FDRE (Setup_fdre_C_D)       -0.220     1.780    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[14]
   -------------------------------------------------------------------
-                         required time                          1.763    
+                         required time                          1.780    
                          arrival time                          -1.482    
   -------------------------------------------------------------------
-                         slack                                  0.281    
+                         slack                                  0.298    
 
-Slack (MET) :             0.281ns  (required time - arrival time)
-  Source:                 i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/RAMB/CLK
-                            (rising edge-triggered cell RAMD32 clocked by hr_rwds'  {rise@2.500ns fall@7.500ns period=10.000ns})
-  Destination:            i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[2]/D
-                            (rising edge-triggered cell FDRE clocked by hr_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
-  Path Group:             hr_clk
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            2.000ns  (MaxDelay Path 2.000ns)
-  Data Path Delay:        1.482ns  (logic 1.111ns (74.984%)  route 0.371ns (25.016%))
-  Logic Levels:           0  
-  Timing Exception:       MaxDelay Path 2.000ns -datapath_only
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-    SLICE_X2Y203                                      0.000     0.000 r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/RAMB/CLK
-    SLICE_X2Y203         RAMD32 (Prop_ramd32_CLK_O)
-                                                      1.111     1.111 r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/RAMB/O
-                         net (fo=1, routed)           0.371     1.482    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o0[2]
-    SLICE_X3Y202         FDRE                                         r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[2]/D
-  -------------------------------------------------------------------    -------------------
-
-                         max delay                    2.000     2.000    
-    SLICE_X3Y202         FDRE (Setup_fdre_C_D)       -0.237     1.763    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[2]
-  -------------------------------------------------------------------
-                         required time                          1.763    
-                         arrival time                          -1.482    
-  -------------------------------------------------------------------
-                         slack                                  0.281    
-
-Slack (MET) :             0.281ns  (required time - arrival time)
+Slack (MET) :             0.299ns  (required time - arrival time)
   Source:                 i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_6_11/RAMB/CLK
                             (rising edge-triggered cell RAMD32 clocked by hr_rwds'  {rise@2.500ns fall@7.500ns period=10.000ns})
   Destination:            i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[8]/D
@@ -165,86 +107,28 @@ Slack (MET) :             0.281ns  (required time - arrival time)
   Path Group:             hr_clk
   Path Type:              Setup (Max at Slow Process Corner)
   Requirement:            2.000ns  (MaxDelay Path 2.000ns)
-  Data Path Delay:        1.482ns  (logic 1.111ns (74.984%)  route 0.371ns (25.016%))
+  Data Path Delay:        1.491ns  (logic 1.111ns (74.514%)  route 0.380ns (25.486%))
   Logic Levels:           0  
   Timing Exception:       MaxDelay Path 2.000ns -datapath_only
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
-    SLICE_X6Y204                                      0.000     0.000 r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_6_11/RAMB/CLK
-    SLICE_X6Y204         RAMD32 (Prop_ramd32_CLK_O)
+    SLICE_X2Y204                                      0.000     0.000 r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_6_11/RAMB/CLK
+    SLICE_X2Y204         RAMD32 (Prop_ramd32_CLK_O)
                                                       1.111     1.111 r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_6_11/RAMB/O
-                         net (fo=1, routed)           0.371     1.482    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o0[8]
-    SLICE_X7Y203         FDRE                                         r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[8]/D
+                         net (fo=1, routed)           0.380     1.491    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o0[8]
+    SLICE_X3Y204         FDRE                                         r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[8]/D
   -------------------------------------------------------------------    -------------------
 
                          max delay                    2.000     2.000    
-    SLICE_X7Y203         FDRE (Setup_fdre_C_D)       -0.237     1.763    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[8]
+    SLICE_X3Y204         FDRE (Setup_fdre_C_D)       -0.210     1.790    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[8]
   -------------------------------------------------------------------
-                         required time                          1.763    
-                         arrival time                          -1.482    
+                         required time                          1.790    
+                         arrival time                          -1.491    
   -------------------------------------------------------------------
-                         slack                                  0.281    
+                         slack                                  0.299    
 
-Slack (MET) :             0.283ns  (required time - arrival time)
-  Source:                 i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_12_15/RAMA/CLK
-                            (rising edge-triggered cell RAMD32 clocked by hr_rwds'  {rise@2.500ns fall@7.500ns period=10.000ns})
-  Destination:            i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[12]/D
-                            (rising edge-triggered cell FDRE clocked by hr_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
-  Path Group:             hr_clk
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            2.000ns  (MaxDelay Path 2.000ns)
-  Data Path Delay:        1.511ns  (logic 1.113ns (73.663%)  route 0.398ns (26.337%))
-  Logic Levels:           0  
-  Timing Exception:       MaxDelay Path 2.000ns -datapath_only
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-    SLICE_X2Y202                                      0.000     0.000 r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_12_15/RAMA/CLK
-    SLICE_X2Y202         RAMD32 (Prop_ramd32_CLK_O)
-                                                      1.113     1.113 r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_12_15/RAMA/O
-                         net (fo=1, routed)           0.398     1.511    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o0[12]
-    SLICE_X3Y201         FDRE                                         r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[12]/D
-  -------------------------------------------------------------------    -------------------
-
-                         max delay                    2.000     2.000    
-    SLICE_X3Y201         FDRE (Setup_fdre_C_D)       -0.206     1.794    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[12]
-  -------------------------------------------------------------------
-                         required time                          1.794    
-                         arrival time                          -1.511    
-  -------------------------------------------------------------------
-                         slack                                  0.283    
-
-Slack (MET) :             0.284ns  (required time - arrival time)
-  Source:                 i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[4].iddr_dq_inst/C
-                            (rising edge-triggered cell IDDR clocked by hr_rwds'  {rise@2.500ns fall@7.500ns period=10.000ns})
-  Destination:            i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/RAMC/I
-                            (falling edge-triggered cell RAMD32 clocked by hr_rwds  {rise@2.500ns fall@7.500ns period=10.000ns})
-  Path Group:             hr_rwds
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            2.000ns  (MaxDelay Path 2.000ns)
-  Data Path Delay:        1.524ns  (logic 0.448ns (29.389%)  route 1.076ns (70.611%))
-  Logic Levels:           0  
-  Timing Exception:       MaxDelay Path 2.000ns -datapath_only
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-    ILOGIC_X0Y218                                     0.000     0.000 r  i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[4].iddr_dq_inst/C
-    ILOGIC_X0Y218        IDDR (Prop_iddr_C_Q1)        0.448     0.448 r  i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[4].iddr_dq_inst/Q1
-                         net (fo=1, routed)           1.076     1.524    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/DIC0
-    SLICE_X2Y203         RAMD32                                       r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/RAMC/I
-  -------------------------------------------------------------------    -------------------
-
-                         max delay                    2.000     2.000    
-    SLICE_X2Y203         RAMD32 (Setup_ramd32_CLK_I)
-                                                     -0.192     1.808    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/RAMC
-  -------------------------------------------------------------------
-                         required time                          1.808    
-                         arrival time                          -1.524    
-  -------------------------------------------------------------------
-                         slack                                  0.284    
-
-Slack (MET) :             0.308ns  (required time - arrival time)
+Slack (MET) :             0.303ns  (required time - arrival time)
   Source:                 i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/RAMC/CLK
                             (rising edge-triggered cell RAMD32 clocked by hr_rwds'  {rise@2.500ns fall@7.500ns period=10.000ns})
   Destination:            i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[4]/D
@@ -252,115 +136,28 @@ Slack (MET) :             0.308ns  (required time - arrival time)
   Path Group:             hr_clk
   Path Type:              Setup (Max at Slow Process Corner)
   Requirement:            2.000ns  (MaxDelay Path 2.000ns)
-  Data Path Delay:        1.487ns  (logic 1.104ns (74.262%)  route 0.383ns (25.738%))
+  Data Path Delay:        1.487ns  (logic 1.104ns (74.267%)  route 0.383ns (25.733%))
   Logic Levels:           0  
   Timing Exception:       MaxDelay Path 2.000ns -datapath_only
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
-    SLICE_X2Y203                                      0.000     0.000 r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/RAMC/CLK
-    SLICE_X2Y203         RAMD32 (Prop_ramd32_CLK_O)
+    SLICE_X2Y206                                      0.000     0.000 r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/RAMC/CLK
+    SLICE_X2Y206         RAMD32 (Prop_ramd32_CLK_O)
                                                       1.104     1.104 r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/RAMC/O
                          net (fo=1, routed)           0.383     1.487    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o0[4]
-    SLICE_X4Y203         FDRE                                         r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[4]/D
+    SLICE_X4Y206         FDRE                                         r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[4]/D
   -------------------------------------------------------------------    -------------------
 
                          max delay                    2.000     2.000    
-    SLICE_X4Y203         FDRE (Setup_fdre_C_D)       -0.205     1.795    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[4]
+    SLICE_X4Y206         FDRE (Setup_fdre_C_D)       -0.210     1.790    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[4]
   -------------------------------------------------------------------
-                         required time                          1.795    
+                         required time                          1.790    
                          arrival time                          -1.487    
   -------------------------------------------------------------------
-                         slack                                  0.308    
+                         slack                                  0.303    
 
-Slack (MET) :             0.355ns  (required time - arrival time)
-  Source:                 i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[3].iddr_dq_inst/C
-                            (rising edge-triggered cell IDDR clocked by hr_rwds'  {rise@2.500ns fall@7.500ns period=10.000ns})
-  Destination:            i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/RAMB_D1/I
-                            (falling edge-triggered cell RAMD32 clocked by hr_rwds  {rise@2.500ns fall@7.500ns period=10.000ns})
-  Path Group:             hr_rwds
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            2.000ns  (MaxDelay Path 2.000ns)
-  Data Path Delay:        1.411ns  (logic 0.448ns (31.761%)  route 0.963ns (68.239%))
-  Logic Levels:           0  
-  Timing Exception:       MaxDelay Path 2.000ns -datapath_only
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-    ILOGIC_X0Y217                                     0.000     0.000 r  i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[3].iddr_dq_inst/C
-    ILOGIC_X0Y217        IDDR (Prop_iddr_C_Q1)        0.448     0.448 r  i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[3].iddr_dq_inst/Q1
-                         net (fo=1, routed)           0.963     1.411    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/DIB1
-    SLICE_X2Y203         RAMD32                                       r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/RAMB_D1/I
-  -------------------------------------------------------------------    -------------------
-
-                         max delay                    2.000     2.000    
-    SLICE_X2Y203         RAMD32 (Setup_ramd32_CLK_I)
-                                                     -0.234     1.766    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/RAMB_D1
-  -------------------------------------------------------------------
-                         required time                          1.766    
-                         arrival time                          -1.411    
-  -------------------------------------------------------------------
-                         slack                                  0.355    
-
-Slack (MET) :             0.371ns  (required time - arrival time)
-  Source:                 i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[5].iddr_dq_inst/C
-                            (rising edge-triggered cell IDDR clocked by hr_rwds'  {rise@2.500ns fall@7.500ns period=10.000ns})
-  Destination:            i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/RAMC_D1/I
-                            (falling edge-triggered cell RAMD32 clocked by hr_rwds  {rise@2.500ns fall@7.500ns period=10.000ns})
-  Path Group:             hr_rwds
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            2.000ns  (MaxDelay Path 2.000ns)
-  Data Path Delay:        1.377ns  (logic 0.448ns (32.544%)  route 0.929ns (67.456%))
-  Logic Levels:           0  
-  Timing Exception:       MaxDelay Path 2.000ns -datapath_only
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-    ILOGIC_X0Y215                                     0.000     0.000 r  i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[5].iddr_dq_inst/C
-    ILOGIC_X0Y215        IDDR (Prop_iddr_C_Q1)        0.448     0.448 r  i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[5].iddr_dq_inst/Q1
-                         net (fo=1, routed)           0.929     1.377    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/DIC1
-    SLICE_X2Y203         RAMD32                                       r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/RAMC_D1/I
-  -------------------------------------------------------------------    -------------------
-
-                         max delay                    2.000     2.000    
-    SLICE_X2Y203         RAMD32 (Setup_ramd32_CLK_I)
-                                                     -0.252     1.748    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/RAMC_D1
-  -------------------------------------------------------------------
-                         required time                          1.748    
-                         arrival time                          -1.377    
-  -------------------------------------------------------------------
-                         slack                                  0.371    
-
-Slack (MET) :             0.397ns  (required time - arrival time)
-  Source:                 i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[4].iddr_dq_inst/C
-                            (rising edge-triggered cell IDDR clocked by hr_rwds'  {rise@2.500ns fall@7.500ns period=10.000ns})
-  Destination:            i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_12_15/RAMA/I
-                            (falling edge-triggered cell RAMD32 clocked by hr_rwds  {rise@2.500ns fall@7.500ns period=10.000ns})
-  Path Group:             hr_rwds
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            2.000ns  (MaxDelay Path 2.000ns)
-  Data Path Delay:        1.424ns  (logic 0.448ns (31.470%)  route 0.976ns (68.530%))
-  Logic Levels:           0  
-  Timing Exception:       MaxDelay Path 2.000ns -datapath_only
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-    ILOGIC_X0Y218                                     0.000     0.000 r  i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[4].iddr_dq_inst/C
-    ILOGIC_X0Y218        IDDR (Prop_iddr_C_Q2)        0.448     0.448 r  i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[4].iddr_dq_inst/Q2
-                         net (fo=1, routed)           0.976     1.424    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_12_15/DIA0
-    SLICE_X2Y202         RAMD32                                       r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_12_15/RAMA/I
-  -------------------------------------------------------------------    -------------------
-
-                         max delay                    2.000     2.000    
-    SLICE_X2Y202         RAMD32 (Setup_ramd32_CLK_I)
-                                                     -0.179     1.821    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_12_15/RAMA
-  -------------------------------------------------------------------
-                         required time                          1.821    
-                         arrival time                          -1.424    
-  -------------------------------------------------------------------
-                         slack                                  0.397    
-
-Slack (MET) :             0.420ns  (required time - arrival time)
+Slack (MET) :             0.310ns  (required time - arrival time)
   Source:                 i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/RAMA/CLK
                             (rising edge-triggered cell RAMD32 clocked by hr_rwds'  {rise@2.500ns fall@7.500ns period=10.000ns})
   Destination:            i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[0]/D
@@ -368,57 +165,173 @@ Slack (MET) :             0.420ns  (required time - arrival time)
   Path Group:             hr_clk
   Path Type:              Setup (Max at Slow Process Corner)
   Requirement:            2.000ns  (MaxDelay Path 2.000ns)
-  Data Path Delay:        1.379ns  (logic 1.113ns (80.735%)  route 0.266ns (19.265%))
+  Data Path Delay:        1.484ns  (logic 1.113ns (74.993%)  route 0.371ns (25.007%))
   Logic Levels:           0  
   Timing Exception:       MaxDelay Path 2.000ns -datapath_only
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
-    SLICE_X2Y203                                      0.000     0.000 r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/RAMA/CLK
-    SLICE_X2Y203         RAMD32 (Prop_ramd32_CLK_O)
+    SLICE_X2Y206                                      0.000     0.000 r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/RAMA/CLK
+    SLICE_X2Y206         RAMD32 (Prop_ramd32_CLK_O)
                                                       1.113     1.113 r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/RAMA/O
-                         net (fo=1, routed)           0.266     1.379    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o0[0]
-    SLICE_X3Y201         FDRE                                         r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[0]/D
+                         net (fo=1, routed)           0.371     1.484    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o0[0]
+    SLICE_X3Y205         FDRE                                         r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[0]/D
   -------------------------------------------------------------------    -------------------
 
                          max delay                    2.000     2.000    
-    SLICE_X3Y201         FDRE (Setup_fdre_C_D)       -0.201     1.799    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[0]
+    SLICE_X3Y205         FDRE (Setup_fdre_C_D)       -0.206     1.794    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[0]
   -------------------------------------------------------------------
-                         required time                          1.799    
-                         arrival time                          -1.379    
+                         required time                          1.794    
+                         arrival time                          -1.484    
   -------------------------------------------------------------------
-                         slack                                  0.420    
+                         slack                                  0.310    
 
-Slack (MET) :             0.431ns  (required time - arrival time)
-  Source:                 i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_6_11/RAMC/CLK
+Slack (MET) :             0.335ns  (required time - arrival time)
+  Source:                 i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[4].iddr_dq_inst/C
+                            (rising edge-triggered cell IDDR clocked by hr_rwds'  {rise@2.500ns fall@7.500ns period=10.000ns})
+  Destination:            i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/RAMC/I
+                            (falling edge-triggered cell RAMD32 clocked by hr_rwds  {rise@2.500ns fall@7.500ns period=10.000ns})
+  Path Group:             hr_rwds
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.000ns  (MaxDelay Path 2.000ns)
+  Data Path Delay:        1.473ns  (logic 0.448ns (30.412%)  route 1.025ns (69.588%))
+  Logic Levels:           0  
+  Timing Exception:       MaxDelay Path 2.000ns -datapath_only
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    ILOGIC_X0Y218                                     0.000     0.000 r  i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[4].iddr_dq_inst/C
+    ILOGIC_X0Y218        IDDR (Prop_iddr_C_Q1)        0.448     0.448 r  i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[4].iddr_dq_inst/Q1
+                         net (fo=1, routed)           1.025     1.473    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/DIC0
+    SLICE_X2Y206         RAMD32                                       r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/RAMC/I
+  -------------------------------------------------------------------    -------------------
+
+                         max delay                    2.000     2.000    
+    SLICE_X2Y206         RAMD32 (Setup_ramd32_CLK_I)
+                                                     -0.192     1.808    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/RAMC
+  -------------------------------------------------------------------
+                         required time                          1.808    
+                         arrival time                          -1.473    
+  -------------------------------------------------------------------
+                         slack                                  0.335    
+
+Slack (MET) :             0.338ns  (required time - arrival time)
+  Source:                 i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[4].iddr_dq_inst/C
+                            (rising edge-triggered cell IDDR clocked by hr_rwds'  {rise@2.500ns fall@7.500ns period=10.000ns})
+  Destination:            i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_12_15/RAMA/I
+                            (falling edge-triggered cell RAMD32 clocked by hr_rwds  {rise@2.500ns fall@7.500ns period=10.000ns})
+  Path Group:             hr_rwds
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.000ns  (MaxDelay Path 2.000ns)
+  Data Path Delay:        1.483ns  (logic 0.448ns (30.218%)  route 1.035ns (69.782%))
+  Logic Levels:           0  
+  Timing Exception:       MaxDelay Path 2.000ns -datapath_only
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    ILOGIC_X0Y218                                     0.000     0.000 r  i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[4].iddr_dq_inst/C
+    ILOGIC_X0Y218        IDDR (Prop_iddr_C_Q2)        0.448     0.448 r  i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[4].iddr_dq_inst/Q2
+                         net (fo=1, routed)           1.035     1.483    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_12_15/DIA0
+    SLICE_X2Y205         RAMD32                                       r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_12_15/RAMA/I
+  -------------------------------------------------------------------    -------------------
+
+                         max delay                    2.000     2.000    
+    SLICE_X2Y205         RAMD32 (Setup_ramd32_CLK_I)
+                                                     -0.179     1.821    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_12_15/RAMA
+  -------------------------------------------------------------------
+                         required time                          1.821    
+                         arrival time                          -1.483    
+  -------------------------------------------------------------------
+                         slack                                  0.338    
+
+Slack (MET) :             0.356ns  (required time - arrival time)
+  Source:                 i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[5].iddr_dq_inst/C
+                            (rising edge-triggered cell IDDR clocked by hr_rwds'  {rise@2.500ns fall@7.500ns period=10.000ns})
+  Destination:            i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_12_15/RAMA_D1/I
+                            (falling edge-triggered cell RAMD32 clocked by hr_rwds  {rise@2.500ns fall@7.500ns period=10.000ns})
+  Path Group:             hr_rwds
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.000ns  (MaxDelay Path 2.000ns)
+  Data Path Delay:        1.386ns  (logic 0.448ns (32.322%)  route 0.938ns (67.678%))
+  Logic Levels:           0  
+  Timing Exception:       MaxDelay Path 2.000ns -datapath_only
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    ILOGIC_X0Y215                                     0.000     0.000 r  i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[5].iddr_dq_inst/C
+    ILOGIC_X0Y215        IDDR (Prop_iddr_C_Q2)        0.448     0.448 r  i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[5].iddr_dq_inst/Q2
+                         net (fo=1, routed)           0.938     1.386    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_12_15/DIA1
+    SLICE_X2Y205         RAMD32                                       r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_12_15/RAMA_D1/I
+  -------------------------------------------------------------------    -------------------
+
+                         max delay                    2.000     2.000    
+    SLICE_X2Y205         RAMD32 (Setup_ramd32_CLK_I)
+                                                     -0.258     1.742    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_12_15/RAMA_D1
+  -------------------------------------------------------------------
+                         required time                          1.742    
+                         arrival time                          -1.386    
+  -------------------------------------------------------------------
+                         slack                                  0.356    
+
+Slack (MET) :             0.365ns  (required time - arrival time)
+  Source:                 i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[3].iddr_dq_inst/C
+                            (rising edge-triggered cell IDDR clocked by hr_rwds'  {rise@2.500ns fall@7.500ns period=10.000ns})
+  Destination:            i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/RAMB_D1/I
+                            (falling edge-triggered cell RAMD32 clocked by hr_rwds  {rise@2.500ns fall@7.500ns period=10.000ns})
+  Path Group:             hr_rwds
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.000ns  (MaxDelay Path 2.000ns)
+  Data Path Delay:        1.401ns  (logic 0.448ns (31.977%)  route 0.953ns (68.023%))
+  Logic Levels:           0  
+  Timing Exception:       MaxDelay Path 2.000ns -datapath_only
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    ILOGIC_X0Y217                                     0.000     0.000 r  i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[3].iddr_dq_inst/C
+    ILOGIC_X0Y217        IDDR (Prop_iddr_C_Q1)        0.448     0.448 r  i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[3].iddr_dq_inst/Q1
+                         net (fo=1, routed)           0.953     1.401    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/DIB1
+    SLICE_X2Y206         RAMD32                                       r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/RAMB_D1/I
+  -------------------------------------------------------------------    -------------------
+
+                         max delay                    2.000     2.000    
+    SLICE_X2Y206         RAMD32 (Setup_ramd32_CLK_I)
+                                                     -0.234     1.766    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/RAMB_D1
+  -------------------------------------------------------------------
+                         required time                          1.766    
+                         arrival time                          -1.401    
+  -------------------------------------------------------------------
+                         slack                                  0.365    
+
+Slack (MET) :             0.381ns  (required time - arrival time)
+  Source:                 i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_6_11/RAMC_D1/CLK
                             (rising edge-triggered cell RAMD32 clocked by hr_rwds'  {rise@2.500ns fall@7.500ns period=10.000ns})
-  Destination:            i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[10]/D
+  Destination:            i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[11]/D
                             (rising edge-triggered cell FDRE clocked by hr_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
   Path Group:             hr_clk
   Path Type:              Setup (Max at Slow Process Corner)
   Requirement:            2.000ns  (MaxDelay Path 2.000ns)
-  Data Path Delay:        1.359ns  (logic 1.104ns (81.221%)  route 0.255ns (18.779%))
+  Data Path Delay:        1.544ns  (logic 1.088ns (70.444%)  route 0.456ns (29.556%))
   Logic Levels:           0  
   Timing Exception:       MaxDelay Path 2.000ns -datapath_only
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
-    SLICE_X6Y204                                      0.000     0.000 r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_6_11/RAMC/CLK
-    SLICE_X6Y204         RAMD32 (Prop_ramd32_CLK_O)
-                                                      1.104     1.104 r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_6_11/RAMC/O
-                         net (fo=1, routed)           0.255     1.359    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o0[10]
-    SLICE_X7Y203         FDRE                                         r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[10]/D
+    SLICE_X2Y204                                      0.000     0.000 r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_6_11/RAMC_D1/CLK
+    SLICE_X2Y204         RAMD32 (Prop_ramd32_CLK_O)
+                                                      1.088     1.088 r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_6_11/RAMC_D1/O
+                         net (fo=1, routed)           0.456     1.544    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o0[11]
+    SLICE_X3Y204         FDRE                                         r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[11]/D
   -------------------------------------------------------------------    -------------------
 
                          max delay                    2.000     2.000    
-    SLICE_X7Y203         FDRE (Setup_fdre_C_D)       -0.210     1.790    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[10]
+    SLICE_X3Y204         FDRE (Setup_fdre_C_D)       -0.075     1.925    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[11]
   -------------------------------------------------------------------
-                         required time                          1.790    
-                         arrival time                          -1.359    
+                         required time                          1.925    
+                         arrival time                          -1.544    
   -------------------------------------------------------------------
-                         slack                                  0.431    
+                         slack                                  0.381    
 
-Slack (MET) :             0.460ns  (required time - arrival time)
+Slack (MET) :             0.381ns  (required time - arrival time)
   Source:                 i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_12_15/RAMB_D1/CLK
                             (rising edge-triggered cell RAMD32 clocked by hr_rwds'  {rise@2.500ns fall@7.500ns period=10.000ns})
   Destination:            i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[15]/D
@@ -426,26 +339,113 @@ Slack (MET) :             0.460ns  (required time - arrival time)
   Path Group:             hr_clk
   Path Type:              Setup (Max at Slow Process Corner)
   Requirement:            2.000ns  (MaxDelay Path 2.000ns)
-  Data Path Delay:        1.481ns  (logic 1.091ns (73.660%)  route 0.390ns (26.340%))
+  Data Path Delay:        1.577ns  (logic 1.091ns (69.197%)  route 0.486ns (30.803%))
   Logic Levels:           0  
   Timing Exception:       MaxDelay Path 2.000ns -datapath_only
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
-    SLICE_X2Y202                                      0.000     0.000 r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_12_15/RAMB_D1/CLK
-    SLICE_X2Y202         RAMD32 (Prop_ramd32_CLK_O)
+    SLICE_X2Y205                                      0.000     0.000 r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_12_15/RAMB_D1/CLK
+    SLICE_X2Y205         RAMD32 (Prop_ramd32_CLK_O)
                                                       1.091     1.091 r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_12_15/RAMB_D1/O
-                         net (fo=1, routed)           0.390     1.481    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o0[15]
-    SLICE_X4Y202         FDRE                                         r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[15]/D
+                         net (fo=1, routed)           0.486     1.577    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o0[15]
+    SLICE_X3Y205         FDRE                                         r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[15]/D
   -------------------------------------------------------------------    -------------------
 
                          max delay                    2.000     2.000    
-    SLICE_X4Y202         FDRE (Setup_fdre_C_D)       -0.059     1.941    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[15]
+    SLICE_X3Y205         FDRE (Setup_fdre_C_D)       -0.042     1.958    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[15]
   -------------------------------------------------------------------
-                         required time                          1.941    
-                         arrival time                          -1.481    
+                         required time                          1.958    
+                         arrival time                          -1.577    
   -------------------------------------------------------------------
-                         slack                                  0.460    
+                         slack                                  0.381    
+
+Slack (MET) :             0.407ns  (required time - arrival time)
+  Source:                 i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[5].iddr_dq_inst/C
+                            (rising edge-triggered cell IDDR clocked by hr_rwds'  {rise@2.500ns fall@7.500ns period=10.000ns})
+  Destination:            i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/RAMC_D1/I
+                            (falling edge-triggered cell RAMD32 clocked by hr_rwds  {rise@2.500ns fall@7.500ns period=10.000ns})
+  Path Group:             hr_rwds
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.000ns  (MaxDelay Path 2.000ns)
+  Data Path Delay:        1.341ns  (logic 0.448ns (33.413%)  route 0.893ns (66.587%))
+  Logic Levels:           0  
+  Timing Exception:       MaxDelay Path 2.000ns -datapath_only
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    ILOGIC_X0Y215                                     0.000     0.000 r  i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[5].iddr_dq_inst/C
+    ILOGIC_X0Y215        IDDR (Prop_iddr_C_Q1)        0.448     0.448 r  i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[5].iddr_dq_inst/Q1
+                         net (fo=1, routed)           0.893     1.341    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/DIC1
+    SLICE_X2Y206         RAMD32                                       r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/RAMC_D1/I
+  -------------------------------------------------------------------    -------------------
+
+                         max delay                    2.000     2.000    
+    SLICE_X2Y206         RAMD32 (Setup_ramd32_CLK_I)
+                                                     -0.252     1.748    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/RAMC_D1
+  -------------------------------------------------------------------
+                         required time                          1.748    
+                         arrival time                          -1.341    
+  -------------------------------------------------------------------
+                         slack                                  0.407    
+
+Slack (MET) :             0.416ns  (required time - arrival time)
+  Source:                 i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/RAMB/CLK
+                            (rising edge-triggered cell RAMD32 clocked by hr_rwds'  {rise@2.500ns fall@7.500ns period=10.000ns})
+  Destination:            i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[2]/D
+                            (rising edge-triggered cell FDRE clocked by hr_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             hr_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.000ns  (MaxDelay Path 2.000ns)
+  Data Path Delay:        1.367ns  (logic 1.111ns (81.285%)  route 0.256ns (18.715%))
+  Logic Levels:           0  
+  Timing Exception:       MaxDelay Path 2.000ns -datapath_only
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X2Y206                                      0.000     0.000 r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/RAMB/CLK
+    SLICE_X2Y206         RAMD32 (Prop_ramd32_CLK_O)
+                                                      1.111     1.111 r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_0_5/RAMB/O
+                         net (fo=1, routed)           0.256     1.367    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o0[2]
+    SLICE_X3Y205         FDRE                                         r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[2]/D
+  -------------------------------------------------------------------    -------------------
+
+                         max delay                    2.000     2.000    
+    SLICE_X3Y205         FDRE (Setup_fdre_C_D)       -0.217     1.783    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[2]
+  -------------------------------------------------------------------
+                         required time                          1.783    
+                         arrival time                          -1.367    
+  -------------------------------------------------------------------
+                         slack                                  0.416    
+
+Slack (MET) :             0.431ns  (required time - arrival time)
+  Source:                 i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_12_15/RAMA/CLK
+                            (rising edge-triggered cell RAMD32 clocked by hr_rwds'  {rise@2.500ns fall@7.500ns period=10.000ns})
+  Destination:            i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[12]/D
+                            (rising edge-triggered cell FDRE clocked by hr_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             hr_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.000ns  (MaxDelay Path 2.000ns)
+  Data Path Delay:        1.337ns  (logic 1.113ns (83.220%)  route 0.224ns (16.780%))
+  Logic Levels:           0  
+  Timing Exception:       MaxDelay Path 2.000ns -datapath_only
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X2Y205                                      0.000     0.000 r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_12_15/RAMA/CLK
+    SLICE_X2Y205         RAMD32 (Prop_ramd32_CLK_O)
+                                                      1.113     1.113 r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dpram_reg_0_3_12_15/RAMA/O
+                         net (fo=1, routed)           0.224     1.337    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o0[12]
+    SLICE_X3Y204         FDRE                                         r  i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[12]/D
+  -------------------------------------------------------------------    -------------------
+
+                         max delay                    2.000     2.000    
+    SLICE_X3Y204         FDRE (Setup_fdre_C_D)       -0.232     1.768    i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst/dst_data_o_reg[12]
+  -------------------------------------------------------------------
+                         required time                          1.768    
+                         arrival time                          -1.337    
+  -------------------------------------------------------------------
+                         slack                                  0.431    
 
 
 

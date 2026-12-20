@@ -79,7 +79,7 @@ class PhaseESimulationLogsTest(unittest.TestCase):
     def test_rtl_fixes_log(self):
         txt = (SIM / "rtl_fixes.log").read_text()
         self.assertEqual(re.findall(r"(?m)^(FAIL:|ERROR:|Fatal:)", txt), [])
-        for tag in ("T1a", "T1b/T1d", "T1c", "T2", "T3", "T4", "T5", "T6a", "T6b"):
+        for tag in ("T1a", "T1b/T1d", "T1c", "T2", "T3", "T3b", "T4", "T5", "T6a", "T6b", "T6c"):
             self.assertRegex(txt, rf"(?m)^PASS {re.escape(tag)}:")
         self.assertIn("ALL_RTL_FIXES_PASSED", txt)
 
@@ -266,16 +266,19 @@ class PhaseEVivadoClosureTest(unittest.TestCase):
         for code in ("REQP-1580", "REQP-1839", "REQP-1840"):
             self.assertNotIn(code, drc_txt)
 
-        # CDC audit: 0 Critical inside CORE/, 0 CDC-7 touching CORE/, <= 2 reset-combiner boundary rows on i_ascal/*_reset_na_s1_reg/CLR
+        # CDC audit: 0 Critical inside CORE/, 0 boundary criticals, 0 CDC-7 touching CORE/, 0 sd_cd_i CDC-1
         cdc_lines = (VDIR / "cdc.rpt").read_text().splitlines()
         crit_rows = [ln for ln in cdc_lines if re.match(r"^\s*\d+\s+CDC-\d+\s+Critical\b", ln)]
         self.assertEqual([ln for ln in crit_rows if ln.count("CORE/") >= 2], [])
         boundary_rows = [ln for ln in crit_rows if ln.count("CORE/") == 1]
-        self.assertLessEqual(len(boundary_rows), 2)
+        self.assertEqual(boundary_rows, [])
         self.assertEqual([ln for ln in crit_rows if "CDC-7" in ln and "CORE/" in ln], [])
-        for ln in boundary_rows:
-            self.assertRegex(ln, r"i_ascal/(?:i|o|avl)_reset_na_s1_reg/CLR")
+        self.assertEqual([ln for ln in crit_rows if "sd_cd_i" in ln or "sd2_cd_i" in ln], [])
         self.assertEqual([ln for ln in crit_rows if "rst_pipe_reg" in ln], [])
+
+        # Methodology audit: 0 LUTAR-1 involving i_ascal / reset_na
+        meth_txt = (VDIR / "route" / "methodology.rpt").read_text()
+        self.assertIsNone(re.search(r"LUTAR-1[^\n]*\n(?:.*\n){0,4}.*(?:ascal|reset_na)", meth_txt))
 
         # SD-SPI I/O timing: all 10 SD ports absent from HIGH no_input_delay / no_output_delay
         ct_txt = (VDIR / "check-timing.rpt").read_text()
@@ -308,6 +311,8 @@ class PhaseEVivadoClosureTest(unittest.TestCase):
         self.assertEqual(summary["vivado"]["p1_hardening"]["reqp_1840"], 0)
         self.assertEqual(summary["vivado"]["p1_hardening"]["vivado_12_4739"], 0)
         self.assertEqual(summary["vivado"]["p1_hardening"]["sd_ports_unconstrained_high"], 0)
+        self.assertEqual(summary["vivado"]["p1_hardening"]["sd_cd_cdc1"], 0)
+        self.assertEqual(summary["vivado"]["p1_hardening"]["ascal_lutar1"], 0)
         self.assertEqual(summary["vivado"]["p1_hardening"]["core_boundary_cdc7"], 0)
         self.assertAlmostEqual(summary["vivado"]["p1_hardening"]["u44_logic_wns_ns"], ep_map[("reg_u44_logic", "max")], places=3)
         self.assertEqual(summary["vivado"]["done"], done)

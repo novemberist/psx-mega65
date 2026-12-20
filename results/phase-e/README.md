@@ -31,11 +31,11 @@ Die Top-Level-Integration folgt dem M2M-R6-Gerüst [`top_mega65-r6.vhd`](../../b
 
 | Testbench | Simulator | Kommando | Gemessene Kernwerte | Log |
 |---|---|---|---|---|
-| **RTL-Fix-Regression** | Verilator `5.055` | `verify_rtl_fixes.sh` | Cached BIOS I-Cache Single-Word (`B2`), `loader_active` Ownership (`F04`), `dma_fifo_will_full` 40-Wort-Burst (`R01`), `bridge_idle` (`F05`), Arbiter-Fairness (`F07`), Audio-Reset (`AUD-01`), CD-Ring-Guard/Slot-Lock (`CD-05`/`CD-06`), MemCard-Dirty-Clear/65536 (`MC-03`), QNICE-CRC-/Abort-Drain (`F09`/`MC-02`), `ALL_RTL_FIXES_PASSED` | [`rtl_fixes.log`](sim/rtl_fixes.log) |
+| **RTL-Fix-Regression** | Verilator `5.055` | `verify_rtl_fixes.sh` | Cached BIOS I-Cache Single-Word (`B2`), `loader_active` Ownership (`F04`), `dma_fifo_will_full` 40-Wort-Burst (`R01`), `bridge_idle` (`F05`), Arbiter-Fairness (`F07`), Audio-Reset (`AUD-01` & isoliertes `rst_aud` `T3b`), CD-Ring-Guard/Slot-Lock (`CD-05`/`CD-06`), MemCard-Dirty-Clear/65536 (`MC-03`), QNICE-CRC-/Abort-Drain & isolierte Reset-Recovery/Phantom-ACK (`F09`/`MC-02`/`R-H1`/`R-H2` `T6c`), `ALL_RTL_FIXES_PASSED` | [`rtl_fixes.log`](sim/rtl_fixes.log) |
 | **E1 Pad Mapper** | Verilator `5.055` | `verify_e1_pad.sh` | `keys=14`, `joy1=ok`, `osd_lock=ok`, `combo=4028`, `ALL_E1_PAD_PASSED` | [`e1_pad.log`](sim/e1_pad.log) |
-| **E1 VRAM Bridge** | Verilator `5.055` | `verify_e1_vram_bridge.sh` | `mhz=110`, `bank_mode=0` (`0.880 ms`) & `bank_mode=3` (`0.866 ms`), `writes=1675`, `reads=11169`, `cpu_MB_s=48.009`, Negativkontrolle bestanden, `ALL_E1_VRAM_BRIDGE_PASSED` | [`e1_vram_bridge.log`](sim/e1_vram_bridge.log) |
+| **E1 VRAM Bridge** | Verilator `5.055` | `verify_e1_vram_bridge.sh` | `mhz=110`, `bank_mode=0` (`0.878 ms`) & `bank_mode=3` (`0.864 ms`), `writes=1675`, `reads=11169`, `cpu_MB_s=48.006`, Negativkontrolle bestanden, `ALL_E1_VRAM_BRIDGE_PASSED` | [`e1_vram_bridge.log`](sim/e1_vram_bridge.log) |
 | **E2 QNICE End-to-End** | Vivado XSim `2026.2` | `verify_e2_qnice.sh` | `bios_crc=53954734` (`neg_crc=d711fbf2`), TOC `400w` + `16` CD-Sektoren (`cd_misses=0`), MC1 `128` Sektoren Load + Abort/Commit (`mc_gen=1`, `mc_crc=a17230d7`), Vollsystem `magic=d4505001`, `flags=ff`, `pad=bfd7`, `gte=1400`, `cd=30444301`, `mc=a6a7a4a5`, `aud_valid=5056` (`aud_nz=4254`, `aud_under=0`), `px=76800`, `lines=240`, `tap_crc=010bbc33`, `ALL_E2_QNICE_PASSED` | [`e2_qnice.log`](sim/e2_qnice.log) |
-| **B1 Produktive QNICE-Firmware (E3)** | Vivado XSim `2026.2` | `verify_e3_firmware.sh` | Echte `QNICE`-CPU + assembliertes [`m2m-rom.rom`](../../build/phase-e/m2m-stage/CORE/m2m-rom/m2m-rom.rom) (`446.624 B`, `sha256=1951a3bfb0cc`): EU-Slot `0x120000` volle 512-QWORD-CRC (`bios_crc=53954734`, `0x100000` unberührt), `toc=400`, `16` Preload-Sektoren (`150..165`), Live-CD-Miss-Refill `LBA 180` (`lba180_crc=bf5a27e7`), Live-MC1-Flush `256` SD-Sektoren ab `lba=1067` (`E3_SD_WRITE_CRC crc=585764d6`), UART-Bootfreigabe; Negativlauf `--no-bios`: exakte `Missing /psx/bios.bin` + `E101`-Prüfung (`PASS_E3_NEG_NO_BIOS,reset_kept=1,uart_err=1`); `ALL_E3_FIRMWARE_PASSED` | [`e3_firmware.log`](sim/e3_firmware.log) |
+| **B1 Produktive QNICE-Firmware (E3)** | Vivado XSim `2026.2` | `verify_e3_firmware.sh` | Echte `QNICE`-CPU + assembliertes [`m2m-rom.rom`](../../build/phase-e/m2m-stage/CORE/m2m-rom/m2m-rom.rom) (`451.588 B`, `sha256=6e7c7fccc732`): EU-Slot `0x120000` volle 512-QWORD-CRC (`bios_crc=53954734`, `0x100000` unberührt), `toc=400`, `16` Preload-Sektoren (`150..165`), Live-CD-Miss-Refill `LBA 180` (`lba180_crc=bf5a27e7`), Live-MC1-Flush `256` SD-Sektoren ab `lba=1067` (`E3_SD_WRITE_CRC crc=585764d6`), UART-Bootfreigabe; Negativlauf `--no-bios`: exakte `Missing /psx/bios.bin` + `E101`-Prüfung (`PASS_E3_NEG_NO_BIOS,reset_kept=1,uart_err=1`); `ALL_E3_FIRMWARE_PASSED` | [`e3_firmware.log`](sim/e3_firmware.log) |
 | **P0 Vollintegration QNICE ↔ PSX-Core (E4)** | Vivado XSim `2026.2` | `verify_e4_boot.sh` | Echte `QNICE`-CPU + `m2m-rom.rom` gekoppelt mit vollem `e1_psx_m2m_core` (echte `d_psx_core` CPU + `memorymux.vhd` + `cd_top.vhd` + `memcard.vhd` + `c_sdram_model`): EU-BIOS-Boot `0x120000` ohne Shortcuts (`bios_crc=53954734`), alle 8 BIOS-Selbsttests (`flags=ff`, `cd=30444301`, `mc=a6a7a4a5`), Live-CD-Miss Frame 166 (`cd_misses=1`), direkter MC1-Preload ohne Reset-Deadlock & realer `memcard.vhd`-Rückflush (`mc_gen=1`, `mc_crc=a17230d7`, `E3_SD_WRITE_CRC wr_cnt=256 crc=a17230d7`), `ALL_E4_JOINT_BOOT_PASSED` | [`e4_boot.log`](sim/e4_boot.log) |
 
 ---
@@ -48,40 +48,40 @@ Erzeugt durch [`run_r6_build.sh`](../../phase-e/flow/run_r6_build.sh) (inkl. SHA
 
 | Prüfpunkt | Ergebnis | Schwellwert / Details | Bericht |
 |---|---|---|---|
-| **Setup (`WNS` / `TNS`)** | **`+0,179 ns`** / `0,000 ns` | `0` Failing Endpoints von `131.242` (`hr_rwds → hr_clk` im M2M-HyperRAM; `u44_logic` auf **`+0,991 ns`** durch `b2_arbiter`-Ausgangsregister gehoben) | [`timing.rpt`](vivado/e_r6_sdr110_bm3/timing.rpt) |
-| **Hold (`WHS` / `THS`)** | **`+0,016 ns`** / `0,000 ns` | `0` Failing Endpoints von `130.188` | [`timing_min.rpt`](vivado/e_r6_sdr110_bm3/timing_min.rpt) |
-| **Pulse Width (`WPWS` / `TPWS`)** | **`+0,264 ns`** / `0,000 ns` | `0` Failing Endpoints von `46.050` | [`timing.rpt`](vivado/e_r6_sdr110_bm3/timing.rpt) |
+| **Setup (`WNS` / `TNS`)** | **`+0,200 ns`** / `0,000 ns` | `0` Failing Endpoints von `131.347` (`hr_rwds → hr_clk` im M2M-HyperRAM; `u44_logic` auf **`+1,533 ns`** gehoben) | [`timing.rpt`](vivado/e_r6_sdr110_bm3/timing.rpt) |
+| **Hold (`WHS` / `THS`)** | **`+0,033 ns`** / `0,000 ns` | `0` Failing Endpoints von `130.287` | [`timing_min.rpt`](vivado/e_r6_sdr110_bm3/timing_min.rpt) |
+| **Pulse Width (`WPWS` / `TPWS`)** | **`+0,264 ns`** / `0,000 ns` | `0` Failing Endpoints von `46.090` | [`timing.rpt`](vivado/e_r6_sdr110_bm3/timing.rpt) |
 | **Interne Register-Violations** | **`0` `max` / `0` `min`** | Geprüft über `clk`, `qnice_clk`, `hr_clk`, `audio_clk`, `hdmi_clk`, `psx1..3`, `pixel`, `u44_logic` | [`endpoints.tsv`](vivado/e_r6_sdr110_bm3/endpoints.tsv) |
 | **U44 SDRAM I/O (`110 MHz`)** | **`0` Violations** | `u44_in`: `+0,572 ns` (max) / `+0,540 ns` (min); `u44_out`: `+3,573 ns` (max) / `+0,562 ns` (min) | [`endpoints.tsv`](vivado/e_r6_sdr110_bm3/endpoints.tsv) |
-| **SD-SPI I/O (`sdcard_clk`)** | **`0` Violations** | `qnice_clk → sdcard_clk`: `+1,819 ns` (max) / `+0,218 ns` (min); alle `10` SD-Ports nicht mehr unter `HIGH` unconstrained | [`check-timing.rpt`](vivado/e_r6_sdr110_bm3/check-timing.rpt) |
+| **SD-SPI I/O (`sdcard_clk`)** | **`0` Violations** | `qnice_clk → sdcard_clk`: `+2,672 ns` (max) / `+0,112 ns` (min); alle `10` SD-Ports nicht mehr unter `HIGH` unconstrained | [`check-timing.rpt`](vivado/e_r6_sdr110_bm3/check-timing.rpt) |
 | **U44 DQ IOB Packing** | **`48 / 48` gepackt** | `16 × ILOGICE2.IFF`, `16 × OLOGICE2.OUTFF`, `16 × OLOGICE2.TFF` | [`dq-registers.tsv`](vivado/e_r6_sdr110_bm3/dq-registers.tsv) |
-| **Routing Status** | **`0` Routing-Fehler** | `97.410 / 97.410` routable Nets vollständig geroutet (`137.345` logische Netze gesamt) | [`route_status.rpt`](vivado/e_r6_sdr110_bm3/route_status.rpt) |
-| **Bus Skew** | **`33 / 33` `MET`** | `0` Verletzungen über XPM-QNICE-FIFOs, `ascal` und PSX-Bridges (min Slack `+0,385 ns`) | [`bus-skew.rpt`](vivado/e_r6_sdr110_bm3/bus-skew.rpt) |
-| **DRC** | **`0` Errors / Criticals** | `REQP-1580 = 0` (`U_BUFG_0` `bufgmux_ctrl`), `REQP-1839 = 0`, `REQP-1840 = 0` (`aud_local_rst_q`); nur `DPIP-1`/`DPOP-*` | [`drc.rpt`](vivado/e_r6_sdr110_bm3/drc.rpt) |
+| **Routing Status** | **`0` Routing-Fehler** | `97.457 / 97.457` routable Nets vollständig geroutet (`137.392` logische Netze gesamt) | [`route_status.rpt`](vivado/e_r6_sdr110_bm3/route_status.rpt) |
+| **Bus Skew** | **`33 / 33` `MET`** | `0` Verletzungen über XPM-QNICE-FIFOs, `ascal` und PSX-Bridges (min Slack `+0,469 ns`) | [`bus-skew.rpt`](vivado/e_r6_sdr110_bm3/bus-skew.rpt) |
+| **DRC** | **`0` Errors / Criticals** | `REQP-1580 = 0` (`U_BUFG_0` `bufgmux_ctrl`), `REQP-1839 = 0`, `REQP-1840 = 0` (`aud_local_rst_q` + `avl_armed`); nur `DPIP-1`/`DPOP-*` | [`drc.rpt`](vivado/e_r6_sdr110_bm3/drc.rpt) |
 | **Ignorierte Exceptions** | **`0` in `CORE/` / `phase-e`** | Nur `3` bekannte Upstream-M2M-XPM-Einträge (`src_arst`); `0` `Vivado 12-4739` in `vivado.log` | [`exceptions.rpt`](vivado/e_r6_sdr110_bm3/exceptions.rpt) |
-| **CDC-Audit (`report_cdc`)** | **`0` interne `CORE/` / `0` `CDC-7` am Rand** | `107` Critical gesamt (`105` rein M2M inkl. `21` `sd_cd_i` nach Constraint; `2` M2M↔CORE `CDC-10`/`CDC-12` auf 2-FF `ascal/*_reset_na_s1_reg/CLR`; `0` in `CORE/`) | [`cdc.rpt`](vivado/e_r6_sdr110_bm3/cdc.rpt) |
+| **CDC-Audit (`report_cdc`)** | **`0` `CORE/` / `0` Boundary / `0` `sd_cd` `CDC-1`** | `82` Critical gesamt (`82` rein im M2M-Framework; `0` in `CORE/`, `0` M2M↔CORE, `0` `ascal`-`LUTAR-1`) | [`cdc.rpt`](vivado/e_r6_sdr110_bm3/cdc.rpt) |
 
 ### 3.2 Domain-Timing (`endpoints.tsv`)
 
 | Domäne | Periode / Edge-Requirement | `max` Slack (`ns`) | `min` Slack (`ns`) |
 |---|---|---|---|
-| `clk` (`100 MHz`) | `10,000 ns` | `+3,060` | `+0,132` |
-| `qnice_clk` (`50 MHz`, `20,000 ns` / Halbzyklus `10,000 ns` bei Negedge) | `10,000 ns` | `+1,302` | `+0,073` |
-| `hr_clk` (`100 MHz`) | `10,000 ns` | `+2,660` | `+0,090` |
-| `audio_clk` (`12,288 MHz`) | `81,380 ns` | `+62,371` | `+0,098` |
-| `hdmi_clk` (`74,25 MHz`) | `13,468 ns` | `+2,590` | `+0,037` |
-| `psx1` (`33,87 MHz`, `max` auf `psx2 → psx1`-Halbzyklus `14,763 ns`) | `14,763 ns` | `+4,901` | `+0,036` |
-| `psx2` (`67,74 MHz`) | `14,763 ns` | `+1,326` | `+0,016` |
-| `psx3` (`101,61 MHz`) | `9,842 ns` | `+2,159` | `+0,087` |
-| `pixel` (`53,69 MHz`, `18,624 ns` / Halbzyklus `9,312 ns`) | `9,312 ns` | `+7,179` | `+0,038` |
-| `u44_logic` (`110 MHz`) | `9,091 ns` | `+0,991` | `+0,088` |
+| `clk` (`100 MHz`) | `10,000 ns` | `+1,883` | `+0,121` |
+| `qnice_clk` (`50 MHz`, `20,000 ns` / Halbzyklus `10,000 ns` bei Negedge) | `10,000 ns` | `+1,033` | `+0,061` |
+| `hr_clk` (`100 MHz`) | `10,000 ns` | `+2,403` | `+0,094` |
+| `audio_clk` (`12,288 MHz`) | `81,380 ns` | `+62,891` | `+0,083` |
+| `hdmi_clk` (`74,25 MHz`) | `13,468 ns` | `+2,585` | `+0,053` |
+| `psx1` (`33,87 MHz`, `max` auf `psx2 → psx1`-Halbzyklus `14,763 ns`) | `14,763 ns` | `+5,464` | `+0,033` |
+| `psx2` (`67,74 MHz`) | `14,763 ns` | `+1,086` | `+0,053` |
+| `psx3` (`101,61 MHz`) | `9,842 ns` | `+3,337` | `+0,065` |
+| `pixel` (`53,69 MHz`, `18,624 ns` / Halbzyklus `9,312 ns`) | `9,312 ns` | `+6,935` | `+0,043` |
+| `u44_logic` (`110 MHz`) | `9,091 ns` | `+1,533` | `+0,117` |
 
 ### 3.3 Post-Route-Ressourcenverbrauch (`xc7a200tfbg484-2`)
 
 | Ressource | Belegt (`mega65_r6`) | Verfügbar | Auslastung | Verbleibende Reserve | Davon `CORE` (`u_psx_m2m`) | Davon `i_framework` |
 |---|---:|---:|---:|---:|---:|---:|
-| **Slice LUTs** | `56.295` | `133.800` | `42,07 %` | `77.505` (`57,93 %`) | `42.148` | `14.108` |
-| **Slice Registers (FFs)** | `42.142` | `267.600` | `15,75 %` | `225.458` (`84,25 %`) | `30.405` | `11.678` |
+| **Slice LUTs** | `56.337` | `133.800` | `42,11 %` | `77.463` (`57,89 %`) | `42.186` | `14.110` |
+| **Slice Registers (FFs)** | `42.182` | `267.600` | `15,76 %` | `225.418` (`84,24 %`) | `30.415` | `11.708` |
 | **Block RAM Tiles** | `323,5` | `365` | `88,63 %` | `41,5` (`11,37 %`) | `268,0` (`252×36 + 32×18`) | `55,5` (`47×36 + 17×18`) |
 | **DSP48E1** | `161` | `740` | `21,76 %` | `579` (`78,24 %`) | `103` | `58` |
 | **MMCME2_ADV** | `6` | `10` | `60,00 %` | `4` | — | — |
@@ -122,14 +122,13 @@ Konfiguriert in [`config.vhd`](../../phase-e/m2m/config.vhd) (`OPTM_SIZE = 38`, 
 - **`/psx/saves/card1_a.mcd` / `card1_b.mcd` + `card1.meta`** (Dual A/B) oder **`/psx/saves/card1.mcd`** / `/psx/card1.mcd`: `128 KiB` Memory-Card-1-Images, vor Core-Reset-Freigabe reset-unabhängig direkt über Window `0x0002` + `PSX$MC_CMD[5..6]` in den `d3_memcard_store`-BRAM geladen, im Betrieb über `PSX_SERVICE_TICK` / manuelles Save mit ~2 s Debounce sowie SD-Hot-Swap-/Buffer-Kohärenzschutz zurückgeschrieben (`PSX_F32_WR_BLK` + `f32_fflush` + `65536w`-Commit-Verify).
 - **OSD-Steuerung (`config.vhd` Gruppen `8..12`):** `Load CD (.p65)`, `Eject / Swap Disc`, `Save MemCard 1`, `BIOS Region: EU/US/JP`, `Reset PSX` (inkl. Menü-Wiederherstellung und Rücksetzen der Momentary-CFM-Bits).
 
-### Gestufter Hardware-Bring-up (MEGA65 R6) & P1-Hardware-Härtung
+### Gestufter Hardware-Bring-up (MEGA65 R6) & P1/Block-E-Hardware-Härtung
 
-1. **Verifikation ohne Hardware (abgeschlossen inkl. P0 & P1):** Alle Simulationen (`verify_rtl_fixes.sh`, `verify_e1_pad.sh`, `verify_e1_vram_bridge.sh`, `verify_e2_qnice.sh`, `verify_e3_firmware.sh`, `verify_e4_boot.sh`), Full-Chip-Closure (`mega65_r6_routed.dcp`) und `python3 -B -m unittest discover -s tests -q`.
-2. **P1-Hardware-Härtung (abgeschlossen):**
-   - `H1`: `b2_arbiter`-Ausgangsregister heben `u44_logic` auf **`+0,991 ns`** (über alle PSX/CORE-Domänen `>= +0,991 ns`; Global-`WNS` = `+0,179 ns` im M2M-HyperRAM `hr_rwds → hr_clk`).
-   - `H9` & `F06`: Registrierter `aud_local_rst_q` eliminiert alle `26` Audio-FIR-BRAM-Async-DRCs (`REQP-1839/1840 = 0`); symmetrischer Reset (`u_sdram_phy.rst_i = b1_rst1x`, `aud_rst_1x` für FIFO-Schreibzeiger, `memorymux_reset_fix`).
-   - `H4` / `H5` / `H8`: 2-FF-`ASYNC_REG`-Reset-Ketten in `ascal.vhd` (`0` `CDC-7` am Core-Rand; verbleibende `2` M2M↔CORE `CDC-10`/`CDC-12` auf `i_ascal/*_reset_na_s1_reg/CLR`), `common.xdc:122` ersetzt (`0` `Vivado 12-4739` / Critical Warnings), HDMI-`U_BUFG_0` auf `bufgmux_ctrl` (`REQP-1580 = 0`).
-   - `H3` & `T1`/`T2`: SD-SPI-I/O-Constraints (`sdcard_clk`: `+1,819 ns` max / `+0,218 ns` min, `0` ungeschützte `HIGH`-SD-Ports) sowie Bereinigung veralteter `done.txt`/`endpoints.tsv` vor jedem `build_r6.tcl`-Lauf.
+1. **Verifikation ohne Hardware (abgeschlossen inkl. P0, P1 & Block E):** Alle Simulationen (`verify_rtl_fixes.sh` inkl. `T3b`/`T6c`, `verify_e1_pad.sh`, `verify_e1_vram_bridge.sh`, `verify_e2_qnice.sh`, `verify_e3_firmware.sh`, `verify_e4_boot.sh`), Full-Chip-Closure (`mega65_r6_routed.dcp`) und `python3 -B -m unittest discover -s tests -q`.
+2. **P1- & Block-E-Hardware-Härtung (abgeschlossen):**
+   - `H1` / `M1`: `b2_arbiter`-Ausgangsregister + `ctrl_fire`-Turnaround (`wr_wait <= 7`) heben `reg_u44_logic` auf **`+1,533 ns`** (alle synchronen CORE-Taktdomänen `>= +1,086 ns`; Global-`WNS = +0,200 ns` im M2M-HyperRAM `hr_rwds → hr_clk`).
+   - `H9` / `F06` / `R-H1`–`R-H4`: Registrierter `aud_local_rst_q` (`L1`: `INIT=1`) + `avl_armed`-Ausgangs-Gate in `ascal.vhd` (`REQP-1839/1840 = 0`), HDMI-`U_BUFG_0` auf `bufgmux_ctrl` mit `MUX_WAIT` über `rsto_req='1'` (`REQP-1580 = 0`), registrierter `hr_clk_i`-`vid_rst_hr`-Synchronisierer in `digital_pipeline.vhd` (**`0` Boundary-Criticals**, **`0` `ascal`-`LUTAR-1`**, **`0` `Vivado 12-4739`**), `e2_qnice_bridge.sv` Lock-Loss-/Phantom-ACK-Schutz sowie `cd_top_abort_fix`.
+   - `SD-Hot-Swap` / `H3` (`C01`, `H01`–`H05`, `M01`): 2-FF-`sd_cd`-Synchronizer + 100-ms-`s_reset_controller`-Fix in `sdmux.vhd` (**`0` `sd*_cd_i` `CDC-1`**), `FAT32$FLUSH` `R9=0`-Schutz, `PSX_INVAL_SDBUF` / `PSX_SD_MOUNTED`-Fix ohne `HANDLE_DEV`-Korruption, `sdmux`-Lock & Sektor-Check im `256`-Sektor-MC-Flush, `card1.meta`-Persistenz vor `mc_save_commit`, `PSX_REMOUNT_SD` und sicheres BIOS-Regions-Rollback.
 3. **Stufe 1 – Bitstream lokal erzeugen (nur manuell am Board-PC):** Routed Checkpoint in Vivado öffnen und `.bit`/`.cor` lokal generieren (siehe Abschnitt 6).
 4. **Stufe 2 – M2M-Start & SD-Mount:** `.cor` via JTAG oder SD-Slot laden; Welcome-Screen/Help-Menü (`WHS`), `720p50`/`60`-HDMI-Ausgabe und `STATUS` (`0x0003`: `ctrl_initialized=1`) prüfen.
 5. **Stufe 3 – BIOS- & P65CD-Smoke-Boot:** `512 KiB` PSX-BIOS laden, CRC-32 vergleichen, `core_reset_req` freigeben und `e2_qnice`-Telemetrie (`tap_frame_count`, `aud_active`, `max_refresh_gap`) im Betrieb prüfen.

@@ -382,6 +382,8 @@ module rtl_fixes_tb;
     // 6. DUT: e2_qnice_bridge
     // =========================================================================
     reg         q_rst = 1'b1;
+    reg         e2_rst_1x_iso = 1'b0;
+    reg         e2_rst_sdr_iso = 1'b0;
     reg  [27:0] q_addr = 28'd0;
     reg  [15:0] q_wdata = 16'd0;
     wire [15:0] q_rdata;
@@ -436,7 +438,7 @@ module rtl_fixes_tb;
         .we_i(q_we),
         .wait_o(q_wait),
         .clk1x(clk1x_sync),
-        .rst1x(q_rst),
+        .rst1x(q_rst || e2_rst_1x_iso),
         .b1_locked_i(1'b1),
         .core_reset_req_o(e2_core_rst),
         .biosregion_o(e2_bios_reg),
@@ -452,7 +454,7 @@ module rtl_fixes_tb;
         .rst3x(q_rst),
         .bridge_idle_i(1'b1),
         .clk_sdr(clk_sdr),
-        .rst_sdr(q_rst),
+        .rst_sdr(q_rst || e2_rst_sdr_iso),
         .ctrl_initialized_i(1'b1),
         .refresh_late_i(1'b0),
         .max_refresh_gap_i(11'd0),
@@ -577,7 +579,7 @@ module rtl_fixes_tb;
     /* verilator lint_off UNUSEDSIGNAL */
     reg [15:0] rtmp;
     /* verilator lint_on UNUSEDSIGNAL */
-    reg [15:0] rlo, rhi;
+    reg [15:0] rlo, rhi, rlo2, rhi2;
     integer    cache_wr_cnt, start_cache_wr_cnt;
     reg [3:0]  seen_cache_wr;
     reg [31:0] seen_cache_data;
@@ -892,6 +894,26 @@ module rtl_fixes_tb;
             $display("PASS T3: AUD-01 rst_1x propagated cleanly to clk_aud");
         end
 
+        // Test 3b: isolated rst_aud -> clk1x FIFO write-pointer reset (F06 symmetry)
+        for (i = 0; i < 8; i = i + 1) begin
+            @(posedge clk1x_sync);
+            d1_strobe <= 1'b1;
+            @(posedge clk1x_sync);
+            d1_strobe <= 1'b0;
+            repeat (4) @(posedge clk1x_sync);
+        end
+        if (d1_level == 7'd0) fail("T3b audio FIFO level did not rise before isolated rst_aud");
+        @(posedge clk_aud);
+        d1_rst_aud <= 1'b1;
+        repeat (10) @(posedge clk_aud);
+        d1_rst_aud <= 1'b0;
+        repeat (40) @(posedge clk1x_sync);
+        if (d1_active || (d1_level != 7'd0)) begin
+            fail($sformatf("T3b isolated rst_aud failed to reset FIFO level (active=%0b level=%0d)", d1_active, d1_level));
+        end else begin
+            $display("PASS T3b: F06 isolated rst_aud reset FIFO write pointer cleanly");
+        end
+
         // ---------------------------------------------------------------------
         // Test 4: D2 CD Ring (idx>=1176 guard, slot-fill lock, mid-commit miss clear)
         // ---------------------------------------------------------------------
@@ -1122,6 +1144,41 @@ module rtl_fixes_tb;
             fail($sformatf("T6b MC-02 abort drain issue: acks=%0d exp_after_abort=%0d xfer_busy=%0b", ack_seen, exp_abort_seen, rtmp[2]));
         end else begin
             $display("PASS T6b: E2 QNICE MemCard mid-save abort drained %0d blocks cleanly (xfer_busy=%0b)", ack_seen, rtmp[2]);
+        end
+
+        // ---------------------------------------------------------------------
+        // Test 6c: R-H1 isolated rst1x recovery (even toggle) & R-H2 rst_sdr phantom-ACK guard
+        // ---------------------------------------------------------------------
+        q_write(28'h0000002, 16'h0782); // loader_active=1, core_reset_req=0 (first write)
+        q_write(28'h0000002, 16'h0782); // second write ensures q2_ctrl_tog_q == 0 (even parity)
+        repeat (16) @(posedge clk1x_sync);
+        if (e2_core_rst !== 1'b0) fail("T6c expected core_reset_req_o == 0 before isolated rst1x");
+        e2_rst_1x_iso <= 1'b1;
+        repeat (8) @(posedge clk1x_sync);
+        if (e2_core_rst !== 1'b1) fail("T6c expected core_reset_req_o == 1 during isolated rst1x");
+        e2_rst_1x_iso <= 1'b0;
+        repeat (16) @(posedge clk1x_sync);
+        if (e2_core_rst !== 1'b0) begin
+            fail("T6c R-H1 core_reset_req_o wedged after isolated rst1x with even q2_ctrl_tog_q");
+        end
+        // Start in-flight loader write and reset clk_sdr before ready/done
+        q_write(28'h0000016, 16'h0004); // clean CRC while idle
+        q_read(28'h0000017, rlo);
+        q_read(28'h0000018, rhi);
+        q_write(28'h0000016, 16'h0001); // launch write, ready stays 0
+        repeat (4) @(posedge clk_sdr);
+        e2_rst_sdr_iso <= 1'b1;
+        repeat (8) @(posedge clk_sdr);
+        e2_rst_sdr_iso <= 1'b0;
+        repeat (24) @(posedge qnice_clk);
+        q_read(28'h0000016, rtmp);
+        q_read(28'h0000017, rlo2);
+        q_read(28'h0000018, rhi2);
+        if (rtmp[0] || rtmp[2] || ({rhi2, rlo2} !== {rhi, rlo})) begin
+            fail($sformatf("T6c R-H2 rst_sdr phantom ACK: busy=%0b wr_done=%0b crc=%08X(exp %08X)",
+                           rtmp[0], rtmp[2], {rhi2, rlo2}, {rhi, rlo}));
+        end else begin
+            $display("PASS T6c: R-H1/R-H2 isolated rst1x recovery & rst_sdr phantom-ACK guard passed");
         end
 
         if (err_cnt == 0) begin

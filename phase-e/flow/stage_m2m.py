@@ -39,6 +39,7 @@ _d_stage = _load_mod("phase_d_stage_core", ROOT / "phase-d" / "flow" / "stage_co
 savestate_cdc = _c_stage.savestate_cdc
 memcard_retry_fix = _d_stage.memcard_retry_fix
 memorymux_reset_fix = _d_stage.memorymux_reset_fix
+cd_top_abort_fix = _d_stage.cd_top_abort_fix
 
 M2M_SRC = ROOT / "build" / "phase-a" / "demo" / "m2m"
 PSX_SRC = ROOT / "build" / "phase-b1" / "psx"
@@ -121,6 +122,8 @@ def stage_psx_core() -> dict:
             )
         if name == "memcard.vhd":
             data = memcard_retry_fix(data, changes)
+        if name == "cd_top.vhd":
+            data = cd_top_abort_fix(data, changes)
         if name in gpu_files:
             data = port_protect(name, data, changes)
         (rtl_dir / name).write_text(data)
@@ -318,11 +321,13 @@ def patch_ascal_and_hdmi_and_xdc(m2m_root: Path) -> None:
         "ascal ASYNC_REG attr decl",
     )
     for sig in ("i_reset_na", "avl_reset_na", "o_reset_na"):
+        extra = "  SIGNAL avl_armed : std_logic;\n" if sig == "avl_reset_na" else ""
         ascal = replace_once(
             ascal,
             f"  SIGNAL {sig} : std_logic;\n",
             f"  SIGNAL {sig}_s1 : std_logic;\n"
             f"  SIGNAL {sig} : std_logic;\n"
+            f"{extra}"
             f'  ATTRIBUTE ASYNC_REG OF {sig}_s1 : SIGNAL IS "TRUE";\n'
             f'  ATTRIBUTE ASYNC_REG OF {sig} : SIGNAL IS "TRUE";\n',
             f"ascal {sig} sync decl",
@@ -340,7 +345,64 @@ def patch_ascal_and_hdmi_and_xdc(m2m_root: Path) -> None:
         "  avl_reset_na    <= '0' WHEN reset_na='0' ELSE avl_reset_na_s1 WHEN rising_edge(avl_clk);\n",
         "ascal 2-ff reset syncs",
     )
+    ascal = replace_once(
+        ascal,
+        "      avl_read_i<='0';\n      --avl_write_i<='0';\n",
+        "      avl_read_i<='0';\n      --avl_write_i<='0';\n      avl_armed<='0';\n",
+        "ascal clear avl_armed on async reset",
+    )
+    ascal = replace_once(
+        ascal,
+        "    ELSIF rising_edge(avl_clk) THEN\n"
+        "      ----------------------------------\n",
+        "    ELSIF rising_edge(avl_clk) THEN\n"
+        "      avl_armed<='1';\n"
+        "      ----------------------------------\n",
+        "ascal arm avl_write synchronously after reset",
+    )
+    ascal = replace_once(
+        ascal,
+        "  avl_read<=avl_read_i;\n"
+        "  avl_write<=avl_write_i;\n",
+        "  avl_read<=avl_read_i;\n"
+        "  avl_write<=avl_write_i AND avl_armed;\n",
+        "ascal gate avl_write with avl_armed",
+    )
     ascal_p.write_text(ascal)
+
+    dig_p = m2m_root / "vhdl" / "av_pipeline" / "digital_pipeline.vhd"
+    dig = dig_p.read_text()
+    dig = replace_once(
+        dig,
+        "   signal reset_na               : std_logic;            -- Asynchronous reset, active low\n",
+        "   attribute ASYNC_REG           : string;\n"
+        "   signal vid_rst_hr_s1          : std_logic := '1';\n"
+        "   signal vid_rst_hr_s2          : std_logic := '1';\n"
+        '   attribute ASYNC_REG of vid_rst_hr_s1 : signal is "TRUE";\n'
+        '   attribute ASYNC_REG of vid_rst_hr_s2 : signal is "TRUE";\n'
+        "   signal reset_na               : std_logic := '0';     -- Registered in hr_clk_i, active low\n",
+        "digital_pipeline ascal reset decl",
+    )
+    dig = replace_once(
+        dig,
+        "   reset_na <= not (video_rst_i or hr_rst_i);\n",
+        "   p_ascal_reset_na : process (hr_clk_i)\n"
+        "   begin\n"
+        "      if rising_edge(hr_clk_i) then\n"
+        "         if hr_rst_i = '1' then\n"
+        "            vid_rst_hr_s1 <= '1';\n"
+        "            vid_rst_hr_s2 <= '1';\n"
+        "            reset_na      <= '0';\n"
+        "         else\n"
+        "            vid_rst_hr_s1 <= video_rst_i;\n"
+        "            vid_rst_hr_s2 <= vid_rst_hr_s1;\n"
+        "            reset_na      <= not vid_rst_hr_s2;\n"
+        "         end if;\n"
+        "      end if;\n"
+        "   end process p_ascal_reset_na;\n",
+        "digital_pipeline registered reset_na",
+    )
+    dig_p.write_text(dig)
 
     xdc_p = m2m_root / "common.xdc"
     xdc = xdc_p.read_text()
@@ -354,6 +416,87 @@ def patch_ascal_and_hdmi_and_xdc(m2m_root: Path) -> None:
 
     vclk_p = m2m_root / "vhdl" / "controllers" / "HDMI" / "video_out_clock.vhd"
     vclk = vclk_p.read_text()
+    vclk = replace_once(
+        vclk,
+        "  signal clki_div     : std_logic;                     -- Input clock divided by 2\n",
+        "  signal clki_div     : std_logic := '0';              -- Input clock divided by 2\n",
+        "video_out_clock clki_div init",
+    )
+    vclk = replace_once(
+        vclk,
+        "    lock_wait                                          -- wait for reconfig to complete\n"
+        "  );\n"
+        "  signal cfg_state    : cfg_state_t;\n"
+        "  signal clk_mux      : std_logic;\n",
+        "    lock_wait,                                         -- wait for reconfig to complete\n"
+        "    mux_wait                                           -- wait for BUFGMUX switch before releasing OSERDES reset\n"
+        "  );\n"
+        "  signal cfg_state    : cfg_state_t := idle;\n"
+        "  signal clk_mux      : std_logic := '0';\n",
+        "video_out_clock mux_wait state",
+    )
+    vclk = replace_once(
+        vclk,
+        "            clk_mux   <= '0';                              -- Switch to alternate clock\n"
+        "            cfg_cnt   <= \"11\";\n"
+        "            cfg_state <= RESET_WAIT;\n"
+        "          end if;\n"
+        "        when RESET_WAIT =>                                 -- Wait for clock switching to take effect\n"
+        "          if cfg_cnt /= \"00\" then\n"
+        "            cfg_cnt <= std_logic_vector(unsigned(cfg_cnt) - 1);\n"
+        "          else\n"
+        "            rsto_req  <= '1';\n"
+        "            cfg_rst   <= '1';\n"
+        "            cfg_state <= RESET;\n"
+        "          end if;\n",
+        "            rsto_req  <= '1';                              -- Hold OSERDESE2 in reset before switching clock mux\n"
+        "            cfg_cnt   <= \"11\";\n"
+        "            cfg_state <= RESET_WAIT;\n"
+        "          end if;\n"
+        "        when RESET_WAIT =>                                 -- Wait for OSERDES reset before switching clock mux\n"
+        "          if cfg_cnt /= \"00\" then\n"
+        "            cfg_cnt <= std_logic_vector(unsigned(cfg_cnt) - 1);\n"
+        "          else\n"
+        "            clk_mux   <= '0';                              -- Switch to alternate clock\n"
+        "            cfg_rst   <= '1';\n"
+        "            cfg_state <= RESET;\n"
+        "          end if;\n",
+        "video_out_clock rsto_req before clk_mux",
+    )
+    vclk = replace_once(
+        vclk,
+        "        when LOCK_WAIT =>                                  -- wait for MMCM to lock\n"
+        "          cfg_rst <= '0';\n"
+        "          if locked_s = '1' then                           -- all done\n"
+        "            cfg_state <= IDLE;\n"
+        "            rsto_req  <= '0';\n"
+        "            clk_mux   <= '1';                              -- Switch to new clock\n"
+        "          end if;\n",
+        "        when LOCK_WAIT =>                                  -- wait for MMCM to lock\n"
+        "          cfg_rst <= '0';\n"
+        "          if locked_s = '1' then                           -- switch clock mux while OSERDES remains in reset\n"
+        "            clk_mux   <= '1';\n"
+        "            cfg_cnt   <= \"11\";\n"
+        "            cfg_state <= MUX_WAIT;\n"
+        "          end if;\n"
+        "        when MUX_WAIT =>                                   -- wait for clock switch before releasing OSERDES reset\n"
+        "          if cfg_cnt /= \"00\" then\n"
+        "            cfg_cnt <= std_logic_vector(unsigned(cfg_cnt) - 1);\n"
+        "          else\n"
+        "            rsto_req  <= '0';\n"
+        "            cfg_state <= IDLE;\n"
+        "          end if;\n",
+        "video_out_clock mux_wait before rsto_req release",
+    )
+    vclk = replace_once(
+        vclk,
+        "      if rsti = '1' then                                   -- full reset\n\n"
+        "        sel_prev  <= (others => '1');                      -- force reconfig\n",
+        "      if rsti = '1' then                                   -- full reset\n\n"
+        "        clk_mux   <= '0';                                  -- return mux to backup clock safely\n"
+        "        sel_prev  <= (others => '1');                      -- force reconfig\n",
+        "video_out_clock rsti clk_mux",
+    )
     vclk = replace_once(
         vclk,
         "  U_BUFG_0: component bufg\n"
@@ -371,6 +514,114 @@ def patch_ascal_and_hdmi_and_xdc(m2m_root: Path) -> None:
         "video_out_clock U_BUFG_0 bufgmux_ctrl",
     )
     vclk_p.write_text(vclk)
+
+    sdmux_p = m2m_root / "vhdl" / "QNICE" / "sdmux.vhd"
+    sdmux = sdmux_p.read_text()
+    sdmux = replace_once(
+        sdmux,
+        "signal fsm_current_mode : std_logic;\n",
+        "signal fsm_current_mode : std_logic;\n"
+        "attribute ASYNC_REG     : string;\n"
+        "signal sd_tray_det_s1   : std_logic := '1';\n"
+        "signal sd_tray_det_s2   : std_logic := '1';\n"
+        "signal sd_back_det_s1   : std_logic := '1';\n"
+        "signal sd_back_det_s2   : std_logic := '1';\n"
+        'attribute ASYNC_REG of sd_tray_det_s1 : signal is "TRUE";\n'
+        'attribute ASYNC_REG of sd_tray_det_s2 : signal is "TRUE";\n'
+        'attribute ASYNC_REG of sd_back_det_s1 : signal is "TRUE";\n'
+        'attribute ASYNC_REG of sd_back_det_s2 : signal is "TRUE";\n',
+        "sdmux 2-ff detect decl",
+    )
+    sdmux = replace_once(
+        sdmux,
+        "   detected_int_o    <= not sd_tray_detect_i;\n"
+        "   detected_ext_o    <= not sd_back_detect_i;\n",
+        "   detected_int_o    <= not sd_tray_det_s2;\n"
+        "   detected_ext_o    <= not sd_back_det_s2;\n",
+        "sdmux synced detect outputs",
+    )
+    sdmux = replace_once(
+        sdmux,
+        "         if sysreset_i = '1' then\n"
+        "            mux_state      <= s_reset;\n"
+        "            active         <= '0';           -- default: internal card (bottom tray)\n"
+        "            counter        <= RESET_MAX_CNT;\n"
+        "            current_mode   <= '0';\n"
+        "         else\n"
+        "            mux_state      <= fsm_nextstate;\n"
+        "            active         <= fsm_active;\n"
+        "            counter        <= fsm_counter;\n"
+        "            current_mode   <= fsm_current_mode;\n"
+        "         end if;\n",
+        "         if sysreset_i = '1' then\n"
+        "            mux_state      <= s_reset;\n"
+        "            active         <= '0';           -- default: internal card (bottom tray)\n"
+        "            counter        <= 3;\n"
+        "            current_mode   <= '0';\n"
+        "            sd_tray_det_s1 <= '1';\n"
+        "            sd_tray_det_s2 <= '1';\n"
+        "            sd_back_det_s1 <= '1';\n"
+        "            sd_back_det_s2 <= '1';\n"
+        "         else\n"
+        "            mux_state      <= fsm_nextstate;\n"
+        "            active         <= fsm_active;\n"
+        "            counter        <= fsm_counter;\n"
+        "            current_mode   <= fsm_current_mode;\n"
+        "            sd_tray_det_s1 <= sd_tray_detect_i;\n"
+        "            sd_tray_det_s2 <= sd_tray_det_s1;\n"
+        "            sd_back_det_s1 <= sd_back_detect_i;\n"
+        "            sd_back_det_s2 <= sd_back_det_s1;\n"
+        "         end if;\n",
+        "sdmux 2-ff detect sync process",
+    )
+    sdmux = replace_once(
+        sdmux,
+        "         when s_reset =>\n"
+        "            fsm_nextstate     <= s_select_card;     \n\n"
+        "            fsm_active        <= '0';\n"
+        "            fsm_counter       <= RESET_MAX_CNT;\n"
+        "            fsm_current_mode  <= mode_i;\n",
+        "         when s_reset =>\n"
+        "            fsm_active        <= '0';\n"
+        "            fsm_current_mode  <= mode_i;\n"
+        "            if counter = 0 then\n"
+        "               fsm_nextstate  <= s_select_card;\n"
+        "               fsm_counter    <= RESET_MAX_CNT;\n"
+        "            else\n"
+        "               fsm_nextstate  <= s_reset;\n"
+        "               fsm_counter    <= counter - 1;\n"
+        "            end if;\n",
+        "sdmux wait 2-ff detect settle in s_reset",
+    )
+    sdmux = replace_once(
+        sdmux,
+        "         when s_reset_controller =>\n"
+        "            fsm_nextstate  <= s_idle;\n"
+        "            if counter = 0 then\n",
+        "         when s_reset_controller =>\n"
+        "            if counter = 0 then\n",
+        "sdmux keep 100ms controller reset counter",
+    )
+    sdmux_p.write_text(sdmux)
+
+    fat_p = m2m_root / "QNICE" / "monitor" / "fat32_library.asm"
+    fat = fat_p.read_text()
+    fat = replace_once(
+        fat,
+        "FAT32$FLUSH     INCRB\n\n"
+        "                ; Due the FAT32$DEV_BUFFERED_FDH system, there are situations\n"
+        "                ; where FLUSH is called with R8 = 0. Do nothing in this case.\n"
+        "                CMP     0, R8\n"
+        "                RBRA    _FAT32$FLUSH_Z, Z\n",
+        "FAT32$FLUSH     INCRB\n\n"
+        "                ; Due the FAT32$DEV_BUFFERED_FDH system, there are situations\n"
+        "                ; where FLUSH is called with R8 = 0. Return R9=0 (OK).\n"
+        "                XOR     R9, R9\n"
+        "                CMP     0, R8\n"
+        "                RBRA    _FAT32$FLUSH_Z, Z\n",
+        "fat32_library FAT32$FLUSH R9=0 on R8=0",
+    )
+    fat_p.write_text(fat)
 
 
 def patch_interlace_video(m2m_root: Path) -> None:

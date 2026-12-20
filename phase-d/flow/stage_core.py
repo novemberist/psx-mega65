@@ -60,6 +60,27 @@ def memorymux_reset_fix(data: str, changes: dict) -> str:
     return data.replace(target, repl, 1)
 
 
+def cd_top_abort_fix(data: str, changes: dict) -> str:
+    """Allow SFETCH_HPSACK in cd_top.vhd to abort cleanly when hasCD drops to '0' (H03)."""
+    target = (
+        "               when SFETCH_HPSACK => \n"
+        "                  if (cd_hps_ack = '1') then\n"
+    )
+    repl = (
+        "               when SFETCH_HPSACK => \n"
+        "                  if (hasCD = '0') then\n"
+        "                     cd_hps_req       <= '0';\n"
+        "                     sectorFetchState <= SFETCH_IDLE;\n"
+        "                  elsif (cd_hps_ack = '1') then\n"
+    )
+    if data.count(target) != 1:
+        raise ValueError("Expected unique SFETCH_HPSACK block in cd_top.vhd")
+    changes["cd_top_abort_hascd0"] = (
+        "Abort pending SFETCH_HPSACK cleanly in cd_top.vhd when hasCD='0'"
+    )
+    return data.replace(target, repl, 1)
+
+
 def main() -> None:
     verify(SOURCE)
     if OUT.exists():
@@ -103,6 +124,8 @@ def main() -> None:
             changes["export_file_io"] = "Disabled export.vhd host file dumper when is_simu=1"
         if name == "memcard.vhd":
             data = memcard_retry_fix(data, changes)
+        if name == "cd_top.vhd":
+            data = cd_top_abort_fix(data, changes)
         if name == "memorymux.vhd":
             data = memorymux_reset_fix(data, changes)
         if name in gpu_files:

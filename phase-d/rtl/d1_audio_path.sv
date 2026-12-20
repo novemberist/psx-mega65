@@ -46,10 +46,12 @@ module d1_audio_path #(
     wire        fifo_r_empty;
     wire        fifo_r_en;
 
-    // Plain synchronous reset FFs (no async preset/clear) avoid REQP-1839/1840 on FIR BRAMs
-    (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *) reg rst1x_aud_s1, rst1x_aud_s2;
-    (* DONT_TOUCH = "TRUE" *) reg aud_local_rst_q;
-    (* DONT_TOUCH = "TRUE" *) reg rst_aud_req_q;
+    // Plain synchronous reset FFs (no async preset/clear) avoid REQP-1839/1840 on FIR BRAMs; INIT=1 covers cycle-0 GSR (L1)
+    /* verilator lint_off PROCASSINIT */
+    (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *) reg rst1x_aud_s1 = 1'b1, rst1x_aud_s2 = 1'b1;
+    (* DONT_TOUCH = "TRUE" *) reg aud_local_rst_q = 1'b1;
+    (* DONT_TOUCH = "TRUE" *) reg rst_aud_req_q   = 1'b1;
+    /* verilator lint_on PROCASSINIT */
     always @(posedge clk_aud) begin
         if (rst_aud) begin
             rst1x_aud_s1 <= 1'b1;
@@ -64,7 +66,9 @@ module d1_audio_path #(
     wire aud_local_rst = aud_local_rst_q;
 
     // Symmetric clk_aud -> clk1x reset propagation so isolated audio reset resets FIFO write pointer
-    (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *) reg aud_rst_1x_s1, aud_rst_1x_s2;
+    /* verilator lint_off PROCASSINIT */
+    (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *) reg aud_rst_1x_s1 = 1'b1, aud_rst_1x_s2 = 1'b1;
+    /* verilator lint_on PROCASSINIT */
     always @(posedge clk1x) begin
         {aud_rst_1x_s2, aud_rst_1x_s1} <= {aud_rst_1x_s1, rst_aud_req_q};
     end
