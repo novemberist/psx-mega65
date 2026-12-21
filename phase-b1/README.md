@@ -1,6 +1,6 @@
 # B1 · PSX-GPU und reduzierter Kern für den Artix-7
 
-[Ergebnisse und Grenzen](../results/phase-b1/README.md) · [Arbeitsplan](../work-plan.md#stage-b) · [Quellstand des PSX_MiSTer](https://github.com/MiSTer-devel/PSX_MiSTer/tree/94c0dec69e6c062b0790851d1ea0e68974f80726)
+[Ergebnisse und Grenzen](../results/phase-b1/README.md) · [Quellstand des PSX_MiSTer](https://github.com/MiSTer-devel/PSX_MiSTer/tree/94c0dec69e6c062b0790851d1ea0e68974f80726)
 
 B1 baut Teilentwürfe für `xc7a200tfbg484-2` außerhalb eines Boardprojekts. Vivado erzeugt Checkpoints, Netzlisten und Zeitberichte. Der Ablauf benötigt weder MEGA65 noch PS1-BIOS. Er erzeugt keinen Bitstream und hat keinen Zugriff auf JTAG, Flash oder SD-Karte. Es gibt keinen Testton.
 

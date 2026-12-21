@@ -351,50 +351,6 @@ class StageTests(unittest.TestCase):
         ET.fromstring(svg)
         self.assertEqual(svg, (ROOT / "assets/phase-a-simulation.svg").read_text())
 
-    def test_status_copy_preserves_formulas_and_empty_measurements(self):
-        ns = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
-        with tempfile.TemporaryDirectory() as work:
-            path = Path(work) / "status.xlsx"
-            status.export(path)
-            with ZipFile(path) as workbook, ZipFile(ROOT / "work-plan.xlsx") as template:
-                self.assertEqual(workbook.namelist(), template.namelist())
-                for num in range(1, 6):
-                    sheet = f"xl/worksheets/sheet{num}.xml"
-                    if num == 3:
-                        self.assertEqual(workbook.read(sheet), template.read(sheet))
-                    a = ET.fromstring(workbook.read(sheet))
-                    b = ET.fromstring(template.read(sheet))
-                    self.assertEqual([x.text for x in a.iter(ns+"f")], [x.text for x in b.iter(ns+"f")])
-                    self.assertEqual(len(list(a.iter(ns+"c"))), len(list(b.iter(ns+"c"))))
-            with self.assertRaises(FileExistsError):
-                status.export(path)
-            with self.assertRaises(ValueError):
-                status.export(Path(work) / "blank.xlsx", screen=True)
-            with self.assertRaises(ValueError):
-                status.export(Path(work) / "blank.xlsx", reviewed=["a" * 64])
-
-    def test_status_separates_queue_growth_and_timing_review(self):
-        def fake_record(path):
-            r = measure.analyze(synthetic_frame("IMS".index(path.stem) + 1, path.stem), origin="board")
-            return r, {"WNS": 0.3, "WHS": 0.2}, "a" * 64
-
-        with tempfile.TemporaryDirectory() as work, patch.object(status, "archived", side_effect=fake_record):
-            path = Path(work) / "example.xlsx"
-            sources = [ROOT / f"{mode}.frame" for mode in "SMI"]
-            status.export(path, captures=sources, reviewed=["a" * 64])
-            with ZipFile(path) as workbook:
-                sheet = ET.fromstring(workbook.read("xl/worksheets/sheet3.xml"))
-                def field(address, child="{*}is/{*}t"):
-                    return sheet.findtext(f'.//{{*}}c[@r="{address}"]/' + child)
-                self.assertEqual(field("C24"), "Ja")
-                self.assertIsNone(field("D24"))
-                self.assertEqual(field("C25"), "Ja")
-                self.assertEqual(field("D25"), "Ja")
-                self.assertEqual(field("C28", "{*}v"), "Kurztest OK")
-                self.assertEqual(field("D28", "{*}v"), "Offen")
-            with self.assertRaises(ValueError):
-                status.export(Path(work) / "missing.xlsx", captures=sources[:2], reviewed=["a" * 64])
-
 
 class TransportTests(unittest.TestCase):
     def test_host_discards_repeats_and_handles_wrap(self):

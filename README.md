@@ -31,4 +31,4 @@ PlayStation 1 (PSX) FPGA core for the **MEGA65 R6**, ported from [PSX_MiSTer](ht
 ## License & Documentation
 
 Licensed under **GNU GPL v3.0** ([`LICENSE`](LICENSE)). No BIOS or game images are included.
-Technical documentation and verification reports: [`feasibility-study.md`](feasibility-study.md), [`results/phase-e/README.md`](results/phase-e/README.md).
+Technical verification report: [`results/phase-e/README.md`](results/phase-e/README.md).

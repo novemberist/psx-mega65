@@ -43,7 +43,7 @@ def check_results():
 
 
 def build(path):
-    if path.resolve() in (PHASE_A.resolve(), (ROOT / "work-plan.xlsx").resolve()):
+    if path.resolve() == PHASE_A.resolve():
         raise ValueError("Use a new snapshot")
     budget = check_results()
     lut = f'{budget["profile"]["lut"]:,}'.replace(",", ".")

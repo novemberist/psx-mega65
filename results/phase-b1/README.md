@@ -2,7 +2,7 @@
 
 # Phase B1 · PSX-GPU in Vivado
 
-[PDF](phase-b1.pdf) · [Arbeitsmappe](status.xlsx) · [Quellcode und Ausführung](../../phase-b1/README.md) · [Arbeitsplan](../../work-plan.md#stage-b) · [Phase A](../phase-a/README.md)
+[PDF](phase-b1.pdf) · [Arbeitsmappe](status.xlsx) · [Quellcode und Ausführung](../../phase-b1/README.md) · [Phase A](../phase-a/README.md)
 
 ## B1 abgeschlossen · GPU in Vivado geprüft · Weiter zu B2
 
@@ -28,7 +28,7 @@ Alle Versuche liefen am Rechner. Der Test verwendet [PSX_MiSTer, Commit 94c0dec]
 
 ## Takte und Reset
 
-Aus einem **durchgehenden 100-MHz-Takt** erzeugt [clocks.sv](../../phase-b1/rtl/clocks.sv) drei phasengekoppelte Systemtakte und einen getrennten Videotakt. Die Kaskade setzt die rechnerisch exakte Variante aus der [Studie](../../feasibility-study.md) um. Bei 768 CPU-Takten pro SPU-Sample ergibt das nominal 44.100 Samples/s. Die Genauigkeit der Referenzquelle geht proportional ein.
+Aus einem **durchgehenden 100-MHz-Takt** erzeugt [clocks.sv](../../phase-b1/rtl/clocks.sv) drei phasengekoppelte Systemtakte und einen getrennten Videotakt. Die Kaskade setzt die rechnerisch exakte Variante aus der Vorstudie um. Bei 768 CPU-Takten pro SPU-Sample ergibt das nominal 44.100 Samples/s. Die Genauigkeit der Referenzquelle geht proportional ein.
 
 ![Systemtakte aus einer Kaskade, Videotakt direkt aus der Referenz](../../assets/phase-b1-clocks.svg)
 

@@ -1,6 +1,6 @@
 # Phase A · SDRAM auf dem MEGA65 R6
 
-[Arbeitsplan und Abnahmekriterien](../work-plan.md#stage-a) · [Messergebnisse](../results/phase-a/README.md) · [Register und Messverfahren](measurement.md)
+[Messergebnisse](../results/phase-a/README.md) · [Register und Messverfahren](measurement.md)
 
 Der Versuchsaufbau prüft den 64-MiB-SDRAM U44 eines R6. Die PSX-GPU, BIOS, Spielmedien, Karten und externe Controller sind für diese Versuche entbehrlich. Der Test überschreibt **sämtliche Daten in U44**. Der Test-Bitstream ersetzt den laufenden FPGA-Inhalt bis zur nächsten Konfiguration. Der Ablauf enthält keinen Flash-Schreibvorgang.
 
@@ -155,7 +155,7 @@ Die Hardwaredateien liegen unter `runs/<bitstream-hash>/<UTC-zeit>/`. Die Refere
 
 ## 4 · Messblatt aktualisieren
 
-`status.py` schreibt eine neue Kopie der [Planung](../work-plan.xlsx). Ohne weitere Argumente bleiben alle Messfelder leer. Die Vorlage und vorhandene Ergebnisse werden nicht überschrieben.
+`status.py` schreibt eine neue Kopie der Planungsvorlage. Ohne weitere Argumente bleiben alle Messfelder leer. Die Vorlage und vorhandene Ergebnisse werden nicht überschrieben.
 
 ```bash
 python3 -B phase-a/status.py build/phase-a/initial.xlsx

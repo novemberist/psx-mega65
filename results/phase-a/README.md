@@ -2,7 +2,7 @@
 
 # Phase A · SDRAM auf dem MEGA65 R6
 
-**Messbericht vom 16. Dezember 2026** · [PDF](phase-a.pdf) · [Arbeitsmappe](status.xlsx) · [Hardwaremessungen](board.csv) · [Prüfaufbau](../../phase-a/README.md) · [Messverfahren](../../phase-a/measurement.md) · [Abnahmekriterien](../../work-plan.md#test-a)
+**Messbericht vom 16. Dezember 2026** · [PDF](phase-a.pdf) · [Arbeitsmappe](status.xlsx) · [Hardwaremessungen](board.csv) · [Prüfaufbau](../../phase-a/README.md) · [Messverfahren](../../phase-a/measurement.md)
 
 ## Empfehlung für die nächste Phase
 
@@ -22,7 +22,7 @@ Der [Dauerlauf](vivado/100/20261216T042720Z/01-D.json) erreichte 30 Minuten lang
 
 Bei 110 MHz und **132,168 MB/s** Zusatzlast entscheidet die VRAM-Aufteilung mit über den Erfolg. Abwechselnde Zeilen in zwei Bänken beseitigten im [100-ms-Vergleich](interlace/board.csv) einen Rückstand von 29.951 CPU-Aufträgen. Der Vorteil hängt von der Adressfolge ab.
 
-In der Mischlast dauerten 1,56 % der kurzen Lesevorgänge mindestens 280 ns. Ob das die GPU aufhält, hängt vom jeweiligen Auftrag ab. In [B1 und B2](../../work-plan.md#stage-b) sind die Intel-Speicherbausteine im GPU-Pfad zu ersetzen und die Zugriffe des Arbiters in [`gpu.vhd`](https://github.com/MiSTer-devel/PSX_MiSTer/blob/94c0dec69e6c062b0790851d1ea0e68974f80726/rtl/gpu.vhd#L1726-L1797) an U44 anzubinden. Dabei Wartezeiten der [Texturzugriffe](https://github.com/MiSTer-devel/PSX_MiSTer/blob/94c0dec69e6c062b0790851d1ea0e68974f80726/rtl/gpu_pixelpipeline.vhd#L331-L367) und Fristen des [Zeilenabrufs](https://github.com/MiSTer-devel/PSX_MiSTer/blob/94c0dec69e6c062b0790851d1ea0e68974f80726/rtl/gpu_videoout.vhd#L313-L355) getrennt messen.
+In der Mischlast dauerten 1,56 % der kurzen Lesevorgänge mindestens 280 ns. Ob das die GPU aufhält, hängt vom jeweiligen Auftrag ab. In B1 und B2 sind die Intel-Speicherbausteine im GPU-Pfad zu ersetzen und die Zugriffe des Arbiters in [`gpu.vhd`](https://github.com/MiSTer-devel/PSX_MiSTer/blob/94c0dec69e6c062b0790851d1ea0e68974f80726/rtl/gpu.vhd#L1726-L1797) an U44 anzubinden. Dabei Wartezeiten der [Texturzugriffe](https://github.com/MiSTer-devel/PSX_MiSTer/blob/94c0dec69e6c062b0790851d1ea0e68974f80726/rtl/gpu_pixelpipeline.vhd#L331-L367) und Fristen des [Zeilenabrufs](https://github.com/MiSTer-devel/PSX_MiSTer/blob/94c0dec69e6c062b0790851d1ea0e68974f80726/rtl/gpu_videoout.vhd#L313-L355) getrennt messen.
 
 Der Versuch gilt für ein Board und den geprüften Speicherpfad. Die offene [Framework-Prüfung](../../phase-a/cdc-review.md) betrifft vor allem HyperRAM, Scaler und HDMI. Der Entschluss über den vollständigen Port folgt nach B. BIOS, CD-ROM, Spiel und PSX-Controller waren in Phase A nicht angeschlossen.
 
