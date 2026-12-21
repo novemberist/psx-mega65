@@ -63,7 +63,7 @@ module e1_psx_m2m_core #(
     output wire [15:0] audio_right_o,
     output wire        audio_valid_o,
 
-    // M2M Keyboard, Joystick 1 & OSD menu lock (clk1x domain)
+    // M2M Keyboard, Joysticks 1/2, POTs & OSD menu lock (clk1x domain)
     input  wire        osd_open_i,
     input  wire        pal60_i,
     input  wire [6:0]  kb_key_num_i,
@@ -73,6 +73,15 @@ module e1_psx_m2m_core #(
     input  wire        joy1_left_n_i,
     input  wire        joy1_right_n_i,
     input  wire        joy1_fire_n_i,
+    input  wire        joy2_up_n_i,
+    input  wire        joy2_down_n_i,
+    input  wire        joy2_left_n_i,
+    input  wire        joy2_right_n_i,
+    input  wire        joy2_fire_n_i,
+    input  wire [7:0]  pot1_x_i,
+    input  wire [7:0]  pot1_y_i,
+    input  wire [7:0]  pot2_x_i,
+    input  wire [7:0]  pot2_y_i,
 
     // Status LEDs (clk1x)
     output wire        activity_led_o,
@@ -164,15 +173,57 @@ module e1_psx_m2m_core #(
     assign rstvid_o = rst_vid;
 
     // -------------------------------------------------------------------------
-    // Pad Mapper (clk1x)
+    // Pad Mapper & Mouse Decoder (clk1x)
     // -------------------------------------------------------------------------
     wire [15:0] pad1_buttons;
-    wire        pad_menu_lock = osd_open_i || pause_i;
+    wire        scan_any_pressed, keymap_we, keymap_reset, remap_capture_en;
+    wire [6:0]  scan_key_code, keymap_pri, keymap_sec;
+    wire [3:0]  keymap_idx;
+    wire [1:0]  mouse_hw_mode, mouse_psx_port;
+    wire        mouse_db9_port, mouse_port1_en, mouse_port2_en;
+    wire        mouse_event, mouse_left, mouse_right, mask_joy1;
+    wire [8:0]  mouse_x, mouse_y;
+    wire [15:0] dbg_pot_xy, dbg_mouse_stat;
+    wire        pad_menu_lock = osd_open_i || pause_i || remap_capture_en;
+
+    e1_mouse_decoder u_mouse_decoder (
+        .clk1x            (clk1x),
+        .rst1x            (rst1x),
+        .pad_menu_lock_i  (pad_menu_lock),
+        .mouse_hw_mode_i  (mouse_hw_mode),
+        .mouse_psx_port_i (mouse_psx_port),
+        .mouse_db9_port_i (mouse_db9_port),
+        .joy1_up_n_i      (joy1_up_n_i),
+        .joy1_down_n_i    (joy1_down_n_i),
+        .joy1_left_n_i    (joy1_left_n_i),
+        .joy1_right_n_i   (joy1_right_n_i),
+        .joy1_fire_n_i    (joy1_fire_n_i),
+        .joy2_up_n_i      (joy2_up_n_i),
+        .joy2_down_n_i    (joy2_down_n_i),
+        .joy2_left_n_i    (joy2_left_n_i),
+        .joy2_right_n_i   (joy2_right_n_i),
+        .joy2_fire_n_i    (joy2_fire_n_i),
+        .pot1_x_i         (pot1_x_i),
+        .pot1_y_i         (pot1_y_i),
+        .pot2_x_i         (pot2_x_i),
+        .pot2_y_i         (pot2_y_i),
+        .mouse_port1_en_o (mouse_port1_en),
+        .mouse_port2_en_o (mouse_port2_en),
+        .mouse_event_o    (mouse_event),
+        .mouse_left_o     (mouse_left),
+        .mouse_right_o    (mouse_right),
+        .mouse_x_o        (mouse_x),
+        .mouse_y_o        (mouse_y),
+        .mask_joy1_o      (mask_joy1),
+        .dbg_pot_xy_o     (dbg_pot_xy),
+        .dbg_mouse_stat_o (dbg_mouse_stat)
+    );
 
     e1_pad_mapper u_pad_mapper (
         .clk1x             (clk1x),
         .rst1x             (rst1x),
         .pad_menu_lock_i   (pad_menu_lock),
+        .joy1_mask_i       (mask_joy1),
         .kb_key_num_i      (kb_key_num_i),
         .kb_key_pressed_n_i(kb_key_pressed_n_i),
         .joy1_up_n_i       (joy1_up_n_i),
@@ -180,7 +231,14 @@ module e1_psx_m2m_core #(
         .joy1_left_n_i     (joy1_left_n_i),
         .joy1_right_n_i    (joy1_right_n_i),
         .joy1_fire_n_i     (joy1_fire_n_i),
-        .pad1_buttons_o    (pad1_buttons)
+        .keymap_we_i       (keymap_we),
+        .keymap_reset_i    (keymap_reset),
+        .keymap_idx_i      (keymap_idx),
+        .keymap_pri_i      (keymap_pri),
+        .keymap_sec_i      (keymap_sec),
+        .pad1_buttons_o    (pad1_buttons),
+        .scan_any_pressed_o(scan_any_pressed),
+        .scan_key_code_o   (scan_key_code)
     );
 
     // -------------------------------------------------------------------------
@@ -267,6 +325,19 @@ module e1_psx_m2m_core #(
         .cd_region_out_i         (cd_region_out),
         .reset_from_cd_i         (reset_from_cd),
         .is_paused_i             (is_paused),
+        .scan_any_pressed_i      (scan_any_pressed),
+        .scan_key_code_i         (scan_key_code),
+        .dbg_pot_xy_i            (dbg_pot_xy),
+        .dbg_mouse_stat_i        (dbg_mouse_stat),
+        .keymap_we_o             (keymap_we),
+        .keymap_reset_o          (keymap_reset),
+        .keymap_idx_o            (keymap_idx),
+        .keymap_pri_o            (keymap_pri),
+        .keymap_sec_o            (keymap_sec),
+        .mouse_hw_mode_o         (mouse_hw_mode),
+        .mouse_psx_port_o        (mouse_psx_port),
+        .mouse_db9_port_o        (mouse_db9_port),
+        .remap_capture_en_o      (remap_capture_en),
         .clk3x                   (clk3x),
         .rst3x                   (rst3x),
         .bridge_idle_i           (bridge_idle),
@@ -390,7 +461,7 @@ module e1_psx_m2m_core #(
     wire [8:0]  trackinfo_addr;
     wire [31:0] trackinfo_data;
 
-    wire        video_interlace_w, video_pal_w;
+    wire        video_ce_w, video_interlace_w, video_pal_w;
     wire        video_hsync_w, video_vsync_w, video_hblank_w, video_vblank_w;
     wire [7:0]  video_r_w, video_g_w, video_b_w;
     wire [15:0] sound_out_left, sound_out_right;
@@ -422,6 +493,13 @@ module e1_psx_m2m_core #(
         .pad1_enable       (pad1_enable),
         .pad_menu_lock     (pad_menu_lock),
         .pad1_buttons      (pad1_buttons),
+        .mouse_port1_en    (mouse_port1_en),
+        .mouse_port2_en    (mouse_port2_en),
+        .mouse_event       (mouse_event),
+        .mouse_left        (mouse_left),
+        .mouse_right       (mouse_right),
+        .mouse_x           (mouse_x),
+        .mouse_y           (mouse_y),
         .ram_dataWrite     (ram_dataWrite),
         .ram_dataRead32    (ram_dataRead32),
         .ram_Adr           (ram_Adr),
@@ -501,7 +579,7 @@ module e1_psx_m2m_core #(
         .vsync             (video_vsync_w),
         .hblank            (video_hblank_w),
         .vblank            (video_vblank_w),
-        .video_ce          (video_ce_o),
+        .video_ce          (video_ce_w),
         .video_interlace   (video_interlace_w),
         .video_isPal       (video_pal_w),
         .video_r           (video_r_w),
@@ -662,20 +740,82 @@ module e1_psx_m2m_core #(
             vid_hb_out_q <= !(vid_hs_age >= vid_hb_fall_cmp && vid_hs_age < vid_hb_rise_cmp);
     end
 
-    wire        vid_blank_mask = vid_hb_out_q || video_vblank_w;
-    assign video_hsync_o  = video_hsync_w;
-    assign video_vsync_o  = video_vsync_w;
-    assign video_vblank_o = video_vblank_w;
-    assign video_hblank_o = vid_hb_out_q;
-    assign video_r_o      = vid_blank_mask ? 8'd0 : video_r_w;
-    assign video_g_o      = vid_blank_mask ? 8'd0 : video_g_w;
-    assign video_b_o      = vid_blank_mask ? 8'd0 : video_b_w;
-    assign video_field_o  = video_interlace_w;
+    // Synthetic 60 Hz 240p black-screen sync while PSX core is held in cold reset so the
+    // VGA monitor locks cleanly before frame 0 of the boot sequence; switches synchronously
+    // on the first real VSync after reset release. Brief soft-reset pulses (< 19 us) never re-engage.
+    (* DONT_TOUCH = "TRUE" *) reg core_rst_1x_reg;
+    always @(posedge clk1x) begin
+        if (rst1x) core_rst_1x_reg <= 1'b1;
+        else       core_rst_1x_reg <= core_rst_1x;
+    end
+
+    (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *) reg core_rst_vid_s1_reg = 1'b1, core_rst_vid_s2_reg = 1'b1;
+    always @(posedge clkvid) begin
+        if (rst_vid) begin
+            core_rst_vid_s1_reg <= 1'b1;
+            core_rst_vid_s2_reg <= 1'b1;
+        end else begin
+            core_rst_vid_s1_reg <= core_rst_1x_reg;
+            core_rst_vid_s2_reg <= core_rst_vid_s1_reg;
+        end
+    end
+
+    reg        vid_use_syn;
+    reg [10:0] core_rst_vid_hold;
+    reg        vid_prev_vs;
+    reg [11:0] syn_hcnt;
+    reg  [8:0] syn_vcnt;
+    always @(posedge clkvid) begin
+        if (rst_vid) begin
+            vid_use_syn       <= 1'b1;
+            core_rst_vid_hold <= 11'd0;
+            vid_prev_vs       <= 1'b0;
+            syn_hcnt          <= 12'd0;
+            syn_vcnt          <= 9'd0;
+        end else begin
+            vid_prev_vs <= video_vsync_w;
+            if (syn_hcnt == 12'd3412) begin
+                syn_hcnt <= 12'd0;
+                if (syn_vcnt == 9'd262) syn_vcnt <= 9'd0;
+                else                    syn_vcnt <= syn_vcnt + 9'd1;
+            end else begin
+                syn_hcnt <= syn_hcnt + 12'd1;
+            end
+
+            if (core_rst_vid_s2_reg) begin
+                if (core_rst_vid_hold != 11'd1024)
+                    core_rst_vid_hold <= core_rst_vid_hold + 11'd1;
+                if (core_rst_vid_hold >= 11'd1024)
+                    vid_use_syn <= 1'b1;
+            end else begin
+                core_rst_vid_hold <= 11'd0;
+                if (!vid_prev_vs && video_vsync_w)
+                    vid_use_syn <= 1'b0;
+            end
+        end
+    end
+
+    wire syn_hs = (syn_hcnt < 12'd252);
+    wire syn_hb = !(syn_hcnt >= 12'd672 && syn_hcnt < 12'd3232);
+    wire syn_vs = (syn_vcnt < 9'd3);
+    wire syn_vb = (syn_vcnt < 9'd23);
+    wire syn_ce = (syn_hcnt[2:0] == 3'd0);
+
+    wire vid_blank_mask = vid_hb_out_q || video_vblank_w;
+    assign video_ce_o     = vid_use_syn ? syn_ce : video_ce_w;
+    assign video_hsync_o  = vid_use_syn ? syn_hs : video_hsync_w;
+    assign video_vsync_o  = vid_use_syn ? syn_vs : video_vsync_w;
+    assign video_hblank_o = vid_use_syn ? syn_hb : vid_hb_out_q;
+    assign video_vblank_o = vid_use_syn ? syn_vb : video_vblank_w;
+    assign video_r_o      = (vid_use_syn || vid_blank_mask) ? 8'd0 : video_r_w;
+    assign video_g_o      = (vid_use_syn || vid_blank_mask) ? 8'd0 : video_g_w;
+    assign video_b_o      = (vid_use_syn || vid_blank_mask) ? 8'd0 : video_b_w;
+    assign video_field_o  = vid_use_syn ? 1'b0 : video_interlace_w;
 
     b3_video_tap u_video_tap (
         .clkvid           (clkvid),
         .rst_vid          (rst_vid),
-        .video_ce         (video_ce_o),
+        .video_ce         (video_ce_w),
         .video_hsync      (video_hsync_w),
         .video_vsync      (video_vsync_w),
         .video_hblank     (video_hblank_w),

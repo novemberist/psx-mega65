@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.2 (lin64) Build 6713330 Sat Nov 07 07:29:37 UTC 2026
-| Date         : Mon Dec 21 10:43:43 2026
+| Date         : Mon Dec 21 18:55:39 2026
 | Host         : fedora running 64-bit Arch Linux
 | Command      : report_timing -from [get_ports {sdram_dq_io[*]}] -delay_type min -max_paths 32 -file /home/alex/Projects/psx-mega65/results/phase-e/vivado/e_r6_sdr110_bm3/u44-input-min.rpt
 | Design       : mega65_r6
@@ -72,7 +72,7 @@ Slack (MET) :             0.540ns  (arrival time - required time)
                                                      -1.479     9.878 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           0.579    10.456    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.029    10.485 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1522, routed)        0.912    11.397    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
+                         net (fo=1522, routed)        0.912    11.397    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_0
     ILOGIC_X1Y115        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/sample_reg[7]/C
                          clock pessimism             -0.208    11.189    
                          clock uncertainty            0.190    11.379    
@@ -143,7 +143,7 @@ Slack (MET) :             0.544ns  (arrival time - required time)
                                                      -1.479     9.878 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           0.579    10.456    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.029    10.485 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1522, routed)        0.910    11.395    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
+                         net (fo=1522, routed)        0.910    11.395    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_0
     ILOGIC_X1Y117        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/sample_reg[0]/C
                          clock pessimism             -0.208    11.187    
                          clock uncertainty            0.190    11.377    
@@ -214,7 +214,7 @@ Slack (MET) :             0.545ns  (arrival time - required time)
                                                      -1.479     9.878 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           0.579    10.456    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.029    10.485 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1522, routed)        0.910    11.395    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
+                         net (fo=1522, routed)        0.910    11.395    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_0
     ILOGIC_X1Y118        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/sample_reg[6]/C
                          clock pessimism             -0.208    11.187    
                          clock uncertainty            0.190    11.377    
@@ -285,7 +285,7 @@ Slack (MET) :             0.554ns  (arrival time - required time)
                                                      -1.479     9.878 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           0.579    10.456    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.029    10.485 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1522, routed)        0.916    11.401    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
+                         net (fo=1522, routed)        0.916    11.401    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_0
     ILOGIC_X1Y148        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/sample_reg[1]/C
                          clock pessimism             -0.208    11.193    
                          clock uncertainty            0.190    11.383    
@@ -356,7 +356,7 @@ Slack (MET) :             0.557ns  (arrival time - required time)
                                                      -1.479     9.878 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           0.579    10.456    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.029    10.485 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1522, routed)        0.914    11.399    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
+                         net (fo=1522, routed)        0.914    11.399    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_0
     ILOGIC_X1Y111        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/sample_reg[8]/C
                          clock pessimism             -0.208    11.191    
                          clock uncertainty            0.190    11.381    
@@ -427,7 +427,7 @@ Slack (MET) :             0.557ns  (arrival time - required time)
                                                      -1.479     9.878 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           0.579    10.456    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.029    10.485 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1522, routed)        0.914    11.399    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
+                         net (fo=1522, routed)        0.914    11.399    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_0
     ILOGIC_X1Y112        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/sample_reg[11]/C
                          clock pessimism             -0.208    11.191    
                          clock uncertainty            0.190    11.381    
@@ -498,7 +498,7 @@ Slack (MET) :             0.559ns  (arrival time - required time)
                                                      -1.479     9.878 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           0.579    10.456    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.029    10.485 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1522, routed)        0.915    11.400    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
+                         net (fo=1522, routed)        0.915    11.400    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_0
     ILOGIC_X1Y146        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/sample_reg[3]/C
                          clock pessimism             -0.208    11.192    
                          clock uncertainty            0.190    11.382    
@@ -569,7 +569,7 @@ Slack (MET) :             0.560ns  (arrival time - required time)
                                                      -1.479     9.878 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           0.579    10.456    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.029    10.485 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1522, routed)        0.916    11.401    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
+                         net (fo=1522, routed)        0.916    11.401    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_0
     ILOGIC_X1Y147        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/sample_reg[5]/C
                          clock pessimism             -0.208    11.193    
                          clock uncertainty            0.190    11.383    
@@ -640,7 +640,7 @@ Slack (MET) :             0.563ns  (arrival time - required time)
                                                      -1.479     9.878 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           0.579    10.456    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.029    10.485 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1522, routed)        0.912    11.397    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
+                         net (fo=1522, routed)        0.912    11.397    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_0
     ILOGIC_X1Y113        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/sample_reg[12]/C
                          clock pessimism             -0.208    11.189    
                          clock uncertainty            0.190    11.379    
@@ -711,7 +711,7 @@ Slack (MET) :             0.564ns  (arrival time - required time)
                                                      -1.479     9.878 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           0.579    10.456    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.029    10.485 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1522, routed)        0.908    11.393    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
+                         net (fo=1522, routed)        0.908    11.393    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_0
     ILOGIC_X1Y119        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/sample_reg[13]/C
                          clock pessimism             -0.208    11.185    
                          clock uncertainty            0.190    11.375    
@@ -782,7 +782,7 @@ Slack (MET) :             0.565ns  (arrival time - required time)
                                                      -1.479     9.878 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           0.579    10.456    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.029    10.485 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1522, routed)        0.915    11.400    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
+                         net (fo=1522, routed)        0.915    11.400    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_0
     ILOGIC_X1Y145        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/sample_reg[4]/C
                          clock pessimism             -0.208    11.192    
                          clock uncertainty            0.190    11.382    
@@ -853,7 +853,7 @@ Slack (MET) :             0.566ns  (arrival time - required time)
                                                      -1.479     9.878 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           0.579    10.456    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.029    10.485 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1522, routed)        0.914    11.399    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
+                         net (fo=1522, routed)        0.914    11.399    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_0
     ILOGIC_X1Y109        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/sample_reg[14]/C
                          clock pessimism             -0.208    11.191    
                          clock uncertainty            0.190    11.381    
@@ -924,7 +924,7 @@ Slack (MET) :             0.569ns  (arrival time - required time)
                                                      -1.479     9.878 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           0.579    10.456    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.029    10.485 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1522, routed)        0.905    11.390    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
+                         net (fo=1522, routed)        0.905    11.390    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_0
     ILOGIC_X1Y126        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/sample_reg[2]/C
                          clock pessimism             -0.208    11.182    
                          clock uncertainty            0.190    11.372    
@@ -995,7 +995,7 @@ Slack (MET) :             0.578ns  (arrival time - required time)
                                                      -1.479     9.878 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           0.579    10.456    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.029    10.485 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1522, routed)        0.910    11.395    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
+                         net (fo=1522, routed)        0.910    11.395    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_0
     ILOGIC_X1Y132        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/sample_reg[15]/C
                          clock pessimism             -0.208    11.187    
                          clock uncertainty            0.190    11.377    
@@ -1066,7 +1066,7 @@ Slack (MET) :             0.580ns  (arrival time - required time)
                                                      -1.479     9.878 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           0.579    10.456    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.029    10.485 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1522, routed)        0.906    11.391    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
+                         net (fo=1522, routed)        0.906    11.391    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_0
     ILOGIC_X1Y127        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/sample_reg[10]/C
                          clock pessimism             -0.208    11.183    
                          clock uncertainty            0.190    11.373    
@@ -1137,7 +1137,7 @@ Slack (MET) :             0.582ns  (arrival time - required time)
                                                      -1.479     9.878 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0
                          net (fo=1, routed)           0.579    10.456    CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw
     BUFGCTRL_X0Y3        BUFG (Prop_bufg_I_O)         0.029    10.485 r  CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O
-                         net (fo=1522, routed)        0.910    11.395    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_4
+                         net (fo=1522, routed)        0.910    11.395    CORE/u_psx_m2m/u_sdram_phy/u_controller/reads_reg[8]_0
     ILOGIC_X1Y131        FDRE                                         r  CORE/u_psx_m2m/u_sdram_phy/u_controller/sample_reg[9]/C
                          clock pessimism             -0.208    11.187    
                          clock uncertainty            0.190    11.377    

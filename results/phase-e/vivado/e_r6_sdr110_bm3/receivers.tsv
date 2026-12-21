@@ -21,6 +21,7 @@ sdr_rst_1x	1	1	cdc
 sdr_rst_2x	1	1	cdc
 sdr_rst_3x	1	1	cdc
 aud_rst_1x	1	1	cdc
+core_rst_vid	1	1	cdc
 q2_sdr_rst	1	1	cdc
 q2_c2x_rst	1	1	cdc
 vid_rst_hr	1	1	cdc
@@ -61,6 +62,8 @@ cd_miss_lba	24	24	psx1->qnice
 cd_last_info	29	29	psx1->qnice
 q_1x_ctrl	1	1	cdc
 q_1x_rstp	1	1	cdc
+q_1x_mcfg	1	1	cdc
+q_1x_km	1	1	cdc
 q_1x_sack	1	1	cdc
 q_1x_mcdirty	1	1	cdc
 q_1x_stat	1	1	cdc
@@ -86,13 +89,15 @@ q_aud_stat	1	1	cdc
 q_vid_sack	1	1	cdc
 q_vid_stat	1	1	cdc
 q_pay_ctrl1x	9	13	qnice->psx1
+q_pay_mcfg1x	6	6	qnice->psx1
+q_pay_km1x	19	19	qnice->psx1
 q_pay_ctrl2x	2	13	qnice->psx2
 q_pay_mc_dlba	7	7	qnice->psx2
 q_pay_mc_dcpy	1	1	qnice->psx2
 q_pay_ldr_req	86	86	qnice->u44
 q_pay_ldr_rsp	64	64	u44->qnice
 q_pay_sdr_st	13	13	u44->qnice
-q_pay_1x_st	5	5	psx1->qnice
+q_pay_1x_st	45	45	psx1->qnice
 q_pay_2x_st	126	126	psx2->qnice
 q_pay_aud_st	72	72	aud->qnice
 q_pay_vid_st	95	95	pixel->qnice

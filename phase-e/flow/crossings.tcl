@@ -142,6 +142,7 @@ foreach {label cell_name excl_pat} {
     sdr_rst_2x   {CORE/u_psx_m2m/sdr_rst_2x_s1_reg*}                       {}
     sdr_rst_3x   {CORE/u_psx_m2m/sdr_rst_3x_s1_reg*}                       {}
     aud_rst_1x   {CORE/u_psx_m2m/u_audio/aud_rst_1x_s1_reg*}               {}
+    core_rst_vid {CORE/u_psx_m2m/core_rst_vid_s1_reg*}                     {}
     q2_sdr_rst   {CORE/u_psx_m2m/u_qnice_bridge/sdr_rst_q_s1_reg*}         {}
     q2_c2x_rst   {CORE/u_psx_m2m/u_qnice_bridge/c2x_rst_q_s1_reg*}         {}
     vid_rst_hr   {i_framework/i_av_pipeline/i_digital_pipeline/vid_rst_hr_s1_reg*} {}
@@ -222,6 +223,8 @@ foreach {label src_pats dst_pats dir} {
 foreach {label dst_pat} {
     q_1x_ctrl    {CORE/u_psx_m2m/u_qnice_bridge/q2_1x_ctrl_s1_reg*}
     q_1x_rstp    {CORE/u_psx_m2m/u_qnice_bridge/q2_1x_rstp_s1_reg*}
+    q_1x_mcfg    {CORE/u_psx_m2m/u_qnice_bridge/q2_1x_mcfg_s1_reg*}
+    q_1x_km      {CORE/u_psx_m2m/u_qnice_bridge/q2_1x_km_s1_reg*}
     q_1x_sack    {CORE/u_psx_m2m/u_qnice_bridge/q2_1x_stat_ack_s1_reg*}
     q_1x_mcdirty {CORE/u_psx_m2m/u_qnice_bridge/q2_1x_mc_dirty_s1_reg*}
     q_1x_stat    {CORE/u_psx_m2m/u_qnice_bridge/c1x2q_stat_s1_reg*}
@@ -253,6 +256,10 @@ foreach {label dst_pat} {
 foreach {label src_pats dst_pats dir} {
     q_pay_ctrl1x  {CORE/u_psx_m2m/u_qnice_bridge/reg_ctrl_reg*}
                   {CORE/u_psx_m2m/u_qnice_bridge/ctrl_pay_1x_reg*} qnice->psx1
+    q_pay_mcfg1x  {CORE/u_psx_m2m/u_qnice_bridge/reg_mouse_cfg_reg*}
+                  {CORE/u_psx_m2m/u_qnice_bridge/mcfg_pay_1x_reg*} qnice->psx1
+    q_pay_km1x    {CORE/u_psx_m2m/u_qnice_bridge/km_pay_q_reg*}
+                  {CORE/u_psx_m2m/u_qnice_bridge/km_pay_1x_reg*}   qnice->psx1
     q_pay_ctrl2x  {CORE/u_psx_m2m/u_qnice_bridge/reg_ctrl_reg*}
                   {CORE/u_psx_m2m/u_qnice_bridge/ctrl_pay_2x_reg*} qnice->psx2
     q_pay_mc_dlba {CORE/u_psx_m2m/u_qnice_bridge/mc_direct_lba_q_reg*}
@@ -266,7 +273,7 @@ foreach {label src_pats dst_pats dir} {
     q_pay_sdr_st  {CORE/u_psx_m2m/u_qnice_bridge/sdr_stat_pay_reg*}
                   {CORE/u_psx_m2m/u_qnice_bridge/ctrl_initialized_q_reg* CORE/u_psx_m2m/u_qnice_bridge/refresh_late_q_reg* CORE/u_psx_m2m/u_qnice_bridge/max_refresh_gap_q_reg*} u44->qnice
     q_pay_1x_st   {CORE/u_psx_m2m/u_qnice_bridge/stat1x_pay_reg*}
-                  {CORE/u_psx_m2m/u_qnice_bridge/b1_locked_q_reg* CORE/u_psx_m2m/u_qnice_bridge/is_paused_q_reg* CORE/u_psx_m2m/u_qnice_bridge/reset_from_cd_q_reg* CORE/u_psx_m2m/u_qnice_bridge/cd_region_out_q_reg*} psx1->qnice
+                  {CORE/u_psx_m2m/u_qnice_bridge/b1_locked_q_reg* CORE/u_psx_m2m/u_qnice_bridge/is_paused_q_reg* CORE/u_psx_m2m/u_qnice_bridge/reset_from_cd_q_reg* CORE/u_psx_m2m/u_qnice_bridge/cd_region_out_q_reg* CORE/u_psx_m2m/u_qnice_bridge/scan_any_q_reg* CORE/u_psx_m2m/u_qnice_bridge/scan_code_q_reg* CORE/u_psx_m2m/u_qnice_bridge/dbg_pot_xy_q_reg* CORE/u_psx_m2m/u_qnice_bridge/dbg_mouse_stat_q_reg*} psx1->qnice
     q_pay_2x_st   {CORE/u_psx_m2m/u_qnice_bridge/stat2x_pay_reg*}
                   {CORE/u_psx_m2m/u_qnice_bridge/vram_drained_q_reg* CORE/u_psx_m2m/u_qnice_bridge/mc1_*_q_reg*} psx2->qnice
     q_pay_aud_st  {CORE/u_psx_m2m/u_qnice_bridge/aud_stat_pay_reg*}

@@ -33,6 +33,21 @@ module e2_qnice_bridge #(
     input  wire        reset_from_cd_i,
     input  wire        is_paused_i,
 
+    // Mouse / Keymap / Live key scan (clk1x <-> qnice_clk)
+    input  wire        scan_any_pressed_i,
+    input  wire [6:0]  scan_key_code_i,
+    input  wire [15:0] dbg_pot_xy_i,
+    input  wire [15:0] dbg_mouse_stat_i,
+    output reg         keymap_we_o,
+    output reg         keymap_reset_o,
+    output reg  [3:0]  keymap_idx_o,
+    output reg  [6:0]  keymap_pri_o,
+    output reg  [6:0]  keymap_sec_o,
+    output reg  [1:0]  mouse_hw_mode_o,
+    output reg  [1:0]  mouse_psx_port_o,
+    output reg         mouse_db9_port_o,
+    output reg         remap_capture_en_o,
+
     // PSX bridge_idle in clk3x
     input  wire        clk3x,
     input  wire        rst3x,
@@ -176,6 +191,15 @@ module e2_qnice_bridge #(
     reg        ctrl_reset_pulse_tog_q;
     reg        q2_ctrl_tog_q;
 
+    // Input / Mouse / Remap control registers (Win0 0x040..0x043)
+    reg [5:0]  reg_mouse_cfg;
+    reg        q2_mcfg_tog_q;
+    reg [3:0]  km_idx_q;
+    reg [18:0] km_pay_q;
+    reg        q2_km_tog_q;
+    reg        scan_any_q;
+    reg [6:0]  scan_code_q;
+
     // Loader control registers
     reg [20:0] ldr_addr_q;
     reg [63:0] ldr_wdata_q;
@@ -231,12 +255,17 @@ module e2_qnice_bridge #(
     // -------------------------------------------------------------------------
     // CDC Synchronization Signals
     // -------------------------------------------------------------------------
-    // 1) qnice_clk -> clk1x control + reset pulse
+    // 1) qnice_clk -> clk1x control + reset pulse + mouse/keymap
     (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *) reg q2_1x_ctrl_s1_reg, q2_1x_ctrl_s2_reg, q2_1x_ctrl_s3_reg;
     (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *) reg q2_1x_rstp_s1_reg, q2_1x_rstp_s2_reg, q2_1x_rstp_s3_reg;
+    (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *) reg q2_1x_mcfg_s1_reg, q2_1x_mcfg_s2_reg, q2_1x_mcfg_s3_reg;
+    (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *) reg q2_1x_km_s1_reg,   q2_1x_km_s2_reg,   q2_1x_km_s3_reg;
     /* verilator lint_off UNUSEDSIGNAL */
     reg [15:0] ctrl_pay_1x_reg;
     /* verilator lint_on UNUSEDSIGNAL */
+    reg [5:0]  mcfg_pay_1x_reg;
+    reg [18:0] km_pay_1x_reg;
+    reg        km_pulse_1x_reg;
     reg [4:0]  rst_pulse_cnt_1x;
 
     // 2) qnice_clk -> clk_sdr loader active + loader request
@@ -264,12 +293,13 @@ module e2_qnice_bridge #(
 
     // 3b) clk1x -> qnice_clk
     reg        stat1x_tog_reg;
-    reg [4:0]  stat1x_pay_reg;
+    reg [44:0] stat1x_pay_reg;
     (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *) reg c1x2q_stat_s1_reg, c1x2q_stat_s2_reg, c1x2q_stat_s3_reg;
     (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *) reg q2_1x_stat_ack_s1_reg, q2_1x_stat_ack_s2_reg;
     reg        q_1x_stat_ack_reg;
     reg        b1_locked_q, is_paused_q, reset_from_cd_q;
     reg [1:0]  cd_region_out_q;
+    reg [15:0] dbg_pot_xy_q, dbg_mouse_stat_q;
 
     // 3c) clk3x -> qnice_clk (bridge_idle, registered in clk3x before synchronizer)
     (* DONT_TOUCH = "TRUE" *) reg c3x_bridge_idle_reg;
@@ -349,6 +379,13 @@ module e2_qnice_bridge #(
             reg_ctrl              <= 16'h0784;
             ctrl_reset_pulse_tog_q<= 1'b0;
             q2_ctrl_tog_q         <= 1'b0;
+            reg_mouse_cfg         <= 6'd0;
+            q2_mcfg_tog_q         <= 1'b0;
+            km_idx_q              <= 4'd0;
+            km_pay_q              <= 19'd0;
+            q2_km_tog_q           <= 1'b0;
+            scan_any_q            <= 1'b0;
+            scan_code_q           <= 7'd127;
             ldr_addr_q            <= 21'd0;
             ldr_wdata_q           <= 64'd0;
             ldr_rdata_q           <= 64'd0;
@@ -410,6 +447,7 @@ module e2_qnice_bridge #(
             c1x2q_stat_s1_reg     <= 1'b0; c1x2q_stat_s2_reg <= 1'b0; c1x2q_stat_s3_reg <= 1'b0;
             q_1x_stat_ack_reg     <= 1'b0;
             b1_locked_q           <= 1'b0; is_paused_q <= 1'b0; reset_from_cd_q <= 1'b0; cd_region_out_q <= 2'b00;
+            dbg_pot_xy_q          <= 16'd0; dbg_mouse_stat_q <= 16'd0;
 
             c3x2q_idle_s1_reg     <= 1'b0; c3x2q_idle_s2_reg <= 1'b0;
 
@@ -467,7 +505,7 @@ module e2_qnice_bridge #(
             c1x2q_stat_s2_reg <= c1x2q_stat_s1_reg;
             c1x2q_stat_s3_reg <= c1x2q_stat_s2_reg;
             if (c1x2q_stat_s2_reg ^ c1x2q_stat_s3_reg) begin
-                {b1_locked_q, is_paused_q, reset_from_cd_q, cd_region_out_q} <= stat1x_pay_reg;
+                {dbg_pot_xy_q, dbg_mouse_stat_q, scan_any_q, scan_code_q, b1_locked_q, is_paused_q, reset_from_cd_q, cd_region_out_q} <= stat1x_pay_reg;
                 q_1x_stat_ack_reg <= c1x2q_stat_s2_reg;
             end
 
@@ -627,6 +665,21 @@ module e2_qnice_bridge #(
                                     mc_direct_done_tog_q <= ~mc_direct_done_tog_q;
                                 end
                             end
+                            12'h041: begin
+                                km_idx_q <= data_i[3:0];
+                                if (data_i[15]) begin
+                                    km_pay_q    <= {1'b1, 4'd0, 7'd127, 7'd127};
+                                    q2_km_tog_q <= ~q2_km_tog_q;
+                                end
+                            end
+                            12'h042: begin
+                                km_pay_q    <= {1'b0, km_idx_q, data_i[14:8], data_i[6:0]};
+                                q2_km_tog_q <= ~q2_km_tog_q;
+                            end
+                            12'h043: begin
+                                reg_mouse_cfg <= data_i[5:0];
+                                q2_mcfg_tog_q <= ~q2_mcfg_tog_q;
+                            end
                             default: ;
                         endcase
                     end
@@ -700,6 +753,12 @@ module e2_qnice_bridge #(
                         12'h037: data_o = mc1_export_crc_q[31:16];
                         12'h038: data_o = mc1_export_word_cnt_q[15:0];
                         12'h039: data_o = {15'd0, mc1_export_word_cnt_q[16]};
+                        12'h040: data_o = {scan_any_q, 8'd0, scan_code_q};
+                        12'h041: data_o = {12'd0, km_idx_q};
+                        12'h042: data_o = {1'b0, km_pay_q[13:7], 1'b0, km_pay_q[6:0]};
+                        12'h043: data_o = {10'd0, reg_mouse_cfg};
+                        12'h044: data_o = dbg_pot_xy_q;
+                        12'h045: data_o = dbg_mouse_stat_q;
                         default: data_o = 16'h0000;
                     endcase
                 end
@@ -732,9 +791,14 @@ module e2_qnice_bridge #(
             rst1x_age <= 2'd0;
             q2_1x_ctrl_s1_reg <= 1'b0; q2_1x_ctrl_s2_reg <= 1'b0; q2_1x_ctrl_s3_reg <= 1'b0;
             q2_1x_rstp_s1_reg <= 1'b0; q2_1x_rstp_s2_reg <= 1'b0; q2_1x_rstp_s3_reg <= 1'b0;
+            q2_1x_mcfg_s1_reg <= 1'b0; q2_1x_mcfg_s2_reg <= 1'b0; q2_1x_mcfg_s3_reg <= 1'b0;
+            q2_1x_km_s1_reg   <= 1'b0; q2_1x_km_s2_reg   <= 1'b0; q2_1x_km_s3_reg   <= 1'b0;
             q2_1x_stat_ack_s1_reg <= 1'b0; q2_1x_stat_ack_s2_reg <= 1'b0;
             q2_1x_mc_dirty_s1_reg <= 1'b0; q2_1x_mc_dirty_s2_reg <= 1'b0;
             ctrl_pay_1x_reg   <= 16'h0784;
+            mcfg_pay_1x_reg   <= 6'd0;
+            km_pay_1x_reg     <= 19'd0;
+            km_pulse_1x_reg   <= 1'b0;
             rst_pulse_cnt_1x  <= 5'd0;
             core_reset_req_o  <= 1'b1;
             biosregion_o      <= 2'b10;
@@ -743,8 +807,17 @@ module e2_qnice_bridge #(
             lid_open_o        <= 1'b0;
             cd_region_in_o    <= 2'b11;
             pad1_enable_o     <= 1'b1;
+            keymap_we_o       <= 1'b0;
+            keymap_reset_o    <= 1'b0;
+            keymap_idx_o      <= 4'd0;
+            keymap_pri_o      <= 7'd127;
+            keymap_sec_o      <= 7'd127;
+            mouse_hw_mode_o   <= 2'd0;
+            mouse_psx_port_o  <= 2'd0;
+            mouse_db9_port_o  <= 1'b0;
+            remap_capture_en_o<= 1'b0;
             stat1x_tog_reg    <= 1'b0;
-            stat1x_pay_reg    <= 5'd0;
+            stat1x_pay_reg    <= 45'd0;
             stat1x_pend_reg   <= 1'b0;
             stat1x_hold_cnt   <= 16'd0;
             activity_led_o    <= 1'b0;
@@ -760,15 +833,43 @@ module e2_qnice_bridge #(
             q2_1x_rstp_s2_reg <= q2_1x_rstp_s1_reg;
             q2_1x_rstp_s3_reg <= q2_1x_rstp_s2_reg;
 
+            q2_1x_mcfg_s1_reg <= q2_mcfg_tog_q;
+            q2_1x_mcfg_s2_reg <= q2_1x_mcfg_s1_reg;
+            q2_1x_mcfg_s3_reg <= q2_1x_mcfg_s2_reg;
+
+            q2_1x_km_s1_reg   <= q2_km_tog_q;
+            q2_1x_km_s2_reg   <= q2_1x_km_s1_reg;
+            q2_1x_km_s3_reg   <= q2_1x_km_s2_reg;
+
             q2_1x_stat_ack_s1_reg <= q_1x_stat_ack_reg;
             q2_1x_stat_ack_s2_reg <= q2_1x_stat_ack_s1_reg;
 
             q2_1x_mc_dirty_s1_reg <= mc1_dirty_i;
             q2_1x_mc_dirty_s2_reg <= q2_1x_mc_dirty_s1_reg;
 
-            // On rst1x release (age==2), recover live reg_ctrl snapshot regardless of toggle parity
+            // On rst1x release (age==2), recover live reg_ctrl & reg_mouse_cfg snapshots regardless of toggle parity
             if ((rst1x_age == 2'd2) || ((rst1x_age == 2'd3) && (q2_1x_ctrl_s2_reg ^ q2_1x_ctrl_s3_reg))) begin
                 ctrl_pay_1x_reg <= reg_ctrl;
+            end
+            if ((rst1x_age == 2'd2) || ((rst1x_age == 2'd3) && (q2_1x_mcfg_s2_reg ^ q2_1x_mcfg_s3_reg))) begin
+                mcfg_pay_1x_reg <= reg_mouse_cfg;
+            end
+            {remap_capture_en_o, mouse_db9_port_o, mouse_psx_port_o, mouse_hw_mode_o} <= mcfg_pay_1x_reg;
+
+            // Two-stage CDC capture + pulse so only km_pay_1x_reg crosses qnice_clk -> clk1x
+            keymap_we_o     <= 1'b0;
+            keymap_reset_o  <= 1'b0;
+            km_pulse_1x_reg <= 1'b0;
+            if ((rst1x_age == 2'd3) && (q2_1x_km_s2_reg ^ q2_1x_km_s3_reg)) begin
+                km_pay_1x_reg   <= km_pay_q;
+                km_pulse_1x_reg <= 1'b1;
+            end
+            if (km_pulse_1x_reg) begin
+                keymap_reset_o <= km_pay_1x_reg[18];
+                keymap_we_o    <= !km_pay_1x_reg[18];
+                keymap_idx_o   <= km_pay_1x_reg[17:14];
+                keymap_sec_o   <= km_pay_1x_reg[13:7];
+                keymap_pri_o   <= km_pay_1x_reg[6:0];
             end
 
             if ((rst1x_age == 2'd3) && (q2_1x_rstp_s2_reg ^ q2_1x_rstp_s3_reg)) begin
@@ -797,7 +898,7 @@ module e2_qnice_bridge #(
             end else if (stat1x_hold_cnt < 16'd512) begin
                 stat1x_hold_cnt <= stat1x_hold_cnt + 16'd1;
             end else begin
-                stat1x_pay_reg  <= {b1_locked_i, is_paused_i, reset_from_cd_i, cd_region_out_i};
+                stat1x_pay_reg  <= {dbg_pot_xy_i, dbg_mouse_stat_i, scan_any_pressed_i, scan_key_code_i, b1_locked_i, is_paused_i, reset_from_cd_i, cd_region_out_i};
                 stat1x_tog_reg  <= ~stat1x_tog_reg;
                 stat1x_pend_reg <= 1'b1;
             end

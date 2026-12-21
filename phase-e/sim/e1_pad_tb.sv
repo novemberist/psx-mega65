@@ -1,6 +1,6 @@
 // Unit testbench for e1_pad_mapper: verifies MEGA65 keyboard matrix indices,
 // Joystick 1 ORing, active-high PSX button bit positions, pad_menu_lock gating,
-// and negative control detection.
+// joy1_mask gating, runtime 14x2 remapping & reset, and live key scanning while locked.
 module e1_pad_tb;
     reg clk1x;
     initial clk1x = 1'b0;
@@ -8,15 +8,22 @@ module e1_pad_tb;
 
     reg        rst1x = 1'b1;
     reg        pad_menu_lock = 1'b0;
+    reg        joy1_mask = 1'b0;
     reg  [6:0] kb_key_num = 7'd127;
     reg        kb_key_pressed_n = 1'b1;
     reg        joy1_up_n = 1'b1, joy1_down_n = 1'b1, joy1_left_n = 1'b1, joy1_right_n = 1'b1, joy1_fire_n = 1'b1;
+    reg        keymap_we = 1'b0, keymap_reset = 1'b0;
+    reg  [3:0] keymap_idx = 4'd0;
+    reg  [6:0] keymap_pri = 7'd127, keymap_sec = 7'd127;
     wire [15:0] pad1_buttons;
+    wire        scan_any_pressed;
+    wire [6:0]  scan_key_code;
 
     e1_pad_mapper dut (
         .clk1x             (clk1x),
         .rst1x             (rst1x),
         .pad_menu_lock_i   (pad_menu_lock),
+        .joy1_mask_i       (joy1_mask),
         .kb_key_num_i      (kb_key_num),
         .kb_key_pressed_n_i(kb_key_pressed_n),
         .joy1_up_n_i       (joy1_up_n),
@@ -24,7 +31,14 @@ module e1_pad_tb;
         .joy1_left_n_i     (joy1_left_n),
         .joy1_right_n_i    (joy1_right_n),
         .joy1_fire_n_i     (joy1_fire_n),
-        .pad1_buttons_o    (pad1_buttons)
+        .keymap_we_i       (keymap_we),
+        .keymap_reset_i    (keymap_reset),
+        .keymap_idx_i      (keymap_idx),
+        .keymap_pri_i      (keymap_pri),
+        .keymap_sec_i      (keymap_sec),
+        .pad1_buttons_o    (pad1_buttons),
+        .scan_any_pressed_o(scan_any_pressed),
+        .scan_key_code_o   (scan_key_code)
     );
 
     integer keys_tested = 0;
@@ -39,12 +53,15 @@ module e1_pad_tb;
             if ((pad1_buttons & expected_mask) !== expected_mask) begin
                 $fatal(1, "Key %0d failed to set mask %04x (got %04x)", idx, expected_mask, pad1_buttons);
             end
+            if (!scan_any_pressed || scan_key_code !== idx[6:0]) begin
+                $fatal(1, "Scan failed on key %0d (any=%b code=%0d)", idx, scan_any_pressed, scan_key_code);
+            end
             @(negedge clk1x);
             kb_key_pressed_n <= 1'b1;
             repeat (2) @(posedge clk1x);
             #1;
-            if (pad1_buttons !== 16'h0000) begin
-                $fatal(1, "Key %0d release stuck (got %04x)", idx, pad1_buttons);
+            if (pad1_buttons !== 16'h0000 || scan_any_pressed) begin
+                $fatal(1, "Key %0d release stuck (got %04x scan=%b)", idx, pad1_buttons, scan_any_pressed);
             end
             keys_tested = keys_tested + 1;
         end
@@ -81,22 +98,69 @@ module e1_pad_tb;
         #1;
         if (pad1_buttons !== 16'h4060) $fatal(1, "Joy1 failed got %04x", pad1_buttons);
 
-        // Verify OSD menu lock clears active inputs and prevents bleed-through
+        // Verify joy1_mask_i suppresses Joy1 while keeping keyboard active
         @(negedge clk1x);
-        pad_menu_lock <= 1'b1;
+        joy1_mask <= 1'b1;
         repeat (2) @(posedge clk1x);
         #1;
-        if (pad1_buttons !== 16'h0000) $fatal(1, "OSD lock failed got %04x", pad1_buttons);
-
-        // Release joystick while OSD locked, then release lock -> must stay 0
+        if (pad1_buttons !== 16'h0000) $fatal(1, "joy1_mask failed got %04x", pad1_buttons);
         @(negedge clk1x);
+        joy1_mask    <= 1'b0;
         joy1_right_n <= 1'b1;
         joy1_down_n  <= 1'b1;
         joy1_fire_n  <= 1'b1;
-        pad_menu_lock <= 1'b0;
+        repeat (2) @(posedge clk1x);
+
+        // Verify OSD menu lock clears active inputs & still allows scan_key_code capture
+        @(negedge clk1x);
+        pad_menu_lock    <= 1'b1;
+        kb_key_num       <= 7'd12; // Z (Cross)
+        kb_key_pressed_n <= 1'b0;
+        repeat (2) @(posedge clk1x);
+        #1;
+        if (pad1_buttons !== 16'h0000) $fatal(1, "OSD lock failed got %04x", pad1_buttons);
+        if (!scan_any_pressed || scan_key_code !== 7'd12) $fatal(1, "Scan blocked under lock");
+
+        @(negedge clk1x);
+        kb_key_pressed_n <= 1'b1;
+        pad_menu_lock    <= 1'b0;
         repeat (2) @(posedge clk1x);
         #1;
         if (pad1_buttons !== 16'h0000) $fatal(1, "Stuck button after OSD unlock got %04x", pad1_buttons);
+
+        // Runtime remap Cross (index 4) from Z/K (12/37) to key 21 (F) + none (127)
+        @(negedge clk1x);
+        keymap_idx <= 4'd4;
+        keymap_pri <= 7'd21;
+        keymap_sec <= 7'd127;
+        keymap_we  <= 1'b1;
+        @(posedge clk1x);
+        @(negedge clk1x);
+        keymap_we  <= 1'b0;
+        repeat (2) @(posedge clk1x);
+
+        // Old key Z must now do nothing; new key 21 must trigger Cross (0x4000)
+        @(negedge clk1x);
+        kb_key_num <= 7'd12; kb_key_pressed_n <= 1'b0;
+        repeat (2) @(posedge clk1x);
+        #1;
+        if (pad1_buttons !== 16'h0000) $fatal(1, "Old key Z still active after rebind got %04x", pad1_buttons);
+        @(negedge clk1x);
+        kb_key_num <= 7'd21; kb_key_pressed_n <= 1'b0;
+        repeat (2) @(posedge clk1x);
+        #1;
+        if (pad1_buttons !== 16'h4000) $fatal(1, "Rebound key 21 failed got %04x", pad1_buttons);
+        @(negedge clk1x);
+        kb_key_pressed_n <= 1'b1;
+        repeat (2) @(posedge clk1x);
+
+        // Reset keymap back to defaults and verify Z triggers Cross again
+        @(negedge clk1x);
+        keymap_reset <= 1'b1;
+        @(posedge clk1x);
+        @(negedge clk1x);
+        keymap_reset <= 1'b0;
+        repeat (2) @(posedge clk1x);
 
         // Combined PSX target mask test: Cross(14) | Right(5) | Start(3) = 0x4028 (active-low 0xBFD7)
         @(negedge clk1x);
@@ -117,7 +181,7 @@ module e1_pad_tb;
         #1;
         if ((pad1_buttons & 16'h4000) !== 16'h0000) $fatal(1, "Negative control failed");
 
-        $display("PASS e1_pad keys=%0d joy1=ok osd_lock=ok combo=4028", keys_tested);
+        $display("PASS e1_pad keys=%0d joy1=ok osd_lock=ok combo=4028 remap=ok", keys_tested);
         $display("ALL_E1_PAD_PASSED");
         $finish;
     end

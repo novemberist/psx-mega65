@@ -1,0 +1,322 @@
+// Decodes Commodore 1351 proportional (POTX/POTY) or Amiga quadrature mice on
+// MEGA65 DB9 port 1 or 2 into PSX Mouse (SCPH-1030) deltas/buttons in clk1x.
+// Expects inverted M2M POT inputs (main_pot_i = 0xFF - raw_pot) and debounced
+// active-low joystick lines (fast-debounced when Amiga quadrature mode is active).
+module e1_mouse_decoder #(
+    parameter integer AMIGA_FLUSH_BITS = 14
+) (
+    input  wire       clk1x,
+    input  wire       rst1x,
+    input  wire       pad_menu_lock_i,
+
+    // Runtime configuration in clk1x
+    // mouse_hw_mode_i: 0=Off, 1=1351 (POT), 2=Amiga (Quadrature)
+    // mouse_psx_port_i: 0=Off, 1=PSX Port 1, 2=PSX Port 2
+    // mouse_db9_port_i: 0=DB9 Port 1, 1=DB9 Port 2 (already flipped by M2M if enabled)
+    input  wire [1:0] mouse_hw_mode_i,
+    input  wire [1:0] mouse_psx_port_i,
+    input  wire       mouse_db9_port_i,
+
+    // M2M debounced active-low joystick inputs & synchronized POT inputs
+    input  wire       joy1_up_n_i,
+    input  wire       joy1_down_n_i,
+    input  wire       joy1_left_n_i,
+    input  wire       joy1_right_n_i,
+    input  wire       joy1_fire_n_i,
+    input  wire       joy2_up_n_i,
+    input  wire       joy2_down_n_i,
+    input  wire       joy2_left_n_i,
+    input  wire       joy2_right_n_i,
+    input  wire       joy2_fire_n_i,
+    input  wire [7:0] pot1_x_i,
+    input  wire [7:0] pot1_y_i,
+    input  wire [7:0] pot2_x_i,
+    input  wire [7:0] pot2_y_i,
+
+    // PSX core mouse interface + Joy1 pad masking + debug telemetry
+    output wire       mouse_port1_en_o,
+    output wire       mouse_port2_en_o,
+    output reg        mouse_event_o,
+    output reg        mouse_left_o,
+    output reg        mouse_right_o,
+    output reg  [8:0] mouse_x_o,
+    output reg  [8:0] mouse_y_o,
+    output wire       mask_joy1_o,
+    output wire [15:0] dbg_pot_xy_o,
+    output wire [15:0] dbg_mouse_stat_o
+);
+    localparam [1:0]
+        HW_OFF   = 2'd0,
+        HW_1351  = 2'd1,
+        HW_AMIGA = 2'd2;
+
+    wire mouse_active = ((mouse_psx_port_i == 2'd1) || (mouse_psx_port_i == 2'd2)) &&
+                        ((mouse_hw_mode_i == HW_1351) || (mouse_hw_mode_i == HW_AMIGA));
+
+    assign mouse_port1_en_o = mouse_active && (mouse_psx_port_i == 2'd1);
+    assign mouse_port2_en_o = mouse_active && (mouse_psx_port_i == 2'd2);
+    assign mask_joy1_o      = mouse_active && (mouse_db9_port_i == 1'b0);
+
+    // Select active DB9 port signals
+    wire       sel_up_n    = mouse_db9_port_i ? joy2_up_n_i    : joy1_up_n_i;
+    wire       sel_down_n  = mouse_db9_port_i ? joy2_down_n_i  : joy1_down_n_i;
+    wire       sel_left_n  = mouse_db9_port_i ? joy2_left_n_i  : joy1_left_n_i;
+    wire       sel_right_n = mouse_db9_port_i ? joy2_right_n_i : joy1_right_n_i;
+    wire       sel_fire_n  = mouse_db9_port_i ? joy2_fire_n_i  : joy1_fire_n_i;
+    wire [7:0] sel_pot_x   = mouse_db9_port_i ? pot2_x_i       : pot1_x_i;
+    wire [7:0] sel_pot_y   = mouse_db9_port_i ? pot2_y_i       : pot1_y_i;
+
+    // Undo M2M qnice_wrapper inversion (qnice_pot_n = 0xFF - raw_pot)
+    wire [7:0] raw_px = 8'hFF - sel_pot_x;
+    wire [7:0] raw_py = 8'hFF - sel_pot_y;
+
+    // Independent 16-cycle clk1x stability filter to reject multi-bit CDC skew across xpm_cdc_array_single
+    reg  [7:0] filt_px_cand, filt_py_cand;
+    reg  [7:0] stable_px, stable_py;
+    reg  [3:0] filt_px_cnt, filt_py_cnt;
+    reg        stable_px_vld, stable_py_vld;
+
+    // Button decode per hardware mode:
+    //   1351 : Left = !fire_n (Pin 6), Right = !up_n (Pin 1)
+    //   Amiga: Left = !fire_n (Pin 6), Right = !stable_px[7] (Pin 9 POTX active-low)
+    wire eff_px7   = stable_px_vld ? stable_px[7] : raw_px[7];
+    wire btn_left  = !sel_fire_n;
+    wire btn_right = (mouse_hw_mode_i == HW_1351) ? !sel_up_n : !eff_px7;
+
+    // 1351 signed 7-bit wraparound delta & deadband/spike filter (per-axis seeding)
+    reg        pot_seeded_x, pot_seeded_y;
+    reg  [7:0] prev_stable_px, prev_stable_py;
+    reg  [6:0] base_px7, base_py7;
+
+    wire [6:0] dx7_u   = stable_px[6:0] - base_px7;
+    wire [6:0] dy7_u   = stable_py[6:0] - base_py7;
+    wire signed [7:0] dx7_s = {dx7_u[6], dx7_u};
+    wire signed [7:0] dy7_s = {dy7_u[6], dy7_u};
+    wire [7:0] abs_dx  = dx7_u[6] ? (~dx7_s + 8'd1) : dx7_s;
+    wire [7:0] abs_dy  = dy7_u[6] ? (~dy7_s + 8'd1) : dy7_s;
+    wire       dx_ok   = (abs_dx >= 8'd2) && (abs_dx <= 8'd48);
+    wire       dx_big  = (abs_dx > 8'd48);
+    wire       dy_ok   = (abs_dy >= 8'd2) && (abs_dy <= 8'd48);
+    wire       dy_big  = (abs_dy > 8'd48);
+
+    wire x_moved = pot_seeded_x && (stable_px != prev_stable_px) && dx_ok;
+    wire y_moved = pot_seeded_y && (stable_py != prev_stable_py) && dy_ok;
+    reg  prev_left, prev_right;
+    wire btn_chg = (btn_left != prev_left) || (btn_right != prev_right);
+
+    // Amiga quadrature decoder (matches M2M mouse_input.vhdl:241-262 polarity)
+    reg        quad_seeded;
+    reg        prev_qu_n, prev_qd_n, prev_ql_n, prev_qr_n;
+    reg signed [8:0] acc_x, acc_y;
+    reg  [AMIGA_FLUSH_BITS-1:0] flush_cnt;
+
+    function automatic signed [8:0] quad_x_step(input [3:0] st);
+        case (st)
+            4'b0010, 4'b1011, 4'b1101, 4'b0100: quad_x_step = 9'sd1;
+            4'b1110, 4'b0111, 4'b0001, 4'b1000: quad_x_step = -9'sd1;
+            default:                            quad_x_step = 9'sd0;
+        endcase
+    endfunction
+
+    function automatic signed [8:0] quad_y_step(input [3:0] st);
+        case (st)
+            4'b1110, 4'b0111, 4'b0001, 4'b1000: quad_y_step = 9'sd1;  // UP (+Y)
+            4'b0010, 4'b1011, 4'b1101, 4'b0100: quad_y_step = -9'sd1; // DOWN (-Y)
+            default:                            quad_y_step = 9'sd0;
+        endcase
+    endfunction
+
+    function automatic signed [8:0] clamp_acc(input signed [8:0] v);
+        if (v > 9'sd127)      clamp_acc = 9'sd127;
+        else if (v < -9'sd127) clamp_acc = -9'sd127;
+        else                  clamp_acc = v;
+    endfunction
+
+    wire signed [8:0] qstep_x    = quad_x_step({sel_right_n, sel_down_n, prev_qr_n, prev_qd_n});
+    wire signed [8:0] qstep_y    = quad_y_step({sel_left_n, sel_up_n, prev_ql_n, prev_qu_n});
+    wire signed [8:0] next_acc_x = clamp_acc(acc_x + qstep_x);
+    wire signed [8:0] next_acc_y = clamp_acc(acc_y + qstep_y);
+
+    reg [1:0] prev_hw_mode;
+    reg       prev_db9_port;
+    reg [8:0] motion_cnt;
+
+    wire cfg_changed = (mouse_hw_mode_i != prev_hw_mode) || (mouse_db9_port_i != prev_db9_port);
+
+    assign dbg_pot_xy_o     = {stable_px_vld ? stable_px : raw_px, stable_py_vld ? stable_py : raw_py};
+    assign dbg_mouse_stat_o = {mouse_hw_mode_i, mouse_psx_port_i, mouse_db9_port_i, btn_left, btn_right, motion_cnt};
+
+    always @(posedge clk1x) begin
+        if (rst1x) begin
+            mouse_event_o  <= 1'b0;
+            mouse_left_o   <= 1'b0;
+            mouse_right_o  <= 1'b0;
+            mouse_x_o      <= 9'd0;
+            mouse_y_o      <= 9'd0;
+            filt_px_cand   <= 8'd0;
+            filt_py_cand   <= 8'd0;
+            stable_px      <= 8'd0;
+            stable_py      <= 8'd0;
+            filt_px_cnt    <= 4'd0;
+            filt_py_cnt    <= 4'd0;
+            stable_px_vld  <= 1'b0;
+            stable_py_vld  <= 1'b0;
+            pot_seeded_x   <= 1'b0;
+            pot_seeded_y   <= 1'b0;
+            prev_stable_px <= 8'd0;
+            prev_stable_py <= 8'd0;
+            base_px7       <= 7'd0;
+            base_py7       <= 7'd0;
+            quad_seeded    <= 1'b0;
+            prev_qu_n      <= 1'b1;
+            prev_qd_n      <= 1'b1;
+            prev_ql_n      <= 1'b1;
+            prev_qr_n      <= 1'b1;
+            acc_x          <= 9'sd0;
+            acc_y          <= 9'sd0;
+            flush_cnt      <= {AMIGA_FLUSH_BITS{1'b0}};
+            prev_hw_mode   <= HW_OFF;
+            prev_db9_port  <= 1'b0;
+            prev_left      <= 1'b0;
+            prev_right     <= 1'b0;
+            motion_cnt     <= 9'd0;
+        end else begin
+            prev_hw_mode  <= mouse_hw_mode_i;
+            prev_db9_port <= mouse_db9_port_i;
+
+            // Keep POT stability filter active even when OSD/menu lock is open for telemetry
+            if (cfg_changed) begin
+                filt_px_cand  <= raw_px;
+                filt_py_cand  <= raw_py;
+                filt_px_cnt   <= 4'd0;
+                filt_py_cnt   <= 4'd0;
+                stable_px_vld <= 1'b0;
+                stable_py_vld <= 1'b0;
+            end else begin
+                if (raw_px == filt_px_cand) begin
+                    if (filt_px_cnt == 4'd15) begin
+                        stable_px     <= filt_px_cand;
+                        stable_px_vld <= 1'b1;
+                    end else begin
+                        filt_px_cnt <= filt_px_cnt + 4'd1;
+                    end
+                end else begin
+                    filt_px_cand <= raw_px;
+                    filt_px_cnt  <= 4'd0;
+                end
+
+                if (raw_py == filt_py_cand) begin
+                    if (filt_py_cnt == 4'd15) begin
+                        stable_py     <= filt_py_cand;
+                        stable_py_vld <= 1'b1;
+                    end else begin
+                        filt_py_cnt <= filt_py_cnt + 4'd1;
+                    end
+                end else begin
+                    filt_py_cand <= raw_py;
+                    filt_py_cnt  <= 4'd0;
+                end
+            end
+
+            if (!mouse_active || pad_menu_lock_i || cfg_changed) begin
+                pot_seeded_x <= 1'b0;
+                pot_seeded_y <= 1'b0;
+                quad_seeded  <= 1'b0;
+                acc_x        <= 9'sd0;
+                acc_y        <= 9'sd0;
+                flush_cnt    <= {AMIGA_FLUSH_BITS{1'b0}};
+                prev_left    <= 1'b0;
+                prev_right   <= 1'b0;
+                if (mouse_left_o || mouse_right_o) begin
+                    mouse_left_o  <= 1'b0;
+                    mouse_right_o <= 1'b0;
+                    mouse_x_o     <= 9'd0;
+                    mouse_y_o     <= 9'd0;
+                    mouse_event_o <= ~mouse_event_o;
+                end
+            end else if (mouse_hw_mode_i == HW_1351) begin
+                quad_seeded <= 1'b0;
+                acc_x       <= 9'sd0;
+                acc_y       <= 9'sd0;
+
+                if (!pot_seeded_x) begin
+                    if (stable_px_vld) begin
+                        pot_seeded_x   <= 1'b1;
+                        prev_stable_px <= stable_px;
+                        base_px7       <= stable_px[6:0];
+                    end
+                end else if (stable_px != prev_stable_px) begin
+                    prev_stable_px <= stable_px;
+                    if (dx_ok || dx_big) base_px7 <= stable_px[6:0];
+                end
+
+                if (!pot_seeded_y) begin
+                    if (stable_py_vld) begin
+                        pot_seeded_y   <= 1'b1;
+                        prev_stable_py <= stable_py;
+                        base_py7       <= stable_py[6:0];
+                    end
+                end else if (stable_py != prev_stable_py) begin
+                    prev_stable_py <= stable_py;
+                    if (dy_ok || dy_big) base_py7 <= stable_py[6:0];
+                end
+
+                if (x_moved || y_moved || btn_chg) begin
+                    mouse_x_o     <= x_moved ? {dx7_s[7], dx7_s} : 9'sd0;
+                    mouse_y_o     <= y_moved ? {dy7_s[7], dy7_s} : 9'sd0;
+                    mouse_left_o  <= btn_left;
+                    mouse_right_o <= btn_right;
+                    mouse_event_o <= ~mouse_event_o;
+                    prev_left     <= btn_left;
+                    prev_right    <= btn_right;
+                    if (x_moved || y_moved) motion_cnt <= motion_cnt + 9'd1;
+                end
+            end else if (mouse_hw_mode_i == HW_AMIGA) begin
+                pot_seeded_x <= 1'b0;
+                pot_seeded_y <= 1'b0;
+                prev_qu_n    <= sel_up_n;
+                prev_qd_n    <= sel_down_n;
+                prev_ql_n    <= sel_left_n;
+                prev_qr_n    <= sel_right_n;
+                if (!quad_seeded) begin
+                    quad_seeded <= 1'b1;
+                    acc_x       <= 9'sd0;
+                    acc_y       <= 9'sd0;
+                    flush_cnt   <= {{(AMIGA_FLUSH_BITS-1){1'b0}}, 1'b1};
+                    if (btn_chg) begin
+                        mouse_left_o  <= btn_left;
+                        mouse_right_o <= btn_right;
+                        mouse_x_o     <= 9'd0;
+                        mouse_y_o     <= 9'd0;
+                        mouse_event_o <= ~mouse_event_o;
+                        prev_left     <= btn_left;
+                        prev_right    <= btn_right;
+                    end
+                end else begin
+                    flush_cnt <= flush_cnt + {{(AMIGA_FLUSH_BITS-1){1'b0}}, 1'b1};
+                    if (flush_cnt == {AMIGA_FLUSH_BITS{1'b0}}) begin
+                        if ((next_acc_x != 9'sd0) || (next_acc_y != 9'sd0) || btn_chg) begin
+                            mouse_x_o     <= next_acc_x;
+                            mouse_y_o     <= next_acc_y;
+                            mouse_left_o  <= btn_left;
+                            mouse_right_o <= btn_right;
+                            mouse_event_o <= ~mouse_event_o;
+                            acc_x         <= 9'sd0;
+                            acc_y         <= 9'sd0;
+                            prev_left     <= btn_left;
+                            prev_right    <= btn_right;
+                            if ((next_acc_x != 9'sd0) || (next_acc_y != 9'sd0))
+                                motion_cnt <= motion_cnt + 9'd1;
+                        end else begin
+                            acc_x <= 9'sd0;
+                            acc_y <= 9'sd0;
+                        end
+                    end else begin
+                        acc_x <= next_acc_x;
+                        acc_y <= next_acc_y;
+                    end
+                end
+            end
+        end
+    end
+endmodule

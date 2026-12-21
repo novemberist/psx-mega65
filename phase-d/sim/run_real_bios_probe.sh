@@ -16,7 +16,9 @@ rm -rf "$XSIM_DIR"
 mkdir -p "$XSIM_DIR" "$OUT_DIR"
 export TMPDIR="$XSIM_DIR"
 
-python3 "$ROOT/phase-d/sim/prep_real_bios.py" -o "$XSIM_DIR" --cd-sectors 64
+: "${PSX_BIOS:?Set PSX_BIOS=/path/to/bios.bin}"
+: "${PSX_DISC:?Set PSX_DISC=/path/to/game.p65}"
+python3 "$ROOT/phase-d/sim/prep_real_bios.py" -o "$XSIM_DIR" --bios "$PSX_BIOS" --disc "$PSX_DISC" --cd-sectors 64
 cp "$ROOT/phase-d/rtl/audio_coeff_112.hex" "$XSIM_DIR/audio_coeff_112.hex"
 
 cd "$XSIM_DIR"

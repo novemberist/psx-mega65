@@ -98,6 +98,7 @@ PYEOF
         "$ROOT/phase-d/rtl/d2_cd_ring.sv" \
         "$ROOT/phase-d/rtl/d3_memcard_store.sv" \
         "$ROOT/phase-e/rtl/e1_vram_bridge.sv" \
+        "$ROOT/phase-e/rtl/e1_mouse_decoder.sv" \
         "$ROOT/phase-e/rtl/e1_pad_mapper.sv" \
         "$ROOT/phase-e/rtl/e1_sdram_phy.sv" \
         "$ROOT/phase-e/rtl/e2_qnice_bridge.sv" \

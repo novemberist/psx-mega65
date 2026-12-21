@@ -412,6 +412,10 @@ module rtl_fixes_tb;
     wire [63:0] e2_mc_dir_din;
     wire [8:0]  e2_mc_addr;
     wire [15:0] e2_mc_din;
+    wire        e2_km_we, e2_km_rst, e2_m_db9, e2_remap_cap;
+    wire [3:0]  e2_km_idx;
+    wire [6:0]  e2_km_pri, e2_km_sec;
+    wire [1:0]  e2_m_hw, e2_m_psx;
     /* verilator lint_on UNUSEDSIGNAL */
     wire        e2_ldr_req_val;
     reg         e2_ldr_req_rdy = 1'b0;
@@ -450,6 +454,19 @@ module rtl_fixes_tb;
         .cd_region_out_i(2'd0),
         .reset_from_cd_i(1'b0),
         .is_paused_i(1'b0),
+        .scan_any_pressed_i(1'b0),
+        .scan_key_code_i(7'd127),
+        .dbg_pot_xy_i(16'h0000),
+        .dbg_mouse_stat_i(16'h0000),
+        .keymap_we_o(e2_km_we),
+        .keymap_reset_o(e2_km_rst),
+        .keymap_idx_o(e2_km_idx),
+        .keymap_pri_o(e2_km_pri),
+        .keymap_sec_o(e2_km_sec),
+        .mouse_hw_mode_o(e2_m_hw),
+        .mouse_psx_port_o(e2_m_psx),
+        .mouse_db9_port_o(e2_m_db9),
+        .remap_capture_en_o(e2_remap_cap),
         .clk3x(clk3x),
         .rst3x(q_rst),
         .bridge_idle_i(1'b1),

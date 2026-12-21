@@ -59,6 +59,13 @@ PSX$MC_ECRC_HI  .EQU    0x7037
 PSX$MC_WCNT_LO  .EQU    0x7038
 PSX$MC_WCNT_HI  .EQU    0x7039
 
+PSX$KEY_SCAN    .EQU    0x7040
+PSX$KEY_IDX     .EQU    0x7041
+PSX$KEY_CFG     .EQU    0x7042
+PSX$MOUSE_CFG   .EQU    0x7043
+PSX$MOUSE_POT   .EQU    0x7044
+PSX$MOUSE_DBG   .EQU    0x7045
+
 PSX$SD_STAT_MASK .EQU   0x0700          ; M2M$CSR[10:8]: SD_ACTIVE | SD_DET_INT | SD_DET_EXT
 
 ; Control bit masks (PSX$CTRL)
@@ -2536,6 +2543,8 @@ PSX_PREP_START  INCRB
                 MOVE    0, @R0
                 MOVE    PSX_SD_MOUNTED, R0
                 MOVE    0, @R0
+                MOVE    PSX_MOUSE_SHAD, R0
+                MOVE    0, @R0
                 MOVE    PSX_BIOS_REG, R0
                 MOVE    2, @R0
                 MOVE    PSX_BIOS_AHI, R0
@@ -2579,8 +2588,10 @@ _PSX_PS_SD_OK   MOVE    M2M$CSR, R0
                 MOVE    PSX_SD_MOUNTED, R0
                 MOVE    1, @R0
 
-                ; 1. Sync OSD BIOS region BEFORE upload so PSX_LOAD_BIOS targets active slot
+                ; 1. Sync OSD BIOS region, mouse config, and optional /psx/keys.cfg before boot
                 RSUB    PSX_SYNC_REG, 1
+                RSUB    PSX_SYNC_MOUSE, 1
+                RSUB    PSX_LOAD_KEYS, 1
 
                 ; 2. Upload & verify PSX BIOS (mandatory!)
                 RSUB    PSX_LOAD_BIOS, 1
@@ -2602,14 +2613,19 @@ _PSX_PS_WBRI    MOVE    @R0, R1
                 MOVE    0x0006, R2              ; bridges_idle | vram_drained
                 AND     R2, R1
                 CMP     R2, R1
-                RBRA    _PSX_PS_REL, Z
+                RBRA    _PSX_PS_WARM, Z
                 SUB     1, R3
                 RBRA    _PSX_PS_WBRI, !Z
                 MOVE    PSX_ERR_BRIDGE, R8
                 MOVE    0xE0F2, R9
                 RBRA    _PSX_PS_RET, 1
 
-                ; 6. Deassert core_reset_req and emit 32-cycle clean boot pulse
+                ; 6. Brief VGA lock warmup (~1 s on hardware, skipped in sim), then release reset
+_PSX_PS_WARM    MOVE    3, R0
+_PSX_PS_DLY     RSUB    WAIT333MS, 1
+                SUB     1, R0
+                RBRA    _PSX_PS_DLY, !Z
+
 _PSX_PS_REL     MOVE    PSX_CTRL_SHADOW, R0
                 MOVE    PSX$CTRL_RST, R1
                 NOT     R1, R1
@@ -2916,6 +2932,16 @@ PSX_OSM_SEL_POST INCRB
                 RBRA    _PSX_OP_REG, Z
                 CMP     12, R8                  ; Reset PSX
                 RBRA    _PSX_OP_RST, Z
+                CMP     13, R8                  ; PSX Mouse Target (Off / P1 / P2)
+                RBRA    _PSX_OP_MOUSE, Z
+                CMP     14, R8                  ; Mouse Type (1351 / Amiga)
+                RBRA    _PSX_OP_MOUSE, Z
+                CMP     15, R8                  ; DB9 Mouse Port (P1 / P2)
+                RBRA    _PSX_OP_MOUSE, Z
+                CMP     16, R8                  ; Remap Controls...
+                RBRA    _PSX_OP_REMAP, Z
+                CMP     17, R8                  ; Reset Default Keys
+                RBRA    _PSX_OP_KRST, Z
                 RBRA    _PSX_OP_OK, 1
 
 _PSX_OP_LOAD    CMP     0, R9
@@ -3047,6 +3073,22 @@ _PSX_OP_RSTGO   RSUB    PSX_SEL_WIN0, 1
                 MOVE    R1, @R2
                 MOVE    35, R8
                 RSUB    PSX_CLR_ACTION, 1
+                RBRA    _PSX_OP_OK, 1
+
+_PSX_OP_MOUSE   RSUB    PSX_SYNC_MOUSE, 1
+                RBRA    _PSX_OP_OK, 1
+
+_PSX_OP_REMAP   CMP     0, R9
+                RBRA    _PSX_OP_OK, Z
+                RSUB    PSX_REMAP_UI, 1
+                RBRA    _PSX_OP_OK, 1
+
+_PSX_OP_KRST    CMP     0, R9
+                RBRA    _PSX_OP_OK, Z
+                RSUB    PSX_INIT_KEYMAP_DEF, 1
+                RSUB    PSX_SAVE_KEYS, 1
+                MOVE    50, R8
+                RSUB    PSX_CLR_ACTION, 1
 
 _PSX_OP_OK      RSUB    PSX_INVAL_SDBUF, 1
                 XOR     R8, R8
@@ -3101,10 +3143,547 @@ PSX_DUMP_DBG    INCRB
                 SYSCALL(puts, 1)
                 MOVE    R4, R8
                 SYSCALL(puthex, 1)
+                MOVE    PSX$MOUSE_POT, R6
+                MOVE    @R6, R0
+                MOVE    PSX$MOUSE_DBG, R6
+                MOVE    @R6, R1
+                MOVE    PSX_MSG_MP, R8
+                SYSCALL(puts, 1)
+                MOVE    R0, R8
+                SYSCALL(puthex, 1)
+                MOVE    PSX_MSG_MS, R8
+                SYSCALL(puts, 1)
+                MOVE    R1, R8
+                SYSCALL(puthex, 1)
                 MOVE    PSX_MSG_NL, R8
                 SYSCALL(puts, 1)
 
                 MOVE    @SP++, R8
+                DECRB
+                RET
+
+; ----------------------------------------------------------------------------
+; PSX_CDC_WAIT: Brief delay (~2 us) so single toggle writes cross 50->33.87 MHz.
+; ----------------------------------------------------------------------------
+PSX_CDC_WAIT    INCRB
+                MOVE    32, R0
+_PSX_CW_L       SUB     1, R0
+                RBRA    _PSX_CW_L, !Z
+                DECRB
+                RET
+
+; ----------------------------------------------------------------------------
+; PSX_SYNC_MOUSE: Decode M2M$CFM_ADDR=2 mouse bits -> PSX$MOUSE_CFG [4:0].
+; ----------------------------------------------------------------------------
+PSX_SYNC_MOUSE  INCRB
+                MOVE    M2M$CFM_ADDR, R0
+                MOVE    2, @R0
+                MOVE    M2M$CFM_DATA, R1
+                MOVE    @R1, R1                 ; Word 2: items 32..47
+
+                XOR     R2, R2                  ; psx_port = 0 (Off)
+                MOVE    R1, R0
+                AND     0x0100, R0              ; item 40: Mouse PSX Port 1
+                RBRA    _PSX_SM_P2, Z
+                MOVE    1, R2
+                RBRA    _PSX_SM_TY, 1
+_PSX_SM_P2      MOVE    R1, R0
+                AND     0x0200, R0              ; item 41: Mouse PSX Port 2
+                RBRA    _PSX_SM_TY, Z
+                MOVE    2, R2
+
+_PSX_SM_TY      XOR     R3, R3                  ; hw_mode = 0 when psx_port == 0
+                CMP     0, R2
+                RBRA    _PSX_SM_DB9, Z
+                MOVE    1, R3                   ; 1351 POT
+                MOVE    R1, R0
+                AND     0x1000, R0              ; item 44: Amiga (Quad)
+                RBRA    _PSX_SM_DB9, Z
+                MOVE    2, R3
+
+_PSX_SM_DB9     AND     0xFFFD, SR
+                SHL     2, R2
+                OR      R3, R2
+                MOVE    R1, R0
+                AND     0x8000, R0              ; item 47: DB9 Port 2
+                RBRA    _PSX_SM_WR, Z
+                OR      0x0010, R2
+
+_PSX_SM_WR      MOVE    PSX_MOUSE_SHAD, R0
+                MOVE    R2, @R0
+                RSUB    PSX_SEL_WIN0, 1
+                MOVE    PSX$MOUSE_CFG, R0
+                MOVE    R2, @R0
+                DECRB
+                RET
+
+; ----------------------------------------------------------------------------
+; PSX_PUSH_KEYMAP: Push all 14 (pri, sec) key entries from RAM to e1_pad_mapper.
+; ----------------------------------------------------------------------------
+PSX_PUSH_KEYMAP INCRB
+                RSUB    PSX_SEL_WIN0, 1
+                MOVE    PSX_KM_PRI, R0
+                MOVE    PSX_KM_SEC, R1
+                MOVE    PSX$KEY_IDX, R2
+                MOVE    PSX$KEY_CFG, R3
+                XOR     R4, R4
+_PSX_PK_L       MOVE    R4, @R2
+                MOVE    @R1++, R5
+                AND     0xFFFD, SR
+                SWAP    R5, R5
+                AND     0xFF00, R5
+                MOVE    @R0++, R6
+                AND     0x007F, R6
+                OR      R6, R5
+                MOVE    R5, @R3
+                RSUB    PSX_CDC_WAIT, 1
+                ADD     1, R4
+                CMP     14, R4
+                RBRA    _PSX_PK_L, !Z
+                DECRB
+                RET
+
+; ----------------------------------------------------------------------------
+; PSX_INIT_KEYMAP_DEF: Reset RAM & HW LUT to built-in default bindings.
+; ----------------------------------------------------------------------------
+PSX_INIT_KEYMAP_DEF INCRB
+                MOVE    PSX_DEF_KM, R0
+                MOVE    PSX_KM_PRI, R1
+                MOVE    PSX_KM_SEC, R2
+                MOVE    14, R3
+_PSX_IKD_L      MOVE    @R0++, R4
+                MOVE    R4, R5
+                AND     0x007F, R5
+                MOVE    R5, @R1++
+                AND     0xFFFD, SR
+                SWAP    R4, R4
+                AND     0x007F, R4
+                MOVE    R4, @R2++
+                SUB     1, R3
+                RBRA    _PSX_IKD_L, !Z
+
+                RSUB    PSX_SEL_WIN0, 1
+                MOVE    PSX$KEY_IDX, R0
+                MOVE    0x8000, @R0             ; hardware keymap_reset pulse
+                RSUB    PSX_CDC_WAIT, 1
+                DECRB
+                RET
+
+; ----------------------------------------------------------------------------
+; PSX_LOAD_KEYS: Load optional 32-byte /psx/keys.cfg if present on SD card.
+; ----------------------------------------------------------------------------
+PSX_LOAD_KEYS   INCRB
+                RSUB    PSX_INIT_KEYMAP_DEF, 1
+                RSUB    PSX_CHECK_SD, 1
+                CMP     0, R8
+                RBRA    _PSX_LK_RET, !Z
+
+                MOVE    HANDLE_DEV, R8
+                MOVE    PSX_TMP_FDH, R9
+                MOVE    PSX_STR_KEYCFG, R10
+                XOR     R11, R11
+                SYSCALL(f32_fopen, 1)
+                CMP     0, R10
+                RBRA    _PSX_LK_RET, !Z
+
+                MOVE    PSX_TMP_FDH, R8
+                MOVE    R8, R0
+                ADD     FAT32$FDH_SIZE_HI, R0
+                CMP     0, @R0
+                RBRA    _PSX_LK_BAD, !Z
+                MOVE    R8, R0
+                ADD     FAT32$FDH_SIZE_LO, R0
+                MOVE    @R0, R1
+                SUB     32, R1
+                RBRA    _PSX_LK_BAD, C
+
+                ; Check 4-byte magic "P65K"
+                MOVE    PSX_CFG_MAG, R0
+                MOVE    4, R1
+_PSX_LK_MAG     SYSCALL(f32_fread, 1)
+                CMP     0, R10
+                RBRA    _PSX_LK_BAD, !Z
+                CMP     @R0++, R9
+                RBRA    _PSX_LK_BAD, !Z
+                SUB     1, R1
+                RBRA    _PSX_LK_MAG, !Z
+
+                ; Read 14 primary + 14 secondary validated key codes into RAM
+                MOVE    PSX_KM_PRI, R0
+                MOVE    28, R1
+_PSX_LK_RD      SYSCALL(f32_fread, 1)
+                CMP     0, R10
+                RBRA    _PSX_LK_BAD, !Z
+                CMP     127, R9
+                RBRA    _PSX_LK_ST, Z
+                MOVE    R9, R2
+                SUB     80, R2
+                RBRA    _PSX_LK_BAD, !C         ; invalid code in [80..255] != 127
+_PSX_LK_ST      MOVE    R9, @R0++
+                SUB     1, R1
+                RBRA    _PSX_LK_RD, !Z
+
+                SYSCALL(f32_fclose, 1)
+                RSUB    PSX_INVAL_SDBUF, 1
+                RSUB    PSX_PUSH_KEYMAP, 1
+                RBRA    _PSX_LK_RET, 1
+
+_PSX_LK_BAD     MOVE    PSX_TMP_FDH, R8
+                SYSCALL(f32_fclose, 1)
+                RSUB    PSX_INVAL_SDBUF, 1
+                RSUB    PSX_INIT_KEYMAP_DEF, 1
+_PSX_LK_RET     DECRB
+                RET
+
+; ----------------------------------------------------------------------------
+; PSX_SAVE_KEYS: Overwrite existing 32-byte /psx/keys.cfg if present on SD.
+; Output: R8 = 0 written & flushed, 1 file absent or SD error
+; ----------------------------------------------------------------------------
+PSX_SAVE_KEYS   INCRB
+                RSUB    PSX_CHECK_SD, 1
+                CMP     0, R8
+                RBRA    _PSX_SK_FAIL, !Z
+
+                MOVE    HANDLE_DEV, R8
+                MOVE    PSX_TMP_FDH, R9
+                MOVE    PSX_STR_KEYCFG, R10
+                XOR     R11, R11
+                SYSCALL(f32_fopen, 1)
+                CMP     0, R10
+                RBRA    _PSX_SK_FAIL, !Z
+
+                MOVE    PSX_TMP_FDH, R8
+                MOVE    R8, R0
+                ADD     FAT32$FDH_SIZE_HI, R0
+                CMP     0, @R0
+                RBRA    _PSX_SK_FCL, !Z
+                MOVE    R8, R0
+                ADD     FAT32$FDH_SIZE_LO, R0
+                MOVE    @R0, R1
+                SUB     32, R1
+                RBRA    _PSX_SK_FCL, C
+
+                MOVE    PSX_CFG_MAG, R0
+                MOVE    4, R1
+_PSX_SK_WM      MOVE    @R0++, R9
+                SYSCALL(f32_fwrite, 1)
+                CMP     0, R9
+                RBRA    _PSX_SK_FCL, !Z
+                SUB     1, R1
+                RBRA    _PSX_SK_WM, !Z
+
+                MOVE    PSX_KM_PRI, R0
+                MOVE    28, R1
+_PSX_SK_WD      MOVE    @R0++, R9
+                SYSCALL(f32_fwrite, 1)
+                CMP     0, R9
+                RBRA    _PSX_SK_FCL, !Z
+                SUB     1, R1
+                RBRA    _PSX_SK_WD, !Z
+
+                SYSCALL(f32_fflush, 1)
+                CMP     0, R9
+                RBRA    _PSX_SK_FCL, !Z
+                SYSCALL(f32_fclose, 1)
+                RSUB    PSX_INVAL_SDBUF, 1
+                XOR     R8, R8
+                RBRA    _PSX_SK_RET, 1
+
+_PSX_SK_FCL     MOVE    PSX_TMP_FDH, R8
+                SYSCALL(f32_fclose, 1)
+                RSUB    PSX_INVAL_SDBUF, 1
+_PSX_SK_FAIL    MOVE    1, R8
+_PSX_SK_RET     DECRB
+                RET
+
+; ----------------------------------------------------------------------------
+; PSX_FMT_KEY: Unpack 4-char key name into PSX_KEY_STR for code in R8.
+; ----------------------------------------------------------------------------
+PSX_FMT_KEY     INCRB
+                MOVE    PSX_KEY_STR, R0
+                MOVE    R8, R1
+                SUB     80, R1
+                RBRA    _PSX_FK_V, C
+                MOVE    0x002D, R2              ; '-'
+                MOVE    R2, @R0++
+                MOVE    R2, @R0++
+                MOVE    R2, @R0++
+                MOVE    R2, @R0++
+                RBRA    _PSX_FK_NUL, 1
+_PSX_FK_V       MOVE    R8, R1
+                AND     0xFFFD, SR
+                SHL     1, R1
+                ADD     PSX_KEY_TBL, R1
+                MOVE    2, R2
+_PSX_FK_W       MOVE    @R1++, R3
+                MOVE    R3, R4
+                AND     0xFFFD, SR
+                SWAP    R4, R4
+                AND     0x00FF, R4
+                MOVE    R4, @R0++
+                AND     0x00FF, R3
+                MOVE    R3, @R0++
+                SUB     1, R2
+                RBRA    _PSX_FK_W, !Z
+_PSX_FK_NUL     MOVE    0, @R0
+                DECRB
+                RET
+
+; ----------------------------------------------------------------------------
+; PSX_DRAW_KROW: Draw one PSX button binding row R8 (0..13) on Y = 4 + R8.
+; Preserves R8..R10.
+; ----------------------------------------------------------------------------
+PSX_DRAW_KROW   INCRB
+                MOVE    R8, @--SP
+                MOVE    R9, @--SP
+                MOVE    R10, @--SP
+                MOVE    R8, R0                  ; R0 = row
+                MOVE    4, R10
+                ADD     R0, R10                 ; R10 = Y
+
+                ; Cursor at X=2
+                MOVE    PSX_REMAP_SEL, R1
+                MOVE    PSX_STR_SPC2, R8
+                CMP     R0, @R1
+                RBRA    _PSX_DK_CUR, !Z
+                MOVE    PSX_STR_CUR, R8
+_PSX_DK_CUR     MOVE    2, R9
+                RSUB    SCR$PRINTSTRXY, 1
+
+                ; Clear & draw PSX button name at X=4
+                MOVE    PSX_STR_CLR8, R8
+                MOVE    4, R9
+                RSUB    SCR$PRINTSTRXY, 1
+                MOVE    PSX_BTN_NAMES, R1
+                ADD     R0, R1
+                MOVE    @R1, R8
+                MOVE    4, R9
+                RSUB    SCR$PRINTSTRXY, 1
+
+                ; ": " at X=12, primary at X=14, " / " at X=18, secondary at X=21
+                MOVE    PSX_STR_COL, R8
+                MOVE    12, R9
+                RSUB    SCR$PRINTSTRXY, 1
+
+                MOVE    PSX_KM_PRI, R1
+                ADD     R0, R1
+                MOVE    @R1, R8
+                RSUB    PSX_FMT_KEY, 1
+                MOVE    PSX_KEY_STR, R8
+                MOVE    14, R9
+                RSUB    SCR$PRINTSTRXY, 1
+
+                MOVE    PSX_STR_SLS, R8
+                MOVE    18, R9
+                RSUB    SCR$PRINTSTRXY, 1
+
+                MOVE    PSX_KM_SEC, R1
+                ADD     R0, R1
+                MOVE    @R1, R8
+                RSUB    PSX_FMT_KEY, 1
+                MOVE    PSX_KEY_STR, R8
+                MOVE    21, R9
+                RSUB    SCR$PRINTSTRXY, 1
+                MOVE    @SP++, R10
+                MOVE    @SP++, R9
+                MOVE    @SP++, R8
+                DECRB
+                RET
+
+; ----------------------------------------------------------------------------
+; PSX_RM_STATUS: Clear status row (2, 19) and print string in R8.
+; ----------------------------------------------------------------------------
+PSX_RM_STATUS   INCRB
+                MOVE    R8, @--SP
+                MOVE    PSX_STR_RM_CLR, R8
+                MOVE    2, R9
+                MOVE    19, R10
+                RSUB    SCR$PRINTSTRXY, 1
+                MOVE    @SP++, R8
+                MOVE    2, R9
+                MOVE    19, R10
+                RSUB    SCR$PRINTSTRXY, 1
+                DECRB
+                RET
+
+; ----------------------------------------------------------------------------
+; PSX_REMAP_UI: Interactive full-screen PSX Pad 1 keybinding editor.
+; ----------------------------------------------------------------------------
+PSX_REMAP_UI    INCRB
+                RSUB    SCR$OSM_OFF, 1
+                RSUB    FRAME_FULLSCR, 1
+                RSUB    SCR$OSM_M_ON, 1
+
+                MOVE    PSX_REMAP_SEL, R0
+                MOVE    0, @R0
+
+                MOVE    PSX_STR_RM_TTL, R8
+                MOVE    2, R9
+                MOVE    1, R10
+                RSUB    SCR$PRINTSTRXY, 1
+                MOVE    PSX_STR_RM_HDR, R8
+                MOVE    4, R9
+                MOVE    2, R10
+                RSUB    SCR$PRINTSTRXY, 1
+                MOVE    PSX_STR_RM_FTR, R8
+                MOVE    2, R9
+                MOVE    21, R10
+                RSUB    SCR$PRINTSTRXY, 1
+
+                XOR     R8, R8
+_PSX_RM_ALL     RSUB    PSX_DRAW_KROW, 1
+                ADD     1, R8
+                CMP     14, R8
+                RBRA    _PSX_RM_ALL, !Z
+
+_PSX_RM_LOOP    RSUB    PSX_SERVICE_TICK, 1
+                RSUB    KEYB$SCAN, 1
+                RSUB    KEYB$GETKEY, 1
+                CMP     0, R8
+                RBRA    _PSX_RM_LOOP, Z
+
+                CMP     M2M$KEY_UP, R8
+                RBRA    _PSX_RM_UP, Z
+                CMP     M2M$KEY_DOWN, R8
+                RBRA    _PSX_RM_DN, Z
+                CMP     M2M$KEY_RETURN, R8
+                RBRA    _PSX_RM_BIND, Z
+                CMP     M2M$KEY_F1, R8
+                RBRA    _PSX_RM_DEF, Z
+                CMP     M2M$KEY_SPACE, R8
+                RBRA    _PSX_RM_EXIT, Z
+                CMP     M2M$KEY_RUNSTOP, R8
+                RBRA    _PSX_RM_EXIT, Z
+                RBRA    _PSX_RM_LOOP, 1
+
+_PSX_RM_UP      MOVE    PSX_REMAP_SEL, R0
+                CMP     0, @R0
+                RBRA    _PSX_RM_LOOP, Z
+                MOVE    @R0, R8
+                SUB     1, @R0
+                RSUB    PSX_DRAW_KROW, 1
+                MOVE    @R0, R8
+                RSUB    PSX_DRAW_KROW, 1
+                RBRA    _PSX_RM_LOOP, 1
+
+_PSX_RM_DN      MOVE    PSX_REMAP_SEL, R0
+                CMP     13, @R0
+                RBRA    _PSX_RM_LOOP, Z
+                MOVE    @R0, R8
+                ADD     1, @R0
+                RSUB    PSX_DRAW_KROW, 1
+                MOVE    @R0, R8
+                RSUB    PSX_DRAW_KROW, 1
+                RBRA    _PSX_RM_LOOP, 1
+
+_PSX_RM_DEF     RSUB    PSX_INIT_KEYMAP_DEF, 1
+                XOR     R8, R8
+_PSX_RM_DRL     RSUB    PSX_DRAW_KROW, 1
+                ADD     1, R8
+                CMP     14, R8
+                RBRA    _PSX_RM_DRL, !Z
+                MOVE    PSX_STR_RM_DEF, R8
+                RSUB    PSX_RM_STATUS, 1
+                RBRA    _PSX_RM_LOOP, 1
+
+                ; Live 80-key capture: remap_capture_en=1 FIRST, then M2M$CSR_KBD=1
+_PSX_RM_BIND    MOVE    PSX_STR_RM_PRS, R8
+                RSUB    PSX_RM_STATUS, 1
+
+                RSUB    PSX_SEL_WIN0, 1
+                MOVE    PSX_MOUSE_SHAD, R0
+                MOVE    @R0, R1
+                OR      0x0020, R1              ; remap_capture_en = 1 (forces pad_menu_lock=1)
+                MOVE    PSX$MOUSE_CFG, R2
+                MOVE    R1, @R2
+                RSUB    PSX_CDC_WAIT, 1
+                MOVE    M2M$CSR, R3
+                OR      M2M$CSR_KBD, @R3
+                RSUB    WAIT333MS, 1            ; let user release RETURN & scanner refresh
+
+                MOVE    IO$CYC_MID, R1
+                MOVE    PSX$KEY_SCAN, R4
+                MOVE    @R1, R6
+_PSX_RM_W0      MOVE    @R4, R5
+                AND     0x8000, R5              ; ensure previous key released (~2s timeout)
+                RBRA    _PSX_RM_W1S, Z
+                MOVE    @R1, R5
+                SUB     R6, R5
+                SUB     PSX$MC_DEBOUNCE, R5
+                RBRA    _PSX_RM_TMO, !C
+                RBRA    _PSX_RM_W0, 1
+
+_PSX_RM_W1S     MOVE    @R1, R6
+_PSX_RM_W1      MOVE    @R4, R5
+                MOVE    R5, R7
+                AND     0x8000, R5              ; wait for next pressed key (~6s timeout)
+                RBRA    _PSX_RM_GOT, !Z
+                MOVE    @R1, R5
+                SUB     R6, R5
+                SUB     0x11E0, R5
+                RBRA    _PSX_RM_TMO, !C
+                RBRA    _PSX_RM_W1, 1
+
+_PSX_RM_GOT     AND     0x007F, R7              ; R7 = captured key code (0..79)
+                MOVE    @R1, R6
+_PSX_RM_W2      MOVE    @R4, R5
+                AND     0x8000, R5              ; wait for release (~2s timeout)
+                RBRA    _PSX_RM_TD, Z
+                MOVE    @R1, R5
+                SUB     R6, R5
+                SUB     PSX$MC_DEBOUNCE, R5
+                RBRA    _PSX_RM_TD, !C
+                RBRA    _PSX_RM_W2, 1
+
+_PSX_RM_TMO     MOVE    67, R7                  ; timeout -> treat as HELP cancel
+
+                ; Safe teardown: clear M2M$CSR_KBD FIRST, wait CDC, then remap_capture_en=0
+_PSX_RM_TD      AND     M2M$CSR_UN_KBD, @R3
+                RSUB    PSX_CDC_WAIT, 1
+                MOVE    @R0, @R2
+                RSUB    KEYB$INIT, 1
+
+                CMP     67, R7                  ; HELP cancels rebind
+                RBRA    _PSX_RM_CAN, Z
+                MOVE    R7, R5
+                SUB     80, R5
+                RBRA    _PSX_RM_CAN, !C
+
+                MOVE    PSX_REMAP_SEL, R0
+                MOVE    @R0, R6                 ; R6 = sel (0..13)
+                MOVE    PSX_KM_PRI, R1
+                ADD     R6, R1
+                MOVE    R7, @R1
+                MOVE    PSX_KM_SEC, R1
+                ADD     R6, R1
+                MOVE    127, @R1
+
+                RSUB    PSX_SEL_WIN0, 1
+                MOVE    PSX$KEY_IDX, R1
+                MOVE    R6, @R1
+                MOVE    0x7F00, R5
+                OR      R7, R5
+                MOVE    PSX$KEY_CFG, R1
+                MOVE    R5, @R1
+                RSUB    PSX_CDC_WAIT, 1
+
+                MOVE    R6, R8
+                RSUB    PSX_DRAW_KROW, 1
+                MOVE    PSX_STR_RM_CLR, R8
+                MOVE    2, R9
+                MOVE    19, R10
+                RSUB    SCR$PRINTSTRXY, 1
+                RBRA    _PSX_RM_LOOP, 1
+
+_PSX_RM_CAN     MOVE    PSX_STR_RM_CAN, R8
+                RSUB    PSX_RM_STATUS, 1
+                RBRA    _PSX_RM_LOOP, 1
+
+_PSX_RM_EXIT    RSUB    PSX_SAVE_KEYS, 1
+                MOVE    49, R8
+                RSUB    PSX_CLR_ACTION, 1
+                RSUB    OPTM_SHOW, 1
+                RSUB    SCR$OSM_O_ON, 1
                 DECRB
                 RET
 
@@ -3123,6 +3702,66 @@ PSX_STR_MC1     .ASCII_W "/psx/saves/card1.mcd"
 PSX_STR_MC2     .ASCII_W "/psx/card1.mcd"
 PSX_STR_BOOTCD  .ASCII_W "/psx/boot.p65"
 PSX_STR_EXTP65  .ASCII_W ".P65"
+PSX_STR_KEYCFG  .ASCII_W "/psx/keys.cfg"
+PSX_CFG_MAG     .DW     0x0050, 0x0036, 0x0035, 0x004B ; "P65K"
+
+; Default 14 (sec[14:8] | pri[6:0]) pairs matching e1_pad_mapper defaults
+PSX_DEF_KM      .DW     0x0949, 0x0D07, 0x0A4A, 0x1202 ; Up(73/9), Dn(7/13), L(74/10), R(2/18)
+                .DW     0x250C, 0x2A17, 0x2214, 0x211F ; Cross(12/37), Cir(23/42), Sq(20/34), Tri(31/33)
+                .DW     0x7F3E, 0x7F0E, 0x7F38, 0x7F08 ; L1(62/-), R1(14/-), L2(56/-), R2(8/-)
+                .DW     0x3C01, 0x4134                 ; Start(1/60), Select(52/65)
+
+; Packed 80-key 4-char labels (2 ASCII chars/word, keys 0..79)
+PSX_KEY_TBL     .DW     0x4445, 0x4C20, 0x5245, 0x5420, 0x5247, 0x4854, 0x4637, 0x2020 ; 0..3:  DEL  RET  RGHT F7
+                .DW     0x4631, 0x2020, 0x4633, 0x2020, 0x4635, 0x2020, 0x444F, 0x574E ; 4..7:  F1   F3   F5   DOWN
+                .DW     0x3320, 0x2020, 0x5720, 0x2020, 0x4120, 0x2020, 0x3420, 0x2020 ; 8..11: 3    W    A    4
+                .DW     0x5A20, 0x2020, 0x5320, 0x2020, 0x4520, 0x2020, 0x4C53, 0x4846 ; 12..15: Z   S    E    LSHF
+                .DW     0x3520, 0x2020, 0x5220, 0x2020, 0x4420, 0x2020, 0x3620, 0x2020 ; 16..19: 5   R    D    6
+                .DW     0x4320, 0x2020, 0x4620, 0x2020, 0x5420, 0x2020, 0x5820, 0x2020 ; 20..23: C   F    T    X
+                .DW     0x3720, 0x2020, 0x5920, 0x2020, 0x4720, 0x2020, 0x3820, 0x2020 ; 24..27: 7   Y    G    8
+                .DW     0x4220, 0x2020, 0x4820, 0x2020, 0x5520, 0x2020, 0x5620, 0x2020 ; 28..31: B   H    U    V
+                .DW     0x3920, 0x2020, 0x4920, 0x2020, 0x4A20, 0x2020, 0x3020, 0x2020 ; 32..35: 9   I    J    0
+                .DW     0x4D20, 0x2020, 0x4B20, 0x2020, 0x4F20, 0x2020, 0x4E20, 0x2020 ; 36..39: M   K    O    N
+                .DW     0x2B20, 0x2020, 0x5020, 0x2020, 0x4C20, 0x2020, 0x2D20, 0x2020 ; 40..43: +   P    L    -
+                .DW     0x2E20, 0x2020, 0x3A20, 0x2020, 0x4020, 0x2020, 0x2C20, 0x2020 ; 44..47: .   :    @    ,
+                .DW     0x4742, 0x5020, 0x2A20, 0x2020, 0x3B20, 0x2020, 0x484F, 0x4D45 ; 48..51: GBP *    ;    HOME
+                .DW     0x5253, 0x4846, 0x3D20, 0x2020, 0x5550, 0x4152, 0x2F20, 0x2020 ; 52..55: RSHF =   UPAR /
+                .DW     0x3120, 0x2020, 0x4C46, 0x4152, 0x4354, 0x524C, 0x3220, 0x2020 ; 56..59: 1   LFAR CTRL 2
+                .DW     0x5350, 0x4320, 0x433D, 0x2020, 0x5120, 0x2020, 0x5354, 0x4F50 ; 60..63: SPC C=   Q    STOP
+                .DW     0x4E4F, 0x5343, 0x5441, 0x4220, 0x414C, 0x5420, 0x4845, 0x4C50 ; 64..67: NOSC TAB ALT  HELP
+                .DW     0x4639, 0x2020, 0x4631, 0x3120, 0x4631, 0x3320, 0x4553, 0x4320 ; 68..71: F9  F11  F13  ESC
+                .DW     0x4341, 0x5053, 0x5550, 0x2020, 0x4C45, 0x4654, 0x4B37, 0x3520 ; 72..75: CAPS UP  LEFT K75
+                .DW     0x4B37, 0x3620, 0x4B37, 0x3720, 0x4B37, 0x3820, 0x4B37, 0x3920 ; 76..79: K76 K77  K78  K79
+
+PSX_BN_0        .ASCII_W "Up"
+PSX_BN_1        .ASCII_W "Down"
+PSX_BN_2        .ASCII_W "Left"
+PSX_BN_3        .ASCII_W "Right"
+PSX_BN_4        .ASCII_W "Cross"
+PSX_BN_5        .ASCII_W "Circle"
+PSX_BN_6        .ASCII_W "Square"
+PSX_BN_7        .ASCII_W "Triangle"
+PSX_BN_8        .ASCII_W "L1"
+PSX_BN_9        .ASCII_W "R1"
+PSX_BN_10       .ASCII_W "L2"
+PSX_BN_11       .ASCII_W "R2"
+PSX_BN_12       .ASCII_W "Start"
+PSX_BN_13       .ASCII_W "Select"
+PSX_BTN_NAMES   .DW     PSX_BN_0, PSX_BN_1, PSX_BN_2, PSX_BN_3, PSX_BN_4, PSX_BN_5, PSX_BN_6
+                .DW     PSX_BN_7, PSX_BN_8, PSX_BN_9, PSX_BN_10, PSX_BN_11, PSX_BN_12, PSX_BN_13
+
+PSX_STR_RM_TTL  .ASCII_W "PSX Pad 1 Key Remapping"
+PSX_STR_RM_HDR  .ASCII_W "Button     Pri  / Sec"
+PSX_STR_RM_FTR  .ASCII_W "Up/Dn:Sel Ret:Bind F1:Def Spc:Exit"
+PSX_STR_RM_PRS  .ASCII_W "Press key (HELP=cancel)"
+PSX_STR_RM_DEF  .ASCII_W "Defaults restored"
+PSX_STR_RM_CAN  .ASCII_W "Cancelled"
+PSX_STR_RM_CLR  .ASCII_W "                        "
+PSX_STR_CUR     .ASCII_W "> "
+PSX_STR_SPC2    .ASCII_W "  "
+PSX_STR_CLR8    .ASCII_W "        "
+PSX_STR_COL     .ASCII_W ": "
+PSX_STR_SLS     .ASCII_W " / "
 
 PSX_P65_MAGIC   .DW     0x3650, 0x4335, 0x3144, 0x0A0D ; "P65CD1\r\n" LE
 
@@ -3143,6 +3782,8 @@ PSX_MSG_FR      .ASCII_W " fr=0x"
 PSX_MSG_RG      .ASCII_W " rg=0x"
 PSX_MSG_M       .ASCII_W " m=0x"
 PSX_MSG_CON     .ASCII_W " c=0x"
+PSX_MSG_MP      .ASCII_W " p="
+PSX_MSG_MS      .ASCII_W " s="
 PSX_MSG_NL      .ASCII_W "\n"
 
 PSX_ERR_NODEV   .ASCII_W "PSX QNICE bridge (0x0110) missing"
@@ -3207,6 +3848,11 @@ PSX_IN_TICK     .BLOCK  1
 PSX_OSM_WAS_OPEN .BLOCK 1
 PSX_SD_ID       .BLOCK  1
 PSX_SD_MOUNTED  .BLOCK  1
+PSX_MOUSE_SHAD  .BLOCK  1
+PSX_REMAP_SEL   .BLOCK  1
+PSX_KM_PRI      .BLOCK  14
+PSX_KM_SEC      .BLOCK  14
+PSX_KEY_STR     .BLOCK  5
 
 PSX_MC_META_BUF .BLOCK  8
 PSX_TMP_FDH     .BLOCK  FAT32$FDH_STRUCT_SIZE

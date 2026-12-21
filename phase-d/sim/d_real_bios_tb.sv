@@ -1,4 +1,4 @@
-// Phase D4.1b Local Real-BIOS (scph5502.bin) + P65CD Boot Smoke Probe (XSim).
+// Phase D4.1b Local User-Provided Retail-BIOS + P65CD Boot Smoke Probe (XSim).
 // Loads full 512 KiB BIOS into Bank 0 (0x800000..0x87FFFF) via c2_cpu_bridge and runs
 // 1,200,000 clk1x cycles (~35.4 ms PSX time), logging aggregate subsystem execution counters.
 `timescale 1ns/1ps

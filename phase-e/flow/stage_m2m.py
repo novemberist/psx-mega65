@@ -161,19 +161,41 @@ def patch_framework(path: Path) -> None:
         "signal audio_left             : std_logic_vector(15 downto 0);\n"
         "signal audio_right            : std_logic_vector(15 downto 0);\n"
         "signal audio_av_l             : std_logic_vector(15 downto 0);\n"
-        "signal audio_av_r             : std_logic_vector(15 downto 0);\n",
+        "signal audio_av_r             : std_logic_vector(15 downto 0);\n"
+        "signal main_osm_control_s     : std_logic_vector(255 downto 0);\n"
+        "signal amiga_mouse_active     : std_logic;\n"
+        "signal amiga_phys_p2          : std_logic;\n",
         "framework signals",
     )
     text = replace_once(
         text,
+        "         flip_joys_i          => main_flip_joyports,\n"
+        "         joy_1_on             => main_csr_joy1_on,\n",
+        "         flip_joys_i          => main_flip_joyports,\n"
+        "         fast_joy1_i          => amiga_mouse_active and (not amiga_phys_p2),\n"
+        "         fast_joy2_i          => amiga_mouse_active and amiga_phys_p2,\n"
+        "         joy_1_on             => main_csr_joy1_on,\n",
+        "framework joy debouncer fast ports",
+    )
+    text = replace_once(
+        text,
         "   i_main2audio: entity work.cdc_stable\n",
-        "   audio_clk_core_o <= audio_clk;\n"
-        "   audio_rst_core_o <= audio_rst;\n"
-        "   main_osd_open_o  <= not main_csr_keyboard_on;\n"
-        "   audio_av_l       <= std_logic_vector(audio_clk_pcm_l_i) when audio_clk_pcm_en_i = '1' else audio_left;\n"
-        "   audio_av_r       <= std_logic_vector(audio_clk_pcm_r_i) when audio_clk_pcm_en_i = '1' else audio_right;\n\n"
+        "   audio_clk_core_o     <= audio_clk;\n"
+        "   audio_rst_core_o     <= audio_rst;\n"
+        "   main_osd_open_o      <= not main_csr_keyboard_on;\n"
+        "   main_osm_control_m_o <= main_osm_control_s;\n"
+        "   amiga_mouse_active   <= (main_osm_control_s(40) or main_osm_control_s(41)) and main_osm_control_s(44);\n"
+        "   amiga_phys_p2        <= main_osm_control_s(47) xor main_flip_joyports;\n"
+        "   audio_av_l           <= std_logic_vector(audio_clk_pcm_l_i) when audio_clk_pcm_en_i = '1' else audio_left;\n"
+        "   audio_av_r           <= std_logic_vector(audio_clk_pcm_r_i) when audio_clk_pcm_en_i = '1' else audio_right;\n\n"
         "   i_main2audio: entity work.cdc_stable\n",
         "framework audio/osd assign",
+    )
+    text = replace_once(
+        text,
+        "         dest_out(261 downto 6)     => main_osm_control_m_o,\n",
+        "         dest_out(261 downto 6)     => main_osm_control_s,\n",
+        "framework i_qnice2main main_osm_control_s",
     )
     text = replace_once(
         text,
@@ -1121,6 +1143,86 @@ def emit_sources_tcl(xpr_path: Path, out_tcl: Path) -> dict:
     return {"m2m_source_files": m2m_count, "m2m_xdc_files": [c.name for c in constrs]}
 
 
+def patch_mouse_debounce(m2m_root: Path) -> None:
+    """Allow 15 us fast debounce on directional pins when Amiga quadrature mouse is active."""
+    db_p = m2m_root / "vhdl" / "debounce.vhd"
+    db = db_p.read_text().replace("\r\n", "\n")
+    db = replace_once(
+        db,
+        "    button  : IN  STD_LOGIC;  --input signal to be debounced\n"
+        "    result  : OUT STD_LOGIC); --debounced signal\n",
+        "    fast_i  : IN  STD_LOGIC := '0'; -- 15 us fast bypass for quadrature mice\n"
+        "    button  : IN  STD_LOGIC;  --input signal to be debounced\n"
+        "    result  : OUT STD_LOGIC); --debounced signal\n",
+        "debounce fast_i port",
+    )
+    db = replace_once(
+        db,
+        "  PROCESS(clk, reset_n)\n"
+        "    VARIABLE count :  INTEGER RANGE 0 TO clk_freq*stable_time/1000;  --counter for timing\n"
+        "  BEGIN\n",
+        "  PROCESS(clk, reset_n)\n"
+        "    CONSTANT max_cnt : INTEGER := clk_freq*stable_time/1000;\n"
+        "    VARIABLE count   : INTEGER RANGE 0 TO max_cnt;\n"
+        "    VARIABLE limit   : INTEGER RANGE 0 TO max_cnt;\n"
+        "  BEGIN\n",
+        "debounce limit var",
+    )
+    db = replace_once(
+        db,
+        "      ELSIF(count < clk_freq*stable_time/1000) THEN  --stable input time is not yet met\n",
+        "      ELSIF(count < limit) THEN  --stable input time is not yet met\n",
+        "debounce count limit check",
+    )
+    db = replace_once(
+        db,
+        "    ELSIF(clk'EVENT and clk = '1') THEN           --rising clock edge\n",
+        "    ELSIF(clk'EVENT and clk = '1') THEN           --rising clock edge\n"
+        "      IF (fast_i = '1' AND 512 < max_cnt) THEN\n"
+        "        limit := 512;\n"
+        "      ELSE\n"
+        "        limit := max_cnt;\n"
+        "      END IF;\n",
+        "debounce fast_i threshold",
+    )
+    db_p.write_text(db)
+
+    dbr_p = m2m_root / "vhdl" / "debouncer.vhd"
+    dbr = dbr_p.read_text()
+    dbr = replace_once(
+        dbr,
+        "   flip_joys_i        : in std_logic;\n"
+        "   joy_1_on           : in std_logic;\n",
+        "   flip_joys_i        : in std_logic;\n"
+        "   fast_joy1_i        : in std_logic := '0';\n"
+        "   fast_joy2_i        : in std_logic := '0';\n"
+        "   joy_1_on           : in std_logic;\n",
+        "debouncer fast ports",
+    )
+    for axis in ("up", "down", "left", "right"):
+        dbr = replace_once(
+            dbr,
+            f"   do_dbnce_joy1_{axis} : entity work.debounce\n"
+            "      generic map(initial => '1', clk_freq => CLK_FREQ, stable_time => 1)\n"
+            f"      port map (clk => clk, reset_n => reset_n, button => joy_1_{axis}_n, result => j1_{axis[0]});",
+            f"   do_dbnce_joy1_{axis} : entity work.debounce\n"
+            "      generic map(initial => '1', clk_freq => CLK_FREQ, stable_time => 1)\n"
+            f"      port map (clk => clk, reset_n => reset_n, fast_i => fast_joy1_i, button => joy_1_{axis}_n, result => j1_{axis[0]});",
+            f"debouncer joy1 {axis}",
+        )
+        dbr = replace_once(
+            dbr,
+            f"   do_dbnce_joy2_{axis} : entity work.debounce\n"
+            "      generic map(initial => '1', clk_freq => CLK_FREQ, stable_time => 1)\n"
+            f"      port map (clk => clk, reset_n => reset_n, button => joy_2_{axis}_n, result => j2_{axis[0]});",
+            f"   do_dbnce_joy2_{axis} : entity work.debounce\n"
+            "      generic map(initial => '1', clk_freq => CLK_FREQ, stable_time => 1)\n"
+            f"      port map (clk => clk, reset_n => reset_n, fast_i => fast_joy2_i, button => joy_2_{axis}_n, result => j2_{axis[0]});",
+            f"debouncer joy2 {axis}",
+        )
+    dbr_p.write_text(dbr)
+
+
 def stage_m2m() -> None:
     if not M2M_SRC.is_dir():
         raise FileNotFoundError(f"Missing archived M2M demo tree at {M2M_SRC}")
@@ -1139,8 +1241,9 @@ def stage_m2m() -> None:
     for name in ("globals.vhd", "config.vhd", "mega65.vhd"):
         shutil.copyfile(ROOT / "phase-e" / "m2m" / name, M2M_STAGE / "CORE" / "vhdl" / name)
 
-    # Patch staged M2M framework & top_mega65-r6 & 480i interlace path
+    # Patch staged M2M framework & top_mega65-r6 & 480i interlace path & fast mouse debounce
     patch_framework(M2M_STAGE / "M2M" / "vhdl" / "framework.vhd")
+    patch_mouse_debounce(M2M_STAGE / "M2M")
     patch_top_r6(M2M_STAGE / "M2M" / "vhdl" / "top_mega65-r6.vhd")
     patch_interlace_video(M2M_STAGE / "M2M")
     patch_ascal_and_hdmi_and_xdc(M2M_STAGE / "M2M")

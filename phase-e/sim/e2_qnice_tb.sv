@@ -129,6 +129,15 @@ module e2_qnice_tb;
         .joy1_left_n_i      (joy1_left_n),
         .joy1_right_n_i     (joy1_right_n),
         .joy1_fire_n_i      (joy1_fire_n),
+        .joy2_up_n_i        (1'b1),
+        .joy2_down_n_i      (1'b1),
+        .joy2_left_n_i      (1'b1),
+        .joy2_right_n_i     (1'b1),
+        .joy2_fire_n_i      (1'b1),
+        .pot1_x_i           (8'hFF),
+        .pot1_y_i           (8'hFF),
+        .pot2_x_i           (8'hFF),
+        .pot2_y_i           (8'hFF),
         .activity_led_o     (activity_led),
         .ctrl_initialized_o (ctrl_initialized),
         .sdram_clk_o        (sdram_clk),
@@ -589,6 +598,22 @@ module e2_qnice_tb;
         if (mc_export[0] !== 8'hA5 || mc_export[127] !== (8'd127 ^ 8'hA5)) begin
             $fatal(1, "Exported MemCard bytes mismatch [0]=%02x [127]=%02x", mc_export[0], mc_export[127]);
         end
+
+        // 10. Quick smoke check of Input/Mouse/Keymap MMIO registers (0x040..0x043)
+        q_write(PSX_DEV_ID, 16'h0000, 12'h043, 16'h0005); // 1351 mode, PSX Port 1
+        q_read(PSX_DEV_ID, 16'h0000, 12'h043, q_rd);
+        if (q_rd !== 16'h0005) $fatal(1, "MOUSE_CFG readback mismatch %04x", q_rd);
+        q_write(PSX_DEV_ID, 16'h0000, 12'h043, 16'h0000);
+        q_write(PSX_DEV_ID, 16'h0000, 12'h041, 16'h0004);
+        q_write(PSX_DEV_ID, 16'h0000, 12'h042, 16'h7F15); // sec=127, pri=21
+        q_read(PSX_DEV_ID, 16'h0000, 12'h041, q_rd);
+        if (q_rd !== 16'h0004) $fatal(1, "KEY_IDX readback mismatch %04x", q_rd);
+        q_read(PSX_DEV_ID, 16'h0000, 12'h042, q_rd);
+        if (q_rd !== 16'h7F15) $fatal(1, "KEY_CFG readback mismatch %04x", q_rd);
+        q_write(PSX_DEV_ID, 16'h0000, 12'h041, 16'h8000); // reset keymap
+        repeat (16) @(posedge qnice_clk);
+        q_read(PSX_DEV_ID, 16'h0000, 12'h040, q_rd);     // KEY_SCAN (kb_key_num=1 pressed)
+        if (q_rd !== 16'h8001) $fatal(1, "KEY_SCAN mismatch %04x (exp 8001)", q_rd);
 
         sim_done = 1'b1;
         $display("PASS_E2_QNICE,bios_crc=%08x,neg_crc=%08x,magic=%08x,flags=%02x,pad=%04x,gte=%0d,cd=%08x,mc=%08x,cd_misses=%0d,aud_valid=%0d,aud_nz=%0d,aud_under=%0d,mc_gen=%0d,mc_crc=%08x,px=%0d,lines=%0d,tap_crc=%08x",

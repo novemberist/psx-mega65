@@ -10,7 +10,7 @@ PASS T6a: E2 QNICE CRC-reset blocked while ldr_busy_q==1 (crc=5030d32e)
 PASS T6b: E2 QNICE MemCard mid-save abort drained 2 blocks cleanly (xfer_busy=0)
 PASS T6c: R-H1/R-H2 isolated rst1x recovery & rst_sdr phantom-ACK guard passed
 ALL_RTL_FIXES_PASSED
-- phase-e/sim/rtl_fixes_tb.sv:1190: Verilog $finish
+- phase-e/sim/rtl_fixes_tb.sv:1207: Verilog $finish
 - S i m u l a t i o n   R e p o r t: Verilator 5.055 devel
-- Verilator: $finish at 1ms; walltime 0.301 s; speed 3.875 ms/s
-- Verilator: cpu 0.300 s on 1 threads; allocated 5 MB
+- Verilator: $finish at 1ms; walltime 0.312 s; speed 3.743 ms/s
+- Verilator: cpu 0.310 s on 1 threads; allocated 5 MB

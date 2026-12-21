@@ -58,6 +58,8 @@ class PhaseEFlowAndHygieneTest(unittest.TestCase):
             lower = path.read_text(errors="ignore").lower()
             for tok in forbidden:
                 self.assertNotIn(tok, lower, msg=f"Forbidden fixture token {tok!r} in {path}")
+        for doc in (ROOT / "README.md", RES / "README.md", RES / "summary.json"):
+            self.assertNotIn("/home/", doc.read_text(), msg=f"Hardcoded host path in {doc}")
 
     def test_flow_hardening_guards(self):
         rev_txt = (PHASE / "flow" / "review.tcl").read_text()
@@ -92,7 +94,21 @@ class PhaseESimulationLogsTest(unittest.TestCase):
         self.assertEqual(kv["joy1"], "ok")
         self.assertEqual(kv["osd_lock"], "ok")
         self.assertEqual(kv["combo"], "4028")
+        self.assertEqual(kv["remap"], "ok")
         self.assertIn("ALL_E1_PAD_PASSED", txt)
+
+    def test_e1_mouse_log_and_source(self):
+        self.assertTrue((PHASE / "rtl" / "e1_mouse_decoder.sv").is_file())
+        txt = (SIM / "e1_mouse.log").read_text()
+        m = re.search(r"(?m)^PASS e1_mouse (.*)$", txt)
+        self.assertIsNotNone(m)
+        kv = dict(item.split("=", 1) for item in m.group(1).split())
+        self.assertEqual(kv["pot1351"], "ok")
+        self.assertEqual(kv["amiga_quad"], "ok")
+        self.assertEqual(kv["lock"], "ok")
+        self.assertIn("ALL_E1_MOUSE_PASSED", txt)
+        summary = json.loads((RES / "summary.json").read_text())
+        self.assertTrue(summary["e1_mouse"]["all_passed"])
 
     def test_e1_vram_bridge_log(self):
         txt = (SIM / "e1_vram_bridge.log").read_text()
@@ -135,12 +151,18 @@ class PhaseESimulationLogsTest(unittest.TestCase):
 
     def test_e3_firmware_log_and_sources(self):
         cfg_txt = (PHASE / "m2m" / "config.vhd").read_text()
-        self.assertIn("OPTM_SIZE         : natural := 38;", cfg_txt)
+        self.assertIn("OPTM_SIZE         : natural := 55;", cfg_txt)
+        self.assertIn("WELCOME_ACTIVE    : boolean := false;", cfg_txt)
         m2m_rom_txt = (PHASE / "m2m" / "m2m-rom" / "m2m-rom.asm").read_text()
         self.assertIn("PSX_PREP_START", m2m_rom_txt)
         self.assertIn("PSX_OSM_SEL_POST", m2m_rom_txt)
         fw_txt = (PHASE / "m2m" / "m2m-rom" / "psx_firmware.asm").read_text()
-        for sym in ("PSX_F32_RD_BLK", "PSX_F32_WR_BLK", "PSX_LOAD_BIOS", "PSX_INIT_MC", "PSX_FLUSH_MC", "PSX_OPEN_CD", "PSX_SERVICE_TICK"):
+        for sym in (
+            "PSX_F32_RD_BLK", "PSX_F32_WR_BLK", "PSX_LOAD_BIOS", "PSX_INIT_MC",
+            "PSX_FLUSH_MC", "PSX_OPEN_CD", "PSX_SERVICE_TICK",
+            "PSX_SYNC_MOUSE", "PSX_REMAP_UI", "PSX_RM_STATUS",
+            "PSX_LOAD_KEYS", "PSX_SAVE_KEYS", "_PSX_PS_WARM",
+        ):
             self.assertIn(sym, fw_txt)
 
         txt = (SIM / "e3_firmware.log").read_text()

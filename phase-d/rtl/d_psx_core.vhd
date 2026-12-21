@@ -25,10 +25,17 @@ entity d_psx_core is
         pal60_in           : in  std_logic := '0';
         isPaused           : out std_logic;
 
-        -- Digital Joypad Port 1 + OSD menu lock
+        -- Digital Joypad Port 1 + OSD menu lock + PSX Mouse (SCPH-1030)
         pad1_enable        : in  std_logic;
         pad_menu_lock      : in  std_logic;
         pad1_buttons       : in  std_logic_vector(15 downto 0);
+        mouse_port1_en     : in  std_logic := '0';
+        mouse_port2_en     : in  std_logic := '0';
+        mouse_event        : in  std_logic := '0';
+        mouse_left         : in  std_logic := '0';
+        mouse_right        : in  std_logic := '0';
+        mouse_x            : in  std_logic_vector(8 downto 0) := (others => '0');
+        mouse_y            : in  std_logic_vector(8 downto 0) := (others => '0');
 
         -- RAM/BIOS/Cache/DMA interface <-> c2_cpu_bridge
         ram_dataWrite      : out std_logic_vector(31 downto 0);
@@ -171,15 +178,15 @@ begin
     vram_burstcnt      <= ddram_burstcnt_i;
     vram_din           <= ddram_din_i;
     vram_be            <= ddram_be_i;
-    vram_rd            <= ddram_rd_i and is_vram_addr;
-    vram_we            <= ddram_we_i and is_vram_addr;
+    vram_rd            <= ddram_rd_i and is_vram_addr and (not mc_busy) and (not non_vram_rd_pend);
+    vram_we            <= ddram_we_i and is_vram_addr and (not mc_busy) and (not non_vram_rd_pend);
 
     mc_addr            <= ddram_addr_i(13 downto 0);
     mc_burstcnt        <= ddram_burstcnt_i;
     mc_din             <= ddram_din_i;
     mc_be              <= ddram_be_i;
-    mc_rd              <= ddram_rd_i and is_mc1_addr;
-    mc_we              <= ddram_we_i and is_mc1_addr;
+    mc_rd              <= ddram_rd_i and is_mc1_addr and (not vram_busy) and (not non_vram_rd_pend);
+    mc_we              <= ddram_we_i and is_mc1_addr and (not vram_busy) and (not non_vram_rd_pend);
 
     ddram_busy_i       <= vram_busy or mc_busy or non_vram_rd_pend;
     ddram_dout_ready_i <= '1' when (vram_dout_ready = '1' or mc_dout_ready = '1' or
@@ -374,10 +381,10 @@ begin
         video_frameindex      => open,
 
         DSAltSwitchMode       => '0',
-        PadPortEnable1        => pad1_enable,
-        PadPortDigital1       => pad1_enable,
+        PadPortEnable1        => pad1_enable or mouse_port1_en,
+        PadPortDigital1       => pad1_enable and (not mouse_port1_en),
         PadPortAnalog1        => '0',
-        PadPortMouse1         => '0',
+        PadPortMouse1         => mouse_port1_en,
         PadPortGunCon1        => '0',
         PadPortneGcon1        => '0',
         PadPortWheel1         => '0',
@@ -385,10 +392,10 @@ begin
         PadPortJustif1        => '0',
         PadPortStick1         => '0',
         PadPortPopn1          => '0',
-        PadPortEnable2        => '0',
+        PadPortEnable2        => mouse_port2_en,
         PadPortDigital2       => '0',
         PadPortAnalog2        => '0',
-        PadPortMouse2         => '0',
+        PadPortMouse2         => mouse_port2_en,
         PadPortGunCon2        => '0',
         PadPortneGcon2        => '0',
         PadPortWheel2         => '0',
@@ -435,11 +442,11 @@ begin
         multitapDigital       => '0',
         multitapAnalog        => '0',
 
-        MouseEvent            => '0',
-        MouseLeft             => '0',
-        MouseRight            => '0',
-        MouseX                => (others => '0'),
-        MouseY                => (others => '0'),
+        MouseEvent            => mouse_event,
+        MouseLeft             => mouse_left,
+        MouseRight            => mouse_right,
+        MouseX                => signed(mouse_x),
+        MouseY                => signed(mouse_y),
         RumbleDataP1          => open,
         RumbleDataP2          => open,
         RumbleDataP3          => open,

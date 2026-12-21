@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare local temporary simulation hex assets from testdata/ps1_bios and build/phase-d/baphomet.p65.
+"""Prepare local temporary simulation hex assets from a user-provided BIOS and P65CD image.
 
 NEVER copies copyrighted bytes into git-tracked paths or results/. All output stays under build/phase-d/.
 """
@@ -21,12 +21,12 @@ def main() -> None:
     ap.add_argument(
         "--bios",
         type=Path,
-        default=ROOT / "testdata" / "ps1_bios" / "scph5502.bin",
+        required=True,
     )
     ap.add_argument(
         "--disc",
         type=Path,
-        default=ROOT / "build" / "phase-d" / "baphomet.p65",
+        required=True,
     )
     ap.add_argument("--cd-sectors", type=int, default=64)
     args = ap.parse_args()

@@ -33,7 +33,7 @@ end record;
 type WHS_RECORD_ARRAY_TYPE is array (0 to WHS_RECORDS - 1) of WHS_RECORD_TYPE;
 
 constant SCR_WELCOME : string :=
-   "Sony PlayStation (PSX-MEGA65) R6\n" &
+   "PSX-MEGA65 R6\n" &
    "Phase E / U44 110 MHz SDRAM Build\n\n" &
    "  Key / Joy1       PSX Pad 1\n" &
    "  " & CHR_LINE_10 & CHR_LINE_10 & CHR_LINE_10 & CHR_LINE_1 & CHR_LINE_1 & "\n" &
@@ -71,7 +71,7 @@ constant CFG_FILE          : string := "/psx/psxcfg";
 constant SEL_GENERAL       : std_logic_vector(15 downto 0) := x"0110";
 constant RESET_COUNTER     : natural := 100;
 constant OPTM_PAUSE        : boolean := false;
-constant WELCOME_ACTIVE    : boolean := true;
+constant WELCOME_ACTIVE    : boolean := false;
 constant WELCOME_AT_RESET  : boolean := false;
 constant KEYBOARD_AT_RESET : boolean := false;
 constant JOY_1_AT_RESET    : boolean := false;
@@ -120,7 +120,7 @@ constant OPTM_S_MOUNT      : string := "<Mount>";
 constant OPTM_S_CRTROM     : string := "<Load>";
 constant OPTM_S_SAVING     : string := "<Saving>";
 
-constant OPTM_SIZE         : natural := 38;
+constant OPTM_SIZE         : natural := 55;
 constant OPTM_DX           : natural := 23;
 constant OPTM_DY           : natural := 28;
 
@@ -161,6 +161,23 @@ constant OPTM_ITEMS        : string :=
    " BIOS Region: US\n"     &
    " BIOS Region: JP\n"     &
    " Reset PSX\n"           &
+   " Input & Mouse\n"       &
+   " Input & Mouse\n"       &
+   "\n"                     &
+   " Mouse: Off\n"          &
+   " Mouse: PSX Port 1\n"   &
+   " Mouse: PSX Port 2\n"   &
+   "\n"                     &
+   " Type: 1351 (POT)\n"    &
+   " Type: Amiga (Quad)\n"  &
+   "\n"                     &
+   " DB9 Port: Port 1\n"    &
+   " DB9 Port: Port 2\n"    &
+   "\n"                     &
+   " Remap Controls...\n"   &
+   " Reset Default Keys\n"  &
+   "\n"                     &
+   " Back to main menu\n"   &
    "\n"                     &
    " Close Menu\n";
 
@@ -176,6 +193,11 @@ constant OPTM_G_PSX_EJECT  : integer := 9;
 constant OPTM_G_PSX_SAVE   : integer := 10;
 constant OPTM_G_PSX_REG    : integer := 11;
 constant OPTM_G_PSX_RST    : integer := 12;
+constant OPTM_G_PSX_MOUSE  : integer := 13;
+constant OPTM_G_MOUSE_TYPE : integer := 14;
+constant OPTM_G_MOUSE_DB9  : integer := 15;
+constant OPTM_G_REMAP      : integer := 16;
+constant OPTM_G_RESET_KEYS : integer := 17;
 
 type OPTM_GTYPE is array (0 to OPTM_SIZE - 1) of integer range 0 to 2**OPTM_GTC - 1;
 
@@ -216,8 +238,25 @@ constant OPTM_GROUPS       : OPTM_GTYPE := (
    OPTM_G_PSX_REG,                         -- 33: BIOS Region: US
    OPTM_G_PSX_REG,                         -- 34: BIOS Region: JP
    OPTM_G_PSX_RST   + OPTM_G_SINGLESEL,    -- 35: Reset PSX
-   OPTM_G_LINE,                            -- 36
-   OPTM_G_CLOSE                            -- 37: Close Menu
+   OPTM_G_SUBMENU,                         -- 36: Input & Mouse (submenu entry)
+   OPTM_G_TEXT + OPTM_G_HEADLINE,          -- 37: Input & Mouse (submenu title)
+   OPTM_G_LINE,                            -- 38
+   OPTM_G_PSX_MOUSE  + OPTM_G_STDSEL,      -- 39: Mouse: Off
+   OPTM_G_PSX_MOUSE,                       -- 40: Mouse: PSX Port 1
+   OPTM_G_PSX_MOUSE,                       -- 41: Mouse: PSX Port 2
+   OPTM_G_LINE,                            -- 42
+   OPTM_G_MOUSE_TYPE + OPTM_G_STDSEL,      -- 43: Type: 1351 (POT)
+   OPTM_G_MOUSE_TYPE,                      -- 44: Type: Amiga (Quad)
+   OPTM_G_LINE,                            -- 45
+   OPTM_G_MOUSE_DB9  + OPTM_G_STDSEL,      -- 46: DB9 Port: Port 1
+   OPTM_G_MOUSE_DB9,                       -- 47: DB9 Port: Port 2
+   OPTM_G_LINE,                            -- 48
+   OPTM_G_REMAP      + OPTM_G_SINGLESEL,   -- 49: Remap Controls...
+   OPTM_G_RESET_KEYS + OPTM_G_SINGLESEL,   -- 50: Reset Default Keys
+   OPTM_G_LINE,                            -- 51
+   OPTM_G_CLOSE + OPTM_G_SUBMENU,          -- 52: Back
+   OPTM_G_LINE,                            -- 53
+   OPTM_G_CLOSE                            -- 54: Close Menu
 );
 
 begin
