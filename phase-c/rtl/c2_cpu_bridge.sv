@@ -373,6 +373,9 @@ module c2_cpu_bridge #(
     reg        wr_done_pend;
     reg [3:0]  dma_ack_pend_cnt;
     reg        inc_dma_ack_pend;
+    reg [4:0]  dma_emit_tokens;
+    reg [4:0]  dma_burst_ready_cnt;
+    reg [2:0]  dma_inflight_bursts;
 
     // Derived issue helpers (module scope for clean Verilator/XSim checks)
     wire [2:0] pend_dma_nw       = {1'b0, pend_cnt} + 3'd1;
@@ -382,6 +385,9 @@ module c2_cpu_bridge #(
     wire [2:0] dma_b0_consumed   = pend_adr[2] ? 3'd1 : ((pend_dma_nw >= 3'd2) ? 3'd2 : 3'd1);
     wire       dma_b1_need_hi    = (act_dma_rem >= 3'd2);
     wire       dma_b1_more       = (act_dma_rem > 3'd2);
+    wire       dma_rd_blocked    = pend_rnw && pend_dma && (dma_inflight_bursts >= 3'd2);
+    wire       accept_new_pend   = (iss_state == ISS_IDLE) && ram_dmafifo_empty && !dmafifo_cooldown &&
+                                   pend_valid && !cmd_w_almost_full && !meta_almost_full && !dma_rd_blocked;
 
     wire _unused_sig = &{1'b0, ram_Adr[24], ram_Adr[22:21], ram_Adr[1:0],
                          ram_dmafifo_adr[22:21], ram_dmafifo_adr[1:0],
@@ -407,7 +413,7 @@ module c2_cpu_bridge #(
                             {ram_dmafifo_data, ram_dmafifo_data},
                             (ram_dmafifo_adr[2] ? 8'hF0 : 8'h0F)
                         };
-                    end else if (ram_dmafifo_empty && !dmafifo_cooldown && pend_valid && !cmd_w_almost_full && !meta_almost_full) begin
+                    end else if (accept_new_pend) begin
                         if (!pend_rnw) begin
                             // CPU 32-bit write
                             cmd_push  = 1'b1;
@@ -502,9 +508,6 @@ module c2_cpu_bridge #(
             endcase
         end
     end
-
-    wire accept_new_pend = (iss_state == ISS_IDLE) && ram_dmafifo_empty && !dmafifo_cooldown &&
-                           pend_valid && !cmd_w_almost_full && !meta_almost_full;
 
     always @(posedge clk3x) begin
         if (rst_psx) begin
@@ -723,14 +726,16 @@ module c2_cpu_bridge #(
     // -------------------------------------------------------------------------
     // 6. PSX 1x Output Emitter (driven in clk3x on clk3x_index edges)
     // -------------------------------------------------------------------------
-    // Ensures every clk1x output pulse holds steady across one full clk1x period
-    // and guarantees dma_reqprocessed leads dma_wr by at least one clk1x cycle.
-    reg [3:0] dma_emit_tokens;
-
-    wire emit_wr_done   = clk3x_index && wr_done_pend && !cpu32_done_pend;
-    wire emit_cpu_done  = clk3x_index && cpu32_done_pend;
-    wire emit_dma_ack   = clk3x_index && (dma_ack_pend_cnt != 4'd0);
-    wire emit_dma_word  = clk3x_index && !dma_fifo_empty && (dma_emit_tokens != 4'd0);
+    // Ensures every clk1x output pulse holds steady across one full clk1x period,
+    // dma_reqprocessed leads dma_wr by at least one clk1x cycle, and each 1..4-word
+    // DMA burst emits atomically on consecutive clk1x cycles with zero mid-burst gaps.
+    wire emit_wr_done        = clk3x_index && wr_done_pend && !cpu32_done_pend;
+    wire emit_cpu_done       = clk3x_index && cpu32_done_pend;
+    wire emit_dma_ack        = clk3x_index && (dma_ack_pend_cnt != 4'd0);
+    wire emit_dma_word       = clk3x_index && !dma_fifo_empty &&
+                               (dma_emit_tokens != 5'd0) && (dma_burst_ready_cnt != 5'd0);
+    wire dma_burst_push_done = dma_fifo_push && dma_fifo_wdata[32];
+    wire dma_burst_emit_done = emit_dma_word && dma_fifo_head[32];
 
     assign wr_done_taken    = emit_wr_done;
     assign cpu32_done_taken = emit_cpu_done;
@@ -738,18 +743,24 @@ module c2_cpu_bridge #(
 
     always @(posedge clk3x) begin
         if (rst_psx) begin
-            dma_ack_pend_cnt <= 4'd0;
-            dma_emit_tokens  <= 4'd0;
-            ram_done         <= 1'b0;
-            ram_dataRead32   <= 32'd0;
-            dma_reqprocessed <= 1'b0;
-            dma_wr           <= 1'b0;
-            dma_data         <= 32'd0;
+            dma_ack_pend_cnt    <= 4'd0;
+            dma_emit_tokens     <= 5'd0;
+            dma_burst_ready_cnt <= 5'd0;
+            dma_inflight_bursts <= 3'd0;
+            ram_done            <= 1'b0;
+            ram_dataRead32      <= 32'd0;
+            dma_reqprocessed    <= 1'b0;
+            dma_wr              <= 1'b0;
+            dma_data            <= 32'd0;
         end else begin
-            dma_ack_pend_cnt <= dma_ack_pend_cnt + {3'd0, inc_dma_ack_pend} - {3'd0, emit_dma_ack};
+            dma_ack_pend_cnt    <= dma_ack_pend_cnt    + {3'd0, inc_dma_ack_pend} - {3'd0, emit_dma_ack};
             // Token granted once dma_reqprocessed was pulsed -> consumed on last word of burst
-            dma_emit_tokens  <= dma_emit_tokens + {3'd0, emit_dma_ack}
-                                                - {3'd0, (emit_dma_word && dma_fifo_head[32])};
+            dma_emit_tokens     <= dma_emit_tokens     + {4'd0, emit_dma_ack}
+                                                       - {4'd0, dma_burst_emit_done};
+            dma_burst_ready_cnt <= dma_burst_ready_cnt + {4'd0, dma_burst_push_done}
+                                                       - {4'd0, dma_burst_emit_done};
+            dma_inflight_bursts <= dma_inflight_bursts + {2'd0, (accept_new_pend && pend_rnw && pend_dma)}
+                                                       - {2'd0, dma_burst_emit_done};
 
             if (clk3x_index) begin
                 ram_done <= emit_wr_done || emit_cpu_done;
@@ -780,6 +791,7 @@ module c2_cpu_bridge #(
     assign bridge_idle = (iss_state == ISS_IDLE) && !pend_valid && cmd_w_empty && (idle_quiet_cnt == 2'd3) &&
                          meta_empty && (rsp_state == RSP_IDLE) && rsp_r_empty && !dma_fifo_push &&
                          dma_fifo_empty && !wr_done_pend && !cpu32_done_pend &&
-                         (dma_ack_pend_cnt == 4'd0) && !dma_wr && !ram_done && ram_dmafifo_empty &&
-                         sdr_idle_s2_reg;
+                         (dma_ack_pend_cnt == 4'd0) && (dma_emit_tokens == 5'd0) &&
+                         (dma_burst_ready_cnt == 5'd0) && (dma_inflight_bursts == 3'd0) &&
+                         !dma_wr && !ram_done && ram_dmafifo_empty && sdr_idle_s2_reg;
 endmodule

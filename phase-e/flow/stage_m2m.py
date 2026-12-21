@@ -664,6 +664,12 @@ def patch_interlace_video(m2m_root: Path) -> None:
     )
     dig = replace_once(
         dig,
+        "         RAMSIZE   => to_unsigned(2**f_log2(G_VGA_DX * G_VGA_DY * 3), 32),\n",
+        "         RAMSIZE   => to_unsigned(2**21, 32),\n",
+        "digital_pipeline ascal RAMSIZE 2 MiB",
+    )
+    dig = replace_once(
+        dig,
         "         i_fl              => '0',                          -- input\n",
         "         i_fl              => video_field_i,                -- input\n",
         "digital_pipeline ascal i_fl",
@@ -750,6 +756,197 @@ def patch_interlace_video(m2m_root: Path) -> None:
         "top_r6 framework video_field",
     )
     top_p.write_text(top)
+
+
+def patch_vga_scandoubler(m2m_root: Path) -> None:
+    """Eliminate 1-pixel even/odd VGA scanline jitter on odd-length inputs (htotal=3413)."""
+    sd_p = m2m_root / "vhdl" / "controllers" / "MiSTer" / "scandoubler.v"
+    sd = sd_p.read_text()
+    sd = replace_once(
+        sd,
+        "reg ce_x4o, ce_x2o;\nreg [1:0] sd_line;\n",
+        "reg ce_x4o, ce_x2o;\nreg [1:0] sd_line;\nreg [8:0] hbo;\n",
+        "scandoubler move hbo decl",
+    )
+    sd = replace_once(
+        sd,
+        "reg  [7:0] pix_out_cnt = 0;\n"
+        "wire [7:0] pc_out = pix_out_cnt + 1'b1;\n\n"
+        "always @(posedge clk_vid) begin\n"
+        "\treg hs;\n\n"
+        "\tif(~&pix_out_cnt) pix_out_cnt <= pc_out;\n\n"
+        "\tce_x4o <= 0;\n"
+        "\tce_x2o <= 0;\n\n"
+        "\t// use such odd comparison to place ce_x4 evenly if master clock isn't multiple of 4.\n"
+        "\tif((pc_out == pixsz4) || (pc_out == pixsz2) || (pc_out == (pixsz2+pixsz4))) ce_x4o <= 1;\n"
+        "\tif( pc_out == pixsz2) ce_x2o <= 1;\n\n"
+        "\ths <= hs_out;\n"
+        "\tif((~hs & hs_out) || (pc_out >= pixsz)) begin\n"
+        "\t\tce_x2o <= 1;\n"
+        "\t\tce_x4o <= 1;\n"
+        "\t\tpix_out_cnt <= 0;\n"
+        "\tend\n"
+        "end\n\n"
+        "reg [3:0] vbo;\nreg [3:0] vso;\nreg [8:0] hbo;\n"
+        "always @(posedge clk_vid) begin\n\n"
+        "\treg [31:0] hcnt;\n"
+        "\treg [30:0] sd_hcnt;\n"
+        "\treg [30:0] hs_start, hs_end;\n"
+        "\treg [30:0] hde_start, hde_end;\n",
+        "reg  [7:0] pix_out_cnt = 0;\n"
+        "wire [7:0] pc_out = pix_out_cnt + 1'b1;\n"
+        "reg [30:0] sd_hcnt = 0;\n"
+        "reg [30:0] hs_start = 0, hs_end = 0;\n"
+        "reg hodd = 1'b0;\n"
+        "reg sd_first = 1'b0;\n"
+        "wire [30:0] hs_shift = (sd_first && hodd) ? 31'd1 : 31'd0;\n\n"
+        "always @(posedge clk_vid) begin\n"
+        "\tif(~&pix_out_cnt) pix_out_cnt <= pc_out;\n\n"
+        "\tce_x4o <= 0;\n"
+        "\tce_x2o <= 0;\n\n"
+        "\t// use such odd comparison to place ce_x4 evenly if master clock isn't multiple of 4.\n"
+        "\tif((pc_out == pixsz4) || (pc_out == pixsz2) || (pc_out == (pixsz2+pixsz4))) ce_x4o <= 1;\n"
+        "\tif( pc_out == pixsz2) ce_x2o <= 1;\n\n"
+        "\tif((sd_hcnt == (hs_start + hs_shift)) || (pc_out >= pixsz)) begin\n"
+        "\t\tce_x2o <= 1;\n"
+        "\t\tce_x4o <= 1;\n"
+        "\t\tpix_out_cnt <= 0;\n"
+        "\tend\n"
+        "end\n\n"
+        "reg [3:0] vbo;\nreg [3:0] vso;\n"
+        "always @(posedge clk_vid) begin\n\n"
+        "\treg [31:0] hcnt;\n"
+        "\treg [30:0] hde_start, hde_end;\n",
+        "scandoubler sync ce_out to hs_start",
+    )
+    sd = replace_once(
+        sd,
+        "\tif(sd_hcnt == hde_start) begin\n"
+        "\t\tsd_hcnt <= 0;\n"
+        "\t\tvbo[3:1] <= vbo[2:0];\n"
+        "\tend\n\n"
+        "\tif(sd_hcnt == hs_end) begin\n"
+        "\t\tsd_line <= sd_line + 1'd1;\n"
+        "\t\tif(&vbo[3:2]) sd_line <= 1;\n"
+        "\t\tvso[3:1] <= vso[2:0];\n"
+        "\tend\n\n"
+        "\tif(sd_hcnt == hde_start)hbo[0] <= 0;\n"
+        "\tif(sd_hcnt == hde_end)  hbo[0] <= 1;\n\n"
+        "\t// replicate horizontal sync at twice the speed\n"
+        "\tif(sd_hcnt == hs_end)   hs_out <= 0;\n"
+        "\tif(sd_hcnt == hs_start) hs_out <= 1;\n\n"
+        "\ths <= hs_in;\n"
+        "\thb <= hb_in;\n\n"
+        "\thcnt <= hcnt + 1'd1;\n"
+        "\tif(hb && !hb_in) begin\n"
+        "\t\thde_start <= hcnt[31:1];\n"
+        "\t\thbo[0] <= 0;\n"
+        "\t\thcnt <= 0;\n"
+        "\t\tsd_hcnt <= 0;\n"
+        "\t\tvbo <= {vbo[2:0],vb_in};\n"
+        "\tend\n",
+        "\tif(sd_hcnt == hde_start) begin\n"
+        "\t\tsd_hcnt  <= 0;\n"
+        "\t\tsd_first <= 1'b0;\n"
+        "\t\tvbo[3:1] <= vbo[2:0];\n"
+        "\tend\n\n"
+        "\tif(sd_hcnt == (hs_end + hs_shift)) begin\n"
+        "\t\tsd_line <= sd_line + 1'd1;\n"
+        "\t\tif(&vbo[3:2]) sd_line <= 1;\n"
+        "\t\tvso[3:1] <= vso[2:0];\n"
+        "\tend\n\n"
+        "\tif(sd_hcnt == hde_start)hbo[0] <= 0;\n"
+        "\tif(sd_hcnt == hde_end)  hbo[0] <= 1;\n\n"
+        "\t// replicate horizontal sync at twice the speed (equalize back-porch on odd htotal)\n"
+        "\tif(sd_hcnt == (hs_end + hs_shift))   hs_out <= 0;\n"
+        "\tif(sd_hcnt == (hs_start + hs_shift)) hs_out <= 1;\n\n"
+        "\ths <= hs_in;\n"
+        "\thb <= hb_in;\n\n"
+        "\thcnt <= hcnt + 1'd1;\n"
+        "\tif(hb && !hb_in) begin\n"
+        "\t\thde_start <= hcnt[31:1];\n"
+        "\t\thodd      <= ~hcnt[0];\n"
+        "\t\tsd_first  <= 1'b1;\n"
+        "\t\thbo[0] <= 0;\n"
+        "\t\thcnt <= 0;\n"
+        "\t\tsd_hcnt <= 0;\n"
+        "\t\tvbo <= {vbo[2:0],vb_in};\n"
+        "\tend\n",
+        "scandoubler hs_shift logic",
+    )
+    sd_p.write_text(sd)
+
+    ap_p = m2m_root / "vhdl" / "av_pipeline" / "analog_pipeline.vhd"
+    ap = ap_p.read_text()
+    ap = replace_once(
+        ap,
+        "   signal vga_hs             : std_logic;\n"
+        "   signal vga_vs             : std_logic;\n",
+        "   signal vga_hs             : std_logic;\n"
+        "   signal vga_vs             : std_logic;\n"
+        "   signal vga_hs_prev        : std_logic := '0';\n"
+        "   signal vga_ovl_ce         : std_logic := '0';\n"
+        "   signal vga_ce_ovl_eff     : std_logic;\n",
+        "analog_pipeline ovl ce signals",
+    )
+    ap = replace_once(
+        ap,
+        "   i_video_overlay : entity work.video_overlay\n"
+        "      generic  map (\n"
+        "         G_VGA_DX          => G_VGA_DX,\n"
+        "         G_VGA_DY          => G_VGA_DY,\n"
+        "         G_FONT_FILE       => G_FONT_FILE,\n"
+        "         G_FONT_DX         => G_FONT_DX,\n"
+        "         G_FONT_DY         => G_FONT_DY\n"
+        "      )\n"
+        "      port map (\n"
+        "         vga_clk_i         => video_clk_i,\n"
+        "         vga_ce_i          => video_ce_ovl_i,\n",
+        "   -- Lock overlay /2 sampling phase to VGA HSync rising edge in scandoubler mode so odd input\n"
+        "   -- line lengths (e.g. 3413 clocks -> 1707/1706) never cause 1-pixel even/odd jitter.\n"
+        "   p_vga_ovl_ce : process (video_clk_i)\n"
+        "   begin\n"
+        "      if rising_edge(video_clk_i) then\n"
+        "         if video_rst_i = '1' then\n"
+        "            vga_hs_prev <= '0';\n"
+        "            vga_ovl_ce  <= '0';\n"
+        "         else\n"
+        "            vga_hs_prev <= vga_hs;\n"
+        "            if vga_hs_prev = '0' and vga_hs = '1' then\n"
+        "               vga_ovl_ce <= '0';\n"
+        "            else\n"
+        "               vga_ovl_ce <= not vga_ovl_ce;\n"
+        "            end if;\n"
+        "         end if;\n"
+        "      end if;\n"
+        "   end process p_vga_ovl_ce;\n\n"
+        "   vga_ce_ovl_eff <= '1' when (video_scandoubler_i = '1' and vga_hs_prev = '0' and vga_hs = '1') else\n"
+        "                     vga_ovl_ce when video_scandoubler_i = '1' else\n"
+        "                     video_ce_ovl_i;\n\n"
+        "   i_video_overlay : entity work.video_overlay\n"
+        "      generic  map (\n"
+        "         G_VGA_DX          => G_VGA_DX,\n"
+        "         G_VGA_DY          => G_VGA_DY,\n"
+        "         G_FONT_FILE       => G_FONT_FILE,\n"
+        "         G_FONT_DX         => G_FONT_DX,\n"
+        "         G_FONT_DY         => G_FONT_DY\n"
+        "      )\n"
+        "      port map (\n"
+        "         vga_clk_i         => video_clk_i,\n"
+        "         vga_ce_i          => vga_ce_ovl_eff,\n",
+        "analog_pipeline ovl ce process",
+    )
+    ap_p.write_text(ap)
+
+    ovl_p = m2m_root / "vhdl" / "av_pipeline" / "video_overlay.vhd"
+    ovl = ovl_p.read_text()
+    ovl = replace_once(
+        ovl,
+        "         if stage8_vga_osm_on = '1' then\n",
+        "         if stage8_vga_osm_on = '1' and stage8.vga_de = '1' then\n",
+        "video_overlay gate osm with vga_de",
+    )
+    ovl_p.write_text(ovl)
 
 
 def patch_m2m_rom_sources(m2m_stage: Path) -> None:
@@ -947,6 +1144,7 @@ def stage_m2m() -> None:
     patch_top_r6(M2M_STAGE / "M2M" / "vhdl" / "top_mega65-r6.vhd")
     patch_interlace_video(M2M_STAGE / "M2M")
     patch_ascal_and_hdmi_and_xdc(M2M_STAGE / "M2M")
+    patch_vga_scandoubler(M2M_STAGE / "M2M")
 
     # Install PSX QNICE host firmware and patch M2M ROM hooks, then assemble ROM
     patch_m2m_rom_sources(M2M_STAGE)

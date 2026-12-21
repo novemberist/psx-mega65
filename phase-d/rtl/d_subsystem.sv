@@ -326,6 +326,7 @@ module d_subsystem #(
         .reset             (reset_out),
         .biosregion        (biosregion_r),
         .isPal_in          (is_pal_r),
+        .pal60_in          (1'b0),
         .isPaused          (is_paused),
         .pad1_enable       (pad1_enable_r),
         .pad_menu_lock     (pad_menu_lock_r),

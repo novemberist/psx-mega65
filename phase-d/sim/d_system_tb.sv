@@ -120,6 +120,7 @@ module d_system_tb;
         .reset             (rst_core),
         .biosregion        (2'b10),
         .isPal_in          (1'b0),
+        .pal60_in          (1'b0),
         .isPaused          (is_paused),
         .pad1_enable       (pad1_enable),
         .pad_menu_lock     (pad_menu_lock),

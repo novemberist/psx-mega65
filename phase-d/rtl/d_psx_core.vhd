@@ -22,6 +22,7 @@ entity d_psx_core is
         reset              : in  std_logic;
         biosregion         : in  std_logic_vector(1 downto 0);
         isPal_in           : in  std_logic;
+        pal60_in           : in  std_logic := '0';
         isPaused           : out std_logic;
 
         -- Digital Joypad Port 1 + OSD menu lock
@@ -254,9 +255,9 @@ begin
         render24              => '0',
         drawSlow              => '0',
         syncVideoOut          => '0',
-        syncInterlace         => '0',
+        syncInterlace         => pal60_in,
         rotate180             => '0',
-        fixedVBlank           => '0',
+        fixedVBlank           => pal60_in,
         vCrop                 => (others => '0'),
         hCrop                 => '0',
         SPUon                 => '1',
@@ -352,7 +353,7 @@ begin
 
         videoout_on           => '1',
         isPal                 => isPal_in,
-        pal60                 => '0',
+        pal60                 => pal60_in,
         hsync                 => hsync,
         vsync                 => vsync,
         hblank                => hblank,

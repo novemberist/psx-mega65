@@ -289,5 +289,13 @@ foreach {label src_pats dst_pats dir} {
 constrain_ram_crossing q_mc_to_core {CORE/u_psx_m2m/u_qnice_bridge/mc_rd_word_2x_reg*} qnice->psx2 8.000
 constrain_ram_crossing q_mc_to_host {CORE/u_psx_m2m/u_qnice_bridge/mc_host_rd_q_reg*}  psx2->qnice 8.000
 
+# 10. Keep M2M HyperRAM RX FIFO near ILOGIC_X0Y206..Y218 so hr_rwds 2.000 ns path closes deterministically
+set hr_fifo [get_cells -quiet i_framework/i_hyperram/hyperram_rx_inst/hyperram_fifo_inst]
+if {[llength $hr_fifo]} {
+    create_pblock pblock_hyperram_rx_fifo
+    resize_pblock pblock_hyperram_rx_fifo -add {SLICE_X0Y200:SLICE_X15Y225}
+    add_cells_to_pblock pblock_hyperram_rx_fifo $hr_fifo
+}
+
 close $fd
 puts "CROSSINGS_PHASE_E_APPLIED"

@@ -121,6 +121,7 @@ module e2_qnice_tb;
         .audio_right_o      (audio_right),
         .audio_valid_o      (audio_valid),
         .osd_open_i         (osd_open),
+        .pal60_i            (1'b0),
         .kb_key_num_i       (kb_key_num),
         .kb_key_pressed_n_i (kb_key_pressed_n),
         .joy1_up_n_i        (joy1_up_n),

@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.2 (lin64) Build 6713330 Sat Nov 07 07:29:37 UTC 2026
-| Date         : Sun Dec 20 21:51:56 2026
+| Date         : Mon Dec 21 10:43:41 2026
 | Host         : fedora running 64-bit Arch Linux
 | Command      : report_drc -file /home/alex/Projects/psx-mega65/results/phase-e/vivado/e_r6_sdr110_bm3/drc.rpt
 | Design       : mega65_r6
@@ -24,13 +24,14 @@ Table of Contents
       Design limits: <entire design considered>
            Ruledeck: default
              Max checks: <unlimited>
-             Checks found: 343
+             Checks found: 345
 +--------+----------+------------------------+--------+
 | Rule   | Severity | Description            | Checks |
 +--------+----------+------------------------+--------+
 | DPIP-1 | Warning  | Input pipelining       | 100    |
 | DPOP-1 | Warning  | PREG Output pipelining | 105    |
 | DPOP-2 | Warning  | MREG Output pipelining | 138    |
+| FLBO-1 | Warning  | Pblock overlap         | 2      |
 +--------+----------+------------------------+--------+
 
 2. REPORT DETAILS
@@ -1748,6 +1749,16 @@ Related violations: <none>
 DPOP-2#138 Warning
 MREG Output pipelining  
 DSP i_framework/i_qnice_wrapper/QNICE_SOC/eae_inst/p_0_out multiplier stage i_framework/i_qnice_wrapper/QNICE_SOC/eae_inst/p_0_out/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+Related violations: <none>
+
+FLBO-1#1 Warning
+Pblock overlap  - PBlock:pblock_hyperram_rx_fifo
+pblock_hyperram_rx_fifo overlaps with pblock_m65driver: 1.23%.
+Related violations: <none>
+
+FLBO-1#2 Warning
+Pblock overlap  - PBlock:pblock_m65driver
+pblock_m65driver overlaps with pblock_hyperram_rx_fifo: 5.26%.
 Related violations: <none>
 
 

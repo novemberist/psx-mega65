@@ -33,25 +33,25 @@ end record;
 type WHS_RECORD_ARRAY_TYPE is array (0 to WHS_RECORDS - 1) of WHS_RECORD_TYPE;
 
 constant SCR_WELCOME : string :=
-   "Sony PlayStation (PSX-MEGA65) R6 Core\n" &
-   "Phase E M2M / U44 110 MHz SDRAM Build\n\n" &
-   "    Key / Joy1         PSX Pad 1\n" &
-   "    " & CHR_LINE_10 & CHR_LINE_10 & CHR_LINE_10 & CHR_LINE_1 & CHR_LINE_1 & "\n" &
-   "    Cursor / Joy1      D-Pad\n" &
-   "    Z / Joy1 Fire      Cross (X)\n" &
-   "    X / C / V          Circle / Square / Tri\n" &
-   "    Q / E / 1 / 3      L1 / R1 / L2 / R2\n" &
-   "    Return / R-Shift   Start / Select\n" &
-   "    Help               Options Menu\n\n" &
-   "    Press Space to continue.\n";
+   "Sony PlayStation (PSX-MEGA65) R6\n" &
+   "Phase E / U44 110 MHz SDRAM Build\n\n" &
+   "  Key / Joy1       PSX Pad 1\n" &
+   "  " & CHR_LINE_10 & CHR_LINE_10 & CHR_LINE_10 & CHR_LINE_1 & CHR_LINE_1 & "\n" &
+   "  Cursor / Joy1    D-Pad\n" &
+   "  Z / Joy1 Fire    Cross (X)\n" &
+   "  X / C / V        Circle/Sq/Tri\n" &
+   "  Q / E / 1 / 3    L1/R1/L2/R2\n" &
+   "  Return / R-Shf   Start / Select\n" &
+   "  Help             Options Menu\n\n" &
+   "  Press Space to continue.\n";
 
 constant HELP_1 : string :=
    "\n PSX-MEGA65 R6 Integration\n\n" &
-   " Memory Map: U44 64 MiB SDRAM (110 MHz)\n" &
-   "   Bank 0: CPU/BIOS/DMA  Bank 1..3: VRAM\n" &
-   "   SPU 448 KiB BRAM | MemCard 128 KiB BRAM\n" &
-   "   Audio: 44.1 -> 48.0 kHz Polyphase FIR\n" &
-   "   SD Folder: /psx (BIOS, P65CD, MC1)\n\n" &
+   " U44 64 MiB SDRAM (110 MHz):\n" &
+   "  Bank 0: CPU/BIOS  Bank 1..3: VRAM\n" &
+   "  SPU 448 KiB | MemCard 128 KiB\n" &
+   "  Audio: 44.1->48 kHz Polyphase FIR\n" &
+   "  SD Folder: /psx (BIOS, P65, MC1)\n\n" &
    " Press Space to close this screen.\n";
 
 constant WHS_DATA : string := SCR_WELCOME & HELP_1;

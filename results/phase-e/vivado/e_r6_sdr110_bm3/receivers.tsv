@@ -9,8 +9,8 @@ ce_s2	1	1	psx1
 savestate_pause_s2	1	1	psx1
 system_paused_s2	1	1	psx1
 allowunpause_s1	1	1	pixel
-b1_taken_a	53	53	psx1
-b1_taken_b	53	53	psx1
+b1_taken_a	56	56	psx1
+b1_taken_b	56	56	psx1
 b1_line_capture	20	20	pixel
 c_ss_in_cap	35	35	psx1
 ss_timing_read	26	33	pixel

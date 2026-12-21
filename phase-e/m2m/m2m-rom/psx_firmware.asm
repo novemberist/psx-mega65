@@ -12,12 +12,16 @@ PSX$DEV_ID      .EQU    0x0110
 PSX$WIN_CTRL    .EQU    0x0000
 PSX$WIN_CD      .EQU    0x0001
 PSX$WIN_MC      .EQU    0x0002
+PSX$WIN_VID     .EQU    0x0003
 
 PSX$MAGIC       .EQU    0x7000
 PSX$VERSION     .EQU    0x7001
 PSX$CTRL        .EQU    0x7002
 PSX$STAT        .EQU    0x7003
+PSX$REF_GAP     .EQU    0x7004
+PSX$VID_FCNT    .EQU    0x7000
 
+PSX$AUD_UR_LO   .EQU    0x7006
 PSX$LDR_ALO     .EQU    0x7010
 PSX$LDR_AHI     .EQU    0x7011
 PSX$LDR_D0      .EQU    0x7012
@@ -38,6 +42,11 @@ PSX$CD_LBA_LO   .EQU    0x7024
 PSX$CD_LBA_HI   .EQU    0x7025
 PSX$CD_MISS_LO  .EQU    0x7026
 PSX$CD_MISS_HI  .EQU    0x7027
+PSX$CD_LAST_LO  .EQU    0x7028
+PSX$CD_LAST_HI  .EQU    0x7029
+PSX$CD_LAST_SL  .EQU    0x702A
+PSX$CD_CONSUME  .EQU    0x702B
+PSX$CD_MISSCNT  .EQU    0x702C
 
 PSX$MC_CMD      .EQU    0x7030
 PSX$MC_STAT     .EQU    0x7031
@@ -69,6 +78,7 @@ PSX$STAT_VDRAIN .EQU    0x0004
 PSX$STAT_CDCBUS .EQU    0x0040
 PSX$STAT_CDTBUS .EQU    0x0080
 PSX$STAT_CDMISS .EQU    0x0100
+PSX$STAT_CDRBUS .EQU    0x0200
 PSX$STAT_LOCKED .EQU    0x8000
 
 ; Constants
@@ -76,6 +86,9 @@ PSX$CD_WORDS    .EQU    1176
 PSX$CD_BYT_SEC  .EQU    2352
 PSX$CD_HDR_LEN  .EQU    4096
 PSX$MC_DEBOUNCE .EQU    0x05F6          ; ~2 seconds @ 50 MHz IO$CYC_MID
+PSX$EXT_MAX     .EQU    128             ; max cached FAT32 cluster runs for O(1) CD seek
+PSX$PF_AHEAD    .EQU    16              ; continuous read-ahead window (sectors)
+PSX$SLOW_TICKS  .EQU    38              ; ~50 ms @ 1.31 ms/tick IO$CYC_MID
 
 ; Select Win0 of DEV_ID=0x0110 cleanly
 PSX_SEL_WIN0    INCRB
@@ -104,6 +117,8 @@ PSX_INVAL_SDBUF INCRB
                 ADD     FAT32$DEV_BUFFERED_FDH, R0
                 MOVE    0, @R0
 _PSX_ISB_DONE   MOVE    PSX_CD_POS_VALID, R0
+                MOVE    0, @R0
+                MOVE    PSX_CD_SD_VALID, R0
                 MOVE    0, @R0
                 DECRB
                 RET
@@ -136,6 +151,8 @@ _PSX_CSD_RET    DECRB
 PSX_INVALIDATE_SD INCRB
                 RSUB    PSX_INVAL_SDBUF, 1
                 MOVE    PSX_CD_OPEN, R0
+                MOVE    0, @R0
+                MOVE    PSX_CD_EXT_CNT, R0
                 MOVE    0, @R0
                 MOVE    PSX_CD_PF_REM, R0
                 MOVE    0, @R0
@@ -466,8 +483,6 @@ _PSX_RB_LP      MOVE    R2, @R0
                 MOVE    R2, @R0
                 MOVE    @R1, R6
                 ADD     1, R2
-                AND     0x00FF, R5
-                AND     0x00FF, R6
                 SWAP    R6, R6
                 OR      R5, R6
                 MOVE    R6, @R11++
@@ -1099,6 +1114,17 @@ PSX_FLUSH_MC    INCRB
                 MOVE    R9, @--SP
                 MOVE    R10, @--SP
                 MOVE    R11, @--SP
+
+                MOVE    PSX_CD_SD_VALID, R0
+                MOVE    0, @R0
+
+                MOVE    M2M$GENERAL, R0
+                MOVE    @R0, R0
+                AND     1, R0
+                RBRA    _PSX_FM_NOLOG, !Z
+                MOVE    PSX_MSG_MCFL, R8
+                SYSCALL(puts, 1)
+_PSX_FM_NOLOG
                 MOVE    R12, @--SP
 
                 RSUB    PSX_CHECK_SD, 1
@@ -1331,6 +1357,501 @@ _PSX_FM_DONE    MOVE    M2M$CSR, R0
                 RET
 
 ; ----------------------------------------------------------------------------
+; PSX_CD_BUILD_EXTENTS: Cache FAT32 cluster-run extent table for PSX_CD_FDH.
+; Preserves all registers; sets PSX_CD_EXT_CNT (0 triggers safe f32_fseek fallback).
+; ----------------------------------------------------------------------------
+PSX_CD_BUILD_EXTENTS INCRB
+                MOVE    R8, @--SP
+                MOVE    R9, @--SP
+                MOVE    R10, @--SP
+                MOVE    R11, @--SP
+                MOVE    R12, @--SP
+
+                MOVE    PSX_CD_EXT_CNT, R0
+                MOVE    0, @R0
+
+                ; Flush any dirty SD buffer owner and invalidate cache before direct FAT reads
+                MOVE    HANDLE_DEV, R0
+                ADD     FAT32$DEV_BUFFERED_FDH, R0
+                MOVE    @R0, R8
+                CMP     0, R8
+                RBRA    _PSX_BE_BUFCLR, Z
+                SYSCALL(f32_fflush, 1)
+                CMP     0, R9
+                RBRA    _PSX_BE_RET, !Z
+                MOVE    HANDLE_DEV, R0
+                ADD     FAT32$DEV_BUFFERED_FDH, R0
+_PSX_BE_BUFCLR  MOVE    0, @R0
+                MOVE    PSX_CD_POS_VALID, R0
+                MOVE    0, @R0
+
+                ; Verify sectors_per_cluster is power-of-2 in 1..128
+                MOVE    HANDLE_DEV, R0
+                ADD     FAT32$DEV_SECT_PER_CLUS, R0
+                MOVE    @R0, R1                 ; spc
+                CMP     0, R1
+                RBRA    _PSX_BE_RET, Z
+                MOVE    R1, R2
+                AND     0xFF00, R2
+                RBRA    _PSX_BE_RET, !Z
+                MOVE    R1, R2
+                SUB     1, R2
+                MOVE    PSX_CD_SPC_MSK, R0
+                MOVE    R2, @R0
+                AND     R1, R2
+                RBRA    _PSX_BE_RET, !Z
+
+                XOR     R2, R2
+_PSX_BE_SHLP    CMP     1, R1
+                RBRA    _PSX_BE_SHDN, Z
+                AND     0xFFFB, SR
+                SHR     1, R1
+                ADD     1, R2
+                RBRA    _PSX_BE_SHLP, 1
+_PSX_BE_SHDN    CMP     R2, 7                   ; sh > 7 => spc > 128
+                RBRA    _PSX_BE_RET, N
+                MOVE    PSX_CD_SPC_SH, R0
+                MOVE    R2, @R0
+
+                ; Load start cluster of PSX_CD_FDH into R7:R6
+                MOVE    PSX_CD_FDH, R0
+                MOVE    R0, R1
+                ADD     FAT32$FDH_START_CLUS_LO, R1
+                MOVE    @R1, R6
+                MOVE    R0, R1
+                ADD     FAT32$FDH_START_CLUS_HI, R1
+                MOVE    @R1, R7
+                AND     0x0FFF, R7
+
+                CMP     0, R7
+                RBRA    _PSX_BE_STOK1, !Z
+                CMP     0, R6
+                RBRA    _PSX_BE_RET, Z
+                CMP     1, R6
+                RBRA    _PSX_BE_RET, Z
+_PSX_BE_STOK1   CMP     0x0FFF, R7
+                RBRA    _PSX_BE_STOK2, !Z
+                MOVE    R6, R0
+                AND     0xFFF8, R0
+                CMP     0xFFF8, R0
+                RBRA    _PSX_BE_RET, Z
+                MOVE    0xFFF7, R0
+                CMP     R0, R6
+                RBRA    _PSX_BE_RET, Z
+
+_PSX_BE_STOK2   MOVE    PSX_CD_EXT_TBL, R0
+                MOVE    R0, R1
+                MOVE    R6, @R0++
+                MOVE    R7, @R0++
+                MOVE    1, @R0++
+                MOVE    0, @R0++
+                MOVE    PSX_CD_EXT_PTR, R2
+                MOVE    R1, @R2
+                MOVE    1, R5                   ; ext_cnt
+
+                MOVE    PSX_CD_FSEC_LO, R0
+                MOVE    0xFFFF, @R0
+                MOVE    PSX_CD_FSEC_HI, R0
+                MOVE    0xFFFF, @R0
+
+                XOR     R3, R3
+                XOR     R4, R4
+
+_PSX_BE_LOOP    ; fat_sec = cur_clus >> 7 (128 FAT32 entries per 512B sector)
+                MOVE    R6, R8
+                AND     0xFFFB, SR
+                SHR     7, R8
+                AND     0x01FF, R8
+                MOVE    R7, R0
+                AND     0xFFFD, SR
+                SHL     9, R0
+                AND     0xFE00, R0
+                OR      R0, R8
+                MOVE    R7, R9
+                AND     0xFFFB, SR
+                SHR     7, R9
+                AND     0x01FF, R9
+
+                MOVE    HANDLE_DEV, R1
+                ADD     FAT32$DEV_FAT_LO, R1
+                ADD     @R1++, R8
+                ADDC    @R1, R9
+
+                MOVE    PSX_CD_FSEC_LO, R0
+                CMP     @R0, R8
+                RBRA    _PSX_BE_RDFAT, !Z
+                MOVE    PSX_CD_FSEC_HI, R1
+                CMP     @R1, R9
+                RBRA    _PSX_BE_FATOK, Z
+
+_PSX_BE_RDFAT   MOVE    PSX_CD_FSEC_LO, R0
+                MOVE    R8, @R0
+                MOVE    PSX_CD_FSEC_HI, R1
+                MOVE    R9, @R1
+                MOVE    R8, R10
+                MOVE    R9, R11
+                RSUB    PSX_CHECK_SD, 1
+                CMP     0, R8
+                RBRA    _PSX_BE_RET, !Z
+                MOVE    R10, R8
+                MOVE    R11, R9
+                MOVE    HANDLE_DEV, R0
+                ADD     FAT32$DEV_BLOCK_READ, R0
+                ASUB    @R0, 1
+                CMP     0, R8
+                RBRA    _PSX_BE_RET, !Z
+
+_PSX_BE_FATOK   MOVE    R6, R0
+                AND     0x007F, R0
+                AND     0xFFFD, SR
+                SHL     2, R0
+                MOVE    IO$SD_DATA_POS, R1
+                MOVE    IO$SD_DATA, R2
+
+                MOVE    R0, @R1
+                MOVE    @R2, R8
+                AND     0x00FF, R8
+                ADD     1, R0
+                MOVE    R0, @R1
+                MOVE    @R2, R9
+                AND     0x00FF, R9
+                SWAP    R9, R9
+                OR      R8, R9                  ; next_lo
+
+                ADD     1, R0
+                MOVE    R0, @R1
+                MOVE    @R2, R10
+                AND     0x00FF, R10
+                ADD     1, R0
+                MOVE    R0, @R1
+                MOVE    @R2, R11
+                AND     0x000F, R11
+                SWAP    R11, R11
+                OR      R10, R11                ; next_hi (28-bit masked)
+
+                CMP     0x0FFF, R11
+                RBRA    _PSX_BE_NOTEC, !Z
+                MOVE    R9, R0
+                AND     0xFFF8, R0
+                CMP     0xFFF8, R0
+                RBRA    _PSX_BE_EOC, Z
+                MOVE    0xFFF7, R0
+                CMP     R0, R9
+                RBRA    _PSX_BE_RET, Z
+
+_PSX_BE_NOTEC   CMP     0, R11
+                RBRA    _PSX_BE_CLOK, !Z
+                CMP     0, R9
+                RBRA    _PSX_BE_RET, Z
+                CMP     1, R9
+                RBRA    _PSX_BE_RET, Z
+
+_PSX_BE_CLOK    MOVE    R6, R0
+                MOVE    R7, R1
+                ADD     1, R0
+                ADDC    0, R1
+                CMP     R0, R9
+                RBRA    _PSX_BE_NEWEX, !Z
+                CMP     R1, R11
+                RBRA    _PSX_BE_NEWEX, !Z
+
+                MOVE    PSX_CD_EXT_PTR, R0
+                MOVE    @R0, R0
+                ADD     2, R0
+                MOVE    R0, R1
+                ADD     1, R1
+                ADD     1, @R0
+                ADDC    0, @R1
+                RBRA    _PSX_BE_NEXT, 1
+
+_PSX_BE_NEWEX   CMP     PSX$EXT_MAX, R5
+                RBRA    _PSX_BE_RET, Z
+                ADD     1, R5
+                MOVE    PSX_CD_EXT_PTR, R0
+                MOVE    @R0, R1
+                ADD     4, R1
+                MOVE    R1, @R0
+                MOVE    R9, @R1++
+                MOVE    R11, @R1++
+                MOVE    1, @R1++
+                MOVE    0, @R1++
+
+_PSX_BE_NEXT    MOVE    R9, R6
+                MOVE    R11, R7
+                ADD     1, R3
+                ADDC    0, R4
+                CMP     0x0080, R4              ; guard > 8M clusters
+                RBRA    _PSX_BE_RET, Z
+                RBRA    _PSX_BE_LOOP, 1
+
+_PSX_BE_EOC     MOVE    PSX_CD_EXT_CNT, R0
+                MOVE    R5, @R0
+_PSX_BE_RET     MOVE    @SP++, R12
+                MOVE    @SP++, R11
+                MOVE    @SP++, R10
+                MOVE    @SP++, R9
+                MOVE    @SP++, R8
+                DECRB
+                RET
+
+; ----------------------------------------------------------------------------
+; PSX_CD_MAP_FSEC: Map 32-bit file sector offset (512B units) via extent table.
+; Input:  R8 = fsec_lo, R9 = fsec_hi
+; Output: R8 = sd_lba_lo, R9 = sd_lba_hi, R10 = 0 on OK or nonzero err
+; Preserves R11, R12.
+; ----------------------------------------------------------------------------
+PSX_CD_MAP_FSEC INCRB
+                MOVE    R11, @--SP
+                MOVE    R12, @--SP
+
+                MOVE    R8, R2
+                MOVE    R9, R3
+                MOVE    PSX_CD_SPC_MSK, R0
+                MOVE    R2, R11
+                AND     @R0, R11                ; sec_in_clus
+
+                MOVE    PSX_CD_SPC_SH, R0
+                MOVE    @R0, R4
+                CMP     0, R4
+                RBRA    _PSX_MF_EXINI, Z
+                MOVE    16, R5
+                SUB     R4, R5
+                AND     0xFFFB, SR
+                SHR     R4, R2
+                MOVE    R3, R0
+                AND     0xFFFD, SR
+                SHL     R5, R0
+                OR      R0, R2
+                AND     0xFFFB, SR
+                SHR     R4, R3                  ; R3:R2 = clus_idx
+
+_PSX_MF_EXINI   MOVE    PSX_CD_EXT_CNT, R0
+                MOVE    @R0, R5
+                CMP     0, R5
+                RBRA    _PSX_MF_BADCL, Z
+                MOVE    PSX_CD_EXT_TBL, R0
+
+_PSX_MF_EXLP    MOVE    R0, R1
+                ADD     2, R1
+                MOVE    @R1++, R8
+                MOVE    @R1, R9
+                MOVE    R2, R10
+                MOVE    R3, R1
+                SUB     R8, R10
+                SUBC    R9, R1
+                RBRA    _PSX_MF_EXHIT, C
+                MOVE    R10, R2
+                MOVE    R1, R3
+                ADD     4, R0
+                SUB     1, R5
+                RBRA    _PSX_MF_EXLP, !Z
+_PSX_MF_BADCL   MOVE    FAT32$ERR_ILLEGAL_CLUS, R10
+                RBRA    _PSX_MF_RET, 1
+
+_PSX_MF_EXHIT   MOVE    @R0++, R8
+                MOVE    @R0, R9
+                ADD     R8, R2
+                ADDC    R9, R3                  ; R3:R2 = target_clus
+                MOVE    R2, R8
+                MOVE    R3, R9
+
+                SUB     2, R8
+                SUBC    0, R9
+                RBRA    _PSX_MF_BADCL, C
+                CMP     0, R4
+                RBRA    _PSX_MF_LBAADD, Z
+                MOVE    16, R5
+                SUB     R4, R5
+                MOVE    R8, R0
+                AND     0xFFFB, SR
+                SHR     R5, R0
+                AND     0xFFFD, SR
+                SHL     R4, R8
+                AND     0xFFFD, SR
+                SHL     R4, R9
+                OR      R0, R9
+
+_PSX_MF_LBAADD  MOVE    HANDLE_DEV, R1
+                ADD     FAT32$DEV_CLUSTER_LO, R1
+                ADD     @R1++, R8
+                ADDC    @R1, R9
+                ADD     R11, R8
+                ADDC    0, R9
+                XOR     R10, R10
+
+_PSX_MF_RET     MOVE    @SP++, R12
+                MOVE    @SP++, R11
+                DECRB
+                RET
+
+; ----------------------------------------------------------------------------
+; PSX_CD_STREAM_EXT: Stream PSX$CD_WORDS words directly from extent-mapped SD
+;                    blocks into Window 1 (PSX$WIN_CD), with 512B block cache.
+; Input:  R8 = pos_lo, R9 = pos_hi
+; Output: R10 = 0 on OK, nonzero on error (restores Win0; R8,R9,R11,R12 preserved)
+; ----------------------------------------------------------------------------
+PSX_CD_STREAM_EXT INCRB
+                MOVE    R8, @--SP
+                MOVE    R9, @--SP
+                MOVE    R11, @--SP
+                MOVE    R12, @--SP
+
+                MOVE    R8, R0                  ; pos_lo
+                MOVE    R9, R1                  ; pos_hi
+
+                ; If another FDH owns the SD sector buffer, invalidate block cache & flush if dirty
+                MOVE    HANDLE_DEV, R3
+                ADD     FAT32$DEV_BUFFERED_FDH, R3
+                MOVE    @R3, R4
+                CMP     0, R4
+                RBRA    _PSX_SE_CALC, Z
+                MOVE    PSX_CD_SD_VALID, R5
+                MOVE    0, @R5
+                MOVE    R4, R5
+                ADD     FAT32$FDH_FLAGS, R5
+                MOVE    @R5, R5
+                AND     FAT32$FDHF_DIRTY, R5
+                RBRA    _PSX_SE_CALC, Z
+                MOVE    R4, R8
+                SYSCALL(f32_fflush, 1)
+                CMP     0, R9
+                RBRA    _PSX_SE_CALC, Z
+                MOVE    R9, R10
+                RBRA    _PSX_SE_RET, 1
+
+_PSX_SE_CALC    MOVE    R0, R2
+                AND     0x01FF, R2              ; R2 = byte offset in 512B SD block (even)
+                MOVE    R0, R3
+                AND     0xFFFB, SR
+                SHR     9, R3
+                AND     0x007F, R3
+                MOVE    R1, R4
+                AND     0xFFFD, SR
+                SHL     7, R4
+                AND     0xFF80, R4
+                OR      R4, R3
+                MOVE    PSX_CD_FSEC_CUR_L, R5
+                MOVE    R3, @R5
+                MOVE    R1, R4
+                AND     0xFFFB, SR
+                SHR     9, R4
+                AND     0x007F, R4
+                MOVE    PSX_CD_FSEC_CUR_H, R5
+                MOVE    R4, @R5
+
+                ; Switch to Window 1 (PSX$WIN_CD) once and stream 1176 words directly
+                MOVE    M2M$RAMROM_4KWIN, R5
+                MOVE    PSX$WIN_CD, @R5
+                MOVE    M2M$RAMROM_DATA, R11
+                MOVE    PSX$CD_WORDS, R12
+
+_PSX_SE_LOOP    CMP     0, R12
+                RBRA    _PSX_SE_OK, Z
+
+                RSUB    PSX_CHECK_SD, 1
+                CMP     0, R8
+                RBRA    _PSX_SE_MAP, Z
+                MOVE    1, R10
+                RBRA    _PSX_SE_WIN0ER, 1
+
+_PSX_SE_MAP     MOVE    PSX_CD_FSEC_CUR_L, R5
+                MOVE    @R5, R8
+                MOVE    PSX_CD_FSEC_CUR_H, R5
+                MOVE    @R5, R9
+                RSUB    PSX_CD_MAP_FSEC, 1      ; R8/R9 = sd_lba, R10 = err
+                CMP     0, R10
+                RBRA    _PSX_SE_WIN0ER, !Z
+
+                ; Hit check against 512B cached SD block
+                MOVE    PSX_CD_SD_VALID, R5
+                CMP     0, @R5
+                RBRA    _PSX_SE_RD, Z
+                MOVE    PSX_CD_SD_LBA_L, R6
+                CMP     @R6, R8
+                RBRA    _PSX_SE_RD, !Z
+                MOVE    PSX_CD_SD_LBA_H, R6
+                CMP     @R6, R9
+                RBRA    _PSX_SE_COPY, Z
+
+_PSX_SE_RD      MOVE    0, @R5                  ; PSX_CD_SD_VALID = 0
+                MOVE    HANDLE_DEV, R6
+                ADD     FAT32$DEV_BUFFERED_FDH, R6
+                MOVE    0, @R6
+                MOVE    R8, R3                  ; save sd_lba_lo
+                MOVE    R9, R4                  ; save sd_lba_hi
+                MOVE    IO$CYC_MID, R6
+                MOVE    @R6, R6
+                MOVE    PSX_CD_SD_T0, R7
+                MOVE    R6, @R7
+                MOVE    HANDLE_DEV, R6
+                ADD     FAT32$DEV_BLOCK_READ, R6
+                ASUB    @R6, 1
+                CMP     0, R8
+                RBRA    _PSX_SE_RDOK, Z
+                MOVE    R8, R10
+                RBRA    _PSX_SE_WIN0ER, 1
+
+_PSX_SE_RDOK    MOVE    IO$CYC_MID, R6
+                MOVE    @R6, R6
+                MOVE    PSX_CD_SD_T0, R7
+                SUB     @R7, R6                 ; R6 = dt_sd (mod 65536)
+                MOVE    PSX_CD_SEC_SDMX, R7
+                CMP     R6, @R7                 ; N=1 iff R6 > @R7
+                RBRA    _PSX_SE_SD1, !N
+                MOVE    R6, @R7
+_PSX_SE_SD1     MOVE    PSX_CD_SD_MAX, R7
+                CMP     R6, @R7
+                RBRA    _PSX_SE_SD2, !N
+                MOVE    R6, @R7
+_PSX_SE_SD2     MOVE    PSX_CD_SD_LBA_L, R6
+                MOVE    R3, @R6
+                MOVE    PSX_CD_SD_LBA_H, R6
+                MOVE    R4, @R6
+                MOVE    PSX_CD_SD_VALID, R7
+                MOVE    1, @R7
+
+_PSX_SE_COPY    MOVE    512, R3
+                SUB     R2, R3                  ; avail bytes (>= 2)
+                AND     0xFFFB, SR
+                SHR     1, R3                   ; avail words (1..256)
+                CMP     R3, R12                 ; N=1 iff R3 > R12
+                RBRA    _PSX_SE_DO, !N
+                MOVE    R12, R3                 ; R3 = burst words
+
+_PSX_SE_DO      SUB     R3, R12
+                MOVE    IO$SD_DATA_POS, R0
+                MOVE    IO$SD_DATA, R1
+_PSX_SE_WLP     MOVE    R2, @R0
+                MOVE    @R1, R5
+                ADD     1, R2
+                MOVE    R2, @R0
+                MOVE    @R1, R6
+                ADD     1, R2
+                SWAP    R6, R6
+                OR      R5, R6
+                MOVE    R6, @R11++
+                SUB     1, R3
+                RBRA    _PSX_SE_WLP, !Z
+
+                CMP     512, R2
+                RBRA    _PSX_SE_LOOP, !Z
+                XOR     R2, R2
+                MOVE    PSX_CD_FSEC_CUR_L, R0
+                MOVE    PSX_CD_FSEC_CUR_H, R1
+                ADD     1, @R0
+                ADDC    0, @R1
+                RBRA    _PSX_SE_LOOP, 1
+
+_PSX_SE_OK      XOR     R10, R10
+_PSX_SE_WIN0ER  RSUB    PSX_SEL_WIN0, 1
+_PSX_SE_RET     MOVE    @SP++, R12
+                MOVE    @SP++, R11
+                MOVE    @SP++, R9
+                MOVE    @SP++, R8
+                DECRB
+                RET
+
+; ----------------------------------------------------------------------------
 ; PSX_LOAD_SECTOR: Stream 1 sector (2352B = 1176 halfwords) at LBA (R8=lo, R9=hi)
 ; Returns R8 = 0 on OK, nonzero on IO error. Updates PSX_CD_SLOT modulo 32.
 ; ----------------------------------------------------------------------------
@@ -1339,6 +1860,13 @@ PSX_LOAD_SECTOR INCRB
                 MOVE    R10, @--SP
                 MOVE    R11, @--SP
                 MOVE    R12, @--SP
+
+                MOVE    IO$CYC_MID, R2
+                MOVE    @R2, R2
+                MOVE    PSX_CD_SEC_T0, R3
+                MOVE    R2, @R3
+                MOVE    PSX_CD_SEC_SDMX, R3
+                MOVE    0, @R3
 
                 MOVE    R8, R0                  ; lba_lo
                 MOVE    R9, R1                  ; lba_hi
@@ -1359,7 +1887,7 @@ _PSX_LS_EAE1    MOVE    @R3, R4
                 ADDC    0, R6
 
                 CMP     0, R1
-                RBRA    _PSX_LS_SEEK, Z
+                RBRA    _PSX_LS_PATH, Z
                 MOVE    IO$EAE_OPERAND_0, R2
                 MOVE    R1, @R2++
                 MOVE    PSX$CD_BYT_SEC, @R2
@@ -1370,7 +1898,38 @@ _PSX_LS_EAE2    MOVE    @R3, R4
                 MOVE    IO$EAE_RESULT_LO, R4
                 ADD     @R4, R6                 ; hi_16(lba_hi * 2352) folded into pos_hi
 
-_PSX_LS_SEEK    MOVE    PSX_CD_POS_VALID, R2
+_PSX_LS_PATH    MOVE    PSX_CD_EXT_CNT, R2
+                CMP     0, @R2
+                RBRA    _PSX_LS_SLOWPATH, Z
+
+                ; Direct extent streaming path (bypasses FAT32$READ_FDH & FAT table reads)
+                MOVE    PSX_CD_POS_VALID, R2
+                MOVE    0, @R2
+
+                MOVE    PSX$STAT_CDCBUS, R8
+                RSUB    PSX_WAIT_ST_CLR, 1
+                CMP     0, R8
+                RBRA    _PSX_LS_ERR, !Z
+
+                MOVE    PSX_CD_SLOT, R2
+                MOVE    @R2, R3
+                AND     0x001F, R3
+                MOVE    PSX_CD_GEN, R4
+                MOVE    @R4, R7
+                SWAP    R7, R7
+                AND     0x0F00, R7
+                OR      R3, R7
+                MOVE    PSX$CD_SLOT_SEL, R4
+                MOVE    R7, @R4
+
+                MOVE    R5, R8
+                MOVE    R6, R9
+                RSUB    PSX_CD_STREAM_EXT, 1
+                CMP     0, R10
+                RBRA    _PSX_LS_ERR, !Z
+                RBRA    _PSX_LS_DOCMT, 1
+
+_PSX_LS_SLOWPATH MOVE   PSX_CD_POS_VALID, R2
                 CMP     0, @R2
                 RBRA    _PSX_LS_DOSEEK, Z
                 MOVE    PSX_CD_FDH, R8
@@ -1392,7 +1951,6 @@ _PSX_LS_DOSEEK  MOVE    PSX_CD_POS_VALID, R2
                 CMP     0, R9
                 RBRA    _PSX_LS_ERR, !Z
 _PSX_LS_SEEKOK
-
                 ; Wait until cd_commit_busy clears before selecting slot & filling Window 1
                 MOVE    PSX$STAT_CDCBUS, R8
                 RSUB    PSX_WAIT_ST_CLR, 1
@@ -1423,7 +1981,7 @@ _PSX_LS_SEEKOK
                 MOVE    PSX_CD_POS_VALID, R2
                 MOVE    1, @R2
 
-                ; Verify SD stability before committing CD sector to ring (C01)
+_PSX_LS_DOCMT   ; Verify SD stability before committing CD sector to ring (C01)
                 RSUB    PSX_CHECK_SD, 1
                 CMP     0, R8
                 RBRA    _PSX_LS_ERR2, !Z
@@ -1444,7 +2002,79 @@ _PSX_LS_SEEKOK
                 ADD     1, @R2
                 AND     0x001F, @R2
 
-                XOR     R8, R8
+                ; Live hardware telemetry (suppressed under simulation M2M$GENERAL[0]=1)
+                MOVE    M2M$GENERAL, R2
+                MOVE    @R2, R2
+                AND     1, R2
+                RBRA    _PSX_LS_OKDONE, !Z
+
+                MOVE    IO$CYC_MID, R2
+                MOVE    @R2, R2
+                MOVE    PSX_CD_SEC_T0, R3
+                SUB     @R3, R2                 ; dt in 1.31 ms ticks
+                MOVE    PSX_CD_STAT_SUM, R3
+                ADD     R2, @R3
+                MOVE    PSX_CD_STAT_MAX, R3
+                CMP     R2, @R3
+                RBRA    _PSX_LS_NOSECX, !N
+                MOVE    R2, @R3
+
+_PSX_LS_NOSECX  CMP     PSX$SLOW_TICKS, R2
+                RBRA    _PSX_LS_C256, N
+                MOVE    PSX_MSG_SLOW, R8
+                SYSCALL(puts, 1)
+                MOVE    R2, R8
+                SYSCALL(puthex, 1)
+                MOVE    PSX_MSG_SD, R8
+                SYSCALL(puts, 1)
+                MOVE    PSX_CD_SEC_SDMX, R3
+                MOVE    @R3, R8
+                SYSCALL(puthex, 1)
+                MOVE    PSX_MSG_LBA, R8
+                SYSCALL(puts, 1)
+                MOVE    PSX$CD_LBA_LO, R3
+                MOVE    @R3, R8
+                SYSCALL(puthex, 1)
+                MOVE    PSX_MSG_NL, R8
+                SYSCALL(puts, 1)
+
+_PSX_LS_C256    MOVE    PSX_CD_STAT_CNT, R3
+                ADD     1, @R3
+                CMP     256, @R3
+                RBRA    _PSX_LS_OKDONE, !Z
+                MOVE    0, @R3
+                MOVE    PSX_MSG_CD256, R8
+                SYSCALL(puts, 1)
+                MOVE    PSX_CD_STAT_SUM, R3
+                MOVE    @R3, R8
+                MOVE    0, @R3
+                SYSCALL(puthex, 1)
+                MOVE    PSX_MSG_MAX, R8
+                SYSCALL(puts, 1)
+                MOVE    PSX_CD_STAT_MAX, R3
+                MOVE    @R3, R8
+                MOVE    0, @R3
+                SYSCALL(puthex, 1)
+                MOVE    PSX_MSG_SDMX, R8
+                SYSCALL(puts, 1)
+                MOVE    PSX_CD_SD_MAX, R3
+                MOVE    @R3, R8
+                MOVE    0, @R3
+                SYSCALL(puthex, 1)
+                MOVE    PSX_MSG_MISS, R8
+                SYSCALL(puts, 1)
+                MOVE    PSX$CD_MISSCNT, R3
+                MOVE    @R3, R8
+                SYSCALL(puthex, 1)
+                MOVE    PSX_MSG_UR, R8
+                SYSCALL(puts, 1)
+                MOVE    PSX$AUD_UR_LO, R3
+                MOVE    @R3, R8
+                SYSCALL(puthex, 1)
+                MOVE    PSX_MSG_NL, R8
+                SYSCALL(puts, 1)
+
+_PSX_LS_OKDONE  XOR     R8, R8
                 RBRA    _PSX_LS_RET, 1
 
 _PSX_LS_ERR2    RSUB    PSX_SEL_WIN0, 1
@@ -1455,6 +2085,60 @@ _PSX_LS_RET     MOVE    @SP++, R12
                 MOVE    @SP++, R11
                 MOVE    @SP++, R10
                 MOVE    @SP++, R9
+                DECRB
+                RET
+
+; ----------------------------------------------------------------------------
+; PSX_COMMIT_ZERO_SEC: Commit an all-zero 2352-byte CD sector for LBA >= leadout
+;                      so cd_miss clears cleanly without freezing pauseOnCDSlow.
+; Input: R8 = lba_lo, R9 = lba_hi (both preserved)
+; ----------------------------------------------------------------------------
+PSX_COMMIT_ZERO_SEC INCRB
+                MOVE    R8, @--SP
+                MOVE    R9, @--SP
+                MOVE    R8, R0
+                MOVE    R9, R1
+
+                MOVE    PSX$STAT_CDCBUS, R8
+                RSUB    PSX_WAIT_ST_CLR, 1
+                CMP     0, R8
+                RBRA    _PSX_CZ_RET, !Z
+
+                MOVE    PSX_CD_SLOT, R2
+                MOVE    @R2, R3
+                AND     0x001F, R3
+                MOVE    PSX_CD_GEN, R4
+                MOVE    @R4, R5
+                SWAP    R5, R5
+                AND     0x0F00, R5
+                OR      R3, R5
+                MOVE    PSX$CD_SLOT_SEL, R4
+                MOVE    R5, @R4
+
+                MOVE    M2M$RAMROM_4KWIN, R2
+                MOVE    PSX$WIN_CD, @R2
+                MOVE    M2M$RAMROM_DATA, R3
+                MOVE    PSX$CD_WORDS, R4
+_PSX_CZ_LP      MOVE    0, @R3++
+                SUB     1, R4
+                RBRA    _PSX_CZ_LP, !Z
+
+                RSUB    PSX_SEL_WIN0, 1
+                MOVE    PSX$CD_LBA_LO, R4
+                MOVE    R0, @R4
+                MOVE    PSX$CD_LBA_HI, R4
+                MOVE    R1, @R4
+
+                MOVE    PSX$STAT_CDCBUS, R8
+                RSUB    PSX_WAIT_ST_CLR, 1
+                CMP     0, R8
+                RBRA    _PSX_CZ_RET, !Z
+                MOVE    PSX_CD_SLOT, R2
+                ADD     1, @R2
+                AND     0x001F, @R2
+
+_PSX_CZ_RET     MOVE    @SP++, R9
+                MOVE    @SP++, R8
                 DECRB
                 RET
 
@@ -1597,7 +2281,9 @@ _PSX_OC_SZCHK   MOVE    PSX_TMP_FDH, R2
                 MOVE    PSX_CD_FDH, R8
                 SYSCALL(f32_fclose, 1)
 
-_PSX_OC_CPFDH   MOVE    PSX_CD_LEAD_LO, R0
+_PSX_OC_CPFDH   MOVE    PSX_CD_EXT_CNT, R0
+                MOVE    0, @R0
+                MOVE    PSX_CD_LEAD_LO, R0
                 MOVE    R6, @R0
                 MOVE    PSX_CD_LEAD_HI, R0
                 MOVE    R7, @R0
@@ -1608,6 +2294,14 @@ _PSX_OC_CPLP    MOVE    @R0++, @R1++
                 SUB     1, R2
                 RBRA    _PSX_OC_CPLP, !Z
                 RSUB    PSX_INVAL_SDBUF, 1
+                RSUB    PSX_CD_BUILD_EXTENTS, 1
+                MOVE    PSX_MSG_CDEXT, R8
+                SYSCALL(puts, 1)
+                MOVE    PSX_CD_EXT_CNT, R0
+                MOVE    @R0, R8
+                SYSCALL(puthex, 1)
+                MOVE    PSX_MSG_NL, R8
+                SYSCALL(puts, 1)
 
                 ; Increment ring generation (1..15) and reset slot cursor to 0
                 MOVE    PSX_CD_GEN, R0
@@ -1725,6 +2419,8 @@ _PSX_OC_BADTMP  MOVE    PSX_TMP_FDH, R8
 
 _PSX_OC_BADCD   MOVE    PSX_CD_OPEN, R0
                 MOVE    0, @R0
+                MOVE    PSX_CD_EXT_CNT, R0
+                MOVE    0, @R0
                 MOVE    PSX_CD_POS_VALID, R0
                 MOVE    0, @R0
                 MOVE    PSX_CD_FDH, R8
@@ -1791,12 +2487,36 @@ PSX_PREP_START  INCRB
                 MOVE    PSX_MSG_INIT, R8
                 SYSCALL(puts, 1)
 
+                ; Ensure 48B cycle counter is running for live CD/SD telemetry
+                MOVE    IO$CYC_STATE, R0
+                OR      CYC$RUN, @R0
+
                 ; Initialize ctrl shadow (core held in reset)
                 MOVE    PSX_CTRL_SHADOW, R0
                 MOVE    PSX$CTRL_INIT, @R0
                 MOVE    PSX_CD_OPEN, R0
                 MOVE    0, @R0
+                MOVE    PSX_CD_EXT_CNT, R0
+                MOVE    0, @R0
                 MOVE    PSX_CD_POS_VALID, R0
+                MOVE    0, @R0
+                MOVE    PSX_CD_SD_VALID, R0
+                MOVE    0, @R0
+                MOVE    PSX_CD_PF_REM, R0
+                MOVE    0, @R0
+                MOVE    PSX_CD_ANCH_LO, R0
+                MOVE    0, @R0
+                MOVE    PSX_CD_ANCH_HI, R0
+                MOVE    0, @R0
+                MOVE    PSX_CD_LAST_CON, R0
+                MOVE    0, @R0
+                MOVE    PSX_CD_STAT_CNT, R0
+                MOVE    0, @R0
+                MOVE    PSX_CD_STAT_SUM, R0
+                MOVE    0, @R0
+                MOVE    PSX_CD_STAT_MAX, R0
+                MOVE    0, @R0
+                MOVE    PSX_CD_SD_MAX, R0
                 MOVE    0, @R0
                 MOVE    PSX_MC_MODE, R0
                 MOVE    0, @R0
@@ -1936,7 +2656,14 @@ _PSX_TK_SDVALID ; Coherency guard: if OSD closed since last tick, invalidate sha
                 AND     M2M$CSR_OSM, R1
                 RBRA    _PSX_TK_OSMCL, Z
                 MOVE    PSX_OSM_WAS_OPEN, R1
+                CMP     0, @R1
+                RBRA    _PSX_TK_GO, !Z
                 MOVE    1, @R1
+                MOVE    M2M$GENERAL, R1
+                MOVE    @R1, R1
+                AND     1, R1
+                RBRA    _PSX_TK_GO, !Z
+                RSUB    PSX_DUMP_DBG, 1
                 RBRA    _PSX_TK_GO, 1
 _PSX_TK_OSMCL   MOVE    PSX_OSM_WAS_OPEN, R1
                 CMP     0, @R1
@@ -1965,17 +2692,17 @@ _PSX_TK_GO      RSUB    PSX_SEL_WIN0, 1
                 MOVE    @R5, R8
                 MOVE    PSX$CD_MISS_HI, R5
                 MOVE    @R5, R9
-                ; Bounds check lba < leadout (on out-of-range miss, still run MC tick!)
+                ; Bounds check lba < leadout (commit zero-sector on out-of-range miss so pauseOnCDSlow never freezes)
                 MOVE    PSX_CD_LEAD_LO, R5
                 MOVE    @R5, R6
                 MOVE    PSX_CD_LEAD_HI, R5
                 MOVE    @R5, R7
                 SUB     R8, R6
                 SUBC    R9, R7
-                RBRA    _PSX_TK_MC, C
+                RBRA    _PSX_TK_MZERO, C
                 RBRA    _PSX_TK_MGO, !Z
                 CMP     0, R6
-                RBRA    _PSX_TK_MC, Z
+                RBRA    _PSX_TK_MZERO, Z
 
 _PSX_TK_MGO     MOVE    R8, R6                  ; save lba_lo/hi for prefetch
                 MOVE    R9, R7
@@ -1987,15 +2714,28 @@ _PSX_TK_MGO     MOVE    R8, R6                  ; save lba_lo/hi for prefetch
                 RBRA    _PSX_TK_MC, Z
                 RSUB    PSX_INVALIDATE_SD, 1
                 RBRA    _PSX_TK_MC, 1
-_PSX_TK_MOK     ADD     1, R6
+_PSX_TK_MOK     MOVE    PSX_CD_ANCH_LO, R5
+                MOVE    R6, @R5
+                MOVE    PSX_CD_ANCH_HI, R5
+                MOVE    R7, @R5
+                MOVE    PSX$CD_CONSUME, R5
+                MOVE    @R5, R4
+                MOVE    PSX_CD_LAST_CON, R5
+                MOVE    R4, @R5
+                ADD     1, R6
                 ADDC    0, R7
                 MOVE    PSX_CD_PF_LO, R5
                 MOVE    R6, @R5
                 MOVE    PSX_CD_PF_HI, R5
                 MOVE    R7, @R5
                 MOVE    PSX_CD_PF_REM, R5
-                MOVE    4, @R5
+                MOVE    1, @R5
                 RBRA    _PSX_TK_EXIT, 1
+
+_PSX_TK_MZERO   RSUB    PSX_COMMIT_ZERO_SEC, 1
+                MOVE    PSX_CD_PF_REM, R5
+                MOVE    0, @R5
+                RBRA    _PSX_TK_MC, 1
 
 _PSX_TK_PF      MOVE    PSX_CD_PF_REM, R5
                 CMP     0, @R5
@@ -2003,11 +2743,65 @@ _PSX_TK_PF      MOVE    PSX_CD_PF_REM, R5
                 MOVE    @R3, R4                 ; R3 == PSX$STAT
                 AND     PSX$STAT_CDCBUS, R4
                 RBRA    _PSX_TK_MC, !Z
-                MOVE    PSX_CD_PF_LO, R6
+
+                ; Update anchor whenever PSX consumes another sector from the ring
+                MOVE    PSX$CD_CONSUME, R6
+                MOVE    @R6, R6
+                MOVE    PSX_CD_LAST_CON, R7
+                CMP     @R7, R6
+                RBRA    _PSX_TK_CHKPF, Z
+                MOVE    R6, @R7
+                MOVE    PSX$CD_LAST_LO, R6
+                MOVE    @R6, R6
+                MOVE    PSX$CD_LAST_HI, R7
+                MOVE    @R7, R7
+                MOVE    PSX_CD_ANCH_LO, R0
+                MOVE    R6, @R0
+                MOVE    PSX_CD_ANCH_HI, R0
+                MOVE    R7, @R0
+
+_PSX_TK_CHKPF   MOVE    PSX_CD_PF_LO, R6
                 MOVE    @R6, R8
                 MOVE    PSX_CD_PF_HI, R6
                 MOVE    @R6, R9
-                MOVE    PSX_CD_LEAD_LO, R6
+                MOVE    PSX_CD_ANCH_LO, R6
+                MOVE    @R6, R0
+                MOVE    PSX_CD_ANCH_HI, R6
+                MOVE    @R6, R1
+                MOVE    R8, R2
+                MOVE    R9, R4
+                SUB     R0, R2
+                SUBC    R1, R4                  ; pf_lba - anch_lba
+                RBRA    _PSX_TK_PFBEH, C
+                CMP     0, R4
+                RBRA    _PSX_TK_MC, !Z
+                CMP     PSX$PF_AHEAD, R2        ; N=1 iff ahead < 16
+                RBRA    _PSX_TK_MC, !N
+                RBRA    _PSX_TK_PFLEAD, 1
+
+_PSX_TK_PFBEH   MOVE    R0, R8
+                MOVE    R1, R9
+                ADD     1, R8
+                ADDC    0, R9
+                MOVE    PSX_CD_PF_LO, R6
+                MOVE    R8, @R6
+                MOVE    PSX_CD_PF_HI, R6
+                MOVE    R9, @R6
+
+_PSX_TK_PFLEAD  ; Replay-slot guard: never overwrite active replay slot while cd_replay_busy
+                MOVE    @R3, R4
+                AND     PSX$STAT_CDRBUS, R4
+                RBRA    _PSX_TK_PFLCHK, Z
+                MOVE    PSX_CD_SLOT, R6
+                MOVE    @R6, R6
+                AND     0x001F, R6
+                MOVE    PSX$CD_LAST_SL, R7
+                MOVE    @R7, R7
+                AND     0x001F, R7
+                CMP     R6, R7
+                RBRA    _PSX_TK_MC, Z
+
+_PSX_TK_PFLCHK  MOVE    PSX_CD_LEAD_LO, R6
                 MOVE    @R6, R6
                 MOVE    PSX_CD_LEAD_HI, R7
                 MOVE    @R7, R7
@@ -2027,11 +2821,10 @@ _PSX_TK_PFGO    RSUB    PSX_LOAD_SECTOR, 1
                 RSUB    PSX_INVALIDATE_SD, 1
                 RBRA    _PSX_TK_MC, 1
 _PSX_TK_PFOK    MOVE    PSX_CD_PF_LO, R6
-                ADD     1, @R6
                 MOVE    PSX_CD_PF_HI, R7
+                ADD     1, @R6
                 ADDC    0, @R7
-                SUB     1, @R5
-                RBRA    _PSX_TK_EXIT, 1
+                RBRA    _PSX_TK_MC, 1
 _PSX_TK_PFZ     MOVE    0, @R5
 
                 ; 2. Debounced Memory Card 1 SD persistence
@@ -2262,6 +3055,60 @@ _PSX_OP_OK      RSUB    PSX_INVAL_SDBUF, 1
                 RET
 
 ; ----------------------------------------------------------------------------
+; PSX_DUMP_DBG: Print single-line hardware telemetry snapshot on HELP open.
+; Suppressed under simulation (M2M$GENERAL[0] == 1). Preserves Win0 and R8.
+; ----------------------------------------------------------------------------
+PSX_DUMP_DBG    INCRB
+                MOVE    R8, @--SP
+                RSUB    PSX_SEL_WIN0, 1
+                MOVE    PSX$STAT, R6
+                MOVE    @R6, R0
+                MOVE    PSX$REF_GAP, R6
+                MOVE    @R6, R1
+                MOVE    PSX$CD_MISSCNT, R6
+                MOVE    @R6, R2
+                MOVE    PSX$CD_CONSUME, R6
+                MOVE    @R6, R3
+                MOVE    PSX$AUD_UR_LO, R6
+                MOVE    @R6, R4
+                MOVE    M2M$RAMROM_4KWIN, R6
+                MOVE    PSX$WIN_VID, @R6
+                MOVE    PSX$VID_FCNT, R6
+                MOVE    @R6, R5
+                RSUB    PSX_SEL_WIN0, 1
+
+                MOVE    PSX_MSG_DBG, R8
+                SYSCALL(puts, 1)
+                MOVE    R0, R8
+                SYSCALL(puthex, 1)
+                MOVE    PSX_MSG_FR, R8
+                SYSCALL(puts, 1)
+                MOVE    R5, R8
+                SYSCALL(puthex, 1)
+                MOVE    PSX_MSG_RG, R8
+                SYSCALL(puts, 1)
+                MOVE    R1, R8
+                SYSCALL(puthex, 1)
+                MOVE    PSX_MSG_M, R8
+                SYSCALL(puts, 1)
+                MOVE    R2, R8
+                SYSCALL(puthex, 1)
+                MOVE    PSX_MSG_CON, R8
+                SYSCALL(puts, 1)
+                MOVE    R3, R8
+                SYSCALL(puthex, 1)
+                MOVE    PSX_MSG_UR, R8
+                SYSCALL(puts, 1)
+                MOVE    R4, R8
+                SYSCALL(puthex, 1)
+                MOVE    PSX_MSG_NL, R8
+                SYSCALL(puts, 1)
+
+                MOVE    @SP++, R8
+                DECRB
+                RET
+
+; ----------------------------------------------------------------------------
 ; Read-only strings and tables
 ; ----------------------------------------------------------------------------
 PSX_STR_BIOS0   .ASCII_W "/psx/bios.bin"
@@ -2281,6 +3128,22 @@ PSX_P65_MAGIC   .DW     0x3650, 0x4335, 0x3144, 0x0A0D ; "P65CD1\r\n" LE
 
 PSX_MSG_INIT    .ASCII_W "PSX: Initializing host firmware...\n"
 PSX_MSG_BOOT    .ASCII_W "PSX: BIOS/MC/CD ready; boot released\n"
+PSX_MSG_CDEXT   .ASCII_W "PSX: CD extents=0x"
+PSX_MSG_MCFL    .ASCII_W "PSX: MC flush\n"
+PSX_MSG_SLOW    .ASCII_W "PSX: SLOW dt=0x"
+PSX_MSG_SD      .ASCII_W " sd=0x"
+PSX_MSG_LBA     .ASCII_W " lba=0x"
+PSX_MSG_CD256   .ASCII_W "PSX: CD256 sum=0x"
+PSX_MSG_MAX     .ASCII_W " max=0x"
+PSX_MSG_SDMX    .ASCII_W " sdmx=0x"
+PSX_MSG_MISS    .ASCII_W " miss=0x"
+PSX_MSG_UR      .ASCII_W " ur=0x"
+PSX_MSG_DBG     .ASCII_W "PSX: DBG st=0x"
+PSX_MSG_FR      .ASCII_W " fr=0x"
+PSX_MSG_RG      .ASCII_W " rg=0x"
+PSX_MSG_M       .ASCII_W " m=0x"
+PSX_MSG_CON     .ASCII_W " c=0x"
+PSX_MSG_NL      .ASCII_W "\n"
 
 PSX_ERR_NODEV   .ASCII_W "PSX QNICE bridge (0x0110) missing"
 PSX_ERR_SDMNT   .ASCII_W "SD card mount failed"
@@ -2311,6 +3174,28 @@ PSX_CD_LEAD_HI  .BLOCK  1
 PSX_CD_PF_REM   .BLOCK  1
 PSX_CD_PF_LO    .BLOCK  1
 PSX_CD_PF_HI    .BLOCK  1
+PSX_CD_ANCH_LO  .BLOCK  1
+PSX_CD_ANCH_HI  .BLOCK  1
+PSX_CD_LAST_CON .BLOCK  1
+PSX_CD_SD_VALID .BLOCK  1
+PSX_CD_SD_LBA_L .BLOCK  1
+PSX_CD_SD_LBA_H .BLOCK  1
+PSX_CD_FSEC_CUR_L .BLOCK 1
+PSX_CD_FSEC_CUR_H .BLOCK 1
+PSX_CD_SEC_T0   .BLOCK  1
+PSX_CD_SD_T0    .BLOCK  1
+PSX_CD_SEC_SDMX .BLOCK  1
+PSX_CD_STAT_CNT .BLOCK  1
+PSX_CD_STAT_SUM .BLOCK  1
+PSX_CD_STAT_MAX .BLOCK  1
+PSX_CD_SD_MAX   .BLOCK  1
+PSX_CD_EXT_CNT  .BLOCK  1
+PSX_CD_SPC_SH   .BLOCK  1
+PSX_CD_SPC_MSK  .BLOCK  1
+PSX_CD_FSEC_LO  .BLOCK  1
+PSX_CD_FSEC_HI  .BLOCK  1
+PSX_CD_EXT_PTR  .BLOCK  1
+PSX_CD_EXT_TBL  .BLOCK  512
 
 PSX_MC_MODE     .BLOCK  1
 PSX_MC_ACTIVE   .BLOCK  1

@@ -84,6 +84,7 @@ phys_opt_design -directive AggressiveExplore
 route_design -directive AggressiveExplore
 if {[get_property SLACK [get_timing_paths -delay_type max -nworst 1]] < 0.0} {
     phys_opt_design -directive AggressiveExplore
+    route_design -tns_cleanup
 }
 write_checkpoint -force [file join $out_vdo mega65_r6_routed.dcp]
 

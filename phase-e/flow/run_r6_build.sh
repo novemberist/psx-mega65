@@ -23,8 +23,7 @@ OOC_HASH_FILE="$OOC_DIR/d_psx_core_ooc.sha256"
 CUR_OOC_HASH="$({
     sha256sum \
         "$ROOT/phase-d/rtl/d_psx_core.vhd" \
-        "$ROOT/phase-e/flow/synth_psx.tcl" \
-        "$ROOT/phase-e/flow/stage_m2m.py"
+        "$ROOT/phase-e/flow/synth_psx.tcl"
     find "$STAGE_ROOT/psx-stage/inputs" -type f | sort | xargs sha256sum
 } | sha256sum | awk '{print $1}')"
 

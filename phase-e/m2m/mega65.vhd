@@ -213,6 +213,7 @@ architecture synthesis of MEGA65_Core is
    constant C_MENU_HDMI_ZOOM      : natural := 18;
    constant C_MENU_IMPROVE_AUDIO  : natural := 19;
    constant C_MENU_FLIP_JOYPORTS  : natural := 20;
+   constant C_MENU_PAL_VIDEO_MODE : natural := 25;
 
    component e1_psx_m2m_core is
       generic (
@@ -262,6 +263,7 @@ architecture synthesis of MEGA65_Core is
          audio_right_o      : out   std_logic_vector(15 downto 0);
          audio_valid_o      : out   std_logic;
          osd_open_i         : in    std_logic;
+         pal60_i            : in    std_logic;
          kb_key_num_i       : in    std_logic_vector(6 downto 0);
          kb_key_pressed_n_i : in    std_logic;
          joy1_up_n_i        : in    std_logic;
@@ -297,6 +299,9 @@ architecture synthesis of MEGA65_Core is
 
    signal main_clk         : std_logic;
    signal main_rst         : std_logic;
+   signal video_clk_s      : std_logic;
+   signal video_rst_s      : std_logic;
+   signal video_ce_ovl_r   : std_logic := '0';
    signal activity_led     : std_logic;
    signal ctrl_init_unused : std_logic;
    signal aud_l_slv        : std_logic_vector(15 downto 0);
@@ -388,8 +393,8 @@ begin
          rst1x_o            => main_rst,
          clk2x_o            => open,
          clk3x_o            => open,
-         clkvid_o           => video_clk_o,
-         rstvid_o           => video_rst_o,
+         clkvid_o           => video_clk_s,
+         rstvid_o           => video_rst_s,
          clk_sdr_o          => open,
          rst_sdr_o          => open,
          qnice_clk_i        => qnice_clk_i,
@@ -416,6 +421,8 @@ begin
          audio_right_o      => aud_r_slv,
          audio_valid_o      => aud_valid,
          osd_open_i         => main_osd_open_i,
+         -- Force 60 Hz + syncInterlace=1 + fixedVBlank=1 for analog VGA safety (without touching d_psx_core.vhd)
+         pal60_i            => '1',
          kb_key_num_i       => kb_num_slv,
          kb_key_pressed_n_i => main_kb_key_pressed_n_i,
          joy1_up_n_i        => main_joy_1_up_n_i,
@@ -450,7 +457,21 @@ begin
 
    main_clk_o        <= main_clk;
    main_rst_o        <= main_rst;
-   video_ce_ovl_o    <= '1';
+   video_clk_o       <= video_clk_s;
+   video_rst_o       <= video_rst_s;
+
+   p_video_ce_ovl : process(video_clk_s)
+   begin
+      if rising_edge(video_clk_s) then
+         if video_rst_s = '1' then
+            video_ce_ovl_r <= '0';
+         else
+            video_ce_ovl_r <= not video_ce_ovl_r;
+         end if;
+      end if;
+   end process p_video_ce_ovl;
+
+   video_ce_ovl_o    <= video_ce_ovl_r;
 
    -- Route 48 kHz FIR resampled PCM directly in audio_clk domain into M2M av_pipeline
    audio_pcm_left_o  <= signed(aud_l_slv);
@@ -473,7 +494,7 @@ begin
                          C_VIDEO_HDMI_16_9_60;
 
    qnice_dvi_o             <= '0';
-   qnice_scandoubler_o     <= '0';
+   qnice_scandoubler_o     <= '1';
    qnice_audio_mute_o      <= '0';
    qnice_audio_filter_o    <= qnice_osm_control_i(C_MENU_IMPROVE_AUDIO);
    qnice_zoom_crop_o       <= qnice_osm_control_i(C_MENU_HDMI_ZOOM);

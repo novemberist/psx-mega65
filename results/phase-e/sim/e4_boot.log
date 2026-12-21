@@ -3,7 +3,7 @@
   **** SW Build 6713330 on Sat Nov 07 07:29:37 UTC 2026
   **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
   **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
-  **** Start of session at: Sun Dec 20 19:59:49 2026
+  **** Start of session at: Mon Dec 21 09:34:53 2026
     ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
     ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 
@@ -24,38 +24,37 @@ run -all
 [E4_BOOT t=100000000000] heartbeat rst_req=1 flags=0x00000000 mc_gen=0 mc_dirty=0 cd_misses=0
 [E4_BOOT t=125000000000] heartbeat rst_req=1 flags=0x00000000 mc_gen=0 mc_dirty=0 cd_misses=0
 [E4_BOOT t=150000000000] heartbeat rst_req=1 flags=0x00000000 mc_gen=0 mc_dirty=0 cd_misses=0
+[QNICE_UART] PSX: CD extents=0x0001
 [E4_BOOT t=175000000000] heartbeat rst_req=1 flags=0x00000000 mc_gen=0 mc_dirty=0 cd_misses=0
-[E4_BOOT t=200000000000] heartbeat rst_req=1 flags=0x00000000 mc_gen=0 mc_dirty=0 cd_misses=0
-[E4_BOOT t=225000000000] heartbeat rst_req=1 flags=0x00000000 mc_gen=0 mc_dirty=0 cd_misses=0
-[E4_BOOT t=244293500000] flags=0x00000001
-[E4_BOOT t=244372230000] flags=0x00000003
-[E4_BOOT t=244401455000] flags=0x00000007
-[E4_BOOT t=247130550000] flags=0x0000000f
+[E4_BOOT t=177616086000] flags=0x00000001
+[E4_BOOT t=177694580000] flags=0x00000003
+[E4_BOOT t=177723834000] flags=0x00000007
+[E4_BOOT t=180453548000] flags=0x0000000f
 [QNICE_UART] PSX: BIOS/MC/CD ready; boot released
-[E4_BOOT t=247745650000] QNICE released core_reset_req cleanly (EU BIOS 0x120000, MC1 direct-loaded, CD ready)
-[E4_BOOT t=248394566000] flags=0x0000001f
-[E4_BOOT t=250000000000] heartbeat rst_req=0 flags=0x0000001f mc_gen=0 mc_dirty=0 cd_misses=0
-[E4_BOOT t=265618217000] flags=0x0000003f
-[E4_BOOT t=275000000000] heartbeat rst_req=0 flags=0x0000003f mc_gen=0 mc_dirty=0 cd_misses=1
-[E4_BOOT t=287510869000] flags=0x0000007f
-[E4_BOOT t=289284372000] flags=0x000000ff
-[E4_BOOT t=300000000000] heartbeat rst_req=0 flags=0x000000ff mc_gen=0 mc_dirty=1 cd_misses=1
+[E4_BOOT t=181068590000] QNICE released core_reset_req cleanly (EU BIOS 0x120000, MC1 direct-loaded, CD ready)
+[E4_BOOT t=181717359000] flags=0x0000001f
+[E4_BOOT t=198941186000] flags=0x0000003f
+[E4_BOOT t=200000000000] heartbeat rst_req=0 flags=0x0000003f mc_gen=0 mc_dirty=0 cd_misses=1
+[E4_BOOT t=220834872000] flags=0x0000007f
+[E4_BOOT t=222608787000] flags=0x000000ff
+[E4_BOOT t=225000000000] heartbeat rst_req=0 flags=0x000000ff mc_gen=0 mc_dirty=1 cd_misses=1
 Note: E3_SD_WRITE lba=1067 w0=33925 wr_cnt=1
-Time: 304683580 ns  Iteration: 0  Process: /e4_boot_tb(EXP_BIOS_CRC=32'b01010011100101010100011100110100,EXP_MC_INIT_CRC=32'b01101010010110101010110100111100,EXP_MC_MOD_CRC=32'b10100001011100100011000011010111)/dut_qnice/sd_card/reg_proc  File: /home/alex/Projects/psx-mega65/phase-e/sim/e3_sdcard_sim.vhd
+Time: 238006860 ns  Iteration: 0  Process: /e4_boot_tb(EXP_BIOS_CRC=32'b01010011100101010100011100110100,EXP_MC_INIT_CRC=32'b01101010010110101010110100111100,EXP_MC_MOD_CRC=32'b10100001011100100011000011010111)/dut_qnice/sd_card/reg_proc  File: /home/alex/Projects/psx-mega65/phase-e/sim/e3_sdcard_sim.vhd
+[E4_BOOT t=250000000000] heartbeat rst_req=0 flags=0x000000ff mc_gen=0 mc_dirty=1 cd_misses=1
+[E4_BOOT t=275000000000] heartbeat rst_req=0 flags=0x000000ff mc_gen=0 mc_dirty=1 cd_misses=1
+[E4_BOOT t=300000000000] heartbeat rst_req=0 flags=0x000000ff mc_gen=0 mc_dirty=1 cd_misses=1
 [E4_BOOT t=325000000000] heartbeat rst_req=0 flags=0x000000ff mc_gen=0 mc_dirty=1 cd_misses=1
-[E4_BOOT t=350000000000] heartbeat rst_req=0 flags=0x000000ff mc_gen=0 mc_dirty=1 cd_misses=1
-[E4_BOOT t=375000000000] heartbeat rst_req=0 flags=0x000000ff mc_gen=0 mc_dirty=1 cd_misses=1
-[E4_BOOT t=400000000000] heartbeat rst_req=0 flags=0x000000ff mc_gen=0 mc_dirty=1 cd_misses=1
 Note: E3_SD_WRITE lba=1322 w0=63956 wr_cnt=256
-Time: 408837380 ns  Iteration: 0  Process: /e4_boot_tb(EXP_BIOS_CRC=32'b01010011100101010100011100110100,EXP_MC_INIT_CRC=32'b01101010010110101010110100111100,EXP_MC_MOD_CRC=32'b10100001011100100011000011010111)/dut_qnice/sd_card/reg_proc  File: /home/alex/Projects/psx-mega65/phase-e/sim/e3_sdcard_sim.vhd
+Time: 342160660 ns  Iteration: 0  Process: /e4_boot_tb(EXP_BIOS_CRC=32'b01010011100101010100011100110100,EXP_MC_INIT_CRC=32'b01101010010110101010110100111100,EXP_MC_MOD_CRC=32'b10100001011100100011000011010111)/dut_qnice/sd_card/reg_proc  File: /home/alex/Projects/psx-mega65/phase-e/sim/e3_sdcard_sim.vhd
 Note: E3_SD_WRITE_CRC wr_cnt=256 lba=1067 crc=a17230d7
-Time: 408837380 ns  Iteration: 0  Process: /e4_boot_tb(EXP_BIOS_CRC=32'b01010011100101010100011100110100,EXP_MC_INIT_CRC=32'b01101010010110101010110100111100,EXP_MC_MOD_CRC=32'b10100001011100100011000011010111)/dut_qnice/sd_card/reg_proc  File: /home/alex/Projects/psx-mega65/phase-e/sim/e3_sdcard_sim.vhd
-[E4_BOOT t=421410076000] Real PSX CPU passed all 8 BIOS tests (flags=000000ff, cd_misses=1)
+Time: 342160660 ns  Iteration: 0  Process: /e4_boot_tb(EXP_BIOS_CRC=32'b01010011100101010100011100110100,EXP_MC_INIT_CRC=32'b01101010010110101010110100111100,EXP_MC_MOD_CRC=32'b10100001011100100011000011010111)/dut_qnice/sd_card/reg_proc  File: /home/alex/Projects/psx-mega65/phase-e/sim/e3_sdcard_sim.vhd
+[E4_BOOT t=350000000000] heartbeat rst_req=0 flags=0x000000ff mc_gen=1 mc_dirty=0 cd_misses=1
+[E4_BOOT t=354734020000] Real PSX CPU passed all 8 BIOS tests (flags=000000ff, cd_misses=1)
 PASS_E4_JOINT_BOOT,bios_crc=53954734,flags=ff,cd=30444301,mc=a6a7a4a5,cd_misses=1,mc_gen=1,mc_crc=a17230d7
-$finish called at time : 421420070 ns : File "/home/alex/Projects/psx-mega65/phase-e/sim/e4_boot_tb.sv" Line 396
-run: Time (s): cpu = 00:00:00.26 ; elapsed = 00:45:09 . Memory (MB): peak = 1162.043 ; gain = 0.000 ; free physical = 464 ; free virtual = 29188
+$finish called at time : 354744010 ns : File "/home/alex/Projects/psx-mega65/phase-e/sim/e4_boot_tb.sv" Line 397
+run: Time (s): cpu = 00:00:00.27 ; elapsed = 00:41:43 . Memory (MB): peak = 1162.043 ; gain = 0.000 ; free physical = 1497 ; free virtual = 25621
 exit
-INFO: Simulation Memory Usage: 432272 KB (Peak: 466064 KB)
-INFO: Simulation CPU Usage: 2691610 ms
-INFO: [Common 17-206] Exiting xsim at Sun Dec 20 20:44:59 2026...
+INFO: Simulation Memory Usage: 432344 KB (Peak: 466136 KB)
+INFO: Simulation CPU Usage: 2490470 ms
+INFO: [Common 17-206] Exiting xsim at Mon Dec 21 10:16:38 2026...
 ALL_E4_JOINT_BOOT_PASSED

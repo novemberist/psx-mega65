@@ -101,6 +101,7 @@ module d_real_bios_tb;
         .reset             (rst_core),
         .biosregion        (2'b10), // EU BIOS
         .isPal_in          (1'b1),
+        .pal60_in          (1'b0),
         .isPaused          (is_paused),
         .pad1_enable       (1'b1),
         .pad_menu_lock     (1'b0),

@@ -65,6 +65,7 @@ module e1_psx_m2m_core #(
 
     // M2M Keyboard, Joystick 1 & OSD menu lock (clk1x domain)
     input  wire        osd_open_i,
+    input  wire        pal60_i,
     input  wire [6:0]  kb_key_num_i,
     input  wire        kb_key_pressed_n_i,
     input  wire        joy1_up_n_i,
@@ -390,7 +391,17 @@ module e1_psx_m2m_core #(
     wire [31:0] trackinfo_data;
 
     wire        video_interlace_w, video_pal_w;
+    wire        video_hsync_w, video_vsync_w, video_hblank_w, video_vblank_w;
+    wire [7:0]  video_r_w, video_g_w, video_b_w;
     wire [15:0] sound_out_left, sound_out_right;
+
+    reg pal60_1x_reg;
+    always @(posedge clk1x) begin
+        if (rst1x)
+            pal60_1x_reg <= 1'b1;
+        else
+            pal60_1x_reg <= pal60_i;
+    end
 
 `ifdef SYNTHESIS
     d_psx_core u_psx (
@@ -406,6 +417,7 @@ module e1_psx_m2m_core #(
         .reset             (core_rst_1x),
         .biosregion        (biosregion),
         .isPal_in          (is_pal),
+        .pal60_in          (pal60_1x_reg),
         .isPaused          (is_paused),
         .pad1_enable       (pad1_enable),
         .pad_menu_lock     (pad_menu_lock),
@@ -485,16 +497,16 @@ module e1_psx_m2m_core #(
         .memcard1_addr     (mc1_addr),
         .memcard1_dataIn   (mc1_data_in),
         .memcard1_dataOut  (mc1_data_out),
-        .hsync             (video_hsync_o),
-        .vsync             (video_vsync_o),
-        .hblank            (video_hblank_o),
-        .vblank            (video_vblank_o),
+        .hsync             (video_hsync_w),
+        .vsync             (video_vsync_w),
+        .hblank            (video_hblank_w),
+        .vblank            (video_vblank_w),
         .video_ce          (video_ce_o),
         .video_interlace   (video_interlace_w),
         .video_isPal       (video_pal_w),
-        .video_r           (video_r_o),
-        .video_g           (video_g_o),
-        .video_b           (video_b_o),
+        .video_r           (video_r_w),
+        .video_g           (video_g_w),
+        .video_b           (video_b_w),
         .sound_out_left    (sound_out_left),
         .sound_out_right   (sound_out_right)
     );
@@ -607,21 +619,72 @@ module e1_psx_m2m_core #(
         .save_in_progress (mc1_saving)
     );
 
-    assign video_field_o = video_interlace_w;
+    // M2M scandoubler requires per-line HBlank falling edges even during VBlank
+    // (gpu_videoout_async holds video_hblank_w=1 throughout WAITINVSYNC, which stops
+    // scandoubler.v from shifting vso/vbo and suppresses VGA_VS). Track exact active-line
+    // HSync-fall -> HBlank positions (deterministic per-line clkCnt reset; no hysteresis)
+    // and emit registered, continuous HSync-locked HBlank pulses across active and VBlank
+    // lines with +8 clkvid right-edge pad so the 1-clk last pixel is not clipped.
+    reg        vid_prev_hs, vid_prev_hb;
+    reg [11:0] vid_hs_age;
+    reg [11:0] vid_hb_fall_pos, vid_hb_rise_pos;
+    always @(posedge clkvid) begin
+        if (rst_vid) begin
+            vid_prev_hs     <= 1'b0;
+            vid_prev_hb     <= 1'b1;
+            vid_hs_age      <= 12'd4095;
+            vid_hb_fall_pos <= 12'd420;
+            vid_hb_rise_pos <= 12'd2980;
+        end else begin
+            vid_prev_hs <= video_hsync_w;
+            vid_prev_hb <= video_hblank_w;
+            if (vid_prev_hs && !video_hsync_w) begin
+                vid_hs_age <= 12'd0;
+            end else if (vid_hs_age != 12'd4095) begin
+                vid_hs_age <= vid_hs_age + 12'd1;
+            end
+            if (!video_vblank_w) begin
+                if (vid_prev_hb && !video_hblank_w && (vid_hs_age > 12'd16) && (vid_hs_age < 12'd1500))
+                    vid_hb_fall_pos <= vid_hs_age;
+                if (!vid_prev_hb && video_hblank_w && (vid_hs_age > vid_hb_fall_pos + 12'd64) && (vid_hs_age < 12'd3300))
+                    vid_hb_rise_pos <= vid_hs_age;
+            end
+        end
+    end
+
+    wire [11:0] vid_hb_fall_cmp = (vid_hb_fall_pos > 12'd1) ? (vid_hb_fall_pos - 12'd1) : 12'd0;
+    wire [11:0] vid_hb_rise_cmp = (vid_hb_rise_pos < 12'd3340) ? (vid_hb_rise_pos + 12'd7) : vid_hb_rise_pos;
+    reg         vid_hb_out_q;
+    always @(posedge clkvid) begin
+        if (rst_vid)
+            vid_hb_out_q <= 1'b1;
+        else
+            vid_hb_out_q <= !(vid_hs_age >= vid_hb_fall_cmp && vid_hs_age < vid_hb_rise_cmp);
+    end
+
+    wire        vid_blank_mask = vid_hb_out_q || video_vblank_w;
+    assign video_hsync_o  = video_hsync_w;
+    assign video_vsync_o  = video_vsync_w;
+    assign video_vblank_o = video_vblank_w;
+    assign video_hblank_o = vid_hb_out_q;
+    assign video_r_o      = vid_blank_mask ? 8'd0 : video_r_w;
+    assign video_g_o      = vid_blank_mask ? 8'd0 : video_g_w;
+    assign video_b_o      = vid_blank_mask ? 8'd0 : video_b_w;
+    assign video_field_o  = video_interlace_w;
 
     b3_video_tap u_video_tap (
         .clkvid           (clkvid),
         .rst_vid          (rst_vid),
         .video_ce         (video_ce_o),
-        .video_hsync      (video_hsync_o),
-        .video_vsync      (video_vsync_o),
-        .video_hblank     (video_hblank_o),
-        .video_vblank     (video_vblank_o),
+        .video_hsync      (video_hsync_w),
+        .video_vsync      (video_vsync_w),
+        .video_hblank     (video_hblank_w),
+        .video_vblank     (video_vblank_w),
         .video_interlace  (video_interlace_w),
         .video_pal        (video_pal_w),
-        .video_r          (video_r_o),
-        .video_g          (video_g_o),
-        .video_b          (video_b_o),
+        .video_r          (video_r_w),
+        .video_g          (video_g_w),
+        .video_b          (video_b_w),
         .frame_valid      (tap_frame_valid),
         .frame_count      (tap_frame_count),
         .frame_crc32      (tap_frame_crc32),

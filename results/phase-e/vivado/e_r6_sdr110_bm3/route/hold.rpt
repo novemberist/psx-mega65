@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.2 (lin64) Build 6713330 Sat Nov 07 07:29:37 UTC 2026
-| Date         : Sun Dec 20 21:50:48 2026
+| Date         : Mon Dec 21 10:42:31 2026
 | Host         : fedora running 64-bit Arch Linux
 | Command      : report_timing -max_paths 15 -nworst 1 -delay_type min -file /home/alex/Projects/psx-mega65/results/phase-e/vivado/e_r6_sdr110_bm3/route/hold.rpt
 | Design       : mega65_r6
@@ -12,352 +12,186 @@ Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanc
 
 Timing Report
 
-Slack (MET) :             0.033ns  (arrival time - required time)
-  Source:                 CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icpu/ss_in_reg[42][25]/C
-                            (rising edge-triggered cell FDRE clocked by psx1  {rise@0.000ns fall@14.763ns period=29.526ns})
-  Destination:            CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icpu/writebackData_reg[25]/D
-                            (rising edge-triggered cell FDRE clocked by psx1  {rise@0.000ns fall@14.763ns period=29.526ns})
-  Path Group:             psx1
+Slack (MET) :             0.014ns  (arrival time - required time)
+  Source:                 i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/avl_dw_reg[126]/C
+                            (rising edge-triggered cell FDRE clocked by hr_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/o_dpram_reg_1/DIBDI[22]
+                            (rising edge-triggered cell RAMB36E1 clocked by hr_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             hr_clk
   Path Type:              Hold (Min at Fast Process Corner)
-  Requirement:            0.000ns  (psx1 rise@0.000ns - psx1 rise@0.000ns)
-  Data Path Delay:        0.323ns  (logic 0.186ns (57.572%)  route 0.137ns (42.428%))
-  Logic Levels:           1  (LUT5=1)
-  Clock Path Skew:        0.199ns (DCD - SCD - CPR)
-    Destination Clock Delay (DCD):    2.265ns
-    Source Clock Delay      (SCD):    1.802ns
-    Clock Pessimism Removal (CPR):    0.263ns
+  Requirement:            0.000ns  (hr_clk rise@0.000ns - hr_clk rise@0.000ns)
+  Data Path Delay:        0.385ns  (logic 0.141ns (36.640%)  route 0.244ns (63.360%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.075ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    4.433ns
+    Source Clock Delay      (SCD):    3.505ns
+    Clock Pessimism Removal (CPR):    0.854ns
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
-                         (clock psx1 rise edge)       0.000     0.000 r  
+                         (clock hr_clk rise edge)     0.000     0.000 r  
     V13                                               0.000     0.000 r  clk_i (IN)
                          net (fo=0)                   0.000     0.000    clk_i
     V13                  IBUF (Prop_ibuf_I_O)         0.267     0.267 r  clk_i_IBUF_inst/O
                          net (fo=1, routed)           0.843     1.110    clk_i_IBUF
     BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.026     1.136 r  u_clk100_bufg/O
-                         net (fo=252, routed)         0.669     1.805    CORE/u_psx_m2m/gen_clocks.u_clocks/clk100_buf
-    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -1.379     0.426 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_a/CLKOUT0
-                         net (fo=1, routed)           0.684     1.110    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge_raw
-    BUFGCTRL_X0Y13       BUFG (Prop_bufg_I_O)         0.026     1.136 r  CORE/u_psx_m2m/gen_clocks.u_clocks/intermediate_clock/O
-                         net (fo=1, routed)           0.608     1.744    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge
-    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -1.177     0.567 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKOUT0
-                         net (fo=1, routed)           0.545     1.112    CORE/u_psx_m2m/gen_clocks.u_clocks/one_raw
-    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     1.138 r  CORE/u_psx_m2m/gen_clocks.u_clocks/core_clock/O
-                         net (fo=16707, routed)       0.664     1.802    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icpu/clk1x
-    SLICE_X137Y99        FDRE                                         r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icpu/ss_in_reg[42][25]/C
+                         net (fo=252, routed)         0.750     1.886    i_framework/i_clk_m2m/clk100_buf
+    PLLE2_ADV_X1Y0       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT1)
+                                                      0.050     1.936 r  i_framework/i_clk_m2m/i_clk_qnice/CLKOUT1
+                         net (fo=1, routed)           0.927     2.863    i_framework/i_clk_m2m/hr_clk_mmcm
+    BUFGCTRL_X0Y5        BUFG (Prop_bufg_I_O)         0.026     2.889 r  i_framework/i_clk_m2m/hr_clk_bufg/O
+                         net (fo=893, routed)         0.617     3.505    i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/hr_clk
+    SLICE_X17Y130        FDRE                                         r  i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/avl_dw_reg[126]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X137Y99        FDRE (Prop_fdre_C_Q)         0.141     1.943 r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icpu/ss_in_reg[42][25]/Q
-                         net (fo=1, routed)           0.137     2.080    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icpu/gscratchpad[3].icache/writebackData_reg[31][1]
-    SLICE_X138Y100       LUT5 (Prop_lut5_I0_O)        0.045     2.125 r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icpu/gscratchpad[3].icache/writebackData[25]_i_1/O
-                         net (fo=1, routed)           0.000     2.125    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icpu/gscratchpad[3].icache_n_20
-    SLICE_X138Y100       FDRE                                         r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icpu/writebackData_reg[25]/D
+    SLICE_X17Y130        FDRE (Prop_fdre_C_Q)         0.141     3.646 r  i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/avl_dw_reg[126]/Q
+                         net (fo=1, routed)           0.244     3.890    i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/avl_dw[126]
+    RAMB36_X1Y26         RAMB36E1                                     r  i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/o_dpram_reg_1/DIBDI[22]
   -------------------------------------------------------------------    -------------------
 
-                         (clock psx1 rise edge)       0.000     0.000 r  
+                         (clock hr_clk rise edge)     0.000     0.000 r  
     V13                                               0.000     0.000 r  clk_i (IN)
                          net (fo=0)                   0.000     0.000    clk_i
     V13                  IBUF (Prop_ibuf_I_O)         0.455     0.455 r  clk_i_IBUF_inst/O
                          net (fo=1, routed)           0.910     1.366    clk_i_IBUF
     BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.029     1.395 r  u_clk100_bufg/O
-                         net (fo=252, routed)         0.942     2.336    CORE/u_psx_m2m/gen_clocks.u_clocks/clk100_buf
-    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -1.710     0.626 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_a/CLKOUT0
-                         net (fo=1, routed)           0.739     1.366    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge_raw
-    BUFGCTRL_X0Y13       BUFG (Prop_bufg_I_O)         0.029     1.395 r  CORE/u_psx_m2m/gen_clocks.u_clocks/intermediate_clock/O
-                         net (fo=1, routed)           0.877     2.271    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge
-    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -1.498     0.773 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKOUT0
-                         net (fo=1, routed)           0.595     1.368    CORE/u_psx_m2m/gen_clocks.u_clocks/one_raw
-    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     1.397 r  CORE/u_psx_m2m/gen_clocks.u_clocks/core_clock/O
-                         net (fo=16707, routed)       0.869     2.265    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icpu/clk1x
-    SLICE_X138Y100       FDRE                                         r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icpu/writebackData_reg[25]/C
-                         clock pessimism             -0.263     2.002    
-    SLICE_X138Y100       FDRE (Hold_fdre_C_D)         0.091     2.093    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icpu/writebackData_reg[25]
+                         net (fo=252, routed)         1.027     2.421    i_framework/i_clk_m2m/clk100_buf
+    PLLE2_ADV_X1Y0       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT1)
+                                                      0.053     2.474 r  i_framework/i_clk_m2m/i_clk_qnice/CLKOUT1
+                         net (fo=1, routed)           1.005     3.479    i_framework/i_clk_m2m/hr_clk_mmcm
+    BUFGCTRL_X0Y5        BUFG (Prop_bufg_I_O)         0.029     3.508 r  i_framework/i_clk_m2m/hr_clk_bufg/O
+                         net (fo=893, routed)         0.925     4.433    i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/hr_clk
+    RAMB36_X1Y26         RAMB36E1                                     r  i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/o_dpram_reg_1/CLKBWRCLK
+                         clock pessimism             -0.854     3.580    
+    RAMB36_X1Y26         RAMB36E1 (Hold_ramb36e1_CLKBWRCLK_DIBDI[22])
+                                                      0.296     3.876    i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/o_dpram_reg_1
   -------------------------------------------------------------------
-                         required time                         -2.093    
-                         arrival time                           2.125    
+                         required time                         -3.876    
+                         arrival time                           3.890    
   -------------------------------------------------------------------
-                         slack                                  0.033    
+                         slack                                  0.014    
+
+Slack (MET) :             0.019ns  (arrival time - required time)
+  Source:                 i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/avl_dw_reg[124]/C
+                            (rising edge-triggered cell FDRE clocked by hr_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/o_dpram_reg_1/DIBDI[20]
+                            (rising edge-triggered cell RAMB36E1 clocked by hr_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             hr_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (hr_clk rise@0.000ns - hr_clk rise@0.000ns)
+  Data Path Delay:        0.389ns  (logic 0.141ns (36.214%)  route 0.248ns (63.786%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.075ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    4.433ns
+    Source Clock Delay      (SCD):    3.505ns
+    Clock Pessimism Removal (CPR):    0.854ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock hr_clk rise edge)     0.000     0.000 r  
+    V13                                               0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+    V13                  IBUF (Prop_ibuf_I_O)         0.267     0.267 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           0.843     1.110    clk_i_IBUF
+    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.026     1.136 r  u_clk100_bufg/O
+                         net (fo=252, routed)         0.750     1.886    i_framework/i_clk_m2m/clk100_buf
+    PLLE2_ADV_X1Y0       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT1)
+                                                      0.050     1.936 r  i_framework/i_clk_m2m/i_clk_qnice/CLKOUT1
+                         net (fo=1, routed)           0.927     2.863    i_framework/i_clk_m2m/hr_clk_mmcm
+    BUFGCTRL_X0Y5        BUFG (Prop_bufg_I_O)         0.026     2.889 r  i_framework/i_clk_m2m/hr_clk_bufg/O
+                         net (fo=893, routed)         0.617     3.505    i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/hr_clk
+    SLICE_X17Y130        FDRE                                         r  i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/avl_dw_reg[124]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X17Y130        FDRE (Prop_fdre_C_Q)         0.141     3.646 r  i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/avl_dw_reg[124]/Q
+                         net (fo=1, routed)           0.248     3.895    i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/avl_dw[124]
+    RAMB36_X1Y26         RAMB36E1                                     r  i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/o_dpram_reg_1/DIBDI[20]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock hr_clk rise edge)     0.000     0.000 r  
+    V13                                               0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+    V13                  IBUF (Prop_ibuf_I_O)         0.455     0.455 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           0.910     1.366    clk_i_IBUF
+    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.029     1.395 r  u_clk100_bufg/O
+                         net (fo=252, routed)         1.027     2.421    i_framework/i_clk_m2m/clk100_buf
+    PLLE2_ADV_X1Y0       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT1)
+                                                      0.053     2.474 r  i_framework/i_clk_m2m/i_clk_qnice/CLKOUT1
+                         net (fo=1, routed)           1.005     3.479    i_framework/i_clk_m2m/hr_clk_mmcm
+    BUFGCTRL_X0Y5        BUFG (Prop_bufg_I_O)         0.029     3.508 r  i_framework/i_clk_m2m/hr_clk_bufg/O
+                         net (fo=893, routed)         0.925     4.433    i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/hr_clk
+    RAMB36_X1Y26         RAMB36E1                                     r  i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/o_dpram_reg_1/CLKBWRCLK
+                         clock pessimism             -0.854     3.580    
+    RAMB36_X1Y26         RAMB36E1 (Hold_ramb36e1_CLKBWRCLK_DIBDI[20])
+                                                      0.296     3.876    i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/o_dpram_reg_1
+  -------------------------------------------------------------------
+                         required time                         -3.876    
+                         arrival time                           3.895    
+  -------------------------------------------------------------------
+                         slack                                  0.019    
+
+Slack (MET) :             0.023ns  (arrival time - required time)
+  Source:                 hr_d_io[4]
+                            (input port clocked by hr_rwds  {rise@2.500ns fall@7.500ns period=10.000ns})
+  Destination:            i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[4].iddr_dq_inst/D
+                            (falling edge-triggered cell IDDR clocked by hr_rwds  {rise@2.500ns fall@7.500ns period=10.000ns})
+  Path Group:             hr_rwds
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (hr_rwds rise@2.500ns - hr_rwds rise@2.500ns)
+  Data Path Delay:        1.357ns  (logic 1.357ns (100.000%)  route 0.000ns (0.000%))
+  Logic Levels:           1  (IBUF=1)
+  Input Delay:            4.200ns
+  Clock Path Skew:        5.344ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    5.344ns = ( 7.844 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.000ns = ( 2.500 - 2.500 ) 
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock hr_rwds rise edge)    2.500     2.500 r  
+                         input delay                  4.200     6.700    
+    B20                                               0.000     6.700 r  hr_d_io[4] (INOUT)
+                         net (fo=1, unset)            0.000     6.700    hr_d_io_IOBUF[4]_inst/IO
+    B20                  IBUF (Prop_ibuf_I_O)         1.357     8.057 r  hr_d_io_IOBUF[4]_inst/IBUF/O
+                         net (fo=1, routed)           0.000     8.057    i_framework/i_hyperram/hyperram_rx_inst/hr_d_io_IBUF[4]
+    ILOGIC_X0Y218        IDDR                                         r  i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[4].iddr_dq_inst/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock hr_rwds rise edge)    2.500     2.500 r  
+    B21                                               0.000     2.500 r  hr_rwds_io (INOUT)
+                         net (fo=1, unset)            0.000     2.500    hr_rwds_io_IOBUF_inst/IO
+    B21                  IBUF (Prop_ibuf_I_O)         1.435     3.935 r  hr_rwds_io_IOBUF_inst/IBUF/O
+                         net (fo=1, routed)           0.000     3.935    i_framework/i_hyperram/hyperram_rx_inst/hr_rwds_io_IBUF
+    IDELAY_X0Y208        IDELAYE2 (Prop_idelaye2_IDATAIN_DATAOUT)
+                                                      2.388     6.323 r  i_framework/i_hyperram/hyperram_rx_inst/delay_rwds_inst/DATAOUT
+                         net (fo=36, routed)          1.521     7.844    i_framework/i_hyperram/hyperram_rx_inst/C
+    ILOGIC_X0Y218        IDDR                                         f  i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[4].iddr_dq_inst/C  (IS_INVERTED)
+                         clock pessimism              0.000     7.844    
+                         clock uncertainty            0.035     7.879    
+    ILOGIC_X0Y218        IDDR (Hold_iddr_C_D)         0.155     8.034    i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[4].iddr_dq_inst
+  -------------------------------------------------------------------
+                         required time                         -8.034    
+                         arrival time                           8.057    
+  -------------------------------------------------------------------
+                         slack                                  0.023    
 
 Slack (MET) :             0.036ns  (arrival time - required time)
-  Source:                 CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/iirq/ss_in_reg[1][0]/C
+  Source:                 CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/EnvCounterRam_dataA_reg[0]/C
                             (rising edge-triggered cell FDRE clocked by psx1  {rise@0.000ns fall@14.763ns period=29.526ns})
-  Destination:            CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/iirq/I_MASK_reg[0]/D
-                            (rising edge-triggered cell FDRE clocked by psx1  {rise@0.000ns fall@14.763ns period=29.526ns})
-  Path Group:             psx1
-  Path Type:              Hold (Min at Fast Process Corner)
-  Requirement:            0.000ns  (psx1 rise@0.000ns - psx1 rise@0.000ns)
-  Data Path Delay:        0.328ns  (logic 0.186ns (56.792%)  route 0.142ns (43.208%))
-  Logic Levels:           1  (LUT3=1)
-  Clock Path Skew:        0.199ns (DCD - SCD - CPR)
-    Destination Clock Delay (DCD):    2.259ns
-    Source Clock Delay      (SCD):    1.796ns
-    Clock Pessimism Removal (CPR):    0.263ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock psx1 rise edge)       0.000     0.000 r  
-    V13                                               0.000     0.000 r  clk_i (IN)
-                         net (fo=0)                   0.000     0.000    clk_i
-    V13                  IBUF (Prop_ibuf_I_O)         0.267     0.267 r  clk_i_IBUF_inst/O
-                         net (fo=1, routed)           0.843     1.110    clk_i_IBUF
-    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.026     1.136 r  u_clk100_bufg/O
-                         net (fo=252, routed)         0.669     1.805    CORE/u_psx_m2m/gen_clocks.u_clocks/clk100_buf
-    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -1.379     0.426 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_a/CLKOUT0
-                         net (fo=1, routed)           0.684     1.110    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge_raw
-    BUFGCTRL_X0Y13       BUFG (Prop_bufg_I_O)         0.026     1.136 r  CORE/u_psx_m2m/gen_clocks.u_clocks/intermediate_clock/O
-                         net (fo=1, routed)           0.608     1.744    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge
-    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -1.177     0.567 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKOUT0
-                         net (fo=1, routed)           0.545     1.112    CORE/u_psx_m2m/gen_clocks.u_clocks/one_raw
-    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     1.138 r  CORE/u_psx_m2m/gen_clocks.u_clocks/core_clock/O
-                         net (fo=16707, routed)       0.658     1.796    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/iirq/clk1x
-    SLICE_X105Y99        FDRE                                         r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/iirq/ss_in_reg[1][0]/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X105Y99        FDRE (Prop_fdre_C_Q)         0.141     1.937 r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/iirq/ss_in_reg[1][0]/Q
-                         net (fo=1, routed)           0.142     2.079    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/iirq/ss_in_reg[1]_6[0]
-    SLICE_X106Y100       LUT3 (Prop_lut3_I0_O)        0.045     2.124 r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/iirq/I_MASK[0]_i_1/O
-                         net (fo=1, routed)           0.000     2.124    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/iirq/p_1_in[0]
-    SLICE_X106Y100       FDRE                                         r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/iirq/I_MASK_reg[0]/D
-  -------------------------------------------------------------------    -------------------
-
-                         (clock psx1 rise edge)       0.000     0.000 r  
-    V13                                               0.000     0.000 r  clk_i (IN)
-                         net (fo=0)                   0.000     0.000    clk_i
-    V13                  IBUF (Prop_ibuf_I_O)         0.455     0.455 r  clk_i_IBUF_inst/O
-                         net (fo=1, routed)           0.910     1.366    clk_i_IBUF
-    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.029     1.395 r  u_clk100_bufg/O
-                         net (fo=252, routed)         0.942     2.336    CORE/u_psx_m2m/gen_clocks.u_clocks/clk100_buf
-    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -1.710     0.626 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_a/CLKOUT0
-                         net (fo=1, routed)           0.739     1.366    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge_raw
-    BUFGCTRL_X0Y13       BUFG (Prop_bufg_I_O)         0.029     1.395 r  CORE/u_psx_m2m/gen_clocks.u_clocks/intermediate_clock/O
-                         net (fo=1, routed)           0.877     2.271    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge
-    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -1.498     0.773 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKOUT0
-                         net (fo=1, routed)           0.595     1.368    CORE/u_psx_m2m/gen_clocks.u_clocks/one_raw
-    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     1.397 r  CORE/u_psx_m2m/gen_clocks.u_clocks/core_clock/O
-                         net (fo=16707, routed)       0.863     2.259    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/iirq/clk1x
-    SLICE_X106Y100       FDRE                                         r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/iirq/I_MASK_reg[0]/C
-                         clock pessimism             -0.263     1.996    
-    SLICE_X106Y100       FDRE (Hold_fdre_C_D)         0.092     2.088    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/iirq/I_MASK_reg[0]
-  -------------------------------------------------------------------
-                         required time                         -2.088    
-                         arrival time                           2.124    
-  -------------------------------------------------------------------
-                         slack                                  0.036    
-
-Slack (MET) :             0.043ns  (arrival time - required time)
-  Source:                 i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/i_ppix_reg[b][7]/C
-                            (rising edge-triggered cell FDRE clocked by pixel  {rise@0.000ns fall@9.312ns period=18.624ns})
-  Destination:            i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/i_hpix_reg[b][7]_srl7/D
-                            (rising edge-triggered cell SRL16E clocked by pixel  {rise@0.000ns fall@9.312ns period=18.624ns})
-  Path Group:             pixel
-  Path Type:              Hold (Min at Fast Process Corner)
-  Requirement:            0.000ns  (pixel rise@0.000ns - pixel rise@0.000ns)
-  Data Path Delay:        0.240ns  (logic 0.141ns (58.643%)  route 0.099ns (41.357%))
-  Logic Levels:           0  
-  Clock Path Skew:        0.014ns (DCD - SCD - CPR)
-    Destination Clock Delay (DCD):    2.281ns
-    Source Clock Delay      (SCD):    1.753ns
-    Clock Pessimism Removal (CPR):    0.514ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock pixel rise edge)      0.000     0.000 r  
-    V13                                               0.000     0.000 r  clk_i (IN)
-                         net (fo=0)                   0.000     0.000    clk_i
-    V13                  IBUF (Prop_ibuf_I_O)         0.267     0.267 r  clk_i_IBUF_inst/O
-                         net (fo=1, routed)           0.843     1.110    clk_i_IBUF
-    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.026     1.136 r  u_clk100_bufg/O
-                         net (fo=252, routed)         0.677     1.813    CORE/u_psx_m2m/gen_clocks.u_clocks/clk100_buf
-    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -1.401     0.412 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_v/CLKOUT0
-                         net (fo=1, routed)           0.698     1.110    CORE/u_psx_m2m/gen_clocks.u_clocks/video_raw
-    BUFGCTRL_X0Y2        BUFG (Prop_bufg_I_O)         0.026     1.136 r  CORE/u_psx_m2m/gen_clocks.u_clocks/video_clock/O
-                         net (fo=3074, routed)        0.617     1.753    i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/clkvid
-    SLICE_X13Y122        FDRE                                         r  i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/i_ppix_reg[b][7]/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X13Y122        FDRE (Prop_fdre_C_Q)         0.141     1.894 r  i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/i_ppix_reg[b][7]/Q
-                         net (fo=1, routed)           0.099     1.993    i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/i_ppix_reg[b][7]
-    SLICE_X14Y121        SRL16E                                       r  i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/i_hpix_reg[b][7]_srl7/D
-  -------------------------------------------------------------------    -------------------
-
-                         (clock pixel rise edge)      0.000     0.000 r  
-    V13                                               0.000     0.000 r  clk_i (IN)
-                         net (fo=0)                   0.000     0.000    clk_i
-    V13                  IBUF (Prop_ibuf_I_O)         0.455     0.455 r  clk_i_IBUF_inst/O
-                         net (fo=1, routed)           0.910     1.366    clk_i_IBUF
-    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.029     1.395 r  u_clk100_bufg/O
-                         net (fo=252, routed)         0.951     2.345    CORE/u_psx_m2m/gen_clocks.u_clocks/clk100_buf
-    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -1.735     0.610 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_v/CLKOUT0
-                         net (fo=1, routed)           0.755     1.366    CORE/u_psx_m2m/gen_clocks.u_clocks/video_raw
-    BUFGCTRL_X0Y2        BUFG (Prop_bufg_I_O)         0.029     1.395 r  CORE/u_psx_m2m/gen_clocks.u_clocks/video_clock/O
-                         net (fo=3074, routed)        0.887     2.281    i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/clkvid
-    SLICE_X14Y121        SRL16E                                       r  i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/i_hpix_reg[b][7]_srl7/CLK
-                         clock pessimism             -0.514     1.767    
-    SLICE_X14Y121        SRL16E (Hold_srl16e_CLK_D)
-                                                      0.183     1.950    i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/i_hpix_reg[b][7]_srl7
-  -------------------------------------------------------------------
-                         required time                         -1.950    
-                         arrival time                           1.993    
-  -------------------------------------------------------------------
-                         slack                                  0.043    
-
-Slack (MET) :             0.048ns  (arrival time - required time)
-  Source:                 CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/RamVoiceRecord_dataA_reg[12]/C
-                            (rising edge-triggered cell FDRE clocked by psx1  {rise@0.000ns fall@14.763ns period=29.526ns})
-  Destination:            CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICERECORDS[0].itagramVOICECORDS/ram_reg_0_31_12_17/RAMA/I
-                            (rising edge-triggered cell RAMD32 clocked by psx1  {rise@0.000ns fall@14.763ns period=29.526ns})
-  Path Group:             psx1
-  Path Type:              Hold (Min at Fast Process Corner)
-  Requirement:            0.000ns  (psx1 rise@0.000ns - psx1 rise@0.000ns)
-  Data Path Delay:        0.208ns  (logic 0.141ns (67.835%)  route 0.067ns (32.165%))
-  Logic Levels:           0  
-  Clock Path Skew:        0.013ns (DCD - SCD - CPR)
-    Destination Clock Delay (DCD):    2.262ns
-    Source Clock Delay      (SCD):    1.733ns
-    Clock Pessimism Removal (CPR):    0.516ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock psx1 rise edge)       0.000     0.000 r  
-    V13                                               0.000     0.000 r  clk_i (IN)
-                         net (fo=0)                   0.000     0.000    clk_i
-    V13                  IBUF (Prop_ibuf_I_O)         0.267     0.267 r  clk_i_IBUF_inst/O
-                         net (fo=1, routed)           0.843     1.110    clk_i_IBUF
-    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.026     1.136 r  u_clk100_bufg/O
-                         net (fo=252, routed)         0.669     1.805    CORE/u_psx_m2m/gen_clocks.u_clocks/clk100_buf
-    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -1.379     0.426 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_a/CLKOUT0
-                         net (fo=1, routed)           0.684     1.110    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge_raw
-    BUFGCTRL_X0Y13       BUFG (Prop_bufg_I_O)         0.026     1.136 r  CORE/u_psx_m2m/gen_clocks.u_clocks/intermediate_clock/O
-                         net (fo=1, routed)           0.608     1.744    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge
-    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -1.177     0.567 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKOUT0
-                         net (fo=1, routed)           0.545     1.112    CORE/u_psx_m2m/gen_clocks.u_clocks/one_raw
-    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     1.138 r  CORE/u_psx_m2m/gen_clocks.u_clocks/core_clock/O
-                         net (fo=16707, routed)       0.595     1.733    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/clk1x
-    SLICE_X125Y107       FDRE                                         r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/RamVoiceRecord_dataA_reg[12]/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X125Y107       FDRE (Prop_fdre_C_Q)         0.141     1.874 r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/RamVoiceRecord_dataA_reg[12]/Q
-                         net (fo=2, routed)           0.067     1.941    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICERECORDS[0].itagramVOICECORDS/ram_reg_0_31_12_17/DIA0
-    SLICE_X124Y107       RAMD32                                       r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICERECORDS[0].itagramVOICECORDS/ram_reg_0_31_12_17/RAMA/I
-  -------------------------------------------------------------------    -------------------
-
-                         (clock psx1 rise edge)       0.000     0.000 r  
-    V13                                               0.000     0.000 r  clk_i (IN)
-                         net (fo=0)                   0.000     0.000    clk_i
-    V13                  IBUF (Prop_ibuf_I_O)         0.455     0.455 r  clk_i_IBUF_inst/O
-                         net (fo=1, routed)           0.910     1.366    clk_i_IBUF
-    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.029     1.395 r  u_clk100_bufg/O
-                         net (fo=252, routed)         0.942     2.336    CORE/u_psx_m2m/gen_clocks.u_clocks/clk100_buf
-    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -1.710     0.626 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_a/CLKOUT0
-                         net (fo=1, routed)           0.739     1.366    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge_raw
-    BUFGCTRL_X0Y13       BUFG (Prop_bufg_I_O)         0.029     1.395 r  CORE/u_psx_m2m/gen_clocks.u_clocks/intermediate_clock/O
-                         net (fo=1, routed)           0.877     2.271    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge
-    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -1.498     0.773 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKOUT0
-                         net (fo=1, routed)           0.595     1.368    CORE/u_psx_m2m/gen_clocks.u_clocks/one_raw
-    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     1.397 r  CORE/u_psx_m2m/gen_clocks.u_clocks/core_clock/O
-                         net (fo=16707, routed)       0.866     2.262    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICERECORDS[0].itagramVOICECORDS/ram_reg_0_31_12_17/WCLK
-    SLICE_X124Y107       RAMD32                                       r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICERECORDS[0].itagramVOICECORDS/ram_reg_0_31_12_17/RAMA/CLK
-                         clock pessimism             -0.516     1.746    
-    SLICE_X124Y107       RAMD32 (Hold_ramd32_CLK_I)
-                                                      0.147     1.893    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICERECORDS[0].itagramVOICECORDS/ram_reg_0_31_12_17/RAMA
-  -------------------------------------------------------------------
-                         required time                         -1.893    
-                         arrival time                           1.941    
-  -------------------------------------------------------------------
-                         slack                                  0.048    
-
-Slack (MET) :             0.048ns  (arrival time - required time)
-  Source:                 CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/RamVoiceRecord_dataA_reg[60]/C
-                            (rising edge-triggered cell FDRE clocked by psx1  {rise@0.000ns fall@14.763ns period=29.526ns})
-  Destination:            CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICERECORDS[1].itagramVOICECORDS/ram_reg_0_31_60_65/RAMA/I
-                            (rising edge-triggered cell RAMD32 clocked by psx1  {rise@0.000ns fall@14.763ns period=29.526ns})
-  Path Group:             psx1
-  Path Type:              Hold (Min at Fast Process Corner)
-  Requirement:            0.000ns  (psx1 rise@0.000ns - psx1 rise@0.000ns)
-  Data Path Delay:        0.208ns  (logic 0.141ns (67.835%)  route 0.067ns (32.165%))
-  Logic Levels:           0  
-  Clock Path Skew:        0.013ns (DCD - SCD - CPR)
-    Destination Clock Delay (DCD):    2.262ns
-    Source Clock Delay      (SCD):    1.733ns
-    Clock Pessimism Removal (CPR):    0.516ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock psx1 rise edge)       0.000     0.000 r  
-    V13                                               0.000     0.000 r  clk_i (IN)
-                         net (fo=0)                   0.000     0.000    clk_i
-    V13                  IBUF (Prop_ibuf_I_O)         0.267     0.267 r  clk_i_IBUF_inst/O
-                         net (fo=1, routed)           0.843     1.110    clk_i_IBUF
-    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.026     1.136 r  u_clk100_bufg/O
-                         net (fo=252, routed)         0.669     1.805    CORE/u_psx_m2m/gen_clocks.u_clocks/clk100_buf
-    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -1.379     0.426 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_a/CLKOUT0
-                         net (fo=1, routed)           0.684     1.110    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge_raw
-    BUFGCTRL_X0Y13       BUFG (Prop_bufg_I_O)         0.026     1.136 r  CORE/u_psx_m2m/gen_clocks.u_clocks/intermediate_clock/O
-                         net (fo=1, routed)           0.608     1.744    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge
-    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -1.177     0.567 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKOUT0
-                         net (fo=1, routed)           0.545     1.112    CORE/u_psx_m2m/gen_clocks.u_clocks/one_raw
-    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     1.138 r  CORE/u_psx_m2m/gen_clocks.u_clocks/core_clock/O
-                         net (fo=16707, routed)       0.595     1.733    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/clk1x
-    SLICE_X129Y108       FDRE                                         r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/RamVoiceRecord_dataA_reg[60]/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X129Y108       FDRE (Prop_fdre_C_Q)         0.141     1.874 r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/RamVoiceRecord_dataA_reg[60]/Q
-                         net (fo=2, routed)           0.067     1.941    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICERECORDS[1].itagramVOICECORDS/ram_reg_0_31_60_65/DIA0
-    SLICE_X128Y108       RAMD32                                       r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICERECORDS[1].itagramVOICECORDS/ram_reg_0_31_60_65/RAMA/I
-  -------------------------------------------------------------------    -------------------
-
-                         (clock psx1 rise edge)       0.000     0.000 r  
-    V13                                               0.000     0.000 r  clk_i (IN)
-                         net (fo=0)                   0.000     0.000    clk_i
-    V13                  IBUF (Prop_ibuf_I_O)         0.455     0.455 r  clk_i_IBUF_inst/O
-                         net (fo=1, routed)           0.910     1.366    clk_i_IBUF
-    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.029     1.395 r  u_clk100_bufg/O
-                         net (fo=252, routed)         0.942     2.336    CORE/u_psx_m2m/gen_clocks.u_clocks/clk100_buf
-    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -1.710     0.626 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_a/CLKOUT0
-                         net (fo=1, routed)           0.739     1.366    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge_raw
-    BUFGCTRL_X0Y13       BUFG (Prop_bufg_I_O)         0.029     1.395 r  CORE/u_psx_m2m/gen_clocks.u_clocks/intermediate_clock/O
-                         net (fo=1, routed)           0.877     2.271    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge
-    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -1.498     0.773 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKOUT0
-                         net (fo=1, routed)           0.595     1.368    CORE/u_psx_m2m/gen_clocks.u_clocks/one_raw
-    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     1.397 r  CORE/u_psx_m2m/gen_clocks.u_clocks/core_clock/O
-                         net (fo=16707, routed)       0.866     2.262    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICERECORDS[1].itagramVOICECORDS/ram_reg_0_31_60_65/WCLK
-    SLICE_X128Y108       RAMD32                                       r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICERECORDS[1].itagramVOICECORDS/ram_reg_0_31_60_65/RAMA/CLK
-                         clock pessimism             -0.516     1.746    
-    SLICE_X128Y108       RAMD32 (Hold_ramd32_CLK_I)
-                                                      0.147     1.893    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICERECORDS[1].itagramVOICECORDS/ram_reg_0_31_60_65/RAMA
-  -------------------------------------------------------------------
-                         required time                         -1.893    
-                         arrival time                           1.941    
-  -------------------------------------------------------------------
-                         slack                                  0.048    
-
-Slack (MET) :             0.048ns  (arrival time - required time)
-  Source:                 CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/RamVoiceVolumes_dataA_reg[3]/C
-                            (rising edge-triggered cell FDRE clocked by psx1  {rise@0.000ns fall@14.763ns period=29.526ns})
-  Destination:            CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICEVOLUMES[1].itagramVOICEVOLUMES/ram_reg_0_63_3_5/RAMA/I
+  Destination:            CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/iEnvCounterRam/ram_reg_0_63_0_2/RAMA/I
                             (rising edge-triggered cell RAMD64E clocked by psx1  {rise@0.000ns fall@14.763ns period=29.526ns})
   Path Group:             psx1
   Path Type:              Hold (Min at Fast Process Corner)
   Requirement:            0.000ns  (psx1 rise@0.000ns - psx1 rise@0.000ns)
-  Data Path Delay:        0.208ns  (logic 0.141ns (67.835%)  route 0.067ns (32.165%))
+  Data Path Delay:        0.196ns  (logic 0.141ns (71.838%)  route 0.055ns (28.162%))
   Logic Levels:           0  
   Clock Path Skew:        0.013ns (DCD - SCD - CPR)
-    Destination Clock Delay (DCD):    2.250ns
-    Source Clock Delay      (SCD):    1.723ns
-    Clock Pessimism Removal (CPR):    0.514ns
+    Destination Clock Delay (DCD):    2.361ns
+    Source Clock Delay      (SCD):    1.827ns
+    Clock Pessimism Removal (CPR):    0.521ns
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
@@ -377,82 +211,12 @@ Slack (MET) :             0.048ns  (arrival time - required time)
                                                      -1.177     0.567 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKOUT0
                          net (fo=1, routed)           0.545     1.112    CORE/u_psx_m2m/gen_clocks.u_clocks/one_raw
     BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     1.138 r  CORE/u_psx_m2m/gen_clocks.u_clocks/core_clock/O
-                         net (fo=16707, routed)       0.585     1.723    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/clk1x
-    SLICE_X117Y121       FDRE                                         r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/RamVoiceVolumes_dataA_reg[3]/C
+                         net (fo=16713, routed)       0.689     1.827    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/clk1x
+    SLICE_X145Y99        FDRE                                         r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/EnvCounterRam_dataA_reg[0]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X117Y121       FDRE (Prop_fdre_C_Q)         0.141     1.864 r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/RamVoiceVolumes_dataA_reg[3]/Q
-                         net (fo=2, routed)           0.067     1.931    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICEVOLUMES[1].itagramVOICEVOLUMES/ram_reg_0_63_3_5/DIA
-    SLICE_X116Y121       RAMD64E                                      r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICEVOLUMES[1].itagramVOICEVOLUMES/ram_reg_0_63_3_5/RAMA/I
-  -------------------------------------------------------------------    -------------------
-
-                         (clock psx1 rise edge)       0.000     0.000 r  
-    V13                                               0.000     0.000 r  clk_i (IN)
-                         net (fo=0)                   0.000     0.000    clk_i
-    V13                  IBUF (Prop_ibuf_I_O)         0.455     0.455 r  clk_i_IBUF_inst/O
-                         net (fo=1, routed)           0.910     1.366    clk_i_IBUF
-    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.029     1.395 r  u_clk100_bufg/O
-                         net (fo=252, routed)         0.942     2.336    CORE/u_psx_m2m/gen_clocks.u_clocks/clk100_buf
-    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -1.710     0.626 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_a/CLKOUT0
-                         net (fo=1, routed)           0.739     1.366    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge_raw
-    BUFGCTRL_X0Y13       BUFG (Prop_bufg_I_O)         0.029     1.395 r  CORE/u_psx_m2m/gen_clocks.u_clocks/intermediate_clock/O
-                         net (fo=1, routed)           0.877     2.271    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge
-    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -1.498     0.773 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKOUT0
-                         net (fo=1, routed)           0.595     1.368    CORE/u_psx_m2m/gen_clocks.u_clocks/one_raw
-    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     1.397 r  CORE/u_psx_m2m/gen_clocks.u_clocks/core_clock/O
-                         net (fo=16707, routed)       0.854     2.250    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICEVOLUMES[1].itagramVOICEVOLUMES/ram_reg_0_63_3_5/WCLK
-    SLICE_X116Y121       RAMD64E                                      r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICEVOLUMES[1].itagramVOICEVOLUMES/ram_reg_0_63_3_5/RAMA/CLK
-                         clock pessimism             -0.514     1.736    
-    SLICE_X116Y121       RAMD64E (Hold_ramd64e_CLK_I)
-                                                      0.147     1.883    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICEVOLUMES[1].itagramVOICEVOLUMES/ram_reg_0_63_3_5/RAMA
-  -------------------------------------------------------------------
-                         required time                         -1.883    
-                         arrival time                           1.931    
-  -------------------------------------------------------------------
-                         slack                                  0.048    
-
-Slack (MET) :             0.049ns  (arrival time - required time)
-  Source:                 CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/isio/SIO_BAUD_reg[8]/C
-                            (rising edge-triggered cell FDRE clocked by psx1  {rise@0.000ns fall@14.763ns period=29.526ns})
-  Destination:            CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/isio/SS_DataRead_reg[8]/D
-                            (rising edge-triggered cell FDRE clocked by psx1  {rise@0.000ns fall@14.763ns period=29.526ns})
-  Path Group:             psx1
-  Path Type:              Hold (Min at Fast Process Corner)
-  Requirement:            0.000ns  (psx1 rise@0.000ns - psx1 rise@0.000ns)
-  Data Path Delay:        0.340ns  (logic 0.186ns (54.709%)  route 0.154ns (45.291%))
-  Logic Levels:           1  (LUT6=1)
-  Clock Path Skew:        0.199ns (DCD - SCD - CPR)
-    Destination Clock Delay (DCD):    2.261ns
-    Source Clock Delay      (SCD):    1.798ns
-    Clock Pessimism Removal (CPR):    0.263ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock psx1 rise edge)       0.000     0.000 r  
-    V13                                               0.000     0.000 r  clk_i (IN)
-                         net (fo=0)                   0.000     0.000    clk_i
-    V13                  IBUF (Prop_ibuf_I_O)         0.267     0.267 r  clk_i_IBUF_inst/O
-                         net (fo=1, routed)           0.843     1.110    clk_i_IBUF
-    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.026     1.136 r  u_clk100_bufg/O
-                         net (fo=252, routed)         0.669     1.805    CORE/u_psx_m2m/gen_clocks.u_clocks/clk100_buf
-    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -1.379     0.426 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_a/CLKOUT0
-                         net (fo=1, routed)           0.684     1.110    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge_raw
-    BUFGCTRL_X0Y13       BUFG (Prop_bufg_I_O)         0.026     1.136 r  CORE/u_psx_m2m/gen_clocks.u_clocks/intermediate_clock/O
-                         net (fo=1, routed)           0.608     1.744    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge
-    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -1.177     0.567 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKOUT0
-                         net (fo=1, routed)           0.545     1.112    CORE/u_psx_m2m/gen_clocks.u_clocks/one_raw
-    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     1.138 r  CORE/u_psx_m2m/gen_clocks.u_clocks/core_clock/O
-                         net (fo=16707, routed)       0.660     1.798    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/isio/clk1x
-    SLICE_X109Y99        FDRE                                         r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/isio/SIO_BAUD_reg[8]/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X109Y99        FDRE (Prop_fdre_C_Q)         0.141     1.939 r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/isio/SIO_BAUD_reg[8]/Q
-                         net (fo=2, routed)           0.154     2.093    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/isavestates/SS_DataRead_reg[14]_0[0]
-    SLICE_X109Y100       LUT6 (Prop_lut6_I1_O)        0.045     2.138 r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/isavestates/SS_DataRead[8]_i_1__5/O
-                         net (fo=1, routed)           0.000     2.138    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/isio/SS_DataRead_reg[8]_0
-    SLICE_X109Y100       FDRE                                         r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/isio/SS_DataRead_reg[8]/D
+    SLICE_X145Y99        FDRE (Prop_fdre_C_Q)         0.141     1.968 r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/EnvCounterRam_dataA_reg[0]/Q
+                         net (fo=1, routed)           0.055     2.024    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/iEnvCounterRam/ram_reg_0_63_0_2/DIA
+    SLICE_X144Y99        RAMD64E                                      r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/iEnvCounterRam/ram_reg_0_63_0_2/RAMA/I
   -------------------------------------------------------------------    -------------------
 
                          (clock psx1 rise edge)       0.000     0.000 r  
@@ -471,29 +235,30 @@ Slack (MET) :             0.049ns  (arrival time - required time)
                                                      -1.498     0.773 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKOUT0
                          net (fo=1, routed)           0.595     1.368    CORE/u_psx_m2m/gen_clocks.u_clocks/one_raw
     BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     1.397 r  CORE/u_psx_m2m/gen_clocks.u_clocks/core_clock/O
-                         net (fo=16707, routed)       0.865     2.261    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/isio/clk1x
-    SLICE_X109Y100       FDRE                                         r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/isio/SS_DataRead_reg[8]/C
-                         clock pessimism             -0.263     1.998    
-    SLICE_X109Y100       FDRE (Hold_fdre_C_D)         0.092     2.090    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/isio/SS_DataRead_reg[8]
+                         net (fo=16713, routed)       0.965     2.361    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/iEnvCounterRam/ram_reg_0_63_0_2/WCLK
+    SLICE_X144Y99        RAMD64E                                      r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/iEnvCounterRam/ram_reg_0_63_0_2/RAMA/CLK
+                         clock pessimism             -0.521     1.840    
+    SLICE_X144Y99        RAMD64E (Hold_ramd64e_CLK_I)
+                                                      0.147     1.987    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/iEnvCounterRam/ram_reg_0_63_0_2/RAMA
   -------------------------------------------------------------------
-                         required time                         -2.090    
-                         arrival time                           2.138    
+                         required time                         -1.987    
+                         arrival time                           2.024    
   -------------------------------------------------------------------
-                         slack                                  0.049    
+                         slack                                  0.036    
 
-Slack (MET) :             0.050ns  (arrival time - required time)
-  Source:                 CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/RamVoiceRecord_dataA_reg[18]/C
+Slack (MET) :             0.036ns  (arrival time - required time)
+  Source:                 CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/EnvCounterRam_dataA_reg[12]/C
                             (rising edge-triggered cell FDRE clocked by psx1  {rise@0.000ns fall@14.763ns period=29.526ns})
-  Destination:            CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICERECORDS[0].itagramVOICECORDS/ram_reg_0_31_18_23/RAMA/I
-                            (rising edge-triggered cell RAMD32 clocked by psx1  {rise@0.000ns fall@14.763ns period=29.526ns})
+  Destination:            CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/iEnvCounterRam/ram_reg_0_63_12_14/RAMA/I
+                            (rising edge-triggered cell RAMD64E clocked by psx1  {rise@0.000ns fall@14.763ns period=29.526ns})
   Path Group:             psx1
   Path Type:              Hold (Min at Fast Process Corner)
   Requirement:            0.000ns  (psx1 rise@0.000ns - psx1 rise@0.000ns)
-  Data Path Delay:        0.210ns  (logic 0.141ns (67.144%)  route 0.069ns (32.856%))
+  Data Path Delay:        0.196ns  (logic 0.141ns (71.838%)  route 0.055ns (28.162%))
   Logic Levels:           0  
   Clock Path Skew:        0.013ns (DCD - SCD - CPR)
-    Destination Clock Delay (DCD):    2.319ns
-    Source Clock Delay      (SCD):    1.789ns
+    Destination Clock Delay (DCD):    2.290ns
+    Source Clock Delay      (SCD):    1.760ns
     Clock Pessimism Removal (CPR):    0.517ns
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
@@ -514,12 +279,12 @@ Slack (MET) :             0.050ns  (arrival time - required time)
                                                      -1.177     0.567 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKOUT0
                          net (fo=1, routed)           0.545     1.112    CORE/u_psx_m2m/gen_clocks.u_clocks/one_raw
     BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     1.138 r  CORE/u_psx_m2m/gen_clocks.u_clocks/core_clock/O
-                         net (fo=16707, routed)       0.651     1.789    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/clk1x
-    SLICE_X133Y73        FDRE                                         r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/RamVoiceRecord_dataA_reg[18]/C
+                         net (fo=16713, routed)       0.622     1.760    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/clk1x
+    SLICE_X143Y100       FDRE                                         r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/EnvCounterRam_dataA_reg[12]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X133Y73        FDRE (Prop_fdre_C_Q)         0.141     1.930 r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/RamVoiceRecord_dataA_reg[18]/Q
-                         net (fo=2, routed)           0.069     1.999    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICERECORDS[0].itagramVOICECORDS/ram_reg_0_31_18_23/DIA0
-    SLICE_X132Y73        RAMD32                                       r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICERECORDS[0].itagramVOICECORDS/ram_reg_0_31_18_23/RAMA/I
+    SLICE_X143Y100       FDRE (Prop_fdre_C_Q)         0.141     1.901 r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/EnvCounterRam_dataA_reg[12]/Q
+                         net (fo=1, routed)           0.055     1.956    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/iEnvCounterRam/ram_reg_0_63_12_14/DIA
+    SLICE_X142Y100       RAMD64E                                      r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/iEnvCounterRam/ram_reg_0_63_12_14/RAMA/I
   -------------------------------------------------------------------    -------------------
 
                          (clock psx1 rise edge)       0.000     0.000 r  
@@ -538,31 +303,31 @@ Slack (MET) :             0.050ns  (arrival time - required time)
                                                      -1.498     0.773 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKOUT0
                          net (fo=1, routed)           0.595     1.368    CORE/u_psx_m2m/gen_clocks.u_clocks/one_raw
     BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     1.397 r  CORE/u_psx_m2m/gen_clocks.u_clocks/core_clock/O
-                         net (fo=16707, routed)       0.923     2.319    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICERECORDS[0].itagramVOICECORDS/ram_reg_0_31_18_23/WCLK
-    SLICE_X132Y73        RAMD32                                       r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICERECORDS[0].itagramVOICECORDS/ram_reg_0_31_18_23/RAMA/CLK
-                         clock pessimism             -0.517     1.802    
-    SLICE_X132Y73        RAMD32 (Hold_ramd32_CLK_I)
-                                                      0.147     1.949    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICERECORDS[0].itagramVOICECORDS/ram_reg_0_31_18_23/RAMA
+                         net (fo=16713, routed)       0.894     2.290    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/iEnvCounterRam/ram_reg_0_63_12_14/WCLK
+    SLICE_X142Y100       RAMD64E                                      r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/iEnvCounterRam/ram_reg_0_63_12_14/RAMA/CLK
+                         clock pessimism             -0.517     1.773    
+    SLICE_X142Y100       RAMD64E (Hold_ramd64e_CLK_I)
+                                                      0.147     1.920    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/iEnvCounterRam/ram_reg_0_63_12_14/RAMA
   -------------------------------------------------------------------
-                         required time                         -1.949    
-                         arrival time                           1.999    
+                         required time                         -1.920    
+                         arrival time                           1.956    
   -------------------------------------------------------------------
-                         slack                                  0.050    
+                         slack                                  0.036    
 
-Slack (MET) :             0.051ns  (arrival time - required time)
-  Source:                 CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icpu/ss_in_reg[3][15]/C
+Slack (MET) :             0.036ns  (arrival time - required time)
+  Source:                 CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/EnvCounterRam_dataA_reg[18]/C
                             (rising edge-triggered cell FDRE clocked by psx1  {rise@0.000ns fall@14.763ns period=29.526ns})
-  Destination:            CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icpu/cop0_BPC_reg[15]/D
-                            (rising edge-triggered cell FDRE clocked by psx1  {rise@0.000ns fall@14.763ns period=29.526ns})
+  Destination:            CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/iEnvCounterRam/ram_reg_0_63_18_20/RAMA/I
+                            (rising edge-triggered cell RAMD64E clocked by psx1  {rise@0.000ns fall@14.763ns period=29.526ns})
   Path Group:             psx1
   Path Type:              Hold (Min at Fast Process Corner)
   Requirement:            0.000ns  (psx1 rise@0.000ns - psx1 rise@0.000ns)
-  Data Path Delay:        0.372ns  (logic 0.186ns (50.012%)  route 0.186ns (49.988%))
-  Logic Levels:           1  (LUT3=1)
-  Clock Path Skew:        0.201ns (DCD - SCD - CPR)
-    Destination Clock Delay (DCD):    2.319ns
-    Source Clock Delay      (SCD):    1.854ns
-    Clock Pessimism Removal (CPR):    0.263ns
+  Data Path Delay:        0.196ns  (logic 0.141ns (71.838%)  route 0.055ns (28.162%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.013ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.360ns
+    Source Clock Delay      (SCD):    1.826ns
+    Clock Pessimism Removal (CPR):    0.521ns
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
@@ -582,14 +347,12 @@ Slack (MET) :             0.051ns  (arrival time - required time)
                                                      -1.177     0.567 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKOUT0
                          net (fo=1, routed)           0.545     1.112    CORE/u_psx_m2m/gen_clocks.u_clocks/one_raw
     BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     1.138 r  CORE/u_psx_m2m/gen_clocks.u_clocks/core_clock/O
-                         net (fo=16707, routed)       0.716     1.854    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icpu/clk1x
-    SLICE_X157Y98        FDRE                                         r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icpu/ss_in_reg[3][15]/C
+                         net (fo=16713, routed)       0.688     1.826    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/clk1x
+    SLICE_X143Y98        FDRE                                         r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/EnvCounterRam_dataA_reg[18]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X157Y98        FDRE (Prop_fdre_C_Q)         0.141     1.995 r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icpu/ss_in_reg[3][15]/Q
-                         net (fo=1, routed)           0.186     2.181    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icpu/ss_in_reg_n_0_[3][15]
-    SLICE_X158Y100       LUT3 (Prop_lut3_I0_O)        0.045     2.226 r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icpu/cop0_BPC[15]_i_1/O
-                         net (fo=1, routed)           0.000     2.226    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icpu/cop0_BPC[15]_i_1_n_0
-    SLICE_X158Y100       FDRE                                         r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icpu/cop0_BPC_reg[15]/D
+    SLICE_X143Y98        FDRE (Prop_fdre_C_Q)         0.141     1.967 r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/EnvCounterRam_dataA_reg[18]/Q
+                         net (fo=1, routed)           0.055     2.023    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/iEnvCounterRam/ram_reg_0_63_18_20/DIA
+    SLICE_X142Y98        RAMD64E                                      r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/iEnvCounterRam/ram_reg_0_63_18_20/RAMA/I
   -------------------------------------------------------------------    -------------------
 
                          (clock psx1 rise edge)       0.000     0.000 r  
@@ -608,30 +371,429 @@ Slack (MET) :             0.051ns  (arrival time - required time)
                                                      -1.498     0.773 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKOUT0
                          net (fo=1, routed)           0.595     1.368    CORE/u_psx_m2m/gen_clocks.u_clocks/one_raw
     BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     1.397 r  CORE/u_psx_m2m/gen_clocks.u_clocks/core_clock/O
-                         net (fo=16707, routed)       0.923     2.319    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icpu/clk1x
-    SLICE_X158Y100       FDRE                                         r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icpu/cop0_BPC_reg[15]/C
-                         clock pessimism             -0.263     2.056    
-    SLICE_X158Y100       FDRE (Hold_fdre_C_D)         0.120     2.176    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icpu/cop0_BPC_reg[15]
+                         net (fo=16713, routed)       0.964     2.360    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/iEnvCounterRam/ram_reg_0_63_18_20/WCLK
+    SLICE_X142Y98        RAMD64E                                      r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/iEnvCounterRam/ram_reg_0_63_18_20/RAMA/CLK
+                         clock pessimism             -0.521     1.839    
+    SLICE_X142Y98        RAMD64E (Hold_ramd64e_CLK_I)
+                                                      0.147     1.986    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/iEnvCounterRam/ram_reg_0_63_18_20/RAMA
   -------------------------------------------------------------------
-                         required time                         -2.176    
-                         arrival time                           2.226    
+                         required time                         -1.986    
+                         arrival time                           2.023    
   -------------------------------------------------------------------
-                         slack                                  0.051    
+                         slack                                  0.036    
 
-Slack (MET) :             0.053ns  (arrival time - required time)
-  Source:                 CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/igpu/igpu_poly/vt_reg[2][b][5]/C
-                            (rising edge-triggered cell FDRE clocked by psx2  {rise@0.000ns fall@7.381ns period=14.763ns})
-  Destination:            CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/igpu/igpu_poly/diffB21_reg[5]/D
-                            (rising edge-triggered cell FDRE clocked by psx2  {rise@0.000ns fall@7.381ns period=14.763ns})
-  Path Group:             psx2
+Slack (MET) :             0.044ns  (arrival time - required time)
+  Source:                 i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/o_hpix3_reg[r][7]/C
+                            (rising edge-triggered cell FDRE clocked by hdmi_clk  {rise@0.000ns fall@6.734ns period=13.468ns})
+  Destination:            i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/o_hpixq_reg[3][0][r][7]_srl2/D
+                            (rising edge-triggered cell SRL16E clocked by hdmi_clk  {rise@0.000ns fall@6.734ns period=13.468ns})
+  Path Group:             hdmi_clk
   Path Type:              Hold (Min at Fast Process Corner)
-  Requirement:            0.000ns  (psx2 rise@0.000ns - psx2 rise@0.000ns)
-  Data Path Delay:        0.501ns  (logic 0.251ns (50.138%)  route 0.250ns (49.862%))
-  Logic Levels:           2  (CARRY4=1 LUT2=1)
-  Clock Path Skew:        0.343ns (DCD - SCD - CPR)
-    Destination Clock Delay (DCD):    2.432ns
-    Source Clock Delay      (SCD):    1.822ns
-    Clock Pessimism Removal (CPR):    0.267ns
+  Requirement:            0.000ns  (hdmi_clk rise@0.000ns - hdmi_clk rise@0.000ns)
+  Data Path Delay:        0.242ns  (logic 0.141ns (58.155%)  route 0.101ns (41.845%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.015ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.243ns
+    Source Clock Delay      (SCD):    1.715ns
+    Clock Pessimism Removal (CPR):    0.513ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock hdmi_clk rise edge)
+                                                      0.000     0.000 r  
+    V13                                               0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+    V13                  IBUF (Prop_ibuf_I_O)         0.267     0.267 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           0.843     1.110    clk_i_IBUF
+    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.026     1.136 r  u_clk100_bufg/O
+                         net (fo=252, routed)         0.745     1.881    i_framework/i_video_out_clock/clk100_buf
+    MMCME2_ADV_X1Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -1.683     0.198 r  i_framework/i_video_out_clock/MMCM/CLKOUT1
+                         net (fo=1, routed)           0.912     1.110    i_framework/i_video_out_clock/clko_u
+    BUFGCTRL_X0Y1        BUFGCTRL (Prop_bufgctrl_I1_O)
+                                                      0.026     1.136 r  i_framework/i_video_out_clock/U_BUFG_1/O
+                         net (fo=4288, routed)        0.579     1.715    i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/clko
+    SLICE_X54Y163        FDRE                                         r  i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/o_hpix3_reg[r][7]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X54Y163        FDRE (Prop_fdre_C_Q)         0.141     1.856 r  i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/o_hpix3_reg[r][7]/Q
+                         net (fo=1, routed)           0.101     1.957    i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/o_hpix3_reg[r][7]
+    SLICE_X56Y164        SRL16E                                       r  i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/o_hpixq_reg[3][0][r][7]_srl2/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock hdmi_clk rise edge)
+                                                      0.000     0.000 r  
+    V13                                               0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+    V13                  IBUF (Prop_ibuf_I_O)         0.455     0.455 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           0.910     1.366    clk_i_IBUF
+    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.029     1.395 r  u_clk100_bufg/O
+                         net (fo=252, routed)         1.022     2.416    i_framework/i_video_out_clock/clk100_buf
+    MMCME2_ADV_X1Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -2.040     0.377 r  i_framework/i_video_out_clock/MMCM/CLKOUT1
+                         net (fo=1, routed)           0.989     1.366    i_framework/i_video_out_clock/clko_u
+    BUFGCTRL_X0Y1        BUFGCTRL (Prop_bufgctrl_I1_O)
+                                                      0.029     1.395 r  i_framework/i_video_out_clock/U_BUFG_1/O
+                         net (fo=4288, routed)        0.848     2.243    i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/clko
+    SLICE_X56Y164        SRL16E                                       r  i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/o_hpixq_reg[3][0][r][7]_srl2/CLK
+                         clock pessimism             -0.513     1.730    
+    SLICE_X56Y164        SRL16E (Hold_srl16e_CLK_D)
+                                                      0.183     1.913    i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/o_hpixq_reg[3][0][r][7]_srl2
+  -------------------------------------------------------------------
+                         required time                         -1.913    
+                         arrival time                           1.957    
+  -------------------------------------------------------------------
+                         slack                                  0.044    
+
+Slack (MET) :             0.048ns  (arrival time - required time)
+  Source:                 CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/RamVoiceRecord_dataA_reg[42]/C
+                            (rising edge-triggered cell FDRE clocked by psx1  {rise@0.000ns fall@14.763ns period=29.526ns})
+  Destination:            CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICERECORDS[0].itagramVOICECORDS/ram_reg_0_31_42_47/RAMA/I
+                            (rising edge-triggered cell RAMD32 clocked by psx1  {rise@0.000ns fall@14.763ns period=29.526ns})
+  Path Group:             psx1
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (psx1 rise@0.000ns - psx1 rise@0.000ns)
+  Data Path Delay:        0.208ns  (logic 0.141ns (67.807%)  route 0.067ns (32.193%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.013ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.361ns
+    Source Clock Delay      (SCD):    1.827ns
+    Clock Pessimism Removal (CPR):    0.521ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock psx1 rise edge)       0.000     0.000 r  
+    V13                                               0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+    V13                  IBUF (Prop_ibuf_I_O)         0.267     0.267 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           0.843     1.110    clk_i_IBUF
+    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.026     1.136 r  u_clk100_bufg/O
+                         net (fo=252, routed)         0.669     1.805    CORE/u_psx_m2m/gen_clocks.u_clocks/clk100_buf
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -1.379     0.426 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           0.684     1.110    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge_raw
+    BUFGCTRL_X0Y13       BUFG (Prop_bufg_I_O)         0.026     1.136 r  CORE/u_psx_m2m/gen_clocks.u_clocks/intermediate_clock/O
+                         net (fo=1, routed)           0.608     1.744    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge
+    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -1.177     0.567 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKOUT0
+                         net (fo=1, routed)           0.545     1.112    CORE/u_psx_m2m/gen_clocks.u_clocks/one_raw
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     1.138 r  CORE/u_psx_m2m/gen_clocks.u_clocks/core_clock/O
+                         net (fo=16713, routed)       0.689     1.827    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/clk1x
+    SLICE_X149Y99        FDRE                                         r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/RamVoiceRecord_dataA_reg[42]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X149Y99        FDRE (Prop_fdre_C_Q)         0.141     1.968 r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/RamVoiceRecord_dataA_reg[42]/Q
+                         net (fo=2, routed)           0.067     2.035    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICERECORDS[0].itagramVOICECORDS/ram_reg_0_31_42_47/DIA0
+    SLICE_X148Y99        RAMD32                                       r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICERECORDS[0].itagramVOICECORDS/ram_reg_0_31_42_47/RAMA/I
+  -------------------------------------------------------------------    -------------------
+
+                         (clock psx1 rise edge)       0.000     0.000 r  
+    V13                                               0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+    V13                  IBUF (Prop_ibuf_I_O)         0.455     0.455 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           0.910     1.366    clk_i_IBUF
+    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.029     1.395 r  u_clk100_bufg/O
+                         net (fo=252, routed)         0.942     2.336    CORE/u_psx_m2m/gen_clocks.u_clocks/clk100_buf
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -1.710     0.626 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           0.739     1.366    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge_raw
+    BUFGCTRL_X0Y13       BUFG (Prop_bufg_I_O)         0.029     1.395 r  CORE/u_psx_m2m/gen_clocks.u_clocks/intermediate_clock/O
+                         net (fo=1, routed)           0.877     2.271    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge
+    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -1.498     0.773 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKOUT0
+                         net (fo=1, routed)           0.595     1.368    CORE/u_psx_m2m/gen_clocks.u_clocks/one_raw
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     1.397 r  CORE/u_psx_m2m/gen_clocks.u_clocks/core_clock/O
+                         net (fo=16713, routed)       0.965     2.361    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICERECORDS[0].itagramVOICECORDS/ram_reg_0_31_42_47/WCLK
+    SLICE_X148Y99        RAMD32                                       r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICERECORDS[0].itagramVOICECORDS/ram_reg_0_31_42_47/RAMA/CLK
+                         clock pessimism             -0.521     1.840    
+    SLICE_X148Y99        RAMD32 (Hold_ramd32_CLK_I)
+                                                      0.147     1.987    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICERECORDS[0].itagramVOICECORDS/ram_reg_0_31_42_47/RAMA
+  -------------------------------------------------------------------
+                         required time                         -1.987    
+                         arrival time                           2.035    
+  -------------------------------------------------------------------
+                         slack                                  0.048    
+
+Slack (MET) :             0.048ns  (arrival time - required time)
+  Source:                 CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/RamVoiceRecord_dataA_reg[54]/C
+                            (rising edge-triggered cell FDRE clocked by psx1  {rise@0.000ns fall@14.763ns period=29.526ns})
+  Destination:            CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICERECORDS[1].itagramVOICECORDS/ram_reg_0_31_54_59/RAMA/I
+                            (rising edge-triggered cell RAMD32 clocked by psx1  {rise@0.000ns fall@14.763ns period=29.526ns})
+  Path Group:             psx1
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (psx1 rise@0.000ns - psx1 rise@0.000ns)
+  Data Path Delay:        0.208ns  (logic 0.141ns (67.807%)  route 0.067ns (32.193%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.013ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.361ns
+    Source Clock Delay      (SCD):    1.827ns
+    Clock Pessimism Removal (CPR):    0.521ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock psx1 rise edge)       0.000     0.000 r  
+    V13                                               0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+    V13                  IBUF (Prop_ibuf_I_O)         0.267     0.267 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           0.843     1.110    clk_i_IBUF
+    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.026     1.136 r  u_clk100_bufg/O
+                         net (fo=252, routed)         0.669     1.805    CORE/u_psx_m2m/gen_clocks.u_clocks/clk100_buf
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -1.379     0.426 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           0.684     1.110    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge_raw
+    BUFGCTRL_X0Y13       BUFG (Prop_bufg_I_O)         0.026     1.136 r  CORE/u_psx_m2m/gen_clocks.u_clocks/intermediate_clock/O
+                         net (fo=1, routed)           0.608     1.744    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge
+    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -1.177     0.567 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKOUT0
+                         net (fo=1, routed)           0.545     1.112    CORE/u_psx_m2m/gen_clocks.u_clocks/one_raw
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     1.138 r  CORE/u_psx_m2m/gen_clocks.u_clocks/core_clock/O
+                         net (fo=16713, routed)       0.689     1.827    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/clk1x
+    SLICE_X151Y99        FDRE                                         r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/RamVoiceRecord_dataA_reg[54]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X151Y99        FDRE (Prop_fdre_C_Q)         0.141     1.968 r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/RamVoiceRecord_dataA_reg[54]/Q
+                         net (fo=2, routed)           0.067     2.035    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICERECORDS[1].itagramVOICECORDS/ram_reg_0_31_54_59/DIA0
+    SLICE_X150Y99        RAMD32                                       r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICERECORDS[1].itagramVOICECORDS/ram_reg_0_31_54_59/RAMA/I
+  -------------------------------------------------------------------    -------------------
+
+                         (clock psx1 rise edge)       0.000     0.000 r  
+    V13                                               0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+    V13                  IBUF (Prop_ibuf_I_O)         0.455     0.455 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           0.910     1.366    clk_i_IBUF
+    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.029     1.395 r  u_clk100_bufg/O
+                         net (fo=252, routed)         0.942     2.336    CORE/u_psx_m2m/gen_clocks.u_clocks/clk100_buf
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -1.710     0.626 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           0.739     1.366    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge_raw
+    BUFGCTRL_X0Y13       BUFG (Prop_bufg_I_O)         0.029     1.395 r  CORE/u_psx_m2m/gen_clocks.u_clocks/intermediate_clock/O
+                         net (fo=1, routed)           0.877     2.271    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge
+    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -1.498     0.773 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKOUT0
+                         net (fo=1, routed)           0.595     1.368    CORE/u_psx_m2m/gen_clocks.u_clocks/one_raw
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     1.397 r  CORE/u_psx_m2m/gen_clocks.u_clocks/core_clock/O
+                         net (fo=16713, routed)       0.965     2.361    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICERECORDS[1].itagramVOICECORDS/ram_reg_0_31_54_59/WCLK
+    SLICE_X150Y99        RAMD32                                       r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICERECORDS[1].itagramVOICECORDS/ram_reg_0_31_54_59/RAMA/CLK
+                         clock pessimism             -0.521     1.840    
+    SLICE_X150Y99        RAMD32 (Hold_ramd32_CLK_I)
+                                                      0.147     1.987    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICERECORDS[1].itagramVOICECORDS/ram_reg_0_31_54_59/RAMA
+  -------------------------------------------------------------------
+                         required time                         -1.987    
+                         arrival time                           2.035    
+  -------------------------------------------------------------------
+                         slack                                  0.048    
+
+Slack (MET) :             0.048ns  (arrival time - required time)
+  Source:                 CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/RamVoiceRecord_dataA_reg[24]/C
+                            (rising edge-triggered cell FDRE clocked by psx1  {rise@0.000ns fall@14.763ns period=29.526ns})
+  Destination:            CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICERECORDS[0].itagramVOICECORDS/ram_reg_0_31_24_29/RAMA/I
+                            (rising edge-triggered cell RAMD32 clocked by psx1  {rise@0.000ns fall@14.763ns period=29.526ns})
+  Path Group:             psx1
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (psx1 rise@0.000ns - psx1 rise@0.000ns)
+  Data Path Delay:        0.208ns  (logic 0.141ns (67.807%)  route 0.067ns (32.193%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.013ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.291ns
+    Source Clock Delay      (SCD):    1.761ns
+    Clock Pessimism Removal (CPR):    0.517ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock psx1 rise edge)       0.000     0.000 r  
+    V13                                               0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+    V13                  IBUF (Prop_ibuf_I_O)         0.267     0.267 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           0.843     1.110    clk_i_IBUF
+    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.026     1.136 r  u_clk100_bufg/O
+                         net (fo=252, routed)         0.669     1.805    CORE/u_psx_m2m/gen_clocks.u_clocks/clk100_buf
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -1.379     0.426 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           0.684     1.110    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge_raw
+    BUFGCTRL_X0Y13       BUFG (Prop_bufg_I_O)         0.026     1.136 r  CORE/u_psx_m2m/gen_clocks.u_clocks/intermediate_clock/O
+                         net (fo=1, routed)           0.608     1.744    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge
+    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -1.177     0.567 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKOUT0
+                         net (fo=1, routed)           0.545     1.112    CORE/u_psx_m2m/gen_clocks.u_clocks/one_raw
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     1.138 r  CORE/u_psx_m2m/gen_clocks.u_clocks/core_clock/O
+                         net (fo=16713, routed)       0.623     1.761    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/clk1x
+    SLICE_X151Y102       FDRE                                         r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/RamVoiceRecord_dataA_reg[24]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X151Y102       FDRE (Prop_fdre_C_Q)         0.141     1.902 r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/RamVoiceRecord_dataA_reg[24]/Q
+                         net (fo=2, routed)           0.067     1.969    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICERECORDS[0].itagramVOICECORDS/ram_reg_0_31_24_29/DIA0
+    SLICE_X150Y102       RAMD32                                       r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICERECORDS[0].itagramVOICECORDS/ram_reg_0_31_24_29/RAMA/I
+  -------------------------------------------------------------------    -------------------
+
+                         (clock psx1 rise edge)       0.000     0.000 r  
+    V13                                               0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+    V13                  IBUF (Prop_ibuf_I_O)         0.455     0.455 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           0.910     1.366    clk_i_IBUF
+    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.029     1.395 r  u_clk100_bufg/O
+                         net (fo=252, routed)         0.942     2.336    CORE/u_psx_m2m/gen_clocks.u_clocks/clk100_buf
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -1.710     0.626 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           0.739     1.366    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge_raw
+    BUFGCTRL_X0Y13       BUFG (Prop_bufg_I_O)         0.029     1.395 r  CORE/u_psx_m2m/gen_clocks.u_clocks/intermediate_clock/O
+                         net (fo=1, routed)           0.877     2.271    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge
+    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -1.498     0.773 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKOUT0
+                         net (fo=1, routed)           0.595     1.368    CORE/u_psx_m2m/gen_clocks.u_clocks/one_raw
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     1.397 r  CORE/u_psx_m2m/gen_clocks.u_clocks/core_clock/O
+                         net (fo=16713, routed)       0.895     2.291    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICERECORDS[0].itagramVOICECORDS/ram_reg_0_31_24_29/WCLK
+    SLICE_X150Y102       RAMD32                                       r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICERECORDS[0].itagramVOICECORDS/ram_reg_0_31_24_29/RAMA/CLK
+                         clock pessimism             -0.517     1.774    
+    SLICE_X150Y102       RAMD32 (Hold_ramd32_CLK_I)
+                                                      0.147     1.921    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICERECORDS[0].itagramVOICECORDS/ram_reg_0_31_24_29/RAMA
+  -------------------------------------------------------------------
+                         required time                         -1.921    
+                         arrival time                           1.969    
+  -------------------------------------------------------------------
+                         slack                                  0.048    
+
+Slack (MET) :             0.049ns  (arrival time - required time)
+  Source:                 i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/poly_tdw_reg[21]/C
+                            (falling edge-triggered cell FDRE clocked by qnice_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/o_v_poly_mem_reg_0_63_21_23/RAMA/I
+                            (falling edge-triggered cell RAMD64E clocked by qnice_clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             qnice_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (qnice_clk fall@10.000ns - qnice_clk fall@10.000ns)
+  Data Path Delay:        0.213ns  (logic 0.146ns (68.591%)  route 0.067ns (31.410%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.013ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    4.350ns = ( 14.350 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.460ns = ( 13.460 - 10.000 ) 
+    Clock Pessimism Removal (CPR):    0.876ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock qnice_clk fall edge)
+                                                     10.000    10.000 f  
+    V13                                               0.000    10.000 f  clk_i (IN)
+                         net (fo=0)                   0.000    10.000    clk_i
+    V13                  IBUF (Prop_ibuf_I_O)         0.267    10.267 f  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           0.843    11.110    clk_i_IBUF
+    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.026    11.136 f  u_clk100_bufg/O
+                         net (fo=252, routed)         0.750    11.886    i_framework/i_clk_m2m/clk100_buf
+    PLLE2_ADV_X1Y0       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
+                                                      0.050    11.936 f  i_framework/i_clk_m2m/i_clk_qnice/CLKOUT0
+                         net (fo=1, routed)           0.927    12.863    i_framework/i_clk_m2m/qnice_clk_mmcm
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026    12.889 f  i_framework/i_clk_m2m/qnice_clk_bufg/O
+                         net (fo=4983, routed)        0.572    13.460    i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/o_v_poly_adaptive_reg_0
+    SLICE_X71Y162        FDRE                                         r  i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/poly_tdw_reg[21]/C  (IS_INVERTED)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X71Y162        FDRE (Prop_fdre_C_Q)         0.146    13.606 r  i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/poly_tdw_reg[21]/Q
+                         net (fo=3, routed)           0.067    13.673    i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/o_v_poly_mem_reg_0_63_21_23/DIA
+    SLICE_X70Y162        RAMD64E                                      r  i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/o_v_poly_mem_reg_0_63_21_23/RAMA/I
+  -------------------------------------------------------------------    -------------------
+
+                         (clock qnice_clk fall edge)
+                                                     10.000    10.000 f  
+    V13                                               0.000    10.000 f  clk_i (IN)
+                         net (fo=0)                   0.000    10.000    clk_i
+    V13                  IBUF (Prop_ibuf_I_O)         0.455    10.455 f  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           0.910    11.366    clk_i_IBUF
+    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.029    11.395 f  u_clk100_bufg/O
+                         net (fo=252, routed)         1.027    12.421    i_framework/i_clk_m2m/clk100_buf
+    PLLE2_ADV_X1Y0       PLLE2_ADV (Prop_plle2_adv_CLKIN1_CLKOUT0)
+                                                      0.053    12.474 f  i_framework/i_clk_m2m/i_clk_qnice/CLKOUT0
+                         net (fo=1, routed)           1.005    13.479    i_framework/i_clk_m2m/qnice_clk_mmcm
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.029    13.508 f  i_framework/i_clk_m2m/qnice_clk_bufg/O
+                         net (fo=4983, routed)        0.842    14.350    i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/o_v_poly_mem_reg_0_63_21_23/WCLK
+    SLICE_X70Y162        RAMD64E                                      r  i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/o_v_poly_mem_reg_0_63_21_23/RAMA/CLK  (IS_INVERTED)
+                         clock pessimism             -0.876    13.473    
+    SLICE_X70Y162        RAMD64E (Hold_ramd64e_CLK_I)
+                                                      0.151    13.624    i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/o_v_poly_mem_reg_0_63_21_23/RAMA
+  -------------------------------------------------------------------
+                         required time                        -13.624    
+                         arrival time                          13.673    
+  -------------------------------------------------------------------
+                         slack                                  0.049    
+
+Slack (MET) :             0.050ns  (arrival time - required time)
+  Source:                 CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/RamVoiceVolumes_dataA_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by psx1  {rise@0.000ns fall@14.763ns period=29.526ns})
+  Destination:            CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICEVOLUMES[1].itagramVOICEVOLUMES/ram_reg_0_63_3_5/RAMA/I
+                            (rising edge-triggered cell RAMD64E clocked by psx1  {rise@0.000ns fall@14.763ns period=29.526ns})
+  Path Group:             psx1
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (psx1 rise@0.000ns - psx1 rise@0.000ns)
+  Data Path Delay:        0.210ns  (logic 0.141ns (67.144%)  route 0.069ns (32.856%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.013ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.265ns
+    Source Clock Delay      (SCD):    1.736ns
+    Clock Pessimism Removal (CPR):    0.516ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock psx1 rise edge)       0.000     0.000 r  
+    V13                                               0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+    V13                  IBUF (Prop_ibuf_I_O)         0.267     0.267 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           0.843     1.110    clk_i_IBUF
+    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.026     1.136 r  u_clk100_bufg/O
+                         net (fo=252, routed)         0.669     1.805    CORE/u_psx_m2m/gen_clocks.u_clocks/clk100_buf
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -1.379     0.426 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           0.684     1.110    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge_raw
+    BUFGCTRL_X0Y13       BUFG (Prop_bufg_I_O)         0.026     1.136 r  CORE/u_psx_m2m/gen_clocks.u_clocks/intermediate_clock/O
+                         net (fo=1, routed)           0.608     1.744    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge
+    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -1.177     0.567 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKOUT0
+                         net (fo=1, routed)           0.545     1.112    CORE/u_psx_m2m/gen_clocks.u_clocks/one_raw
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     1.138 r  CORE/u_psx_m2m/gen_clocks.u_clocks/core_clock/O
+                         net (fo=16713, routed)       0.598     1.736    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/clk1x
+    SLICE_X133Y100       FDRE                                         r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/RamVoiceVolumes_dataA_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X133Y100       FDRE (Prop_fdre_C_Q)         0.141     1.877 r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/RamVoiceVolumes_dataA_reg[3]/Q
+                         net (fo=2, routed)           0.069     1.946    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICEVOLUMES[1].itagramVOICEVOLUMES/ram_reg_0_63_3_5/DIA
+    SLICE_X132Y100       RAMD64E                                      r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICEVOLUMES[1].itagramVOICEVOLUMES/ram_reg_0_63_3_5/RAMA/I
+  -------------------------------------------------------------------    -------------------
+
+                         (clock psx1 rise edge)       0.000     0.000 r  
+    V13                                               0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+    V13                  IBUF (Prop_ibuf_I_O)         0.455     0.455 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           0.910     1.366    clk_i_IBUF
+    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.029     1.395 r  u_clk100_bufg/O
+                         net (fo=252, routed)         0.942     2.336    CORE/u_psx_m2m/gen_clocks.u_clocks/clk100_buf
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -1.710     0.626 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           0.739     1.366    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge_raw
+    BUFGCTRL_X0Y13       BUFG (Prop_bufg_I_O)         0.029     1.395 r  CORE/u_psx_m2m/gen_clocks.u_clocks/intermediate_clock/O
+                         net (fo=1, routed)           0.877     2.271    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge
+    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -1.498     0.773 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKOUT0
+                         net (fo=1, routed)           0.595     1.368    CORE/u_psx_m2m/gen_clocks.u_clocks/one_raw
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     1.397 r  CORE/u_psx_m2m/gen_clocks.u_clocks/core_clock/O
+                         net (fo=16713, routed)       0.869     2.265    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICEVOLUMES[1].itagramVOICEVOLUMES/ram_reg_0_63_3_5/WCLK
+    SLICE_X132Y100       RAMD64E                                      r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICEVOLUMES[1].itagramVOICEVOLUMES/ram_reg_0_63_3_5/RAMA/CLK
+                         clock pessimism             -0.516     1.749    
+    SLICE_X132Y100       RAMD64E (Hold_ramd64e_CLK_I)
+                                                      0.147     1.896    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ispu/gVOICEVOLUMES[1].itagramVOICEVOLUMES/ram_reg_0_63_3_5/RAMA
+  -------------------------------------------------------------------
+                         required time                         -1.896    
+                         arrival time                           1.946    
+  -------------------------------------------------------------------
+                         slack                                  0.050    
+
+Slack (MET) :             0.052ns  (arrival time - required time)
+  Source:                 CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/igte/SS_readData_reg[28]/C
+                            (rising edge-triggered cell FDRE clocked by psx2  {rise@0.000ns fall@7.381ns period=14.763ns})
+  Destination:            CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/igte/SS_DataRead_reg[28]/D
+                            (rising edge-triggered cell FDRE clocked by psx1  {rise@0.000ns fall@14.763ns period=29.526ns})
+  Path Group:             psx1
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (psx1 rise@0.000ns - psx2 rise@0.000ns)
+  Data Path Delay:        0.648ns  (logic 0.164ns (25.294%)  route 0.484ns (74.706%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.241ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.321ns
+    Source Clock Delay      (SCD):    1.875ns
+    Clock Pessimism Removal (CPR):    0.206ns
+  Clock Uncertainty:      0.280ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.312ns
+    Phase Error              (PE):    0.120ns
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
@@ -651,320 +813,12 @@ Slack (MET) :             0.053ns  (arrival time - required time)
                                                      -1.177     0.567 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKOUT1
                          net (fo=1, routed)           0.545     1.112    CORE/u_psx_m2m/gen_clocks.u_clocks/two_raw
     BUFGCTRL_X0Y17       BUFG (Prop_bufg_I_O)         0.026     1.138 r  CORE/u_psx_m2m/gen_clocks.u_clocks/gpu_clock/O
-                         net (fo=11982, routed)       0.684     1.822    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/igpu/igpu_poly/clk2x
-    SLICE_X39Y53         FDRE                                         r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/igpu/igpu_poly/vt_reg[2][b][5]/C
+                         net (fo=11982, routed)       0.737     1.875    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/igte/clk2x
+    SLICE_X120Y47        FDRE                                         r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/igte/SS_readData_reg[28]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X39Y53         FDRE (Prop_fdre_C_Q)         0.141     1.963 r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/igpu/igpu_poly/vt_reg[2][b][5]/Q
-                         net (fo=5, routed)           0.250     2.213    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/igpu/igpu_poly/vt_reg[2][b][5]
-    SLICE_X41Y49         LUT2 (Prop_lut2_I0_O)        0.045     2.258 r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/igpu/igpu_poly/i___278/O
-                         net (fo=1, routed)           0.000     2.258    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/igpu/igpu_poly/i___278_n_0
-    SLICE_X41Y49         CARRY4 (Prop_carry4_S[1]_O[1])
-                                                      0.065     2.323 r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/igpu/igpu_poly/diffB21_reg[7]_i_1/O[1]
-                         net (fo=1, routed)           0.000     2.323    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/igpu/igpu_poly/diffB210[5]
-    SLICE_X41Y49         FDRE                                         r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/igpu/igpu_poly/diffB21_reg[5]/D
-  -------------------------------------------------------------------    -------------------
-
-                         (clock psx2 rise edge)       0.000     0.000 r  
-    V13                                               0.000     0.000 r  clk_i (IN)
-                         net (fo=0)                   0.000     0.000    clk_i
-    V13                  IBUF (Prop_ibuf_I_O)         0.455     0.455 r  clk_i_IBUF_inst/O
-                         net (fo=1, routed)           0.910     1.366    clk_i_IBUF
-    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.029     1.395 r  u_clk100_bufg/O
-                         net (fo=252, routed)         0.942     2.336    CORE/u_psx_m2m/gen_clocks.u_clocks/clk100_buf
-    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -1.710     0.626 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_a/CLKOUT0
-                         net (fo=1, routed)           0.739     1.366    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge_raw
-    BUFGCTRL_X0Y13       BUFG (Prop_bufg_I_O)         0.029     1.395 r  CORE/u_psx_m2m/gen_clocks.u_clocks/intermediate_clock/O
-                         net (fo=1, routed)           0.877     2.271    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge
-    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
-                                                     -1.498     0.773 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKOUT1
-                         net (fo=1, routed)           0.595     1.368    CORE/u_psx_m2m/gen_clocks.u_clocks/two_raw
-    BUFGCTRL_X0Y17       BUFG (Prop_bufg_I_O)         0.029     1.397 r  CORE/u_psx_m2m/gen_clocks.u_clocks/gpu_clock/O
-                         net (fo=11982, routed)       1.036     2.432    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/igpu/igpu_poly/clk2x
-    SLICE_X41Y49         FDRE                                         r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/igpu/igpu_poly/diffB21_reg[5]/C
-                         clock pessimism             -0.267     2.165    
-    SLICE_X41Y49         FDRE (Hold_fdre_C_D)         0.105     2.270    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/igpu/igpu_poly/diffB21_reg[5]
-  -------------------------------------------------------------------
-                         required time                         -2.270    
-                         arrival time                           2.323    
-  -------------------------------------------------------------------
-                         slack                                  0.053    
-
-Slack (MET) :             0.053ns  (arrival time - required time)
-  Source:                 i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/o_hpix3_reg[g][7]/C
-                            (rising edge-triggered cell FDRE clocked by hdmi_clk  {rise@0.000ns fall@6.734ns period=13.468ns})
-  Destination:            i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/o_hpixq_reg[3][0][g][7]_srl2/D
-                            (rising edge-triggered cell SRL16E clocked by hdmi_clk  {rise@0.000ns fall@6.734ns period=13.468ns})
-  Path Group:             hdmi_clk
-  Path Type:              Hold (Min at Fast Process Corner)
-  Requirement:            0.000ns  (hdmi_clk rise@0.000ns - hdmi_clk rise@0.000ns)
-  Data Path Delay:        0.251ns  (logic 0.141ns (56.078%)  route 0.110ns (43.922%))
-  Logic Levels:           0  
-  Clock Path Skew:        0.015ns (DCD - SCD - CPR)
-    Destination Clock Delay (DCD):    2.380ns
-    Source Clock Delay      (SCD):    1.845ns
-    Clock Pessimism Removal (CPR):    0.519ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock hdmi_clk rise edge)
-                                                      0.000     0.000 r  
-    V13                                               0.000     0.000 r  clk_i (IN)
-                         net (fo=0)                   0.000     0.000    clk_i
-    V13                  IBUF (Prop_ibuf_I_O)         0.267     0.267 r  clk_i_IBUF_inst/O
-                         net (fo=1, routed)           0.843     1.110    clk_i_IBUF
-    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.026     1.136 r  u_clk100_bufg/O
-                         net (fo=252, routed)         0.745     1.881    i_framework/i_video_out_clock/clk100_buf
-    MMCME2_ADV_X1Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
-                                                     -1.683     0.198 r  i_framework/i_video_out_clock/MMCM/CLKOUT1
-                         net (fo=1, routed)           0.912     1.110    i_framework/i_video_out_clock/clko_u
-    BUFGCTRL_X0Y1        BUFGCTRL (Prop_bufgctrl_I1_O)
-                                                      0.026     1.136 r  i_framework/i_video_out_clock/U_BUFG_1/O
-                         net (fo=4287, routed)        0.709     1.845    i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/clko
-    SLICE_X23Y209        FDRE                                         r  i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/o_hpix3_reg[g][7]/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X23Y209        FDRE (Prop_fdre_C_Q)         0.141     1.986 r  i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/o_hpix3_reg[g][7]/Q
-                         net (fo=1, routed)           0.110     2.097    i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/o_hpix3_reg[g][7]
-    SLICE_X22Y210        SRL16E                                       r  i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/o_hpixq_reg[3][0][g][7]_srl2/D
-  -------------------------------------------------------------------    -------------------
-
-                         (clock hdmi_clk rise edge)
-                                                      0.000     0.000 r  
-    V13                                               0.000     0.000 r  clk_i (IN)
-                         net (fo=0)                   0.000     0.000    clk_i
-    V13                  IBUF (Prop_ibuf_I_O)         0.455     0.455 r  clk_i_IBUF_inst/O
-                         net (fo=1, routed)           0.910     1.366    clk_i_IBUF
-    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.029     1.395 r  u_clk100_bufg/O
-                         net (fo=252, routed)         1.022     2.416    i_framework/i_video_out_clock/clk100_buf
-    MMCME2_ADV_X1Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
-                                                     -2.040     0.377 r  i_framework/i_video_out_clock/MMCM/CLKOUT1
-                         net (fo=1, routed)           0.989     1.366    i_framework/i_video_out_clock/clko_u
-    BUFGCTRL_X0Y1        BUFGCTRL (Prop_bufgctrl_I1_O)
-                                                      0.029     1.395 r  i_framework/i_video_out_clock/U_BUFG_1/O
-                         net (fo=4287, routed)        0.985     2.380    i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/clko
-    SLICE_X22Y210        SRL16E                                       r  i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/o_hpixq_reg[3][0][g][7]_srl2/CLK
-                         clock pessimism             -0.519     1.860    
-    SLICE_X22Y210        SRL16E (Hold_srl16e_CLK_D)
-                                                      0.183     2.043    i_framework/i_av_pipeline/i_digital_pipeline/i_ascal/o_hpixq_reg[3][0][g][7]_srl2
-  -------------------------------------------------------------------
-                         required time                         -2.043    
-                         arrival time                           2.097    
-  -------------------------------------------------------------------
-                         slack                                  0.053    
-
-Slack (MET) :             0.056ns  (arrival time - required time)
-  Source:                 i_framework/i_av_pipeline/i_analog_pipeline/i_video_mixer/sd/Hq2x/wrdata_reg[82]/C
-                            (rising edge-triggered cell FDRE clocked by pixel  {rise@0.000ns fall@9.312ns period=18.624ns})
-  Destination:            i_framework/i_av_pipeline/i_analog_pipeline/i_video_mixer/sd/Hq2x/hq2x_out/ram_reg_4/DIADI[10]
-                            (rising edge-triggered cell RAMB36E1 clocked by pixel  {rise@0.000ns fall@9.312ns period=18.624ns})
-  Path Group:             pixel
-  Path Type:              Hold (Min at Fast Process Corner)
-  Requirement:            0.000ns  (pixel rise@0.000ns - pixel rise@0.000ns)
-  Data Path Delay:        0.267ns  (logic 0.164ns (61.506%)  route 0.103ns (38.494%))
-  Logic Levels:           0  
-  Clock Path Skew:        0.056ns (DCD - SCD - CPR)
-    Destination Clock Delay (DCD):    2.290ns
-    Source Clock Delay      (SCD):    1.721ns
-    Clock Pessimism Removal (CPR):    0.513ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock pixel rise edge)      0.000     0.000 r  
-    V13                                               0.000     0.000 r  clk_i (IN)
-                         net (fo=0)                   0.000     0.000    clk_i
-    V13                  IBUF (Prop_ibuf_I_O)         0.267     0.267 r  clk_i_IBUF_inst/O
-                         net (fo=1, routed)           0.843     1.110    clk_i_IBUF
-    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.026     1.136 r  u_clk100_bufg/O
-                         net (fo=252, routed)         0.677     1.813    CORE/u_psx_m2m/gen_clocks.u_clocks/clk100_buf
-    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -1.401     0.412 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_v/CLKOUT0
-                         net (fo=1, routed)           0.698     1.110    CORE/u_psx_m2m/gen_clocks.u_clocks/video_raw
-    BUFGCTRL_X0Y2        BUFG (Prop_bufg_I_O)         0.026     1.136 r  CORE/u_psx_m2m/gen_clocks.u_clocks/video_clock/O
-                         net (fo=3074, routed)        0.585     1.721    i_framework/i_av_pipeline/i_analog_pipeline/i_video_mixer/sd/Hq2x/clkvid
-    SLICE_X42Y142        FDRE                                         r  i_framework/i_av_pipeline/i_analog_pipeline/i_video_mixer/sd/Hq2x/wrdata_reg[82]/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X42Y142        FDRE (Prop_fdre_C_Q)         0.164     1.885 r  i_framework/i_av_pipeline/i_analog_pipeline/i_video_mixer/sd/Hq2x/wrdata_reg[82]/Q
-                         net (fo=1, routed)           0.103     1.987    i_framework/i_av_pipeline/i_analog_pipeline/i_video_mixer/sd/Hq2x/hq2x_out/ram_reg_5_0[82]
-    RAMB36_X2Y28         RAMB36E1                                     r  i_framework/i_av_pipeline/i_analog_pipeline/i_video_mixer/sd/Hq2x/hq2x_out/ram_reg_4/DIADI[10]
-  -------------------------------------------------------------------    -------------------
-
-                         (clock pixel rise edge)      0.000     0.000 r  
-    V13                                               0.000     0.000 r  clk_i (IN)
-                         net (fo=0)                   0.000     0.000    clk_i
-    V13                  IBUF (Prop_ibuf_I_O)         0.455     0.455 r  clk_i_IBUF_inst/O
-                         net (fo=1, routed)           0.910     1.366    clk_i_IBUF
-    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.029     1.395 r  u_clk100_bufg/O
-                         net (fo=252, routed)         0.951     2.345    CORE/u_psx_m2m/gen_clocks.u_clocks/clk100_buf
-    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -1.735     0.610 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_v/CLKOUT0
-                         net (fo=1, routed)           0.755     1.366    CORE/u_psx_m2m/gen_clocks.u_clocks/video_raw
-    BUFGCTRL_X0Y2        BUFG (Prop_bufg_I_O)         0.029     1.395 r  CORE/u_psx_m2m/gen_clocks.u_clocks/video_clock/O
-                         net (fo=3074, routed)        0.895     2.290    i_framework/i_av_pipeline/i_analog_pipeline/i_video_mixer/sd/Hq2x/hq2x_out/clkvid
-    RAMB36_X2Y28         RAMB36E1                                     r  i_framework/i_av_pipeline/i_analog_pipeline/i_video_mixer/sd/Hq2x/hq2x_out/ram_reg_4/CLKARDCLK
-                         clock pessimism             -0.513     1.776    
-    RAMB36_X2Y28         RAMB36E1 (Hold_ramb36e1_CLKARDCLK_DIADI[10])
-                                                      0.155     1.931    i_framework/i_av_pipeline/i_analog_pipeline/i_video_mixer/sd/Hq2x/hq2x_out/ram_reg_4
-  -------------------------------------------------------------------
-                         required time                         -1.931    
-                         arrival time                           1.987    
-  -------------------------------------------------------------------
-                         slack                                  0.056    
-
-Slack (MET) :             0.056ns  (arrival time - required time)
-  Source:                 i_framework/i_av_pipeline/i_analog_pipeline/i_video_mixer/sd/Hq2x/wrdata_reg[84]/C
-                            (rising edge-triggered cell FDRE clocked by pixel  {rise@0.000ns fall@9.312ns period=18.624ns})
-  Destination:            i_framework/i_av_pipeline/i_analog_pipeline/i_video_mixer/sd/Hq2x/hq2x_out/ram_reg_4/DIADI[12]
-                            (rising edge-triggered cell RAMB36E1 clocked by pixel  {rise@0.000ns fall@9.312ns period=18.624ns})
-  Path Group:             pixel
-  Path Type:              Hold (Min at Fast Process Corner)
-  Requirement:            0.000ns  (pixel rise@0.000ns - pixel rise@0.000ns)
-  Data Path Delay:        0.267ns  (logic 0.164ns (61.506%)  route 0.103ns (38.494%))
-  Logic Levels:           0  
-  Clock Path Skew:        0.056ns (DCD - SCD - CPR)
-    Destination Clock Delay (DCD):    2.290ns
-    Source Clock Delay      (SCD):    1.721ns
-    Clock Pessimism Removal (CPR):    0.513ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock pixel rise edge)      0.000     0.000 r  
-    V13                                               0.000     0.000 r  clk_i (IN)
-                         net (fo=0)                   0.000     0.000    clk_i
-    V13                  IBUF (Prop_ibuf_I_O)         0.267     0.267 r  clk_i_IBUF_inst/O
-                         net (fo=1, routed)           0.843     1.110    clk_i_IBUF
-    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.026     1.136 r  u_clk100_bufg/O
-                         net (fo=252, routed)         0.677     1.813    CORE/u_psx_m2m/gen_clocks.u_clocks/clk100_buf
-    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -1.401     0.412 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_v/CLKOUT0
-                         net (fo=1, routed)           0.698     1.110    CORE/u_psx_m2m/gen_clocks.u_clocks/video_raw
-    BUFGCTRL_X0Y2        BUFG (Prop_bufg_I_O)         0.026     1.136 r  CORE/u_psx_m2m/gen_clocks.u_clocks/video_clock/O
-                         net (fo=3074, routed)        0.585     1.721    i_framework/i_av_pipeline/i_analog_pipeline/i_video_mixer/sd/Hq2x/clkvid
-    SLICE_X42Y142        FDRE                                         r  i_framework/i_av_pipeline/i_analog_pipeline/i_video_mixer/sd/Hq2x/wrdata_reg[84]/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X42Y142        FDRE (Prop_fdre_C_Q)         0.164     1.885 r  i_framework/i_av_pipeline/i_analog_pipeline/i_video_mixer/sd/Hq2x/wrdata_reg[84]/Q
-                         net (fo=1, routed)           0.103     1.987    i_framework/i_av_pipeline/i_analog_pipeline/i_video_mixer/sd/Hq2x/hq2x_out/ram_reg_5_0[84]
-    RAMB36_X2Y28         RAMB36E1                                     r  i_framework/i_av_pipeline/i_analog_pipeline/i_video_mixer/sd/Hq2x/hq2x_out/ram_reg_4/DIADI[12]
-  -------------------------------------------------------------------    -------------------
-
-                         (clock pixel rise edge)      0.000     0.000 r  
-    V13                                               0.000     0.000 r  clk_i (IN)
-                         net (fo=0)                   0.000     0.000    clk_i
-    V13                  IBUF (Prop_ibuf_I_O)         0.455     0.455 r  clk_i_IBUF_inst/O
-                         net (fo=1, routed)           0.910     1.366    clk_i_IBUF
-    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.029     1.395 r  u_clk100_bufg/O
-                         net (fo=252, routed)         0.951     2.345    CORE/u_psx_m2m/gen_clocks.u_clocks/clk100_buf
-    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -1.735     0.610 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_v/CLKOUT0
-                         net (fo=1, routed)           0.755     1.366    CORE/u_psx_m2m/gen_clocks.u_clocks/video_raw
-    BUFGCTRL_X0Y2        BUFG (Prop_bufg_I_O)         0.029     1.395 r  CORE/u_psx_m2m/gen_clocks.u_clocks/video_clock/O
-                         net (fo=3074, routed)        0.895     2.290    i_framework/i_av_pipeline/i_analog_pipeline/i_video_mixer/sd/Hq2x/hq2x_out/clkvid
-    RAMB36_X2Y28         RAMB36E1                                     r  i_framework/i_av_pipeline/i_analog_pipeline/i_video_mixer/sd/Hq2x/hq2x_out/ram_reg_4/CLKARDCLK
-                         clock pessimism             -0.513     1.776    
-    RAMB36_X2Y28         RAMB36E1 (Hold_ramb36e1_CLKARDCLK_DIADI[12])
-                                                      0.155     1.931    i_framework/i_av_pipeline/i_analog_pipeline/i_video_mixer/sd/Hq2x/hq2x_out/ram_reg_4
-  -------------------------------------------------------------------
-                         required time                         -1.931    
-                         arrival time                           1.987    
-  -------------------------------------------------------------------
-                         slack                                  0.056    
-
-Slack (MET) :             0.056ns  (arrival time - required time)
-  Source:                 i_framework/i_av_pipeline/i_analog_pipeline/i_video_mixer/sd/Hq2x/wrdata_reg[80]/C
-                            (rising edge-triggered cell FDRE clocked by pixel  {rise@0.000ns fall@9.312ns period=18.624ns})
-  Destination:            i_framework/i_av_pipeline/i_analog_pipeline/i_video_mixer/sd/Hq2x/hq2x_out/ram_reg_4/DIADI[8]
-                            (rising edge-triggered cell RAMB36E1 clocked by pixel  {rise@0.000ns fall@9.312ns period=18.624ns})
-  Path Group:             pixel
-  Path Type:              Hold (Min at Fast Process Corner)
-  Requirement:            0.000ns  (pixel rise@0.000ns - pixel rise@0.000ns)
-  Data Path Delay:        0.267ns  (logic 0.164ns (61.506%)  route 0.103ns (38.494%))
-  Logic Levels:           0  
-  Clock Path Skew:        0.056ns (DCD - SCD - CPR)
-    Destination Clock Delay (DCD):    2.290ns
-    Source Clock Delay      (SCD):    1.721ns
-    Clock Pessimism Removal (CPR):    0.513ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock pixel rise edge)      0.000     0.000 r  
-    V13                                               0.000     0.000 r  clk_i (IN)
-                         net (fo=0)                   0.000     0.000    clk_i
-    V13                  IBUF (Prop_ibuf_I_O)         0.267     0.267 r  clk_i_IBUF_inst/O
-                         net (fo=1, routed)           0.843     1.110    clk_i_IBUF
-    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.026     1.136 r  u_clk100_bufg/O
-                         net (fo=252, routed)         0.677     1.813    CORE/u_psx_m2m/gen_clocks.u_clocks/clk100_buf
-    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -1.401     0.412 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_v/CLKOUT0
-                         net (fo=1, routed)           0.698     1.110    CORE/u_psx_m2m/gen_clocks.u_clocks/video_raw
-    BUFGCTRL_X0Y2        BUFG (Prop_bufg_I_O)         0.026     1.136 r  CORE/u_psx_m2m/gen_clocks.u_clocks/video_clock/O
-                         net (fo=3074, routed)        0.585     1.721    i_framework/i_av_pipeline/i_analog_pipeline/i_video_mixer/sd/Hq2x/clkvid
-    SLICE_X42Y142        FDRE                                         r  i_framework/i_av_pipeline/i_analog_pipeline/i_video_mixer/sd/Hq2x/wrdata_reg[80]/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X42Y142        FDRE (Prop_fdre_C_Q)         0.164     1.885 r  i_framework/i_av_pipeline/i_analog_pipeline/i_video_mixer/sd/Hq2x/wrdata_reg[80]/Q
-                         net (fo=1, routed)           0.103     1.987    i_framework/i_av_pipeline/i_analog_pipeline/i_video_mixer/sd/Hq2x/hq2x_out/ram_reg_5_0[80]
-    RAMB36_X2Y28         RAMB36E1                                     r  i_framework/i_av_pipeline/i_analog_pipeline/i_video_mixer/sd/Hq2x/hq2x_out/ram_reg_4/DIADI[8]
-  -------------------------------------------------------------------    -------------------
-
-                         (clock pixel rise edge)      0.000     0.000 r  
-    V13                                               0.000     0.000 r  clk_i (IN)
-                         net (fo=0)                   0.000     0.000    clk_i
-    V13                  IBUF (Prop_ibuf_I_O)         0.455     0.455 r  clk_i_IBUF_inst/O
-                         net (fo=1, routed)           0.910     1.366    clk_i_IBUF
-    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.029     1.395 r  u_clk100_bufg/O
-                         net (fo=252, routed)         0.951     2.345    CORE/u_psx_m2m/gen_clocks.u_clocks/clk100_buf
-    MMCME2_ADV_X0Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -1.735     0.610 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_v/CLKOUT0
-                         net (fo=1, routed)           0.755     1.366    CORE/u_psx_m2m/gen_clocks.u_clocks/video_raw
-    BUFGCTRL_X0Y2        BUFG (Prop_bufg_I_O)         0.029     1.395 r  CORE/u_psx_m2m/gen_clocks.u_clocks/video_clock/O
-                         net (fo=3074, routed)        0.895     2.290    i_framework/i_av_pipeline/i_analog_pipeline/i_video_mixer/sd/Hq2x/hq2x_out/clkvid
-    RAMB36_X2Y28         RAMB36E1                                     r  i_framework/i_av_pipeline/i_analog_pipeline/i_video_mixer/sd/Hq2x/hq2x_out/ram_reg_4/CLKARDCLK
-                         clock pessimism             -0.513     1.776    
-    RAMB36_X2Y28         RAMB36E1 (Hold_ramb36e1_CLKARDCLK_DIADI[8])
-                                                      0.155     1.931    i_framework/i_av_pipeline/i_analog_pipeline/i_video_mixer/sd/Hq2x/hq2x_out/ram_reg_4
-  -------------------------------------------------------------------
-                         required time                         -1.931    
-                         arrival time                           1.987    
-  -------------------------------------------------------------------
-                         slack                                  0.056    
-
-Slack (MET) :             0.056ns  (arrival time - required time)
-  Source:                 CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icd_top/icd_xa/ififoADPCM_R/queue/head_reg_rep[8]/C
-                            (rising edge-triggered cell FDRE clocked by psx1  {rise@0.000ns fall@14.763ns period=29.526ns})
-  Destination:            CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icd_top/icd_xa/ififoADPCM_R/queue/ram_reg_1/ADDRBWRADDR[11]
-                            (rising edge-triggered cell RAMB36E1 clocked by psx1  {rise@0.000ns fall@14.763ns period=29.526ns})
-  Path Group:             psx1
-  Path Type:              Hold (Min at Fast Process Corner)
-  Requirement:            0.000ns  (psx1 rise@0.000ns - psx1 rise@0.000ns)
-  Data Path Delay:        0.294ns  (logic 0.141ns (47.954%)  route 0.153ns (52.045%))
-  Logic Levels:           0  
-  Clock Path Skew:        0.055ns (DCD - SCD - CPR)
-    Destination Clock Delay (DCD):    2.478ns
-    Source Clock Delay      (SCD):    1.901ns
-    Clock Pessimism Removal (CPR):    0.522ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock psx1 rise edge)       0.000     0.000 r  
-    V13                                               0.000     0.000 r  clk_i (IN)
-                         net (fo=0)                   0.000     0.000    clk_i
-    V13                  IBUF (Prop_ibuf_I_O)         0.267     0.267 r  clk_i_IBUF_inst/O
-                         net (fo=1, routed)           0.843     1.110    clk_i_IBUF
-    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.026     1.136 r  u_clk100_bufg/O
-                         net (fo=252, routed)         0.669     1.805    CORE/u_psx_m2m/gen_clocks.u_clocks/clk100_buf
-    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -1.379     0.426 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_a/CLKOUT0
-                         net (fo=1, routed)           0.684     1.110    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge_raw
-    BUFGCTRL_X0Y13       BUFG (Prop_bufg_I_O)         0.026     1.136 r  CORE/u_psx_m2m/gen_clocks.u_clocks/intermediate_clock/O
-                         net (fo=1, routed)           0.608     1.744    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge
-    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
-                                                     -1.177     0.567 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKOUT0
-                         net (fo=1, routed)           0.545     1.112    CORE/u_psx_m2m/gen_clocks.u_clocks/one_raw
-    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     1.138 r  CORE/u_psx_m2m/gen_clocks.u_clocks/core_clock/O
-                         net (fo=16707, routed)       0.763     1.901    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icd_top/icd_xa/ififoADPCM_R/queue/clk1x
-    SLICE_X23Y10         FDRE                                         r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icd_top/icd_xa/ififoADPCM_R/queue/head_reg_rep[8]/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X23Y10         FDRE (Prop_fdre_C_Q)         0.141     2.042 r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icd_top/icd_xa/ififoADPCM_R/queue/head_reg_rep[8]/Q
-                         net (fo=2, routed)           0.153     2.195    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icd_top/icd_xa/ififoADPCM_R/queue/head[8]
-    RAMB36_X1Y2          RAMB36E1                                     r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icd_top/icd_xa/ififoADPCM_R/queue/ram_reg_1/ADDRBWRADDR[11]
+    SLICE_X120Y47        FDRE (Prop_fdre_C_Q)         0.164     2.039 r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/igte/SS_readData_reg[28]/Q
+                         net (fo=1, routed)           0.484     2.523    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/igte/SS_readData__0[28]
+    SLICE_X120Y79        FDRE                                         r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/igte/SS_DataRead_reg[28]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock psx1 rise edge)       0.000     0.000 r  
@@ -983,14 +837,132 @@ Slack (MET) :             0.056ns  (arrival time - required time)
                                                      -1.498     0.773 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKOUT0
                          net (fo=1, routed)           0.595     1.368    CORE/u_psx_m2m/gen_clocks.u_clocks/one_raw
     BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     1.397 r  CORE/u_psx_m2m/gen_clocks.u_clocks/core_clock/O
-                         net (fo=16707, routed)       1.081     2.478    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icd_top/icd_xa/ififoADPCM_R/queue/clk1x
-    RAMB36_X1Y2          RAMB36E1                                     r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icd_top/icd_xa/ififoADPCM_R/queue/ram_reg_1/CLKBWRCLK
-                         clock pessimism             -0.522     1.956    
-    RAMB36_X1Y2          RAMB36E1 (Hold_ramb36e1_CLKBWRCLK_ADDRBWRADDR[11])
-                                                      0.183     2.139    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icd_top/icd_xa/ififoADPCM_R/queue/ram_reg_1
+                         net (fo=16713, routed)       0.925     2.321    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/igte/clk1x
+    SLICE_X120Y79        FDRE                                         r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/igte/SS_DataRead_reg[28]/C
+                         clock pessimism             -0.206     2.115    
+                         clock uncertainty            0.280     2.395    
+    SLICE_X120Y79        FDRE (Hold_fdre_C_D)         0.076     2.471    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/igte/SS_DataRead_reg[28]
   -------------------------------------------------------------------
-                         required time                         -2.139    
-                         arrival time                           2.195    
+                         required time                         -2.471    
+                         arrival time                           2.523    
+  -------------------------------------------------------------------
+                         slack                                  0.052    
+
+Slack (MET) :             0.054ns  (arrival time - required time)
+  Source:                 CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ijoypad/ijoypad_mem1/mem_DataInB_reg[30]/C
+                            (rising edge-triggered cell FDRE clocked by psx2  {rise@0.000ns fall@7.381ns period=14.763ns})
+  Destination:            CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ijoypad/ijoypad_mem1/iramSectorBuffer/wide_b.mem/ram_reg__0/DIADI[14]
+                            (rising edge-triggered cell RAMB36E1 clocked by psx2  {rise@0.000ns fall@7.381ns period=14.763ns})
+  Path Group:             psx2
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (psx2 rise@0.000ns - psx2 rise@0.000ns)
+  Data Path Delay:        0.406ns  (logic 0.164ns (40.420%)  route 0.242ns (59.580%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.056ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.289ns
+    Source Clock Delay      (SCD):    1.720ns
+    Clock Pessimism Removal (CPR):    0.513ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock psx2 rise edge)       0.000     0.000 r  
+    V13                                               0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+    V13                  IBUF (Prop_ibuf_I_O)         0.267     0.267 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           0.843     1.110    clk_i_IBUF
+    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.026     1.136 r  u_clk100_bufg/O
+                         net (fo=252, routed)         0.669     1.805    CORE/u_psx_m2m/gen_clocks.u_clocks/clk100_buf
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -1.379     0.426 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           0.684     1.110    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge_raw
+    BUFGCTRL_X0Y13       BUFG (Prop_bufg_I_O)         0.026     1.136 r  CORE/u_psx_m2m/gen_clocks.u_clocks/intermediate_clock/O
+                         net (fo=1, routed)           0.608     1.744    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge
+    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -1.177     0.567 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKOUT1
+                         net (fo=1, routed)           0.545     1.112    CORE/u_psx_m2m/gen_clocks.u_clocks/two_raw
+    BUFGCTRL_X0Y17       BUFG (Prop_bufg_I_O)         0.026     1.138 r  CORE/u_psx_m2m/gen_clocks.u_clocks/gpu_clock/O
+                         net (fo=11982, routed)       0.582     1.720    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ijoypad/ijoypad_mem1/clk2x
+    SLICE_X62Y108        FDRE                                         r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ijoypad/ijoypad_mem1/mem_DataInB_reg[30]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X62Y108        FDRE (Prop_fdre_C_Q)         0.164     1.884 r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ijoypad/ijoypad_mem1/mem_DataInB_reg[30]/Q
+                         net (fo=1, routed)           0.242     2.125    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ijoypad/ijoypad_mem1/iramSectorBuffer/wide_b.mem/ram_reg__0_1[30]
+    RAMB36_X3Y20         RAMB36E1                                     r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ijoypad/ijoypad_mem1/iramSectorBuffer/wide_b.mem/ram_reg__0/DIADI[14]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock psx2 rise edge)       0.000     0.000 r  
+    V13                                               0.000     0.000 r  clk_i (IN)
+                         net (fo=0)                   0.000     0.000    clk_i
+    V13                  IBUF (Prop_ibuf_I_O)         0.455     0.455 r  clk_i_IBUF_inst/O
+                         net (fo=1, routed)           0.910     1.366    clk_i_IBUF
+    BUFGCTRL_X0Y10       BUFG (Prop_bufg_I_O)         0.029     1.395 r  u_clk100_bufg/O
+                         net (fo=252, routed)         0.942     2.336    CORE/u_psx_m2m/gen_clocks.u_clocks/clk100_buf
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -1.710     0.626 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_a/CLKOUT0
+                         net (fo=1, routed)           0.739     1.366    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge_raw
+    BUFGCTRL_X0Y13       BUFG (Prop_bufg_I_O)         0.029     1.395 r  CORE/u_psx_m2m/gen_clocks.u_clocks/intermediate_clock/O
+                         net (fo=1, routed)           0.877     2.271    CORE/u_psx_m2m/gen_clocks.u_clocks/bridge
+    MMCME2_ADV_X0Y3      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -1.498     0.773 r  CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKOUT1
+                         net (fo=1, routed)           0.595     1.368    CORE/u_psx_m2m/gen_clocks.u_clocks/two_raw
+    BUFGCTRL_X0Y17       BUFG (Prop_bufg_I_O)         0.029     1.397 r  CORE/u_psx_m2m/gen_clocks.u_clocks/gpu_clock/O
+                         net (fo=11982, routed)       0.892     2.289    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ijoypad/ijoypad_mem1/iramSectorBuffer/wide_b.mem/clk2x
+    RAMB36_X3Y20         RAMB36E1                                     r  CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ijoypad/ijoypad_mem1/iramSectorBuffer/wide_b.mem/ram_reg__0/CLKARDCLK
+                         clock pessimism             -0.513     1.775    
+    RAMB36_X3Y20         RAMB36E1 (Hold_ramb36e1_CLKARDCLK_DIADI[14])
+                                                      0.296     2.071    CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/ijoypad/ijoypad_mem1/iramSectorBuffer/wide_b.mem/ram_reg__0
+  -------------------------------------------------------------------
+                         required time                         -2.071    
+                         arrival time                           2.125    
+  -------------------------------------------------------------------
+                         slack                                  0.054    
+
+Slack (MET) :             0.056ns  (arrival time - required time)
+  Source:                 hr_d_io[3]
+                            (input port clocked by hr_rwds  {rise@2.500ns fall@7.500ns period=10.000ns})
+  Destination:            i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[3].iddr_dq_inst/D
+                            (falling edge-triggered cell IDDR clocked by hr_rwds  {rise@2.500ns fall@7.500ns period=10.000ns})
+  Path Group:             hr_rwds
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (hr_rwds rise@2.500ns - hr_rwds rise@2.500ns)
+  Data Path Delay:        1.359ns  (logic 1.359ns (100.000%)  route 0.000ns (0.000%))
+  Logic Levels:           1  (IBUF=1)
+  Input Delay:            4.200ns
+  Clock Path Skew:        5.312ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    5.312ns = ( 7.812 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.000ns = ( 2.500 - 2.500 ) 
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock hr_rwds rise edge)    2.500     2.500 r  
+                         input delay                  4.200     6.700    
+    A20                                               0.000     6.700 r  hr_d_io[3] (INOUT)
+                         net (fo=1, unset)            0.000     6.700    hr_d_io_IOBUF[3]_inst/IO
+    A20                  IBUF (Prop_ibuf_I_O)         1.359     8.059 r  hr_d_io_IOBUF[3]_inst/IBUF/O
+                         net (fo=1, routed)           0.000     8.059    i_framework/i_hyperram/hyperram_rx_inst/hr_d_io_IBUF[3]
+    ILOGIC_X0Y217        IDDR                                         r  i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[3].iddr_dq_inst/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock hr_rwds rise edge)    2.500     2.500 r  
+    B21                                               0.000     2.500 r  hr_rwds_io (INOUT)
+                         net (fo=1, unset)            0.000     2.500    hr_rwds_io_IOBUF_inst/IO
+    B21                  IBUF (Prop_ibuf_I_O)         1.435     3.935 r  hr_rwds_io_IOBUF_inst/IBUF/O
+                         net (fo=1, routed)           0.000     3.935    i_framework/i_hyperram/hyperram_rx_inst/hr_rwds_io_IBUF
+    IDELAY_X0Y208        IDELAYE2 (Prop_idelaye2_IDATAIN_DATAOUT)
+                                                      2.388     6.323 r  i_framework/i_hyperram/hyperram_rx_inst/delay_rwds_inst/DATAOUT
+                         net (fo=36, routed)          1.489     7.812    i_framework/i_hyperram/hyperram_rx_inst/C
+    ILOGIC_X0Y217        IDDR                                         f  i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[3].iddr_dq_inst/C  (IS_INVERTED)
+                         clock pessimism              0.000     7.812    
+                         clock uncertainty            0.035     7.847    
+    ILOGIC_X0Y217        IDDR (Hold_iddr_C_D)         0.155     8.002    i_framework/i_hyperram/hyperram_rx_inst/iddr_dq_gen[3].iddr_dq_inst
+  -------------------------------------------------------------------
+                         required time                         -8.002    
+                         arrival time                           8.059    
   -------------------------------------------------------------------
                          slack                                  0.056    
 

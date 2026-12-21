@@ -343,14 +343,18 @@ int main(int argc, char** argv) {
             }
         } else {
             uint32_t w0 = (psx_ram_adr25 >> 2) & 3U;
-            uint8_t exp_mask = static_cast<uint8_t>(0xfU & ~((1U << w0) - 1U));
+            bool is_bios_icache = (psx_ram_adr25 & (1U << 23)) != 0;
+            uint8_t exp_mask = is_bios_icache
+                ? static_cast<uint8_t>(1U << w0)
+                : static_cast<uint8_t>(0xfU & ~((1U << w0) - 1U));
             if (seen_cache_mask != exp_mask) {
                 std::ostringstream oss;
                 oss << "I-cache mask mismatch w0=" << w0 << " exp=" << int(exp_mask) << " got=" << int(seen_cache_mask);
                 throw std::runtime_error(oss.str());
             }
             uint32_t base_w = phys_w & ~3U;
-            for (uint32_t k = w0; k < 4; ++k) {
+            uint32_t k_end = is_bios_icache ? (w0 + 1U) : 4U;
+            for (uint32_t k = w0; k < k_end; ++k) {
                 if (cache_words[k] != bank0_ref[base_w + k]) {
                     throw std::runtime_error("I-cache fill word mismatch");
                 }
@@ -404,6 +408,8 @@ int main(int argc, char** argv) {
     // Case 5: DMA Read Bursts (1..4 words at both even/odd 32b alignment + pipelined autoread + READHEADER)
     auto dma_burst_test = [&](const std::vector<std::pair<uint32_t, uint8_t>>& bursts) {
         std::deque<uint32_t> exp_dma_words;
+        std::deque<uint32_t> exp_burst_lens;
+        uint32_t cur_burst_rem = 0;
         size_t req_idx = 0;
         size_t acks_seen = 0;
         bool issue_next_on_this_cycle = true;
@@ -418,6 +424,7 @@ int main(int argc, char** argv) {
                 dut.ram_Adr = bursts[req_idx].first;
                 dut.ram_cntDMA = bursts[req_idx].second;
                 uint32_t nwords = bursts[req_idx].second + 1U;
+                exp_burst_lens.push_back(nwords);
                 uint32_t wbase = (bursts[req_idx].first & 0x1fffffU) >> 2;
                 for (uint32_t k = 0; k < nwords; ++k) {
                     exp_dma_words.push_back(bank0_ref[wbase + k]);
@@ -434,11 +441,20 @@ int main(int argc, char** argv) {
                 // Trigger pipelined back-to-back autoread request immediately on next clk1x!
                 if (req_idx < bursts.size()) issue_next_on_this_cycle = true;
             }
+            if (cur_burst_rem > 0 && !dut.dma_wr) {
+                throw std::runtime_error("Non-atomic gap inside DMA read burst (dma_wr dropped mid-burst)");
+            }
             if (dut.dma_wr) {
                 if (acks_seen == 0) {
                     throw std::runtime_error("dma_wr arrived before dma_reqprocessed");
                 }
                 if (exp_dma_words.empty()) throw std::runtime_error("Unexpected dma_wr");
+                if (cur_burst_rem == 0) {
+                    if (exp_burst_lens.empty()) throw std::runtime_error("Missing expected DMA burst length");
+                    cur_burst_rem = exp_burst_lens.front();
+                    exp_burst_lens.pop_front();
+                }
+                --cur_burst_rem;
                 uint32_t exp = exp_dma_words.front();
                 exp_dma_words.pop_front();
                 if (dut.dma_data != exp) {
@@ -448,6 +464,9 @@ int main(int argc, char** argv) {
                 }
             }
             if (++guard > 200000) throw std::runtime_error("dma_burst_test timeout");
+        }
+        if (cur_burst_rem != 0 || !exp_burst_lens.empty()) {
+            throw std::runtime_error("Incomplete DMA burst tracking at end of dma_burst_test");
         }
         dut.ram_ena = 0;
         dut.ram_dma = 0;
@@ -470,6 +489,22 @@ int main(int argc, char** argv) {
         {0x4024U, 2},
         {0x4030U, 3},
     });
+
+    // Stress batch: 64 mixed odd/even 1..4-word DMA bursts under heavy VRAM + refresh contention
+    vram_bg_enable = true;
+    std::vector<std::pair<uint32_t, uint8_t>> stress_bursts;
+    for (int i = 0; i < 64; ++i) {
+        if ((i % 4) == 0) {
+            stress_bursts.push_back({0x4004U, 3}); // 3-beat odd-aligned 4-word burst
+        } else if ((i % 4) == 1) {
+            stress_bursts.push_back({0x4000U, 0}); // 1-word OT header read
+        } else {
+            uint32_t addr = 0x4000U + static_cast<uint32_t>((i & 7) * 4);
+            uint8_t cnt = static_cast<uint8_t>(i & 3);
+            stress_bursts.push_back({addr, cnt});
+        }
+    }
+    dma_burst_test(stress_bursts);
 
     // Drain everything cleanly
     vram_bg_enable = false;
