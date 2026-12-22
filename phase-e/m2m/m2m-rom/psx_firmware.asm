@@ -173,6 +173,8 @@ PSX_INVALIDATE_SD INCRB
                 MOVE    0, @R0
                 MOVE    PSX_SD_MOUNTED, R0
                 MOVE    0, @R0
+                MOVE    CONFIG_FILE, R0         ; invalidate M2M settings handle on SD hot-swap (H1)
+                MOVE    0, @R0
                 MOVE    PSX_CTRL_SHADOW, R0
                 MOVE    PSX$CTRL_HASCD, R1
                 OR      PSX$CTRL_MC_MNT, R1
@@ -2166,6 +2168,64 @@ _PSX_CZ_RET     MOVE    @SP++, R9
                 RET
 
 ; ----------------------------------------------------------------------------
+; PSX_INVAL_CD_RING: Quiesce cd_top (HASCD=0 on HW + drain replay + ~10 us settle),
+;                    bump ring generation (1..15), clear slot/prefetch cursor,
+;                    and invalidate all 32 ring slots + pending miss in Win0.
+; Note: Leaves HW PSX$CTRL with HASCD=0 so caller's TOC writes run before HASCD=1.
+; Output: R8 = 0 on OK, nonzero on cd_commit_busy timeout.
+; ----------------------------------------------------------------------------
+PSX_INVAL_CD_RING INCRB
+                RSUB    PSX_SEL_WIN0, 1
+                ; Drop HASCD=0 on HW first (preserving LID and shadow) so cd_top_abort_fix
+                ; exits SFETCH_HPSACK and unfreezes ce before ring/TOC updates.
+                MOVE    PSX_CTRL_SHADOW, R0
+                MOVE    @R0, R1
+                MOVE    PSX$CTRL_HASCD, R2
+                NOT     R2, R2
+                AND     R2, R1
+                MOVE    PSX$CTRL, R3
+                MOVE    R1, @R3
+
+                ; Wait any active replay burst (~35 us) + >10 us settle (>340 clk1x cycles)
+                MOVE    PSX$STAT_CDRBUS, R8
+                RSUB    PSX_WAIT_ST_CLR, 1
+                MOVE    128, R2
+_PSX_IR_QW      SUB     1, R2
+                RBRA    _PSX_IR_QW, !Z
+
+                MOVE    PSX_CD_GEN, R0
+                ADD     1, @R0
+                AND     0x000F, @R0
+                CMP     0, @R0
+                RBRA    _PSX_IR_GENOK, !Z
+                MOVE    1, @R0
+_PSX_IR_GENOK   MOVE    PSX_CD_SLOT, R1
+                MOVE    0, @R1
+                MOVE    PSX_CD_PF_REM, R1
+                MOVE    0, @R1
+
+                MOVE    PSX$STAT_CDCBUS, R8
+                RSUB    PSX_WAIT_ST_CLR, 1
+                CMP     0, R8
+                RBRA    _PSX_IR_RET, !Z
+
+                MOVE    @R0, R2
+                SWAP    R2, R2
+                AND     0x0F00, R2
+                OR      0x1000, R2
+                MOVE    PSX$CD_SLOT_SEL, R3
+                MOVE    R2, @R3
+                MOVE    PSX$CD_LBA_LO, R3
+                MOVE    0, @R3
+                MOVE    PSX$CD_LBA_HI, R3
+                MOVE    0, @R3
+
+                MOVE    PSX$STAT_CDCBUS, R8
+                RSUB    PSX_WAIT_ST_CLR, 1
+_PSX_IR_RET     DECRB
+                RET
+
+; ----------------------------------------------------------------------------
 ; PSX_OPEN_CD: Validate candidate .p65 header/size into PSX_TMP_FDH first, then
 ;              replace previous disc cleanly, invalidate CD ring, stream 400 TOC
 ;              words, and preload LBA 150..165.
@@ -2301,8 +2361,12 @@ _PSX_OC_SZCHK   MOVE    PSX_TMP_FDH, R2
                 CMP     0, @R0
                 RBRA    _PSX_OC_CPFDH, Z
                 MOVE    0, @R0
-                ; Replacing an already-mounted disc: pulse lid open briefly (1-step swap)
+                ; Replacing an already-mounted disc: drop HASCD=0 and set LID=1 (1-step swap)
+                ; so cd_top aborts any pending fetch cleanly before TOC / ring updates.
                 MOVE    PSX_CTRL_SHADOW, R1
+                MOVE    PSX$CTRL_HASCD, R2
+                NOT     R2, R2
+                AND     R2, @R1
                 OR      PSX$CTRL_LID, @R1
                 RSUB    PSX_WRITE_CTRL, 1
                 RSUB    WAIT333MS, 1            ; skipped in sim (M2M$GENERAL[0]=1)
@@ -2331,33 +2395,8 @@ _PSX_OC_CPLP    MOVE    @R0++, @R1++
                 MOVE    PSX_MSG_NL, R8
                 SYSCALL(puts, 1)
 
-                ; Increment ring generation (1..15) and reset slot cursor to 0
-                MOVE    PSX_CD_GEN, R0
-                ADD     1, @R0
-                AND     0x000F, @R0
-                CMP     0, @R0
-                RBRA    _PSX_OC_GENOK, !Z
-                MOVE    1, @R0
-_PSX_OC_GENOK   MOVE    PSX_CD_SLOT, R1
-                MOVE    0, @R1
-
-                ; Invalidate ring: wait !cd_commit_busy, set gen|inv, commit 0
-                MOVE    PSX$STAT_CDCBUS, R8
-                RSUB    PSX_WAIT_ST_CLR, 1
-                CMP     0, R8
-                RBRA    _PSX_OC_BADCD, !Z
-                MOVE    @R0, R2
-                SWAP    R2, R2
-                AND     0x0F00, R2
-                OR      0x1000, R2
-                MOVE    PSX$CD_SLOT_SEL, R3
-                MOVE    R2, @R3
-                MOVE    PSX$CD_LBA_LO, R3
-                MOVE    0, @R3
-                MOVE    PSX$CD_LBA_HI, R3
-                MOVE    0, @R3
-                MOVE    PSX$STAT_CDCBUS, R8
-                RSUB    PSX_WAIT_ST_CLR, 1
+                ; Bump ring generation (1..15), reset cursors, and invalidate ring
+                RSUB    PSX_INVAL_CD_RING, 1
                 CMP     0, R8
                 RBRA    _PSX_OC_BADCD, !Z
 
@@ -2712,6 +2751,9 @@ PSX_SERVICE_TICK INCRB
                 CMP     0, R8
                 RBRA    _PSX_TK_SDVALID, Z
                 ; If PSX previously had an SD mount, invalidate stale handles on hot-swap
+                MOVE    PSX_SD_MOUNTED, R1
+                CMP     0, @R1
+                RBRA    _PSX_TK_INVSD, !Z
                 MOVE    PSX_CD_OPEN, R1
                 CMP     0, @R1
                 RBRA    _PSX_TK_INVSD, !Z
@@ -2748,21 +2790,22 @@ _PSX_TK_GO      RSUB    PSX_SEL_WIN0, 1
                 MOVE    PSX_CD_OPEN, R2
                 CMP     0, @R2
                 RBRA    _PSX_TK_MC, Z
-                MOVE    PSX_CTRL_SHADOW, R2
-                MOVE    @R2, R2
-                AND     PSX$CTRL_LID, R2
-                RBRA    _PSX_TK_MC, !Z
 
                 MOVE    PSX$STAT, R3
                 MOVE    @R3, R4
                 AND     PSX$STAT_CDMISS, R4
-                RBRA    _PSX_TK_PF, Z
+                RBRA    _PSX_TK_PF_CHK, Z
 
-                ; Miss pending! Read miss LBA & load immediately
+                ; Miss pending! Read miss LBA; if lid is open (Eject), commit zero-sector so
+                ; pauseOnCDSlow never freezes the core while waiting for disc swap (M1).
                 MOVE    PSX$CD_MISS_LO, R5
                 MOVE    @R5, R8
                 MOVE    PSX$CD_MISS_HI, R5
                 MOVE    @R5, R9
+                MOVE    PSX_CTRL_SHADOW, R2
+                MOVE    @R2, R2
+                AND     PSX$CTRL_LID, R2
+                RBRA    _PSX_TK_MZERO, !Z
                 ; Bounds check lba < leadout (commit zero-sector on out-of-range miss so pauseOnCDSlow never freezes)
                 MOVE    PSX_CD_LEAD_LO, R5
                 MOVE    @R5, R6
@@ -2807,6 +2850,11 @@ _PSX_TK_MZERO   RSUB    PSX_COMMIT_ZERO_SEC, 1
                 MOVE    PSX_CD_PF_REM, R5
                 MOVE    0, @R5
                 RBRA    _PSX_TK_MC, 1
+
+_PSX_TK_PF_CHK  MOVE    PSX_CTRL_SHADOW, R2
+                MOVE    @R2, R2
+                AND     PSX$CTRL_LID, R2
+                RBRA    _PSX_TK_MC, !Z
 
 _PSX_TK_PF      MOVE    PSX_CD_PF_REM, R5
                 CMP     0, @R5
@@ -3039,9 +3087,36 @@ _PSX_OP_EJECT   CMP     0, R9
                 RBRA    _PSX_OP_OK, Z
                 MOVE    PSX_CTRL_SHADOW, R0
                 MOVE    @R0, R1
-                XOR     PSX$CTRL_LID, R1
-                MOVE    R1, @R0
-                RSUB    PSX_WRITE_CTRL, 1
+                AND     PSX$CTRL_LID, R1
+                RBRA    _PSX_OP_EJCLS, !Z
+                ; Opening lid
+                OR      PSX$CTRL_LID, @R0
+                RBRA    _PSX_OP_EJW, 1
+
+_PSX_OP_EJCLS   ; Closing lid: quiesce cd_top (HASCD=0), purge zero-sectors, and pulse
+                ; unused TOC word 1 so newCD resets cd_hps_lba cleanly while HASCD=0.
+                MOVE    PSX_CD_OPEN, R2
+                CMP     0, @R2
+                RBRA    _PSX_OP_EJCLR, Z
+                RSUB    PSX_INVAL_CD_RING, 1
+                MOVE    PSX$STAT_CDTBUS, R8
+                RSUB    PSX_WAIT_ST_CLR, 1
+                CMP     0, R8
+                RBRA    _PSX_OP_EJCLR, !Z
+                MOVE    PSX$CD_TOC_ADDR, R2
+                MOVE    1, @R2
+                MOVE    PSX$CD_TOC_LO, R2
+                MOVE    0, @R2
+                MOVE    PSX$CD_TOC_HI, R2
+                MOVE    0, @R2
+                MOVE    PSX$STAT_CDTBUS, R8
+                RSUB    PSX_WAIT_ST_CLR, 1
+                RSUB    PSX_CDC_WAIT, 1
+_PSX_OP_EJCLR   MOVE    PSX_CTRL_SHADOW, R0
+                MOVE    PSX$CTRL_LID, R1
+                NOT     R1, R1
+                AND     R1, @R0
+_PSX_OP_EJW     RSUB    PSX_WRITE_CTRL, 1
                 MOVE    30, R8
                 RSUB    PSX_CLR_ACTION, 1
                 RBRA    _PSX_OP_OK, 1
@@ -3659,7 +3734,9 @@ _PSX_RM_BIND    MOVE    PSX_STR_RM_PRS, R8
                 MOVE    IO$CYC_MID, R1
                 MOVE    PSX$KEY_SCAN, R4
                 MOVE    @R1, R6
-_PSX_RM_W0      MOVE    @R4, R5
+_PSX_RM_W0      RSUB    PSX_SERVICE_TICK, 1     ; keep CD/MC service alive during remap (A4)
+                RSUB    PSX_SEL_WIN0, 1
+                MOVE    @R4, R5
                 AND     0x8000, R5              ; ensure previous key released (~2s timeout)
                 RBRA    _PSX_RM_W1S, Z
                 MOVE    @R1, R5
@@ -3669,7 +3746,9 @@ _PSX_RM_W0      MOVE    @R4, R5
                 RBRA    _PSX_RM_W0, 1
 
 _PSX_RM_W1S     MOVE    @R1, R6
-_PSX_RM_W1      MOVE    @R4, R5
+_PSX_RM_W1      RSUB    PSX_SERVICE_TICK, 1
+                RSUB    PSX_SEL_WIN0, 1
+                MOVE    @R4, R5
                 MOVE    R5, R7
                 AND     0x8000, R5              ; wait for next pressed key (~6s timeout)
                 RBRA    _PSX_RM_GOT, !Z
@@ -3681,7 +3760,9 @@ _PSX_RM_W1      MOVE    @R4, R5
 
 _PSX_RM_GOT     AND     0x007F, R7              ; R7 = captured key code (0..79)
                 MOVE    @R1, R6
-_PSX_RM_W2      MOVE    @R4, R5
+_PSX_RM_W2      RSUB    PSX_SERVICE_TICK, 1
+                RSUB    PSX_SEL_WIN0, 1
+                MOVE    @R4, R5
                 AND     0x8000, R5              ; wait for release (~2s timeout)
                 RBRA    _PSX_RM_TD, Z
                 MOVE    @R1, R5

@@ -12,14 +12,16 @@ module e1_pad_tb;
     reg  [6:0] kb_key_num = 7'd127;
     reg        kb_key_pressed_n = 1'b1;
     reg        joy1_up_n = 1'b1, joy1_down_n = 1'b1, joy1_left_n = 1'b1, joy1_right_n = 1'b1, joy1_fire_n = 1'b1;
-    reg        keymap_we = 1'b0, keymap_reset = 1'b0;
+    reg        keymap_we = 1'b0, keymap_reset = 1'b0, remap_capture = 1'b0;
     reg  [3:0] keymap_idx = 4'd0;
     reg  [6:0] keymap_pri = 7'd127, keymap_sec = 7'd127;
     wire [15:0] pad1_buttons;
     wire        scan_any_pressed;
     wire [6:0]  scan_key_code;
 
-    e1_pad_mapper dut (
+    e1_pad_mapper #(
+        .LOCK_SAMPLE_CYCLES(8)
+    ) dut (
         .clk1x             (clk1x),
         .rst1x             (rst1x),
         .pad_menu_lock_i   (pad_menu_lock),
@@ -33,6 +35,7 @@ module e1_pad_tb;
         .joy1_fire_n_i     (joy1_fire_n),
         .keymap_we_i       (keymap_we),
         .keymap_reset_i    (keymap_reset),
+        .remap_capture_i   (remap_capture),
         .keymap_idx_i      (keymap_idx),
         .keymap_pri_i      (keymap_pri),
         .keymap_sec_i      (keymap_sec),
@@ -122,8 +125,12 @@ module e1_pad_tb;
         if (!scan_any_pressed || scan_key_code !== 7'd12) $fatal(1, "Scan blocked under lock");
 
         @(negedge clk1x);
-        kb_key_pressed_n <= 1'b1;
-        pad_menu_lock    <= 1'b0;
+        kb_key_num <= 7'd12; kb_key_pressed_n <= 1'b1;
+        @(negedge clk1x);
+        kb_key_num <= 7'd1;  kb_key_pressed_n <= 1'b1;
+        @(negedge clk1x);
+        kb_key_num <= 7'd2;  kb_key_pressed_n <= 1'b1;
+        pad_menu_lock <= 1'b0;
         repeat (2) @(posedge clk1x);
         #1;
         if (pad1_buttons !== 16'h0000) $fatal(1, "Stuck button after OSD unlock got %04x", pad1_buttons);
@@ -180,8 +187,54 @@ module e1_pad_tb;
         repeat (2) @(posedge clk1x);
         #1;
         if ((pad1_buttons & 16'h4000) !== 16'h0000) $fatal(1, "Negative control failed");
+        @(negedge clk1x);
+        kb_key_num <= 7'd12; kb_key_pressed_n <= 1'b1;
+        @(negedge clk1x);
+        kb_key_num <= 7'd1;  kb_key_pressed_n <= 1'b1;
+        @(negedge clk1x);
+        kb_key_num <= 7'd2;  kb_key_pressed_n <= 1'b1;
+        pad_menu_lock <= 1'b0;
+        repeat (2) @(posedge clk1x);
 
-        $display("PASS e1_pad keys=%0d joy1=ok osd_lock=ok combo=4028 remap=ok", keys_tested);
+        // Lock-key masking: simulate M2M real-hardware order where m2m_keyb stays gated ('1')
+        // when remap_capture rises, then unmasks Shift Lock (15) & Caps Lock (72) during settle window.
+        @(negedge clk1x);
+        remap_capture <= 1'b1;
+        repeat (2) @(posedge clk1x);
+        @(negedge clk1x);
+        kb_key_num <= 7'd15; kb_key_pressed_n <= 1'b0;
+        @(negedge clk1x);
+        kb_key_num <= 7'd72; kb_key_pressed_n <= 1'b0;
+        repeat (8) @(posedge clk1x);
+        #1;
+        if (scan_any_pressed !== 1'b0) $fatal(1, "Pre-latched Shift/Caps Lock leaked into remap capture code=%0d", scan_key_code);
+
+        // Normal key (12) still captures while pre-latched locks are masked
+        @(negedge clk1x);
+        kb_key_num <= 7'd12; kb_key_pressed_n <= 1'b0;
+        repeat (2) @(posedge clk1x);
+        #1;
+        if (!scan_any_pressed || scan_key_code !== 7'd12) $fatal(1, "Key 12 blocked by masked locks (any=%b code=%0d)", scan_any_pressed, scan_key_code);
+        @(negedge clk1x);
+        kb_key_pressed_n <= 1'b1;
+
+        // Releasing key 15 unmasks it so a fresh Left Shift press captures as key 15
+        @(negedge clk1x);
+        kb_key_num <= 7'd15; kb_key_pressed_n <= 1'b1;
+        repeat (2) @(posedge clk1x);
+        @(negedge clk1x);
+        kb_key_num <= 7'd15; kb_key_pressed_n <= 1'b0;
+        repeat (2) @(posedge clk1x);
+        #1;
+        if (!scan_any_pressed || scan_key_code !== 7'd15) $fatal(1, "Fresh Left Shift (15) failed to capture (any=%b code=%0d)", scan_any_pressed, scan_key_code);
+        @(negedge clk1x);
+        kb_key_pressed_n <= 1'b1;
+        @(negedge clk1x);
+        kb_key_num <= 7'd72; kb_key_pressed_n <= 1'b1;
+        remap_capture <= 1'b0;
+        repeat (2) @(posedge clk1x);
+
+        $display("PASS e1_pad keys=%0d joy1=ok osd_lock=ok combo=4028 remap=ok lock_keys=ok", keys_tested);
         $display("ALL_E1_PAD_PASSED");
         $finish;
     end

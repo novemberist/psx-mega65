@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.2 (lin64) Build 6713330 Sat Nov 07 07:29:37 UTC 2026
-| Date         : Tue Dec 22 04:43:02 2026
+| Date         : Tue Dec 22 19:23:53 2026
 | Host         : fedora running 64-bit Arch Linux
 | Command      : report_clock_interaction -file /home/alex/Projects/psx-mega65/results/phase-e/vivado/e_r6_sdr110_bm3/pre_place_ci.rpt
 | Design       : mega65_r6
@@ -53,7 +53,7 @@ pixel              psx2               rise - rise     7.18     0.00            0
 pixel              qnice_clk          rise - fall     5.19     0.00            0          232             6.00  Ignored              Max Delay Datapath Only  
 psx1               audio_clk          rise - rise     5.20     0.00            0           43             6.00  Ignored              Max Delay Datapath Only  
 psx1               pixel              rise - rise     3.12     0.00            0          155             4.00  Ignored              Max Delay Datapath Only  
-psx1               psx1               rise - fall    12.89     0.00            0        52125            14.76  Clean                Partial False Path       
+psx1               psx1               rise - fall    12.89     0.00            0        52193            14.76  Clean                Partial False Path       
 psx1               psx2               rise - rise     5.07     0.00            0        14177             6.00  Clean                Timed                    
 psx1               psx3               rise - rise     5.07     0.00            0          216             6.00  Clean                Timed                    
 psx1               qnice_clk          rise - fall     5.19     0.00            0          114             6.00  Ignored              Max Delay Datapath Only  

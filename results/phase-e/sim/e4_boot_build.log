@@ -301,7 +301,7 @@ Compiling architecture beh of entity work.QNICE [\QNICE(g_firmware="m2m-rom.rom"
 Compiling architecture beh of entity work.config [config_default]
 Compiling architecture rtl of entity work.e3_cfg_shim [e3_cfg_shim_default]
 Compiling module work.e1_mouse_decoder
-Compiling module work.e1_pad_mapper
+Compiling module work.e1_pad_mapper_default
 Compiling module work.e2_qnice_bridge
 Compiling architecture arch of entity work.memctrl [memctrl_default]
 Compiling architecture arch of entity work.joypad_pad [joypad_pad_default]

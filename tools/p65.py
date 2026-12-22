@@ -136,15 +136,31 @@ def parse_sbi(sbi_path):
     return key
 
 
+def _read_cue_text(cue):
+    raw = cue.read_bytes()
+    try:
+        return raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        return raw.decode("latin-1")
+
+
 def parse_cue(cue):
     """Stop on ambiguous layouts rather than changing the sector timeline."""
     base = cue.resolve().parent
     records = []
     current_path = None
     seen = set()
-    for line_no, text in enumerate(cue.read_text(encoding="utf-8-sig").splitlines(), 1):
+    for line_no, text in enumerate(re.split(r"\r\n|\r|\n", _read_cue_text(cue)), 1):
         text = text.strip()
-        if not text or text.split()[0].upper() in {"REM", "TITLE", "PERFORMER", "CATALOG", "ISRC"}:
+        if not text or text.split()[0].upper() in {
+            "REM",
+            "TITLE",
+            "PERFORMER",
+            "CATALOG",
+            "ISRC",
+            "FLAGS",
+            "SONGWRITER",
+        }:
             continue
         error = f"Unsupported or malformed CUE at line {line_no}: {text}"
         match = re.fullmatch(r'FILE\s+(?:"([^"]+)"|(\S+))\s+BINARY', text, re.I)
@@ -541,9 +557,21 @@ def init_sd(target_dir):
     mcd_dest = target_dir / "psx/saves/card1.mcd"
     legacy_mcd = target_dir / "psx/card1.mcd"
     if mcd_dest.exists():
-        results["psx/saves/card1.mcd"] = "kept (already exists)"
+        sz = mcd_dest.stat().st_size
+        if sz != MEMCARD_BYTES:
+            results["psx/saves/card1.mcd"] = (
+                f"warning: existing file is {sz} bytes (expected {MEMCARD_BYTES} bytes)"
+            )
+        else:
+            results["psx/saves/card1.mcd"] = "kept (already exists)"
     elif legacy_mcd.exists():
-        results["psx/saves/card1.mcd"] = "skipped (legacy psx/card1.mcd exists; kept unsilenced)"
+        sz = legacy_mcd.stat().st_size
+        if sz != MEMCARD_BYTES:
+            results["psx/saves/card1.mcd"] = (
+                f"warning: legacy psx/card1.mcd is {sz} bytes (expected {MEMCARD_BYTES} bytes)"
+            )
+        else:
+            results["psx/saves/card1.mcd"] = "skipped (legacy psx/card1.mcd exists; kept unsilenced)"
     else:
         mcd_dest.write_bytes(bytes(MEMCARD_BYTES))
         results["psx/saves/card1.mcd"] = f"created ({MEMCARD_BYTES} bytes)"

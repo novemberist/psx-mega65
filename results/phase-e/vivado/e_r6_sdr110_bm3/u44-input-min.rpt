@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.2 (lin64) Build 6713330 Sat Nov 07 07:29:37 UTC 2026
-| Date         : Tue Dec 22 05:05:30 2026
+| Date         : Tue Dec 22 20:11:12 2026
 | Host         : fedora running 64-bit Arch Linux
 | Command      : report_timing -from [get_ports {sdram_dq_io[*]}] -delay_type min -max_paths 32 -file /home/alex/Projects/psx-mega65/results/phase-e/vivado/e_r6_sdr110_bm3/u44-input-min.rpt
 | Design       : mega65_r6

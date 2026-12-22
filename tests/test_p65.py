@@ -346,6 +346,25 @@ class ImageTest(unittest.TestCase):
         self.assertIn("expected 59 for beta.3", res_leg.stdout)
         self.assertEqual((sd_legacy / "psx" / "psxcfg").stat().st_size, 55)
 
+        # Wrong-size card1.mcd triggers a clear warning without overwriting
+        sd_bad_mc = self.base / "sd_bad_mc"
+        (sd_bad_mc / "psx" / "saves").mkdir(parents=True)
+        (sd_bad_mc / "psx" / "saves" / "card1.mcd").write_bytes(bytes(1024))
+        res_bad = subprocess.run(runner + ["init-sd", str(sd_bad_mc)], capture_output=True, text=True)
+        self.assertEqual(res_bad.returncode, 0, res_bad.stderr)
+        self.assertIn("expected 131072 bytes", res_bad.stdout)
+        self.assertEqual((sd_bad_mc / "psx" / "saves" / "card1.mcd").stat().st_size, 1024)
+
+    def test_cue_flags_songwriter_and_latin1(self):
+        latin1_cue = self.base / "latin1.cue"
+        latin1_cue.write_bytes(
+            b'TITLE "Wait\x85"\r\nSONGWRITER "Jos\xe9"\nFILE "data.bin" BINARY\n'
+            b" TRACK 01 MODE2/2352\n FLAGS DCP\n INDEX 01 00:00:00\n"
+        )
+        p65.pack(latin1_cue, self.image)
+        tracks, _, _ = p65.verify(self.image)
+        self.assertEqual(tracks, [p65.Track(0, 150, 153, 2)])
+
 
 if __name__ == "__main__":
     unittest.main()

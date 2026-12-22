@@ -13,5 +13,5 @@ PASS T6d: E2 CD region mapping (jp->01 us->00 eu->10 auto->bios) passed
 ALL_RTL_FIXES_PASSED
 - phase-e/sim/rtl_fixes_tb.sv:1235: Verilog $finish
 - S i m u l a t i o n   R e p o r t: Verilator 5.055 devel
-- Verilator: $finish at 1ms; walltime 0.326 s; speed 3.586 ms/s
-- Verilator: cpu 0.325 s on 1 threads; allocated 5 MB
+- Verilator: $finish at 1ms; walltime 0.328 s; speed 3.571 ms/s
+- Verilator: cpu 0.326 s on 1 threads; allocated 5 MB

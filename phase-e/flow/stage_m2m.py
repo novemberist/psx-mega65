@@ -1092,13 +1092,15 @@ def rebuild_m2m_rom(rom_dir: Path) -> str:
     heap_addr = int(m_heap.group(1), 16)
     if eor_addr >= 0x7000:
         raise RuntimeError(f"QNICE ROM overflow: END_OF_ROM=0x{eor_addr:04X} >= 0x7000")
-    def _sym_int(name: str, default: int) -> int:
+    def _sym_int(name: str) -> int:
         m = re.search(rf"\b{name}\s*:\s*0x([0-9A-Fa-f]+)", lis_txt)
-        return int(m.group(1), 16) if m else default
+        if not m:
+            raise RuntimeError(f"Missing required symbol {name} in m2m-rom.lis")
+        return int(m.group(1), 16)
 
-    menu_heap_sz = _sym_int("MENU_HEAP_SIZE", 1024)
-    heap_sz = _sym_int("HEAP_SIZE", 28672)
-    stack_sz = _sym_int("STACK_SIZE", 1536)
+    menu_heap_sz = _sym_int("MENU_HEAP_SIZE")
+    heap_sz = _sym_int("HEAP_SIZE")
+    stack_sz = _sym_int("STACK_SIZE")
     ram_top = heap_addr + menu_heap_sz + heap_sz + stack_sz
     if ram_top > 0xFEE0:
         raise RuntimeError(
@@ -1107,33 +1109,35 @@ def rebuild_m2m_rom(rom_dir: Path) -> str:
 
     # Verify M2M options.asm MENU_HEAP_SIZE budget (OPTM_STRUCTSIZE=19 + OPTM_ITEMS + 3*OPTM_SIZE + 1 + OPTM_HEAP)
     cfg_path = rom_dir.parent / "vhdl" / "config.vhd"
-    if cfg_path.is_file():
-        cfg_txt = cfg_path.read_text()
-        m_sz = re.search(r"\bOPTM_SIZE\s*:\s*natural\s*:=\s*(\d+)", cfg_txt)
-        m_dx = re.search(r"\bOPTM_DX\s*:\s*natural\s*:=\s*(\d+)", cfg_txt)
-        m_it = re.search(r"\bOPTM_ITEMS\s*:\s*string\s*:=(.*?);", cfg_txt, re.S)
-        m_gr = re.search(r"\bOPTM_GROUPS\s*:\s*OPTM_GTYPE\s*:=\s*\((.*?)\);", cfg_txt, re.S)
-        if m_sz and m_dx and m_it and m_gr:
-            optm_size = int(m_sz.group(1))
-            optm_dx = int(m_dx.group(1))
-            items_str = "".join(re.findall(r'"([^"]*)"', m_it.group(1)))
-            used_heap = 19 + (len(items_str) + 1) + (3 * optm_size) + 1
-            if used_heap > menu_heap_sz:
-                raise RuntimeError(
-                    f"MENU_HEAP_SIZE overflow (HEAP1): used={used_heap} > MENU_HEAP_SIZE={menu_heap_sz}"
-                )
-            num_submenus = sum(
-                1
-                for ln in m_gr.group(1).splitlines()
-                if "OPTM_G_SUBMENU" in ln and "OPTM_G_CLOSE" not in ln
-            )
-            optm_heap_need = (num_submenus + 1) * (optm_dx + 2)
-            optm_heap_free = menu_heap_sz - used_heap
-            if optm_heap_need > optm_heap_free:
-                raise RuntimeError(
-                    f"MENU_HEAP_SIZE overflow (HEAP2): OPTM_HEAP need={optm_heap_need} > free={optm_heap_free} "
-                    f"(used={used_heap}, MENU_HEAP_SIZE={menu_heap_sz})"
-                )
+    if not cfg_path.is_file():
+        raise RuntimeError(f"Missing staged config.vhd at {cfg_path}")
+    cfg_txt = cfg_path.read_text()
+    m_sz = re.search(r"\bOPTM_SIZE\s*:\s*natural\s*:=\s*(\d+)", cfg_txt)
+    m_dx = re.search(r"\bOPTM_DX\s*:\s*natural\s*:=\s*(\d+)", cfg_txt)
+    m_it = re.search(r"\bOPTM_ITEMS\s*:\s*string\s*:=(.*?);", cfg_txt, re.S)
+    m_gr = re.search(r"\bOPTM_GROUPS\s*:\s*OPTM_GTYPE\s*:=\s*\((.*?)\);", cfg_txt, re.S)
+    if not (m_sz and m_dx and m_it and m_gr):
+        raise RuntimeError(f"Failed to parse OPTM_* constants in {cfg_path}")
+    optm_size = int(m_sz.group(1))
+    optm_dx = int(m_dx.group(1))
+    items_str = "".join(re.findall(r'"([^"]*)"', m_it.group(1)))
+    used_heap = 19 + (len(items_str) + 1) + (3 * optm_size) + 1
+    if used_heap > menu_heap_sz:
+        raise RuntimeError(
+            f"MENU_HEAP_SIZE overflow (HEAP1): used={used_heap} > MENU_HEAP_SIZE={menu_heap_sz}"
+        )
+    num_submenus = sum(
+        1
+        for ln in m_gr.group(1).splitlines()
+        if "OPTM_G_SUBMENU" in ln and "OPTM_G_CLOSE" not in ln
+    )
+    optm_heap_need = (num_submenus + 1) * (optm_dx + 2)
+    optm_heap_free = menu_heap_sz - used_heap
+    if optm_heap_need > optm_heap_free:
+        raise RuntimeError(
+            f"MENU_HEAP_SIZE overflow (HEAP2): OPTM_HEAP need={optm_heap_need} > free={optm_heap_free} "
+            f"(used={used_heap}, MENU_HEAP_SIZE={menu_heap_sz})"
+        )
     return digest(rom_path)
 
 

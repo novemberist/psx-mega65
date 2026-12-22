@@ -20,7 +20,7 @@ Compiling package work.pgpu
 Compiling package ieee.math_real
 Compiling package work.pgte
 Compiling module work.e1_mouse_decoder
-Compiling module work.e1_pad_mapper
+Compiling module work.e1_pad_mapper_default
 Compiling module work.e2_qnice_bridge
 Compiling architecture arch of entity work.memctrl [memctrl_default]
 Compiling architecture arch of entity work.joypad_pad [joypad_pad_default]

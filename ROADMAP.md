@@ -10,10 +10,11 @@ Focused quality-of-life, compatibility, and tooling improvements without modifyi
 
 - **CD Region Translation Fix:** Maps `.p65` disc header regions (`auto` / `jp` / `us` / `eu`) cleanly to `cd_top` region codes (`00` NTSC-U, `01` NTSC-J, `10` PAL); when `.p65` is `auto` (for discs without `SYSTEM.CNF`), it follows the active OSD `BIOS Region` setting rather than inspecting the BIOS binary.
 - **Adjustable Mouse Speed (`1.0x` / `1.5x` / `2.0x`):** Symmetric signed fixed-point accumulator in `e1_mouse_decoder` (`Input & Mouse -> Speed`), preserving jitter/wraparound filtering and the 1351 `+5V` watchdog.
-- **Video & OSD Polish:** Replaced non-functional menu placeholder with **HDMI: Sharp Scaling** (`ascal` Sharp Bilinear enabled by default), updated **Controls & Help** quick-reference screen, and added a clock-domain-local CD activity LED pulse stretcher (`drive LED`).
+- **Video & OSD Polish:** Replaced non-functional menu placeholder with **HDMI: Sharp Scaling** (`ascal` Sharp Bilinear enabled by default), enabled **HDMI Triple Buffering** (eliminating 50/60 Hz tearing inside the 8 MiB HyperRAM envelope), updated **Controls & Help** quick-reference screen, and added a clock-domain-local CD activity LED pulse stretcher (`drive LED`).
 - **Firmware QoL:**
   - Immediate continuous CD read-ahead on hardware mount (`24`-sector lookahead window) to eliminate initial boot stalls.
-  - 1-step disc swap (`Load CD (.p65)` automatically pulses lid-open when replacing an already mounted disc).
+  - 1-step disc swap (`Load CD (.p65)` automatically pulses lid-open when replacing an already mounted disc) and zero-sector miss guard while `Eject` lid-open is active during CD streaming.
+  - SD hot-swap safety (`CONFIG_FILE` invalidated on card swap), remap loop keeps Shift Lock ignored and CD/MC service active, and held-reset `ram_ena` mask prevents stuck DMA reads.
   - Full 8-word (16-byte) `card1.meta` metadata header, reserved-field, generation, and active-copy validation on MemCard 1 startup.
   - Bounded wait-loop guard during startup initialization.
   - Conditional compile guard (`PSX_VERBOSE_CD`) on verbose CD timing UART logs for QNICE ROM headroom.

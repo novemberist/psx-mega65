@@ -5,7 +5,7 @@ PlayStation 1 (PSX) FPGA core for the **MEGA65 R6**, ported from [PSX_MiSTer](ht
 ## What Works (Beta)
 
 - **BIOS & Disc Loading:** Boots user-supplied 512 KiB PS1 BIOS and `.p65` disc images from SD via extent-based CD streaming.
-- **Video & Audio:** Direct cold boot into the Sony boot logo (`240p`/`480i` via HyperRAM `ascal` scaler with default Sharp Scaling), VGA and HDMI output, `44.1 -> 48 kHz` SPU + CD-DA audio, `HELP` for the M2M on-screen menu, and MemCard/CD activity on the drive LED.
+- **Video & Audio:** Direct cold boot into the Sony boot logo (`240p`/`480i` via HyperRAM `ascal` scaler with default Sharp Scaling and HDMI Triple Buffering), VGA and HDMI output, `44.1 -> 48 kHz` SPU + CD-DA audio, `HELP` for the M2M on-screen menu, and MemCard/CD activity on the drive LED.
 - **Input:** Keyboard + DB9 Port 1 joystick (`Up`/`Down`/`Left`/`Right`/`Fire` -> D-Pad + `Cross`), interactive button remapping (`HELP -> Input & Mouse -> Remap Controls...`), and PlayStation Mouse (`SCPH-1030`) via DB9 Port 1 or 2 (`1351` proportional POT and `Amiga` quadrature modes, adjustable `1.0x`/`1.5x`/`2.0x` cursor speed, tested with mouSTer).
 - **1351 Mouse Recovery Watchdog:** Some USB-to-DB9 adapters (such as mouSTer in `1351` mode) can stop emitting POT pulses (sticking `< 0x18`, observed at `0x07/0x00`), especially after simultaneous L+R clicks. Once armed by `250 ms` of continuous valid 1351 readings (`0x20..0xE0`), if both axes remain `< 0x18` for `0.5 s` while the OSD is closed and mouse buttons stay released for `100 ms`, the core power-cycles the shared MEGA65 R6 DB9 `+5V` rail for `400 ms` and blanks inputs during up to `3 s` of adapter recovery (capped at 3 consecutive attempts per `10 s` of healthy operation). Open/unplugged ports (`0xFF/0xFF`), joysticks, and `Amiga` mode never trigger it.
 - **Memory Card 1:** `128 KiB` local BRAM store with SD persistence.
@@ -13,7 +13,7 @@ PlayStation 1 (PSX) FPGA core for the **MEGA65 R6**, ported from [PSX_MiSTer](ht
 ## Limitations / What Is Still Missing
 
 - **MEGA65 R6 only:** Uses the R6 U44 SDRAM + HyperRAM split architecture; R3/R3A/R4/R5 boards are unsupported.
-- **Early Beta:** Primarily tested with 2D/FMV titles over VGA; 3D performance/compatibility, HDMI, PAL/NTSC edge cases, LibCrypt `.sbi` discs, and additional BIOS versions need community testing.
+- **Early Beta:** Primarily tested with 2D/FMV titles over VGA (PAL timing currently runs in 60 Hz VGA-safe mode with 240 visible lines); 3D performance/compatibility, HDMI, PAL/NTSC edge cases, LibCrypt `.sbi` discs, and additional BIOS versions need community testing.
 - **Unsupported Features:** No direct `.cue`/`.bin`/`.chd` loading on the MEGA65 (PC conversion to `.p65` required), no multi-disc playlist UI yet (`Load CD (.p65)` swaps discs via automatic lid pulse), no DualShock analog sticks over DB9, and no external PMOD controller adapters yet.
 
 ## Quick Start

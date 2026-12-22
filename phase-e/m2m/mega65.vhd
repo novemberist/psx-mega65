@@ -533,7 +533,7 @@ begin
    qnice_osm_cfg_scaling_o <= (others => '1');
    qnice_ascal_mode_o      <= "10" when qnice_osm_control_i(C_MENU_HDMI_SHARP) = '1' else "00";
    qnice_ascal_polyphase_o <= qnice_osm_control_i(C_MENU_CRT_EMULATION);
-   qnice_ascal_triplebuf_o <= '0';
+   qnice_ascal_triplebuf_o <= '1';
    qnice_flip_joyports_o   <= qnice_osm_control_i(C_MENU_FLIP_JOYPORTS);
 
    core_specific_devices : process(all)
