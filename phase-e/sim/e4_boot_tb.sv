@@ -183,7 +183,11 @@ module e4_boot_tb #(
     wire [7:0]  video_r, video_g, video_b;
     wire [15:0] audio_left, audio_right;
     wire        audio_valid;
-    wire        activity_led, ctrl_initialized;
+    wire        activity_led, ctrl_initialized, db9_5v_disable;
+    always @(posedge clk1x) begin
+        if (!rst1x && db9_5v_disable)
+            $fatal(1, "Unexpected db9_5v_disable in e4_boot_tb");
+    end
 
     reg         osd_open = 1'b0;
     reg  [6:0]  kb_key_num = 7'd1; // Return (Start)
@@ -263,6 +267,7 @@ module e4_boot_tb #(
         .pot2_y_i           (8'hFF),
         .activity_led_o     (activity_led),
         .ctrl_initialized_o (ctrl_initialized),
+        .db9_5v_disable_o   (db9_5v_disable),
         .sdram_clk_o        (sdram_clk),
         .sdram_cke_o        (sdram_cke),
         .sdram_ras_n_o      (sdram_ras_n),

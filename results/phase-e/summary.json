@@ -35,6 +35,7 @@
     "btns": "ok",
     "dbg": "ok",
     "lock": "ok",
+    "wdt": "ok",
     "all_passed": true
   },
   "e1_vram_bridge": {
@@ -110,18 +111,18 @@
     "routed_dcp": "build/phase-e/vivado/mega65_r6_routed.dcp",
     "bitstream_generated": false,
     "timing": {
-      "wns_ns": 0.091,
+      "wns_ns": 0.123,
       "tns_ns": 0.0,
       "tns_failing_endpoints": 0,
-      "tns_total_endpoints": 133875,
-      "whs_ns": 0.026,
+      "tns_total_endpoints": 134195,
+      "whs_ns": 0.036,
       "ths_ns": 0.0,
       "ths_failing_endpoints": 0,
-      "ths_total_endpoints": 132741,
+      "ths_total_endpoints": 133061,
       "wpws_ns": 0.264,
       "tpws_ns": 0.0,
       "tpws_failing_endpoints": 0,
-      "tpws_total_endpoints": 47148
+      "tpws_total_endpoints": 47257
     },
     "endpoints": {
       "reg_violations_max": 0,
@@ -133,21 +134,21 @@
       "u44_out_max_ns": 3.573,
       "u44_out_min_ns": 0.562,
       "domains_ns": {
-        "clk": {"max": 2.232, "min": 0.105},
-        "qnice_clk": {"max": 1.099, "min": 0.036},
-        "hr_clk": {"max": 0.772, "min": 0.088},
-        "audio_clk": {"max": 62.102, "min": 0.051},
-        "hdmi_clk": {"max": 2.526, "min": 0.066},
-        "psx1": {"max": 4.426, "min": 0.048},
-        "psx2": {"max": 1.373, "min": 0.026},
-        "psx3": {"max": 2.815, "min": 0.036},
-        "pixel": {"max": 7.771, "min": 0.062},
-        "u44_logic": {"max": 1.321, "min": 0.099}
+        "clk": {"max": 2.535, "min": 0.127},
+        "qnice_clk": {"max": 1.177, "min": 0.036},
+        "hr_clk": {"max": 3.932, "min": 0.049},
+        "audio_clk": {"max": 62.506, "min": 0.101},
+        "hdmi_clk": {"max": 2.012, "min": 0.063},
+        "psx1": {"max": 6.045, "min": 0.036},
+        "psx2": {"max": 0.980, "min": 0.055},
+        "psx3": {"max": 2.780, "min": 0.080},
+        "pixel": {"max": 7.122, "min": 0.047},
+        "u44_logic": {"max": 1.547, "min": 0.078}
       }
     },
     "routing": {
-      "routable_nets": 99796,
-      "fully_routed_nets": 99796,
+      "routable_nets": 100076,
+      "fully_routed_nets": 100076,
       "routing_errors": 0
     },
     "bus_skew": {
@@ -160,13 +161,13 @@
       "critical_warnings": 0
     },
     "p1_hardening": {
-      "u44_logic_wns_ns": 1.321,
+      "u44_logic_wns_ns": 1.547,
       "reqp_1580": 0,
       "reqp_1839": 0,
       "reqp_1840": 0,
       "vivado_12_4739": 0,
-      "sdcard_clk_wns_ns": 2.666,
-      "sdcard_clk_whs_ns": 0.239,
+      "sdcard_clk_wns_ns": 2.437,
+      "sdcard_clk_whs_ns": 0.260,
       "sd_ports_unconstrained_high": 0,
       "sd_cd_cdc1": 0,
       "ascal_lutar1": 0,
@@ -201,8 +202,8 @@
       }
     },
     "utilization": {
-      "slice_luts": {"used": 57869, "avail": 133800, "pct": 43.25},
-      "slice_registers": {"used": 43239, "avail": 267600, "pct": 16.16},
+      "slice_luts": {"used": 58000, "avail": 133800, "pct": 43.35},
+      "slice_registers": {"used": 43348, "avail": 267600, "pct": 16.20},
       "bram_tiles": {"used": 323.5, "avail": 365, "pct": 88.63},
       "ramb36": {"used": 299},
       "ramb18": {"used": 49},
@@ -212,27 +213,27 @@
       "bufgctrl": {"used": 20, "avail": 32, "pct": 62.5}
     },
     "hierarchy": {
-      "core": {"luts": 43419, "ffs": 31088, "ramb36": 252, "ramb18": 32, "dsps": 103},
-      "u_psx": {"luts": 37777, "ffs": 24713, "ramb36": 71, "ramb18": 31, "dsps": 100},
-      "u_spu_local": {"luts": 69, "ffs": 4, "ramb36": 112, "ramb18": 0, "dsps": 0},
+      "core": {"luts": 43539, "ffs": 31197, "ramb36": 252, "ramb18": 32, "dsps": 103},
+      "u_psx": {"luts": 37781, "ffs": 24713, "ramb36": 71, "ramb18": 31, "dsps": 100},
+      "u_spu_local": {"luts": 70, "ffs": 4, "ramb36": 112, "ramb18": 0, "dsps": 0},
       "u_memcard_store": {"luts": 156, "ffs": 208, "ramb36": 32, "ramb18": 0, "dsps": 0},
       "u_cd_ring": {"luts": 832, "ffs": 1344, "ramb36": 19, "ramb18": 0, "dsps": 2},
-      "u_audio": {"luts": 374, "ffs": 468, "ramb36": 18, "ramb18": 1, "dsps": 1},
-      "u_qnice_bridge": {"luts": 1669, "ffs": 1852, "ramb36": 0, "ramb18": 0, "dsps": 0},
+      "u_audio": {"luts": 373, "ffs": 468, "ramb36": 18, "ramb18": 1, "dsps": 1},
+      "u_qnice_bridge": {"luts": 1663, "ffs": 1852, "ramb36": 0, "ramb18": 0, "dsps": 0},
       "u_vram_bridge": {"luts": 344, "ffs": 482, "ramb36": 0, "ramb18": 0, "dsps": 0},
-      "u_cpu_bridge": {"luts": 520, "ffs": 695, "ramb36": 0, "ramb18": 0, "dsps": 0},
-      "u_sdram_phy": {"luts": 398, "ffs": 520, "ramb36": 0, "ramb18": 0, "dsps": 0},
-      "u_video_tap": {"luts": 128, "ffs": 187, "ramb36": 0, "ramb18": 0, "dsps": 0},
-      "u_mouse_decoder": {"luts": 145, "ffs": 142, "ramb36": 0, "ramb18": 0, "dsps": 0},
-      "u_pad_mapper": {"luts": 754, "ffs": 303, "ramb36": 0, "ramb18": 0, "dsps": 0},
-      "i_framework": {"luts": 14412, "ffs": 12092, "ramb36": 47, "ramb18": 17, "dsps": 58}
+      "u_cpu_bridge": {"luts": 519, "ffs": 695, "ramb36": 0, "ramb18": 0, "dsps": 0},
+      "u_sdram_phy": {"luts": 401, "ffs": 520, "ramb36": 0, "ramb18": 0, "dsps": 0},
+      "u_video_tap": {"luts": 127, "ffs": 187, "ramb36": 0, "ramb18": 0, "dsps": 0},
+      "u_mouse_decoder": {"luts": 265, "ffs": 251, "ramb36": 0, "ramb18": 0, "dsps": 0},
+      "u_pad_mapper": {"luts": 755, "ffs": 303, "ramb36": 0, "ramb18": 0, "dsps": 0},
+      "i_framework": {"luts": 14425, "ffs": 12092, "ramb36": 47, "ramb18": 17, "dsps": 58}
     }
   },
   "xc7a200t_headroom": {
-    "luts_free": 75931,
-    "luts_free_pct": 56.75,
-    "ffs_free": 224361,
-    "ffs_free_pct": 83.84,
+    "luts_free": 75800,
+    "luts_free_pct": 56.65,
+    "ffs_free": 224252,
+    "ffs_free_pct": 83.80,
     "bram_tiles_free": 41.5,
     "bram_tiles_free_pct": 11.37,
     "dsps_free": 579,

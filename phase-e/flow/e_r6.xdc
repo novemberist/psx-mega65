@@ -34,3 +34,6 @@ set_input_delay  -clock sdcard_clk -max 12.0 $sd_in
 set_input_delay  -clock sdcard_clk -min  0.0 $sd_in
 set_false_path -from [get_ports {sd_cd_i sd2_cd_i}]
 
+# Async MEGA65 R6 DB9 +5V watchdog power-cycle output (EN_5V_JOY_N)
+set_false_path -to [get_ports {joystick_5v_disable_o}]
+

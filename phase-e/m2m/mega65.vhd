@@ -92,6 +92,7 @@ port (
    main_reset_core_i       : in  std_logic;
    main_pause_core_i       : in  std_logic;
    main_osd_open_i         : in  std_logic;
+   db9_5v_disable_o        : out std_logic;
    main_osm_control_i      : in  std_logic_vector(255 downto 0);
    main_qnice_gp_reg_i     : in  std_logic_vector(255 downto 0);
    main_audio_left_o       : out signed(15 downto 0);
@@ -282,6 +283,7 @@ architecture synthesis of MEGA65_Core is
          pot2_y_i           : in    std_logic_vector(7 downto 0);
          activity_led_o     : out   std_logic;
          ctrl_initialized_o : out   std_logic;
+         db9_5v_disable_o   : out   std_logic;
          sdram_clk_o        : out   std_logic;
          sdram_cke_o        : out   std_logic;
          sdram_ras_n_o      : out   std_logic;
@@ -450,6 +452,7 @@ begin
          pot2_y_i           => main_pot2_y_i,
          activity_led_o     => activity_led,
          ctrl_initialized_o => ctrl_init_unused,
+         db9_5v_disable_o   => db9_5v_disable_o,
          sdram_clk_o        => sdram_clk_o,
          sdram_cke_o        => sdram_cke_o,
          sdram_ras_n_o      => sdram_ras_n_o,

@@ -1,7 +1,8 @@
 // Unit testbench for e1_mouse_decoder: verifies 1351 proportional POT decoding
 // (including 7-bit wraparound, +/-1 dither rejection, 1-cycle CDC glitch immunity,
 // full-range 0x00/0xFF wraparound, L/R buttons, debug telemetry), Amiga quadrature X/Y
-// decoding and POTX right button, DB9/PSX port selection, Joy1 masking, and pad_menu_lock.
+// decoding and POTX right button, 1351 DB9 +5V recovery watchdog, DB9/PSX port selection,
+// Joy1 masking, and pad_menu_lock.
 module e1_mouse_tb;
     reg clk1x;
     initial clk1x = 1'b0;
@@ -19,10 +20,20 @@ module e1_mouse_tb;
     reg  [7:0] pot2_x = 8'hFF - 8'h80, pot2_y = 8'hFF - 8'h80;
 
     wire       mouse_port1_en, mouse_port2_en, mouse_event, mouse_left, mouse_right, mask_joy1;
+    wire       db9_5v_disable;
     wire [8:0] mouse_x, mouse_y;
     wire [15:0] dbg_pot_xy, dbg_mouse_stat;
 
-    e1_mouse_decoder #(.AMIGA_FLUSH_BITS(6)) dut (
+    e1_mouse_decoder #(
+        .AMIGA_FLUSH_BITS  (6),
+        .WDT_ARM_CYCLES    (27'd40),
+        .WDT_DETECT_CYCLES (27'd80),
+        .WDT_REL_CYCLES    (27'd16),
+        .WDT_OFF_CYCLES    (27'd32),
+        .WDT_RECOVER_MIN   (27'd24),
+        .WDT_RECOVER_MAX   (27'd96),
+        .WDT_HEALTHY_CYCLES(29'd120)
+    ) dut (
         .clk1x            (clk1x),
         .rst1x            (rst1x),
         .pad_menu_lock_i  (pad_menu_lock),
@@ -51,6 +62,7 @@ module e1_mouse_tb;
         .mouse_x_o        (mouse_x),
         .mouse_y_o        (mouse_y),
         .mask_joy1_o      (mask_joy1),
+        .db9_5v_disable_o (db9_5v_disable),
         .dbg_pot_xy_o     (dbg_pot_xy),
         .dbg_mouse_stat_o (dbg_mouse_stat)
     );
@@ -84,6 +96,12 @@ module e1_mouse_tb;
             repeat (20) @(posedge clk1x);
         end
     endtask
+
+    reg         chk_no_wdt = 1'b1;
+    always @(posedge clk1x) begin
+        if (!rst1x && chk_no_wdt && db9_5v_disable)
+            $fatal(1, "Unexpected db9_5v_disable pulse during non-WDT test phase");
+    end
 
     integer base_evt;
 
@@ -206,7 +224,208 @@ module e1_mouse_tb;
                    evt_cnt - base_evt, $signed(mouse_x), $signed(mouse_y));
         end
 
-        $display("PASS e1_mouse pot1351=ok cdc_glitch=ok wrap=ok jitter=ok amiga_quad=ok btns=ok dbg=ok lock=ok");
+        // 4. 1351 DB9 +5V recovery watchdog tests
+        chk_no_wdt <= 1'b0;
+        @(negedge clk1x);
+        mouse_hw_mode  <= 2'd1;
+        mouse_psx_port <= 2'd1;
+        mouse_db9_port <= 1'b0;
+        joy1_fire_n    <= 1'b1;
+        joy1_up_n      <= 1'b1;
+        joy2_fire_n    <= 1'b1;
+        joy2_up_n      <= 1'b1;
+
+        // 4a. Unarmed 1351 mode stuck at 0x07/0x00 AND brief valid glitch (< WDT_ARM_CYCLES) must NOT arm/trip
+        set_raw_pot1(8'h07, 8'h00);
+        repeat (120) begin
+            @(posedge clk1x);
+            if (db9_5v_disable) $fatal(1, "Unarmed watchdog tripped on 0x07/0x00");
+        end
+        set_raw_pot1(8'h80, 8'h80); // 20 cycles total (< 16 + 40 = 56 cycles needed)
+        set_raw_pot1(8'h07, 8'h00);
+        repeat (120) begin
+            @(posedge clk1x);
+            if (db9_5v_disable) $fatal(1, "Brief POT glitch armed watchdog prematurely");
+        end
+
+        // 4b. Sustain valid 1351 (> WDT_ARM_CYCLES) -> open port 0xFF/0xFF must NOT trip
+        set_raw_pot1(8'h80, 8'h80);
+        repeat (60) @(posedge clk1x);
+        set_raw_pot1(8'hFF, 8'hFF);
+        repeat (120) begin
+            @(posedge clk1x);
+            if (db9_5v_disable) $fatal(1, "Watchdog tripped on open port 0xFF/0xFF");
+        end
+
+        // 4c. Stuck 0x07/0x00 while buttons held OR pad_menu_lock=1 must NOT trip; wait WDT_REL_CYCLES after release
+        set_raw_pot1(8'h80, 8'h80);
+        repeat (60) @(posedge clk1x);
+        @(negedge clk1x);
+        joy1_fire_n <= 1'b0;
+        joy1_up_n   <= 1'b0;
+        set_raw_pot1(8'h07, 8'h00);
+        repeat (120) begin
+            @(posedge clk1x);
+            if (db9_5v_disable) $fatal(1, "Watchdog tripped while buttons held");
+        end
+        @(negedge clk1x);
+        joy1_fire_n   <= 1'b1;
+        joy1_up_n     <= 1'b1;
+        pad_menu_lock <= 1'b1;
+        repeat (60) begin
+            @(posedge clk1x);
+            if (db9_5v_disable) $fatal(1, "Watchdog tripped while pad_menu_lock=1");
+        end
+        @(negedge clk1x);
+        pad_menu_lock <= 1'b0;
+        // Must wait >= WDT_REL_CYCLES (16) before asserting db9_5v_disable
+        repeat (10) begin
+            @(posedge clk1x);
+            if (db9_5v_disable) $fatal(1, "Watchdog tripped before WDT_REL_CYCLES elapsed");
+        end
+        begin : wdt_p1_off_chk
+            integer wait_cyc, off_cyc;
+            wait_cyc = 0;
+            while (!db9_5v_disable && wait_cyc < 30) begin
+                @(posedge clk1x);
+                wait_cyc = wait_cyc + 1;
+            end
+            if (!db9_5v_disable) $fatal(1, "Watchdog failed to trip after button+OSD release");
+            off_cyc = 0;
+            while (db9_5v_disable && off_cyc < 60) begin
+                @(posedge clk1x);
+                off_cyc = off_cyc + 1;
+            end
+            if (db9_5v_disable || off_cyc < 30 || off_cyc > 36)
+                $fatal(1, "Watchdog off pulse width out of range: %0d", off_cyc);
+        end
+        // Finish recovery via valid POT return
+        set_raw_pot1(8'h80, 8'h80);
+        repeat (40) @(posedge clk1x);
+
+        // 4d. DB9 Port 2 trip: verify mask_joy1=1 during WDT_OFF & WDT_RECOVER, recover hold until valid+released, no cursor jump
+        @(negedge clk1x);
+        mouse_db9_port <= 1'b1;
+        set_raw_pot2(8'h80, 8'h80);
+        repeat (60) @(posedge clk1x);
+        if (mask_joy1) $fatal(1, "mask_joy1 unexpectedly 1 on idle DB9 Port 2");
+        set_raw_pot2(8'h07, 8'h00);
+        begin : wdt_p2_chk
+            integer wait_cyc;
+            wait_cyc = 0;
+            while (!db9_5v_disable && wait_cyc < 140) begin
+                @(posedge clk1x);
+                wait_cyc = wait_cyc + 1;
+            end
+            if (!db9_5v_disable) $fatal(1, "DB9 Port 2 watchdog did not trip");
+            if (!mask_joy1) $fatal(1, "K2: mask_joy1 not asserted during DB9 Port 2 WDT_OFF");
+            // Wait past WDT_OFF_CYCLES (32) -> WDT_RECOVER
+            while (db9_5v_disable) @(posedge clk1x);
+            if (!mask_joy1) $fatal(1, "K2: mask_joy1 dropped during DB9 Port 2 WDT_RECOVER");
+            // Hold stuck + past WDT_RECOVER_MIN (24): mask_joy1 must remain 1 until valid POT returns
+            repeat (35) begin
+                @(posedge clk1x);
+                if (!mask_joy1) $fatal(1, "M1: exited WDT_RECOVER early while still stuck");
+            end
+            // Return valid POT with button pressed -> still in WDT_RECOVER until button released
+            @(negedge clk1x);
+            joy2_fire_n <= 1'b0;
+            set_raw_pot2(8'h80, 8'h80);
+            repeat (10) @(posedge clk1x);
+            if (!mask_joy1 || mouse_left) $fatal(1, "M1: button unmasked before release in WDT_RECOVER");
+            @(negedge clk1x);
+            joy2_fire_n <= 1'b1;
+            @(posedge clk1x);
+            @(posedge clk1x);
+            if (mask_joy1) $fatal(1, "Did not exit WDT_RECOVER to WDT_IDLE after valid+released");
+        end
+        // Verify ZERO phantom jump on re-seed at 0x80/0x80, then clean +8 X motion
+        base_evt = evt_cnt;
+        repeat (5) @(posedge clk1x);
+        if (evt_cnt != base_evt) $fatal(1, "Phantom cursor event on WDT_RECOVER exit");
+        set_raw_pot2(8'h88, 8'h80);
+        if (evt_cnt != base_evt + 1 || $signed(mouse_x) !== 9'sd8)
+            $fatal(1, "1351 move after Port 2 watchdog recovery failed evt=%0d x=%0d",
+                   evt_cnt - base_evt, $signed(mouse_x));
+
+        // 4e. Switching to HW_AMIGA mid-WDT_OFF completes full WDT_OFF_CYCLES (no runt pulse, M3)
+        @(negedge clk1x);
+        mouse_db9_port <= 1'b0;
+        set_raw_pot1(8'h80, 8'h80);
+        repeat (60) @(posedge clk1x);
+        set_raw_pot1(8'h07, 8'h00);
+        begin : wdt_no_runt_chk
+            integer wait_cyc, rem_cyc;
+            wait_cyc = 0;
+            while (!db9_5v_disable && wait_cyc < 140) begin
+                @(posedge clk1x);
+                wait_cyc = wait_cyc + 1;
+            end
+            if (!db9_5v_disable) $fatal(1, "Watchdog did not trip for no-runt test");
+            repeat (5) @(posedge clk1x);
+            @(negedge clk1x);
+            mouse_hw_mode <= 2'd2; // Switch to HW_AMIGA after 5 cycles of WDT_OFF
+            rem_cyc = 0;
+            while (db9_5v_disable && rem_cyc < 60) begin
+                @(posedge clk1x);
+                rem_cyc = rem_cyc + 1;
+            end
+            if (db9_5v_disable || rem_cyc < 24 || rem_cyc > 30)
+                $fatal(1, "M3: WDT_OFF cut short or hung on HW_AMIGA switch: rem=%0d still=%b", rem_cyc, db9_5v_disable);
+            if (!mask_joy1) $fatal(1, "mask_joy1 dropped in HW_AMIGA DB9 Port 1");
+            @(negedge clk1x);
+            mouse_hw_mode <= 2'd0;
+            @(posedge clk1x);
+            if (mask_joy1) $fatal(1, "mask_joy1 stayed 1 after switching to HW_OFF");
+        end
+
+        // 4f. Max 3 consecutive trips without healthy operation (M1), then healthy interval resets trip counter
+        @(negedge clk1x);
+        mouse_hw_mode <= 2'd1;
+        begin : wdt_cap_chk
+            integer t, wait_cyc;
+            // Trip 1 (fails recovery -> hits WDT_RECOVER_MAX)
+            // Trip 2 & 3 (succeed arming briefly < WDT_HEALTHY_CYCLES, then stick again)
+            for (t = 0; t < 3; t = t + 1) begin
+                set_raw_pot1(8'h80, 8'h80);
+                repeat (45) @(posedge clk1x); // Arms (40), well below WDT_HEALTHY_CYCLES (120)
+                set_raw_pot1(8'h07, 8'h00);
+                wait_cyc = 0;
+                while (!db9_5v_disable && wait_cyc < 140) begin
+                    @(posedge clk1x);
+                    wait_cyc = wait_cyc + 1;
+                end
+                if (!db9_5v_disable) $fatal(1, "Cap test trip %0d failed", t + 1);
+                // Let WDT_OFF (32) + WDT_RECOVER_MAX (96) complete while stuck
+                repeat (150) @(posedge clk1x);
+                if (db9_5v_disable) $fatal(1, "db9_5v_disable stuck high in cap test %0d", t + 1);
+            end
+            // 4th attempt after brief arm must be BLOCKED (trip_cnt == 3)
+            set_raw_pot1(8'h80, 8'h80);
+            repeat (45) @(posedge clk1x);
+            set_raw_pot1(8'h07, 8'h00);
+            repeat (140) begin
+                @(posedge clk1x);
+                if (db9_5v_disable) $fatal(1, "M1: 4th consecutive trip was not blocked");
+            end
+            // Sustained healthy interval (> WDT_HEALTHY_CYCLES = 120) resets trip_cnt and allows tripping again
+            set_raw_pot1(8'h80, 8'h80);
+            repeat (140) @(posedge clk1x);
+            set_raw_pot1(8'h07, 8'h00);
+            wait_cyc = 0;
+            while (!db9_5v_disable && wait_cyc < 140) begin
+                @(posedge clk1x);
+                wait_cyc = wait_cyc + 1;
+            end
+            if (!db9_5v_disable) $fatal(1, "M1: healthy interval did not reset trip cap");
+            // Abort back to HW_OFF cleanly
+            @(negedge clk1x);
+            mouse_hw_mode <= 2'd0;
+            repeat (50) @(posedge clk1x);
+            if (db9_5v_disable) $fatal(1, "Watchdog failed to finish cleanly on HW_OFF");
+        end
+
+        $display("PASS e1_mouse pot1351=ok cdc_glitch=ok wrap=ok jitter=ok amiga_quad=ok btns=ok dbg=ok lock=ok wdt=ok");
         $display("ALL_E1_MOUSE_PASSED");
         $finish;
     end

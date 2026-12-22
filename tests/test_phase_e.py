@@ -76,6 +76,9 @@ class PhaseEFlowAndHygieneTest(unittest.TestCase):
         self.assertIn("tns_fail != 0", bld_txt)
         self.assertIn("file delete -force [file join $reports_dir done.txt] [file join $reports_dir endpoints.tsv]", bld_txt)
 
+        st_txt = (PHASE / "flow" / "stage_m2m.py").read_text()
+        self.assertIn("joystick_5v_disable_o <= core_db9_5v_disable", st_txt)
+
 
 class PhaseESimulationLogsTest(unittest.TestCase):
     def test_rtl_fixes_log(self):
@@ -106,6 +109,7 @@ class PhaseESimulationLogsTest(unittest.TestCase):
         self.assertEqual(kv["pot1351"], "ok")
         self.assertEqual(kv["amiga_quad"], "ok")
         self.assertEqual(kv["lock"], "ok")
+        self.assertEqual(kv["wdt"], "ok")
         self.assertIn("ALL_E1_MOUSE_PASSED", txt)
         summary = json.loads((RES / "summary.json").read_text())
         self.assertTrue(summary["e1_mouse"]["all_passed"])

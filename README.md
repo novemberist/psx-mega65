@@ -7,6 +7,7 @@ PlayStation 1 (PSX) FPGA core for the **MEGA65 R6**, ported from [PSX_MiSTer](ht
 - **BIOS & Disc Loading:** Boots user-supplied 512 KiB PS1 BIOS and `.p65` disc images from SD via extent-based CD streaming.
 - **Video & Audio:** Direct cold boot into the Sony boot logo (`240p`/`480i` via HyperRAM `ascal` scaler), VGA and HDMI output, `44.1 -> 48 kHz` SPU + CD-DA audio, and `HELP` for the M2M on-screen menu.
 - **Input:** Keyboard + DB9 Port 1 joystick (`Up`/`Down`/`Left`/`Right`/`Fire` -> D-Pad + `Cross`), interactive button remapping (`HELP -> Input & Mouse -> Remap Controls...`), and PlayStation Mouse (`SCPH-1030`) via DB9 Port 1 or 2 (`1351` proportional POT and `Amiga` quadrature modes, tested with mouSTer).
+- **1351 Mouse Recovery Watchdog:** Some USB-to-DB9 adapters (such as mouSTer in `1351` mode) can stop emitting POT pulses (sticking `< 0x18`, observed at `0x07/0x00`), especially after simultaneous L+R clicks. Once armed by `250 ms` of continuous valid 1351 readings (`0x20..0xE0`), if both axes remain `< 0x18` for `0.5 s` while the OSD is closed and mouse buttons stay released for `100 ms`, the core power-cycles the shared MEGA65 R6 DB9 `+5V` rail for `400 ms` and blanks inputs during up to `3 s` of adapter recovery (capped at 3 consecutive attempts per `10 s` of healthy operation). Open/unplugged ports (`0xFF/0xFF`), joysticks, and `Amiga` mode never trigger it.
 - **Memory Card 1:** `128 KiB` local BRAM store with SD persistence.
 
 ## Limitations / What Is Still Missing
@@ -17,7 +18,7 @@ PlayStation 1 (PSX) FPGA core for the **MEGA65 R6**, ported from [PSX_MiSTer](ht
 
 ## Quick Start
 
-1. **Install the core:** Flash `psx-mega65-r6-v0.1.0-beta.1.cor` to a MEGA65 R6 core slot, or load the `.bit` temporarily into volatile SRAM via JTAG.
+1. **Install the core:** Flash `psx-mega65-r6-*.cor` to a MEGA65 R6 core slot, or load the `.bit` temporarily into volatile SRAM via JTAG.
 2. **Add your PS1 BIOS:** Copy your own 512 KiB PS1 BIOS binary to the SD card as `/psx/bios.bin` (fallbacks: `/psx/scph5501.bin` or `/psx/scph1001.bin`).
 3. **Convert a disc image (PC, Python 3.10+ stdlib only):**
    ```bash

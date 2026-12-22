@@ -232,7 +232,8 @@ def patch_top_r6(path: Path) -> None:
         "   signal audio_pcm_l            : signed(15 downto 0);\n"
         "   signal audio_pcm_r            : signed(15 downto 0);\n"
         "   signal audio_pcm_en           : std_logic;\n"
-        "   signal main_osd_open          : std_logic;\n",
+        "   signal main_osd_open          : std_logic;\n"
+        "   signal core_db9_5v_disable    : std_logic;\n",
         "top_r6 signals",
     )
     text = replace_once(
@@ -279,13 +280,20 @@ def patch_top_r6(path: Path) -> None:
     )
     text = replace_once(
         text,
+        "   joystick_5v_disable_o <= '0'; -- Enable 5V power supply to joysticks\n",
+        "   joystick_5v_disable_o <= core_db9_5v_disable; -- 0: Enable 5V; 1: 1351 mouse WDT power-cycle\n",
+        "top_r6 db9 5v wdt",
+    )
+    text = replace_once(
+        text,
         "         main_reset_m2m_i        => main_reset_m2m  or main_qnice_reset or main_rst,\n"
         "         main_reset_core_i       => main_reset_core or main_qnice_reset,\n"
         "         main_pause_core_i       => main_qnice_pause,\n",
         "         main_reset_m2m_i        => main_reset_m2m  or main_qnice_reset,\n"
         "         main_reset_core_i       => main_reset_core or main_qnice_reset,\n"
         "         main_pause_core_i       => main_qnice_pause,\n"
-        "         main_osd_open_i         => main_osd_open,\n",
+        "         main_osd_open_i         => main_osd_open,\n"
+        "         db9_5v_disable_o        => core_db9_5v_disable,\n",
         "top_r6 CORE reset/osd",
     )
     text = replace_once(

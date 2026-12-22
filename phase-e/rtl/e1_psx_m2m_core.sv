@@ -83,9 +83,10 @@ module e1_psx_m2m_core #(
     input  wire [7:0]  pot2_x_i,
     input  wire [7:0]  pot2_y_i,
 
-    // Status LEDs (clk1x)
+    // Status LEDs & DB9 power control (clk1x)
     output wire        activity_led_o,
     output wire        ctrl_initialized_o,
+    output wire        db9_5v_disable_o,
 
     // Physical R6 U44 SDRAM pins
     output wire        sdram_clk_o,
@@ -215,6 +216,7 @@ module e1_psx_m2m_core #(
         .mouse_x_o        (mouse_x),
         .mouse_y_o        (mouse_y),
         .mask_joy1_o      (mask_joy1),
+        .db9_5v_disable_o (db9_5v_disable_o),
         .dbg_pot_xy_o     (dbg_pot_xy),
         .dbg_mouse_stat_o (dbg_mouse_stat)
     );
