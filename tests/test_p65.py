@@ -207,6 +207,145 @@ class ImageTest(unittest.TestCase):
             p65.pack(self.cue, self.image)
         self.assertEqual(p65.verify(self.image)[1], 3)
 
+    def _write_minimal_iso_disc(self, system_cnf_text, *, volume_id="PSXTEST"):
+        # 170 sectors in Track 1 (LBA 150..319): PVD @16, RootDir @18, SYSTEM.CNF @19
+        raw = bytearray(170 * 2352)
+        sync = b"\x00" + b"\xff" * 10 + b"\x00"
+        for sec in range(170):
+            abs_f = 150 + sec
+            m = p65.bcd(abs_f // 4500)
+            s = p65.bcd((abs_f // 75) % 60)
+            f = p65.bcd(abs_f % 75)
+            raw[sec * 2352 : sec * 2352 + 16] = sync + bytes((m, s, f, 2))
+        pvd_off = 16 * 2352 + 24
+        raw[pvd_off : pvd_off + 7] = b"\x01CD001\x01"
+        raw[pvd_off + 40 : pvd_off + 72] = volume_id.encode("ascii").ljust(32, b" ")
+        # Root directory record at offset 156: extent=18, size=2048
+        raw[pvd_off + 156] = 34
+        raw[pvd_off + 158 : pvd_off + 162] = (18).to_bytes(4, "little")
+        raw[pvd_off + 166 : pvd_off + 170] = (2048).to_bytes(4, "little")
+
+        # Root directory sector @18 containing SYSTEM.CNF;1 at extent 19
+        dir_off = 18 * 2352 + 24
+        name = b"SYSTEM.CNF;1"
+        rec_len = 33 + len(name)
+        cnf_bytes = system_cnf_text.encode("ascii")
+        raw[dir_off] = rec_len
+        raw[dir_off + 2 : dir_off + 6] = (19).to_bytes(4, "little")
+        raw[dir_off + 10 : dir_off + 14] = len(cnf_bytes).to_bytes(4, "little")
+        raw[dir_off + 32] = len(name)
+        raw[dir_off + 33 : dir_off + 33 + len(name)] = name
+
+        # SYSTEM.CNF contents @19
+        cnf_off = 19 * 2352 + 24
+        raw[cnf_off : cnf_off + len(cnf_bytes)] = cnf_bytes
+        self.data.write_bytes(raw)
+
+    def test_sbi_and_info_and_force_and_strict(self):
+        self._write_minimal_iso_disc("BOOT = cdrom:\\SLES_012.34;1\r\n", volume_id="PAL_GAME")
+        sbi = self.base / "game.sbi"
+        # Sector 14105 = 03:08:05 (bit 15, type 1 -> 10B), sector 16172 = 03:35:47 (bit 0, type 2 -> 3B)
+        sbi_data = bytearray(b"SBI\x00")
+        sbi_data += bytes([0x03, 0x08, 0x05, 0x01]) + bytes(10)
+        sbi_data += bytes([0x03, 0x35, 0x47, 0x02]) + bytes(3)
+        sbi.write_bytes(sbi_data)
+
+        runner = [sys.executable, "-B", str(Path(p65.__file__))]
+        res = subprocess.run(
+            runner + ["pack", str(self.cue), str(self.image), "--sbi", str(sbi), "--strict"],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(res.returncode, 0, res.stderr)
+        meta = p65.inspect_image(self.image)
+        self.assertEqual(meta["region"], 3)
+        self.assertEqual(meta["libcrypt_key"], 0x8001)
+        self.assertEqual(meta["volume_id"], "PAL_GAME")
+
+        info = subprocess.run(runner + ["info", str(self.image)], capture_output=True, text=True)
+        self.assertEqual(info.returncode, 0, info.stderr)
+        self.assertIn("region eu (3)", info.stdout)
+        self.assertIn("libcrypt 0x8001", info.stdout)
+        self.assertIn("volume_id=PAL_GAME", info.stdout)
+
+        # --force replaces existing image cleanly without leaving temp files
+        res2 = subprocess.run(
+            runner + ["pack", str(self.cue), str(self.image), "--region", "us", "--force"],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(res2.returncode, 0, res2.stderr)
+        self.assertEqual(p65.inspect_image(self.image)["region"], 2)
+        self.assertFalse((self.base / f".{self.image.name}.tmp").exists())
+
+        # --strict rejects Mode 1
+        self.cue.write_text(self.single.replace("MODE2/2352", "MODE1/2352"), encoding="utf-8")
+        res3 = subprocess.run(
+            runner + ["pack", str(self.cue), str(self.image), "--strict", "--force"],
+            capture_output=True,
+            text=True,
+        )
+        self.assertNotEqual(res3.returncode, 0)
+
+    def test_auto_region_detection_us_jp(self):
+        for serial, expected in (
+            ("SCUS_941.00", 2),
+            ("SLPS_010.57", 1),
+            ("SUBDIR\\SLES_012.34", 3),
+            ("UNKNOWN.EXE", 0),
+        ):
+            with self.subTest(serial=serial):
+                self._write_minimal_iso_disc(f"BOOT = cdrom:\\{serial};1\n")
+                p65.pack(self.cue, self.image, force=True, auto_detect_region=True)
+                self.assertEqual(p65.verify(self.image)[1], expected)
+
+    def test_force_input_guard_and_empty_sbi_warning(self):
+        runner = [sys.executable, "-B", str(Path(p65.__file__))]
+        for protected in (self.cue, self.data):
+            res = subprocess.run(
+                runner + ["pack", str(self.cue), str(protected), "--force"],
+                capture_output=True,
+                text=True,
+            )
+            self.assertNotEqual(res.returncode, 0)
+        empty_sbi = self.base / "empty.sbi"
+        empty_sbi.write_bytes(b"SBI\x00" + bytes([0x00, 0x03, 0x00, 0x01]) + bytes(10))
+        res_warn = subprocess.run(
+            runner + ["pack", str(self.cue), str(self.image), "--sbi", str(empty_sbi)],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(res_warn.returncode, 0, res_warn.stderr)
+        self.assertIn("matched zero LibCrypt sector pairs", res_warn.stderr)
+
+    def test_init_sd_non_overwriting(self):
+        sd_root = self.base / "sd"
+        sd_root.mkdir()
+        (sd_root / "psx").mkdir()
+        existing_cfg = sd_root / "psx" / "keys.cfg"
+        existing_cfg.write_bytes(b"P65K" + b"\x05" * 28)
+
+        runner = [sys.executable, "-B", str(Path(p65.__file__))]
+        res = subprocess.run(runner + ["init-sd", str(sd_root)], capture_output=True, text=True)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        mcd = sd_root / "psx" / "saves" / "card1.mcd"
+        self.assertEqual(mcd.stat().st_size, 128 * 1024)
+        self.assertEqual((sd_root / "psx" / "psxcfg").read_bytes(), bytes([0xFF] * 59))
+        self.assertEqual(existing_cfg.read_bytes(), b"P65K" + b"\x05" * 28)
+
+        # Legacy /psx/card1.mcd must not be shadowed by creating /psx/saves/card1.mcd,
+        # and stale 55-byte psxcfg emits a migration warning without overwriting.
+        sd_legacy = self.base / "sd_legacy"
+        (sd_legacy / "psx").mkdir(parents=True)
+        (sd_legacy / "psx" / "card1.mcd").write_bytes(b"\xAA" * (128 * 1024))
+        (sd_legacy / "psx" / "psxcfg").write_bytes(bytes(55))
+        res_leg = subprocess.run(runner + ["init-sd", str(sd_legacy)], capture_output=True, text=True)
+        self.assertEqual(res_leg.returncode, 0, res_leg.stderr)
+        self.assertFalse((sd_legacy / "psx" / "saves" / "card1.mcd").exists())
+        self.assertIn("legacy psx/card1.mcd exists", res_leg.stdout)
+        self.assertIn("expected 59 for beta.3", res_leg.stdout)
+        self.assertEqual((sd_legacy / "psx" / "psxcfg").stat().st_size, 55)
+
 
 if __name__ == "__main__":
     unittest.main()

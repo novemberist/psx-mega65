@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 --------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.2 (lin64) Build 6713330 Sat Nov 07 07:29:37 UTC 2026
-| Date         : Tue Dec 22 01:14:57 2026
+| Date         : Tue Dec 22 05:03:24 2026
 | Host         : fedora running 64-bit Arch Linux
 | Command      : report_clock_utilization -file /home/alex/Projects/psx-mega65/results/phase-e/vivado/e_r6_sdr110_bm3/route/clock-utilization.rpt
 | Design       : mega65_r6
@@ -73,18 +73,18 @@ Table of Contents
 +-----------+-----------+-----------------+------------+----------------+--------------+-------------------+-------------+-----------------+--------------+-------------------+---------------------------------------------------------+--------------------------------------------------+
 | Global Id | Source Id | Driver Type/Pin | Constraint | Site           | Clock Region | Load Clock Region | Clock Loads | Non-Clock Loads | Clock Period | Clock             | Driver Pin                                              | Net                                              |
 +-----------+-----------+-----------------+------------+----------------+--------------+-------------------+-------------+-----------------+--------------+-------------------+---------------------------------------------------------+--------------------------------------------------+
-| g0        | src0      | BUFG/O          | None       | BUFGCTRL_X0Y16 | n/a          |                 9 |       16625 |               0 |       29.526 | psx1              | CORE/u_psx_m2m/gen_clocks.u_clocks/core_clock/O         | CORE/u_psx_m2m/gen_clocks.u_clocks/clk1x         |
-| g1        | src1      | BUFG/O          | None       | BUFGCTRL_X0Y17 | n/a          |                 8 |       11637 |               0 |       14.763 | psx2              | CORE/u_psx_m2m/gen_clocks.u_clocks/gpu_clock/O          | CORE/u_psx_m2m/gen_clocks.u_clocks/clk2x         |
-| g2        | src2      | BUFG/O          | None       | BUFGCTRL_X0Y0  | n/a          |                 8 |        4741 |               0 |       20.000 | qnice_clk         | i_framework/i_clk_m2m/qnice_clk_bufg/O                  | i_framework/i_clk_m2m/qnice_clk_bufg_0           |
-| g3        | src3      | BUFGCTRL/O      | None       | BUFGCTRL_X0Y1  | n/a          |                 5 |        4249 |               0 |       13.468 | hdmi_clk          | i_framework/i_video_out_clock/U_BUFG_1/O                | i_framework/i_video_out_clock/clko               |
-| g3        | src4      | BUFGCTRL/O      | None       | BUFGCTRL_X0Y1  | n/a          |                 5 |        4249 |               0 |       13.468 | hdmi_clk          | i_framework/i_video_out_clock/U_BUFG_1/O                | i_framework/i_video_out_clock/clko               |
+| g0        | src0      | BUFG/O          | None       | BUFGCTRL_X0Y16 | n/a          |                10 |       16663 |               0 |       29.526 | psx1              | CORE/u_psx_m2m/gen_clocks.u_clocks/core_clock/O         | CORE/u_psx_m2m/gen_clocks.u_clocks/CLK           |
+| g1        | src1      | BUFG/O          | None       | BUFGCTRL_X0Y17 | n/a          |                 6 |       11637 |               0 |       14.763 | psx2              | CORE/u_psx_m2m/gen_clocks.u_clocks/gpu_clock/O          | CORE/u_psx_m2m/gen_clocks.u_clocks/gpu_clock_0   |
+| g2        | src2      | BUFG/O          | None       | BUFGCTRL_X0Y0  | n/a          |                 7 |        4743 |               0 |       20.000 | qnice_clk         | i_framework/i_clk_m2m/qnice_clk_bufg/O                  | i_framework/i_clk_m2m/qnice_clk_bufg_0           |
+| g3        | src3      | BUFGCTRL/O      | None       | BUFGCTRL_X0Y1  | n/a          |                 3 |        4249 |               0 |       13.468 | hdmi_clk          | i_framework/i_video_out_clock/U_BUFG_1/O                | i_framework/i_video_out_clock/clko               |
+| g3        | src4      | BUFGCTRL/O      | None       | BUFGCTRL_X0Y1  | n/a          |                 3 |        4249 |               0 |       13.468 | hdmi_clk          | i_framework/i_video_out_clock/U_BUFG_1/O                | i_framework/i_video_out_clock/clko               |
 | g4        | src3      | BUFGCTRL/O      | None       | BUFGCTRL_X0Y6  | n/a          |                 1 |           8 |               0 |        2.694 | tmds_clk          | i_framework/i_video_out_clock/U_BUFG_0/O                | i_framework/i_video_out_clock/clko_x5            |
-| g5        | src5      | BUFG/O          | None       | BUFGCTRL_X0Y2  | n/a          |                 3 |        3154 |               1 |       18.624 | pixel             | CORE/u_psx_m2m/gen_clocks.u_clocks/video_clock/O        | CORE/u_psx_m2m/gen_clocks.u_clocks/clkvid        |
-| g6        | src6      | BUFG/O          | None       | BUFGCTRL_X0Y3  | n/a          |                 3 |        1368 |               0 |        9.091 | u44_logic         | CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O        | CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf_0 |
-| g7        | src7      | BUFG/O          | None       | BUFGCTRL_X0Y4  | n/a          |                 6 |        1365 |               1 |       81.380 | audio_clk         | i_framework/i_clk_m2m/audio_clk_bufg/O                  | i_framework/i_clk_m2m/CLK                        |
-| g8        | src8      | BUFG/O          | None       | BUFGCTRL_X0Y5  | n/a          |                 3 |         872 |               0 |       10.000 | hr_clk            | i_framework/i_clk_m2m/hr_clk_bufg/O                     | i_framework/i_clk_m2m/hr_clk                     |
-| g9        | src9      | BUFG/O          | None       | BUFGCTRL_X0Y18 | n/a          |                 2 |         573 |               0 |        9.842 | psx3              | CORE/u_psx_m2m/gen_clocks.u_clocks/fast_clock/O         | CORE/u_psx_m2m/gen_clocks.u_clocks/clk3x         |
-| g10       | src10     | BUFG/O          | None       | BUFGCTRL_X0Y10 | n/a          |                 6 |         251 |               0 |       10.000 | clk               | u_clk100_bufg/O                                         | clk100_buf                                       |
+| g5        | src5      | BUFG/O          | None       | BUFGCTRL_X0Y2  | n/a          |                 6 |        3154 |               1 |       18.624 | pixel             | CORE/u_psx_m2m/gen_clocks.u_clocks/video_clock/O        | CORE/u_psx_m2m/gen_clocks.u_clocks/video_clock_0 |
+| g6        | src6      | BUFG/O          | None       | BUFGCTRL_X0Y3  | n/a          |                 4 |        1368 |               0 |        9.091 | u44_logic         | CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf/O        | CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf_0 |
+| g7        | src7      | BUFG/O          | None       | BUFGCTRL_X0Y4  | n/a          |                 8 |        1365 |               1 |       81.380 | audio_clk         | i_framework/i_clk_m2m/audio_clk_bufg/O                  | i_framework/i_clk_m2m/CLK                        |
+| g8        | src8      | BUFG/O          | None       | BUFGCTRL_X0Y5  | n/a          |                 4 |         872 |               0 |       10.000 | hr_clk            | i_framework/i_clk_m2m/hr_clk_bufg/O                     | i_framework/i_clk_m2m/hr_clk                     |
+| g9        | src9      | BUFG/O          | None       | BUFGCTRL_X0Y18 | n/a          |                 4 |         573 |               0 |        9.842 | psx3              | CORE/u_psx_m2m/gen_clocks.u_clocks/fast_clock/O         | CORE/u_psx_m2m/gen_clocks.u_clocks/fast_clock_0  |
+| g10       | src10     | BUFG/O          | None       | BUFGCTRL_X0Y10 | n/a          |                 5 |         251 |               0 |       10.000 | clk               | u_clk100_bufg/O                                         | clk100_buf                                       |
 | g11       | src11     | BUFG/O          | None       | BUFGCTRL_X0Y13 | n/a          |                 1 |           1 |               0 |       12.401 | bridge80          | CORE/u_psx_m2m/gen_clocks.u_clocks/intermediate_clock/O | CORE/u_psx_m2m/gen_clocks.u_clocks/bridge        |
 | g12       | src12     | BUFG/O          | None       | BUFGCTRL_X0Y11 | n/a          |                 1 |           1 |               0 |       50.000 | fb_a              | CORE/u_psx_m2m/gen_clocks.u_clocks/feedback_a/O         | CORE/u_psx_m2m/gen_clocks.u_clocks/loop_a        |
 | g13       | src13     | BUFG/O          | None       | BUFGCTRL_X0Y19 | n/a          |                 1 |           1 |               0 |       62.004 | fb_b              | CORE/u_psx_m2m/gen_clocks.u_clocks/feedback_b/O         | CORE/u_psx_m2m/gen_clocks.u_clocks/loop_b        |
@@ -108,8 +108,8 @@ Table of Contents
 | src0      | g0        | MMCME2_ADV/CLKOUT0  | None       | MMCME2_ADV_X0Y3 | X0Y3         |           1 |               0 |              29.526 | psx1              | CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKOUT0    | CORE/u_psx_m2m/gen_clocks.u_clocks/one_raw        |
 | src1      | g1        | MMCME2_ADV/CLKOUT1  | None       | MMCME2_ADV_X0Y3 | X0Y3         |           1 |               0 |              14.763 | psx2              | CORE/u_psx_m2m/gen_clocks.u_clocks/stage_b/CLKOUT1    | CORE/u_psx_m2m/gen_clocks.u_clocks/two_raw        |
 | src2      | g2        | PLLE2_ADV/CLKOUT0   | None       | PLLE2_ADV_X1Y0  | X1Y0         |           1 |               0 |              20.000 | qnice_clk         | i_framework/i_clk_m2m/i_clk_qnice/CLKOUT0             | i_framework/i_clk_m2m/qnice_clk_mmcm              |
-| src3      | g3        | FDRE/Q              | None       | SLICE_X84Y148   | X1Y2         |           2 |               1 |              20.000 | div_clk           | i_framework/i_video_out_clock/clki_div_reg/Q          | i_framework/i_video_out_clock/I0                  |
-| src3      | g4        | FDRE/Q              | None       | SLICE_X84Y148   | X1Y2         |           2 |               1 |              20.000 | div_clk           | i_framework/i_video_out_clock/clki_div_reg/Q          | i_framework/i_video_out_clock/I0                  |
+| src3      | g3        | FDRE/Q              | None       | SLICE_X84Y146   | X1Y2         |           2 |               1 |              20.000 | div_clk           | i_framework/i_video_out_clock/clki_div_reg/Q          | i_framework/i_video_out_clock/I0                  |
+| src3      | g4        | FDRE/Q              | None       | SLICE_X84Y146   | X1Y2         |           2 |               1 |              20.000 | div_clk           | i_framework/i_video_out_clock/clki_div_reg/Q          | i_framework/i_video_out_clock/I0                  |
 | src4      | g3        | MMCME2_ADV/CLKOUT1  | None       | MMCME2_ADV_X1Y0 | X1Y0         |           0 |               0 |              13.468 | hdmi_clk          | i_framework/i_video_out_clock/MMCM/CLKOUT1            | i_framework/i_video_out_clock/clko_u              |
 | src5      | g5        | MMCME2_ADV/CLKOUT0  | None       | MMCME2_ADV_X0Y1 | X0Y1         |           1 |               0 |              18.624 | pixel             | CORE/u_psx_m2m/gen_clocks.u_clocks/stage_v/CLKOUT0    | CORE/u_psx_m2m/gen_clocks.u_clocks/video_raw      |
 | src6      | g6        | MMCME2_ADV/CLKOUT0  | None       | MMCME2_ADV_X1Y2 | X1Y2         |           1 |               0 |               9.091 | u44_logic         | CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.u_mmcm/CLKOUT0  | CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clk_raw     |
@@ -137,7 +137,7 @@ Table of Contents
 +----------+-----------------+------------+-------------------+--------------+-------------+-----------------+--------------+------------+----------------------------------------------------------------------+----------------------------------------------------------------+
 | Local Id | Driver Type/Pin | Constraint | Site/BEL          | Clock Region | Clock Loads | Non-Clock Loads | Clock Period | Clock      | Driver Pin                                                           | Net                                                            |
 +----------+-----------------+------------+-------------------+--------------+-------------+-----------------+--------------+------------+----------------------------------------------------------------------+----------------------------------------------------------------+
-| 0        | FDRE/Q          | PBlock     | SLICE_X73Y191/AFF | X0Y3         |         237 |               1 |       40.000 | sdcard_clk | i_framework/i_qnice_wrapper/QNICE_SOC/sd_card/Slow_Clock_25MHz_reg/Q | i_framework/i_qnice_wrapper/QNICE_SOC/sd_card/Slow_Clock_25MHz |
+| 0        | FDRE/Q          | PBlock     | SLICE_X68Y183/AFF | X0Y3         |         237 |               1 |       40.000 | sdcard_clk | i_framework/i_qnice_wrapper/QNICE_SOC/sd_card/Slow_Clock_25MHz_reg/Q | i_framework/i_qnice_wrapper/QNICE_SOC/sd_card/Slow_Clock_25MHz |
 +----------+-----------------+------------+-------------------+--------------+-------------+-----------------+--------------+------------+----------------------------------------------------------------------+----------------------------------------------------------------+
 * Local Clocks in this context represents only clocks driven by non-global buffers
 ** Clock Loads column represents cell count of net connects that connect to a clock pin. Internal cell leaf pins are not considered
@@ -147,22 +147,22 @@ Table of Contents
 5. Clock Regions: Key Resource Utilization
 ------------------------------------------
 
-+-------------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+
-|                   | Global Clock |     BUFRs    |    BUFMRs    |    BUFIOs    |     MMCM     |      PLL     |      GT      |      PCI     |    ILOGIC    |    OLOGIC    |      FF      |     LUTM     |    RAMB18    |    RAMB36    |    DSP48E2   |
-+-------------------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+
-| Clock Region Name | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail |
-+-------------------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+
-| X0Y0              |    3 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    0 |     1 |    0 |     1 |    0 |     4 |    0 |     0 |    0 |    50 |    0 |    50 | 2991 |  2700 |  902 |   800 |    0 |    60 |   30 |    30 |   30 |    60 |
-| X1Y0              |    4 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    1 |     1 |    1 |     1 |    0 |     4 |    0 |     0 |    0 |    50 |    0 |    50 | 1310 |  2500 |  428 |   800 |    3 |    40 |   13 |    20 |    9 |    40 |
-| X0Y1              |    6 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    1 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    0 |    50 | 8633 |  4200 | 2939 |  1400 |    0 |   100 |   47 |    50 |   17 |   100 |
-| X1Y1              |    6 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    1 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    0 |    50 | 5906 |  4000 | 2151 |  1400 |    5 |    80 |   31 |    40 |   22 |    80 |
-| X0Y2              |    9 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    1 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    0 |    50 | 9269 |  3600 | 3513 |  1400 |    1 |   100 |   47 |    50 |   18 |   100 |
-| X1Y2              |   11 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    1 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |   16 |    50 |   61 |    50 | 6960 |  4000 | 2316 |  1400 |    2 |    80 |   33 |    40 |    5 |    80 |
-| X0Y3              |   10 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    1 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    0 |    50 | 5180 |  3600 | 2200 |  1400 |    6 |   100 |   44 |    50 |   31 |   100 |
-| X1Y3              |    7 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    0 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    2 |    50 | 2943 |  4000 | 1194 |  1400 |    2 |    80 |   36 |    40 |    7 |    80 |
-| X0Y4              |    6 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    0 |     1 |    0 |     1 |    0 |     4 |    0 |     1 |    0 |    50 |   21 |    50 |  234 |  2550 |   55 |   750 |    0 |    50 |    9 |    25 |    0 |    60 |
-| X1Y4              |    1 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    0 |     1 |    0 |     1 |    0 |     4 |    0 |     0 |    0 |    50 |    0 |    50 |    0 |  2500 |    0 |   800 |    0 |    40 |    9 |    20 |    0 |    40 |
-+-------------------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+
++-------------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+---------------+--------------+--------------+--------------+--------------+
+|                   | Global Clock |     BUFRs    |    BUFMRs    |    BUFIOs    |     MMCM     |      PLL     |      GT      |      PCI     |    ILOGIC    |    OLOGIC    |       FF      |     LUTM     |    RAMB18    |    RAMB36    |    DSP48E2   |
++-------------------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+-------+-------+------+-------+------+-------+------+-------+------+-------+
+| Clock Region Name | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used  | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail |
++-------------------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+-------+-------+------+-------+------+-------+------+-------+------+-------+
+| X0Y0              |    4 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    0 |     1 |    0 |     1 |    0 |     4 |    0 |     0 |    0 |    50 |    0 |    50 |  5184 |  2700 | 1741 |   800 |    4 |    60 |   20 |    30 |   25 |    60 |
+| X1Y0              |    6 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    1 |     1 |    1 |     1 |    0 |     4 |    0 |     0 |    0 |    50 |    0 |    50 |  5292 |  2500 | 1640 |   800 |    2 |    40 |   11 |    20 |   10 |    40 |
+| X0Y1              |    9 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    1 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    0 |    50 | 10920 |  4200 | 3857 |  1400 |    2 |   100 |   41 |    50 |   34 |   100 |
+| X1Y1              |   10 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    1 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    0 |    50 |  7517 |  4000 | 2479 |  1400 |    2 |    80 |   35 |    40 |   29 |    80 |
+| X0Y2              |    8 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    1 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    0 |    50 |  6590 |  3600 | 2730 |  1400 |    0 |   100 |   49 |    50 |    4 |   100 |
+| X1Y2              |   12 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    1 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |   16 |    50 |   61 |    50 |  7133 |  4000 | 2687 |  1400 |    8 |    80 |   30 |    40 |   36 |    80 |
+| X0Y3              |    6 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    1 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    0 |    50 |   474 |  3600 |  190 |  1400 |    0 |   100 |   45 |    50 |    0 |   100 |
+| X1Y3              |    4 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    0 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    2 |    50 |   117 |  4000 |   68 |  1400 |    0 |    80 |   40 |    40 |    1 |    80 |
+| X0Y4              |    6 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    0 |     1 |    0 |     1 |    0 |     4 |    0 |     1 |    0 |    50 |   21 |    50 |   239 |  2550 |   59 |   750 |    0 |    50 |   11 |    25 |    0 |    60 |
+| X1Y4              |    2 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    0 |     1 |    0 |     1 |    0 |     4 |    0 |     0 |    0 |    50 |    0 |    50 |     0 |  2500 |    0 |   800 |    0 |    40 |   17 |    20 |    0 |    40 |
++-------------------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+-------+-------+------+-------+------+-------+------+-------+------+-------+
 * Global Clock column represents track count; while other columns represents cell counts
 
 
@@ -184,11 +184,11 @@ All Modules
 7. Device Cell Placement Summary for Global Clock g0
 ----------------------------------------------------
 
-+-----------+-----------------+-------------------+-------+-------------+----------------+-------------+----------+----------------+----------+------------------------------------------+
-| Global Id | Driver Type/Pin | Driver Region (D) | Clock | Period (ns) | Waveform (ns)  | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                                      |
-+-----------+-----------------+-------------------+-------+-------------+----------------+-------------+----------+----------------+----------+------------------------------------------+
-| g0        | BUFG/O          | n/a               | psx1  |      29.526 | {0.000 14.763} |       16413 |        0 |              0 |        0 | CORE/u_psx_m2m/gen_clocks.u_clocks/clk1x |
-+-----------+-----------------+-------------------+-------+-------------+----------------+-------------+----------+----------------+----------+------------------------------------------+
++-----------+-----------------+-------------------+-------+-------------+----------------+-------------+----------+----------------+----------+----------------------------------------+
+| Global Id | Driver Type/Pin | Driver Region (D) | Clock | Period (ns) | Waveform (ns)  | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                                    |
++-----------+-----------------+-------------------+-------+-------------+----------------+-------------+----------+----------------+----------+----------------------------------------+
+| g0        | BUFG/O          | n/a               | psx1  |      29.526 | {0.000 14.763} |       16451 |        0 |              0 |        0 | CORE/u_psx_m2m/gen_clocks.u_clocks/CLK |
++-----------+-----------------+-------------------+-------+-------------+----------------+-------------+----------+----------------+----------+----------------------------------------+
 * Slice Loads column represents load cell count of all cell types other than IO, GT and clock resources
 ** IO Loads column represents load cell count of IO types
 *** Clocking Loads column represents load cell count that are clock resources (global clock buffer, MMCM, PLL, etc)
@@ -198,22 +198,22 @@ All Modules
 +----+-------+-------+-----------------------+
 |    | X0    | X1    | HORIZONTAL PROG DELAY |
 +----+-------+-------+-----------------------+
-| Y4 |   207 |     0 |                     0 |
-| Y3 |    22 |   173 |                     0 |
-| Y2 |  2268 |  2736 |                     0 |
-| Y1 |  4170 |  5550 |                     0 |
-| Y0 |   207 |  1080 |                     0 |
+| Y4 |   216 |     9 |                     0 |
+| Y3 |    24 |    29 |                     0 |
+| Y2 |   504 |  1108 |                     0 |
+| Y1 |  3625 |  3416 |                     0 |
+| Y0 |  3034 |  4486 |                     0 |
 +----+-------+-------+-----------------------+
 
 
 8. Device Cell Placement Summary for Global Clock g1
 ----------------------------------------------------
 
-+-----------+-----------------+-------------------+-------+-------------+---------------+-------------+----------+----------------+----------+------------------------------------------+
-| Global Id | Driver Type/Pin | Driver Region (D) | Clock | Period (ns) | Waveform (ns) | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                                      |
-+-----------+-----------------+-------------------+-------+-------------+---------------+-------------+----------+----------------+----------+------------------------------------------+
-| g1        | BUFG/O          | n/a               | psx2  |      14.763 | {0.000 7.381} |       11556 |        0 |              0 |        0 | CORE/u_psx_m2m/gen_clocks.u_clocks/clk2x |
-+-----------+-----------------+-------------------+-------+-------------+---------------+-------------+----------+----------------+----------+------------------------------------------+
++-----------+-----------------+-------------------+-------+-------------+---------------+-------------+----------+----------------+----------+------------------------------------------------+
+| Global Id | Driver Type/Pin | Driver Region (D) | Clock | Period (ns) | Waveform (ns) | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                                            |
++-----------+-----------------+-------------------+-------+-------------+---------------+-------------+----------+----------------+----------+------------------------------------------------+
+| g1        | BUFG/O          | n/a               | psx2  |      14.763 | {0.000 7.381} |       11556 |        0 |              0 |        0 | CORE/u_psx_m2m/gen_clocks.u_clocks/gpu_clock_0 |
++-----------+-----------------+-------------------+-------+-------------+---------------+-------------+----------+----------------+----------+------------------------------------------------+
 * Slice Loads column represents load cell count of all cell types other than IO, GT and clock resources
 ** IO Loads column represents load cell count of IO types
 *** Clocking Loads column represents load cell count that are clock resources (global clock buffer, MMCM, PLL, etc)
@@ -224,10 +224,10 @@ All Modules
 |    | X0    | X1    | HORIZONTAL PROG DELAY |
 +----+-------+-------+-----------------------+
 | Y4 |     0 |     0 |                     - |
-| Y3 |     5 |    84 |                     0 |
-| Y2 |  1103 |  2893 |                     0 |
-| Y1 |  4043 |   383 |                     0 |
-| Y0 |  2844 |   201 |                     0 |
+| Y3 |     0 |     0 |                     - |
+| Y2 |    20 |   569 |                     0 |
+| Y1 |  4660 |  3408 |                     0 |
+| Y0 |  2145 |   754 |                     0 |
 +----+-------+-------+-----------------------+
 
 
@@ -237,7 +237,7 @@ All Modules
 +-----------+-----------------+-------------------+-----------+-------------+----------------+-------------+----------+----------------+----------+----------------------------------------+
 | Global Id | Driver Type/Pin | Driver Region (D) | Clock     | Period (ns) | Waveform (ns)  | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                                    |
 +-----------+-----------------+-------------------+-----------+-------------+----------------+-------------+----------+----------------+----------+----------------------------------------+
-| g2        | BUFG/O          | n/a               | qnice_clk |      20.000 | {0.000 10.000} |        4552 |        0 |              0 |        0 | i_framework/i_clk_m2m/qnice_clk_bufg_0 |
+| g2        | BUFG/O          | n/a               | qnice_clk |      20.000 | {0.000 10.000} |        4554 |        0 |              0 |        0 | i_framework/i_clk_m2m/qnice_clk_bufg_0 |
 +-----------+-----------------+-------------------+-----------+-------------+----------------+-------------+----------+----------------+----------+----------------------------------------+
 * Slice Loads column represents load cell count of all cell types other than IO, GT and clock resources
 ** IO Loads column represents load cell count of IO types
@@ -245,15 +245,15 @@ All Modules
 **** GT Loads column represents load cell count of GT types
 
 
-+----+-------+-----+-----------------------+
-|    | X0    | X1  | HORIZONTAL PROG DELAY |
-+----+-------+-----+-----------------------+
-| Y4 |     7 |   0 |                     0 |
-| Y3 |  1247 |  17 |                     0 |
-| Y2 |  3178 |  39 |                     0 |
-| Y1 |    54 |   1 |                     0 |
-| Y0 |     9 |   0 |                     0 |
-+----+-------+-----+-----------------------+
++----+-------+------+-----------------------+
+|    | X0    | X1   | HORIZONTAL PROG DELAY |
++----+-------+------+-----------------------+
+| Y4 |     1 |    0 |                     0 |
+| Y3 |   241 |    3 |                     0 |
+| Y2 |  2964 |  325 |                     0 |
+| Y1 |   885 |  135 |                     0 |
+| Y0 |     0 |    0 |                     - |
++----+-------+------+-----------------------+
 
 
 10. Device Cell Placement Summary for Global Clock g3
@@ -270,15 +270,15 @@ All Modules
 **** GT Loads column represents load cell count of GT types
 
 
-+----+-------+-------+-----------------------+
-|    | X0    | X1    | HORIZONTAL PROG DELAY |
-+----+-------+-------+-----------------------+
-| Y4 |     0 |     0 |                     - |
-| Y3 |  2234 |  1565 |                     0 |
-| Y2 |   343 |    73 |                     0 |
-| Y1 |     0 |     7 |                     0 |
-| Y0 |     0 |     0 |                     - |
-+----+-------+-------+-----------------------+
++----+------+-------+-----------------------+
+|    | X0   | X1    | HORIZONTAL PROG DELAY |
++----+------+-------+-----------------------+
+| Y4 |    0 |     0 |                     - |
+| Y3 |    0 |     0 |                     - |
+| Y2 |  730 |  3491 |                     0 |
+| Y1 |    0 |     1 |                     0 |
+| Y0 |    0 |     0 |                     - |
++----+------+-------+-----------------------+
 
 
 11. Device Cell Placement Summary for Global Clock g4
@@ -309,26 +309,26 @@ All Modules
 12. Device Cell Placement Summary for Global Clock g5
 -----------------------------------------------------
 
-+-----------+-----------------+-------------------+-------+-------------+---------------+-------------+----------+----------------+----------+-------------------------------------------+
-| Global Id | Driver Type/Pin | Driver Region (D) | Clock | Period (ns) | Waveform (ns) | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                                       |
-+-----------+-----------------+-------------------+-------+-------------+---------------+-------------+----------+----------------+----------+-------------------------------------------+
-| g5        | BUFG/O          | n/a               | pixel |      18.624 | {0.000 9.312} |        3154 |        1 |              0 |        0 | CORE/u_psx_m2m/gen_clocks.u_clocks/clkvid |
-+-----------+-----------------+-------------------+-------+-------------+---------------+-------------+----------+----------------+----------+-------------------------------------------+
++-----------+-----------------+-------------------+-------+-------------+---------------+-------------+----------+----------------+----------+--------------------------------------------------+
+| Global Id | Driver Type/Pin | Driver Region (D) | Clock | Period (ns) | Waveform (ns) | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                                              |
++-----------+-----------------+-------------------+-------+-------------+---------------+-------------+----------+----------------+----------+--------------------------------------------------+
+| g5        | BUFG/O          | n/a               | pixel |      18.624 | {0.000 9.312} |        3154 |        1 |              0 |        0 | CORE/u_psx_m2m/gen_clocks.u_clocks/video_clock_0 |
++-----------+-----------------+-------------------+-------+-------------+---------------+-------------+----------+----------------+----------+--------------------------------------------------+
 * Slice Loads column represents load cell count of all cell types other than IO, GT and clock resources
 ** IO Loads column represents load cell count of IO types
 *** Clocking Loads column represents load cell count that are clock resources (global clock buffer, MMCM, PLL, etc)
 **** GT Loads column represents load cell count of GT types
 
 
-+----+-------+----+-----------------------+
-|    | X0    | X1 | HORIZONTAL PROG DELAY |
-+----+-------+----+-----------------------+
-| Y4 |     0 |  0 |                     - |
-| Y3 |   916 |  0 |                     0 |
-| Y2 |  1732 |  0 |                     0 |
-| Y1 |   507 |  0 |                     0 |
-| Y0 |     0 |  0 |                     - |
-+----+-------+----+-----------------------+
++----+-------+-----+-----------------------+
+|    | X0    | X1  | HORIZONTAL PROG DELAY |
++----+-------+-----+-----------------------+
+| Y4 |     0 |   0 |                     - |
+| Y3 |     6 |   0 |                     0 |
+| Y2 |  1632 |  79 |                     0 |
+| Y1 |  1298 |  77 |                     0 |
+| Y0 |    63 |   0 |                     0 |
++----+-------+-----+-----------------------+
 
 
 13. Device Cell Placement Summary for Global Clock g6
@@ -345,15 +345,15 @@ All Modules
 **** GT Loads column represents load cell count of GT types
 
 
-+----+------+------+-----------------------+
-|    | X0   | X1   | HORIZONTAL PROG DELAY |
-+----+------+------+-----------------------+
-| Y4 |    0 |    0 |                     - |
-| Y3 |    0 |    2 |                     0 |
-| Y2 |  568 |  763 |                     0 |
-| Y1 |    0 |    0 |                     - |
-| Y0 |    0 |    0 |                     - |
-+----+------+------+-----------------------+
++----+------+-------+-----------------------+
+|    | X0   | X1    | HORIZONTAL PROG DELAY |
++----+------+-------+-----------------------+
+| Y4 |    0 |     0 |                     - |
+| Y3 |    0 |     2 |                     0 |
+| Y2 |    0 |  1033 |                     0 |
+| Y1 |  151 |   147 |                     0 |
+| Y0 |    0 |     0 |                     - |
++----+------+-------+-----------------------+
 
 
 14. Device Cell Placement Summary for Global Clock g7
@@ -370,15 +370,15 @@ All Modules
 **** GT Loads column represents load cell count of GT types
 
 
-+----+------+-------+-----------------------+
-|    | X0   | X1    | HORIZONTAL PROG DELAY |
-+----+------+-------+-----------------------+
-| Y4 |    2 |     9 |                     0 |
-| Y3 |    6 |  1189 |                     0 |
-| Y2 |  159 |     1 |                     0 |
-| Y1 |    0 |     0 |                     - |
-| Y0 |    0 |     0 |                     - |
-+----+------+-------+-----------------------+
++----+------+------+-----------------------+
+|    | X0   | X1   | HORIZONTAL PROG DELAY |
++----+------+------+-----------------------+
+| Y4 |    1 |    8 |                     0 |
+| Y3 |    0 |   75 |                     0 |
+| Y2 |   23 |  872 |                     0 |
+| Y1 |  142 |  243 |                     0 |
+| Y0 |    0 |    2 |                     0 |
++----+------+------+-----------------------+
 
 
 15. Device Cell Placement Summary for Global Clock g8
@@ -395,40 +395,40 @@ All Modules
 **** GT Loads column represents load cell count of GT types
 
 
-+----+------+----+-----------------------+
-|    | X0   | X1 | HORIZONTAL PROG DELAY |
-+----+------+----+-----------------------+
-| Y4 |   42 |  0 |                     0 |
-| Y3 |  760 |  0 |                     0 |
-| Y2 |   67 |  0 |                     0 |
-| Y1 |    0 |  0 |                     - |
-| Y0 |    0 |  0 |                     - |
-+----+------+----+-----------------------+
++----+------+-----+-----------------------+
+|    | X0   | X1  | HORIZONTAL PROG DELAY |
++----+------+-----+-----------------------+
+| Y4 |   47 |   0 |                     0 |
+| Y3 |   60 |   0 |                     0 |
+| Y2 |  746 |  16 |                     0 |
+| Y1 |    0 |   0 |                     - |
+| Y0 |    0 |   0 |                     - |
++----+------+-----+-----------------------+
 
 
 16. Device Cell Placement Summary for Global Clock g9
 -----------------------------------------------------
 
-+-----------+-----------------+-------------------+-------+-------------+---------------+-------------+----------+----------------+----------+------------------------------------------+
-| Global Id | Driver Type/Pin | Driver Region (D) | Clock | Period (ns) | Waveform (ns) | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                                      |
-+-----------+-----------------+-------------------+-------+-------------+---------------+-------------+----------+----------------+----------+------------------------------------------+
-| g9        | BUFG/O          | n/a               | psx3  |       9.842 | {0.000 4.921} |         548 |        0 |              0 |        0 | CORE/u_psx_m2m/gen_clocks.u_clocks/clk3x |
-+-----------+-----------------+-------------------+-------+-------------+---------------+-------------+----------+----------------+----------+------------------------------------------+
++-----------+-----------------+-------------------+-------+-------------+---------------+-------------+----------+----------------+----------+-------------------------------------------------+
+| Global Id | Driver Type/Pin | Driver Region (D) | Clock | Period (ns) | Waveform (ns) | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                                             |
++-----------+-----------------+-------------------+-------+-------------+---------------+-------------+----------+----------------+----------+-------------------------------------------------+
+| g9        | BUFG/O          | n/a               | psx3  |       9.842 | {0.000 4.921} |         548 |        0 |              0 |        0 | CORE/u_psx_m2m/gen_clocks.u_clocks/fast_clock_0 |
++-----------+-----------------+-------------------+-------+-------------+---------------+-------------+----------+----------------+----------+-------------------------------------------------+
 * Slice Loads column represents load cell count of all cell types other than IO, GT and clock resources
 ** IO Loads column represents load cell count of IO types
 *** Clocking Loads column represents load cell count that are clock resources (global clock buffer, MMCM, PLL, etc)
 **** GT Loads column represents load cell count of GT types
 
 
-+----+----+------+-----------------------+
-|    | X0 | X1   | HORIZONTAL PROG DELAY |
-+----+----+------+-----------------------+
-| Y4 |  0 |    0 |                     - |
-| Y3 |  0 |    4 |                     0 |
-| Y2 |  0 |  544 |                     0 |
-| Y1 |  0 |    0 |                     - |
-| Y0 |  0 |    0 |                     - |
-+----+----+------+-----------------------+
++----+------+------+-----------------------+
+|    | X0   | X1   | HORIZONTAL PROG DELAY |
++----+------+------+-----------------------+
+| Y4 |    0 |    0 |                     - |
+| Y3 |    0 |    0 |                     - |
+| Y2 |    0 |    0 |                     - |
+| Y1 |  346 |  150 |                     0 |
+| Y0 |    4 |   48 |                     0 |
++----+------+------+-----------------------+
 
 
 17. Device Cell Placement Summary for Global Clock g10
@@ -445,15 +445,15 @@ All Modules
 **** GT Loads column represents load cell count of GT types
 
 
-+----+-----+-----+-----------------------+
-|    | X0  | X1  | HORIZONTAL PROG DELAY |
-+----+-----+-----+-----------------------+
-| Y4 |   0 |   0 |                     - |
-| Y3 |  70 |   0 |                     0 |
-| Y2 |  84 |   2 |                     0 |
-| Y1 |   1 |  33 |                     0 |
-| Y0 |   0 |  61 |                     0 |
-+----+-----+-----+-----------------------+
++----+------+-----+-----------------------+
+|    | X0   | X1  | HORIZONTAL PROG DELAY |
++----+------+-----+-----------------------+
+| Y4 |    0 |   0 |                     - |
+| Y3 |    0 |   0 |                     - |
+| Y2 |  154 |   2 |                     0 |
+| Y1 |    1 |  33 |                     0 |
+| Y0 |    0 |  61 |                     0 |
++----+------+-----+-----------------------+
 
 
 18. Device Cell Placement Summary for Global Clock g11
@@ -684,13 +684,14 @@ All Modules
 27. Clock Region Cell Placement per Global Clock: Region X0Y0
 -------------------------------------------------------------
 
-+-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+------------------------------------------+
-| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                      |
-+-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+------------------------------------------+
-| g0        | n/a   | BUFG/O          | None       |         207 |               0 |  175 |           0 |   30 |   2 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/clk1x |
-| g1        | n/a   | BUFG/O          | None       |        2844 |               0 | 2816 |           0 |    0 |  28 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/clk2x |
-| g2        | n/a   | BUFG/O          | None       |           9 |               0 |    0 |           0 |    9 |   0 |  0 |    0 |   0 |       0 | i_framework/i_clk_m2m/qnice_clk_bufg_0   |
-+-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+------------------------------------------+
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+--------------------------------------------------+
+| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                              |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+--------------------------------------------------+
+| g0        | n/a   | BUFG/O          | None       |        3034 |               0 | 3007 |           0 |   17 |   8 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/CLK           |
+| g1        | n/a   | BUFG/O          | None       |        2145 |               0 | 2117 |           0 |    6 |  17 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/gpu_clock_0   |
+| g5        | n/a   | BUFG/O          | None       |          63 |               0 |   60 |           0 |    3 |   0 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/video_clock_0 |
+| g9        | n/a   | BUFG/O          | None       |           4 |               0 |    0 |           0 |    2 |   0 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/fast_clock_0  |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+--------------------------------------------------+
 * Clock Loads column represents cell count of net connects that connect to a clock pin. Internal cell leaf pins are not considered
 ** Non-Clock Loads column represents cell count of non-clock pin loads
 *** Columns FF, LUTRAM, RAMB through 'Hard IP' represents load cell counts
@@ -699,14 +700,16 @@ All Modules
 28. Clock Region Cell Placement per Global Clock: Region X1Y0
 -------------------------------------------------------------
 
-+-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+------------------------------------------+
-| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                      |
-+-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+------------------------------------------+
-| g0        | n/a   | BUFG/O          | None       |        1080 |               0 | 1055 |           0 |   14 |   7 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/clk1x |
-| g1        | n/a   | BUFG/O          | None       |         201 |               0 |  196 |           0 |    2 |   2 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/clk2x |
-| g10       | n/a   | BUFG/O          | None       |          61 |               0 |   59 |           0 |    0 |   0 |  0 |    1 |   1 |       0 | clk100_buf                               |
-| g19       | n/a   | BUFG/O          | None       |           1 |               0 |    0 |           0 |    0 |   0 |  0 |    1 |   0 |       0 | i_framework/i_video_out_clock/CLKFBIN    |
-+-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+------------------------------------------+
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+-------------------------------------------------+
+| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                             |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+-------------------------------------------------+
+| g0        | n/a   | BUFG/O          | None       |        4486 |               0 | 4472 |           0 |    9 |   2 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/CLK          |
+| g1        | n/a   | BUFG/O          | None       |         754 |               0 |  713 |          21 |   10 |   8 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/gpu_clock_0  |
+| g7        | n/a   | BUFG/O          | None       |           2 |               0 |    0 |           0 |    2 |   0 |  0 |    0 |   0 |       0 | i_framework/i_clk_m2m/CLK                       |
+| g9        | n/a   | BUFG/O          | None       |          48 |               0 |   48 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/fast_clock_0 |
+| g10       | n/a   | BUFG/O          | None       |          61 |               0 |   59 |           0 |    0 |   0 |  0 |    1 |   1 |       0 | clk100_buf                                      |
+| g19       | n/a   | BUFG/O          | None       |           1 |               0 |    0 |           0 |    0 |   0 |  0 |    1 |   0 |       0 | i_framework/i_video_out_clock/CLKFBIN           |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+-------------------------------------------------+
 * Clock Loads column represents cell count of net connects that connect to a clock pin. Internal cell leaf pins are not considered
 ** Non-Clock Loads column represents cell count of non-clock pin loads
 *** Columns FF, LUTRAM, RAMB through 'Hard IP' represents load cell counts
@@ -715,16 +718,19 @@ All Modules
 29. Clock Region Cell Placement per Global Clock: Region X0Y1
 -------------------------------------------------------------
 
-+-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+-------------------------------------------+
-| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                       |
-+-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+-------------------------------------------+
-| g0        | n/a   | BUFG/O          | None       |        4170 |               0 | 4127 |           0 |   38 |   5 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/clk1x  |
-| g1        | n/a   | BUFG/O          | None       |        4043 |               0 | 3957 |          62 |    9 |  12 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/clk2x  |
-| g2        | n/a   | BUFG/O          | None       |          54 |               0 |   44 |           0 |   10 |   0 |  0 |    0 |   0 |       0 | i_framework/i_clk_m2m/qnice_clk_bufg_0    |
-| g5        | n/a   | BUFG/O          | None       |         506 |               1 |  505 |           0 |    1 |   0 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/clkvid |
-| g10       | n/a   | BUFG/O          | None       |           1 |               0 |    0 |           0 |    0 |   0 |  0 |    1 |   0 |       0 | clk100_buf                                |
-| g14       | n/a   | BUFG/O          | None       |           1 |               0 |    0 |           0 |    0 |   0 |  0 |    1 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/loop_v |
-+-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+-------------------------------------------+
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+--------------------------------------------------+
+| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                              |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+--------------------------------------------------+
+| g0        | n/a   | BUFG/O          | None       |        3625 |               0 | 3592 |           0 |   24 |   6 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/CLK           |
+| g1        | n/a   | BUFG/O          | None       |        4660 |               0 | 4548 |          62 |   20 |  28 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/gpu_clock_0   |
+| g2        | n/a   | BUFG/O          | None       |         885 |               0 |  883 |           0 |    2 |   0 |  0 |    0 |   0 |       0 | i_framework/i_clk_m2m/qnice_clk_bufg_0           |
+| g5        | n/a   | BUFG/O          | None       |        1297 |               1 | 1258 |          33 |    5 |   0 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/video_clock_0 |
+| g6        | n/a   | BUFG/O          | None       |         151 |               0 |  151 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf_0 |
+| g7        | n/a   | BUFG/O          | None       |         142 |               0 |  142 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | i_framework/i_clk_m2m/CLK                        |
+| g9        | n/a   | BUFG/O          | None       |         346 |               0 |  346 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/fast_clock_0  |
+| g10       | n/a   | BUFG/O          | None       |           1 |               0 |    0 |           0 |    0 |   0 |  0 |    1 |   0 |       0 | clk100_buf                                       |
+| g14       | n/a   | BUFG/O          | None       |           1 |               0 |    0 |           0 |    0 |   0 |  0 |    1 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/loop_v        |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+--------------------------------------------------+
 * Clock Loads column represents cell count of net connects that connect to a clock pin. Internal cell leaf pins are not considered
 ** Non-Clock Loads column represents cell count of non-clock pin loads
 *** Columns FF, LUTRAM, RAMB through 'Hard IP' represents load cell counts
@@ -733,16 +739,20 @@ All Modules
 30. Clock Region Cell Placement per Global Clock: Region X1Y1
 -------------------------------------------------------------
 
-+-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+-------------------------------------------+
-| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                       |
-+-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+-------------------------------------------+
-| g0        | n/a   | BUFG/O          | None       |        5550 |               0 | 5496 |           0 |   33 |  18 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/clk1x  |
-| g1        | n/a   | BUFG/O          | None       |         383 |               0 |  370 |           0 |    4 |   4 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/clk2x  |
-| g2        | n/a   | BUFG/O          | None       |           1 |               0 |    1 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | i_framework/i_clk_m2m/qnice_clk_bufg_0    |
-| g3        | n/a   | BUFGCTRL/O      | None       |           7 |               0 |    7 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | i_framework/i_video_out_clock/clko        |
-| g10       | n/a   | BUFG/O          | None       |          33 |               0 |   32 |           0 |    0 |   0 |  0 |    1 |   0 |       0 | clk100_buf                                |
-| g12       | n/a   | BUFG/O          | None       |           1 |               0 |    0 |           0 |    0 |   0 |  0 |    1 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/loop_a |
-+-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+-------------------------------------------+
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+--------------------------------------------------+
+| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                              |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+--------------------------------------------------+
+| g0        | n/a   | BUFG/O          | None       |        3416 |               0 | 3382 |           0 |   13 |  16 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/CLK           |
+| g1        | n/a   | BUFG/O          | None       |        3408 |               0 | 3374 |           0 |   25 |   8 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/gpu_clock_0   |
+| g2        | n/a   | BUFG/O          | None       |         135 |               0 |  135 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | i_framework/i_clk_m2m/qnice_clk_bufg_0           |
+| g3        | n/a   | BUFGCTRL/O      | None       |           1 |               0 |    0 |           0 |    0 |   1 |  0 |    0 |   0 |       0 | i_framework/i_video_out_clock/clko               |
+| g5        | n/a   | BUFG/O          | None       |          77 |               0 |   57 |          18 |    0 |   2 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/video_clock_0 |
+| g6        | n/a   | BUFG/O          | None       |         147 |               0 |  147 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf_0 |
+| g7        | n/a   | BUFG/O          | None       |         243 |               0 |  241 |           0 |    0 |   2 |  0 |    0 |   0 |       0 | i_framework/i_clk_m2m/CLK                        |
+| g9        | n/a   | BUFG/O          | None       |         150 |               0 |  149 |           0 |    1 |   0 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/fast_clock_0  |
+| g10       | n/a   | BUFG/O          | None       |          33 |               0 |   32 |           0 |    0 |   0 |  0 |    1 |   0 |       0 | clk100_buf                                       |
+| g12       | n/a   | BUFG/O          | None       |           1 |               0 |    0 |           0 |    0 |   0 |  0 |    1 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/loop_a        |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+--------------------------------------------------+
 * Clock Loads column represents cell count of net connects that connect to a clock pin. Internal cell leaf pins are not considered
 ** Non-Clock Loads column represents cell count of non-clock pin loads
 *** Columns FF, LUTRAM, RAMB through 'Hard IP' represents load cell counts
@@ -754,15 +764,14 @@ All Modules
 +-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+--------------------------------------------------+
 | Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                              |
 +-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+--------------------------------------------------+
-| g0        | n/a   | BUFG/O          | None       |        2268 |               0 | 2252 |           0 |   16 |   0 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/clk1x         |
-| g1        | n/a   | BUFG/O          | None       |        1103 |               0 | 1066 |           0 |   24 |  12 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/clk2x         |
-| g2        | n/a   | BUFG/O          | None       |        3178 |               0 | 3171 |           0 |    6 |   0 |  0 |    0 |   0 |       0 | i_framework/i_clk_m2m/qnice_clk_bufg_0           |
-| g3        | n/a   | BUFGCTRL/O      | None       |         343 |               0 |  288 |          50 |    2 |   3 |  0 |    0 |   0 |       0 | i_framework/i_video_out_clock/clko               |
-| g5        | n/a   | BUFG/O          | None       |        1732 |               0 | 1615 |         104 |    8 |   3 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/clkvid        |
-| g6        | n/a   | BUFG/O          | None       |         568 |               0 |  568 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf_0 |
-| g7        | n/a   | BUFG/O          | None       |         159 |               0 |  159 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | i_framework/i_clk_m2m/CLK                        |
-| g8        | n/a   | BUFG/O          | None       |          67 |               0 |   67 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | i_framework/i_clk_m2m/hr_clk                     |
-| g10       | n/a   | BUFG/O          | None       |          84 |               0 |   83 |           0 |    0 |   0 |  0 |    1 |   0 |       0 | clk100_buf                                       |
+| g0        | n/a   | BUFG/O          | None       |         504 |               0 |  466 |           0 |   38 |   0 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/CLK           |
+| g1        | n/a   | BUFG/O          | None       |          20 |               0 |   18 |           0 |    2 |   0 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/gpu_clock_0   |
+| g2        | n/a   | BUFG/O          | None       |        2964 |               0 | 2942 |           0 |   22 |   0 |  0 |    0 |   0 |       0 | i_framework/i_clk_m2m/qnice_clk_bufg_0           |
+| g3        | n/a   | BUFGCTRL/O      | None       |         730 |               0 |  690 |          36 |    1 |   3 |  0 |    0 |   0 |       0 | i_framework/i_video_out_clock/clko               |
+| g5        | n/a   | BUFG/O          | None       |        1632 |               0 | 1555 |          72 |    4 |   1 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/video_clock_0 |
+| g7        | n/a   | BUFG/O          | None       |          23 |               0 |   23 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | i_framework/i_clk_m2m/CLK                        |
+| g8        | n/a   | BUFG/O          | None       |         746 |               0 |  743 |           0 |    3 |   0 |  0 |    0 |   0 |       0 | i_framework/i_clk_m2m/hr_clk                     |
+| g10       | n/a   | BUFG/O          | None       |         154 |               0 |  153 |           0 |    0 |   0 |  0 |    1 |   0 |       0 | clk100_buf                                       |
 +-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+--------------------------------------------------+
 * Clock Loads column represents cell count of net connects that connect to a clock pin. Internal cell leaf pins are not considered
 ** Non-Clock Loads column represents cell count of non-clock pin loads
@@ -775,13 +784,14 @@ All Modules
 +-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+--------------------------------------------------+
 | Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                              |
 +-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+--------------------------------------------------+
-| g0        | n/a   | BUFG/O          | None       |        2736 |               0 | 2711 |           0 |   23 |   0 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/clk1x         |
-| g1        | n/a   | BUFG/O          | None       |        2893 |               0 | 2847 |          21 |   21 |   3 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/clk2x         |
-| g2        | n/a   | BUFG/O          | None       |          39 |               0 |   37 |           0 |    1 |   0 |  0 |    0 |   0 |       0 | i_framework/i_clk_m2m/qnice_clk_bufg_0           |
-| g3        | n/a   | BUFGCTRL/O      | None       |          73 |               0 |   61 |           0 |    1 |   2 |  0 |    0 |   0 |       0 | i_framework/i_video_out_clock/clko               |
-| g6        | n/a   | BUFG/O          | None       |         763 |               0 |  760 |           3 |    0 |   0 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf_0 |
-| g7        | n/a   | BUFG/O          | None       |           1 |               0 |    0 |           0 |    1 |   0 |  0 |    0 |   0 |       0 | i_framework/i_clk_m2m/CLK                        |
-| g9        | n/a   | BUFG/O          | None       |         544 |               0 |  543 |           0 |    1 |   0 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/clk3x         |
+| g0        | n/a   | BUFG/O          | None       |        1108 |               0 | 1091 |           0 |   17 |   0 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/CLK           |
+| g1        | n/a   | BUFG/O          | None       |         569 |               0 |  559 |           0 |    9 |   0 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/gpu_clock_0   |
+| g2        | n/a   | BUFG/O          | None       |         325 |               0 |  318 |           0 |    5 |   0 |  0 |    0 |   0 |       0 | i_framework/i_clk_m2m/qnice_clk_bufg_0           |
+| g3        | n/a   | BUFGCTRL/O      | None       |        3491 |               0 | 3210 |         220 |   10 |  36 |  0 |    0 |   0 |       0 | i_framework/i_video_out_clock/clko               |
+| g5        | n/a   | BUFG/O          | None       |          79 |               0 |   70 |           7 |    1 |   0 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/video_clock_0 |
+| g6        | n/a   | BUFG/O          | None       |        1033 |               0 | 1030 |           3 |    0 |   0 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf_0 |
+| g7        | n/a   | BUFG/O          | None       |         872 |               0 |  839 |          32 |    0 |   0 |  0 |    0 |   0 |       0 | i_framework/i_clk_m2m/CLK                        |
+| g8        | n/a   | BUFG/O          | None       |          16 |               0 |   15 |           0 |    1 |   0 |  0 |    0 |   0 |       0 | i_framework/i_clk_m2m/hr_clk                     |
 | g10       | n/a   | BUFG/O          | None       |           2 |               0 |    1 |           0 |    0 |   0 |  0 |    1 |   0 |       0 | clk100_buf                                       |
 | g4        | n/a   | BUFGCTRL/O      | None       |           8 |               0 |    0 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | i_framework/i_video_out_clock/clko_x5            |
 | g15       | n/a   | BUFG/O          | None       |           1 |               0 |    0 |           0 |    0 |   0 |  0 |    1 |   0 |       0 | CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.feedback   |
@@ -795,20 +805,16 @@ All Modules
 33. Clock Region Cell Placement per Global Clock: Region X0Y3
 -------------------------------------------------------------
 
-+-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+-------------------------------------------+
-| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                       |
-+-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+-------------------------------------------+
-| g0        | n/a   | BUFG/O          | None       |          22 |               0 |    9 |           0 |   13 |   0 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/clk1x  |
-| g1        | n/a   | BUFG/O          | None       |           5 |               0 |    0 |           0 |    5 |   0 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/clk2x  |
-| g2        | n/a   | BUFG/O          | None       |        1247 |               0 | 1228 |           0 |   19 |   0 |  0 |    0 |   0 |       0 | i_framework/i_clk_m2m/qnice_clk_bufg_0    |
-| g3        | n/a   | BUFGCTRL/O      | None       |        2234 |               0 | 2069 |         120 |    8 |  31 |  0 |    0 |   0 |       0 | i_framework/i_video_out_clock/clko        |
-| g5        | n/a   | BUFG/O          | None       |         916 |               0 |  885 |          26 |    5 |   0 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/clkvid |
-| g7        | n/a   | BUFG/O          | None       |           6 |               0 |    6 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | i_framework/i_clk_m2m/CLK                 |
-| g8        | n/a   | BUFG/O          | None       |         760 |               0 |  756 |           0 |    4 |   0 |  0 |    0 |   0 |       0 | i_framework/i_clk_m2m/hr_clk              |
-| g10       | n/a   | BUFG/O          | None       |          70 |               0 |   70 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | clk100_buf                                |
-| g11       | n/a   | BUFG/O          | None       |           1 |               0 |    0 |           0 |    0 |   0 |  0 |    1 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/bridge |
-| g13       | n/a   | BUFG/O          | None       |           1 |               0 |    0 |           0 |    0 |   0 |  0 |    1 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/loop_b |
-+-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+-------------------------------------------+
++-----------+-------+-----------------+------------+-------------+-----------------+-----+-------------+------+-----+----+------+-----+---------+--------------------------------------------------+
+| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF  | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                              |
++-----------+-------+-----------------+------------+-------------+-----------------+-----+-------------+------+-----+----+------+-----+---------+--------------------------------------------------+
+| g0        | n/a   | BUFG/O          | None       |          24 |               0 |   0 |           0 |   24 |   0 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/CLK           |
+| g2        | n/a   | BUFG/O          | None       |         241 |               0 | 221 |           0 |   20 |   0 |  0 |    0 |   0 |       0 | i_framework/i_clk_m2m/qnice_clk_bufg_0           |
+| g5        | n/a   | BUFG/O          | None       |           6 |               0 |   5 |           0 |    1 |   0 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/video_clock_0 |
+| g8        | n/a   | BUFG/O          | None       |          60 |               0 |  60 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | i_framework/i_clk_m2m/hr_clk                     |
+| g11       | n/a   | BUFG/O          | None       |           1 |               0 |   0 |           0 |    0 |   0 |  0 |    1 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/bridge        |
+| g13       | n/a   | BUFG/O          | None       |           1 |               0 |   0 |           0 |    0 |   0 |  0 |    1 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/loop_b        |
++-----------+-------+-----------------+------------+-------------+-----------------+-----+-------------+------+-----+----+------+-----+---------+--------------------------------------------------+
 * Clock Loads column represents cell count of net connects that connect to a clock pin. Internal cell leaf pins are not considered
 ** Non-Clock Loads column represents cell count of non-clock pin loads
 *** Columns FF, LUTRAM, RAMB through 'Hard IP' represents load cell counts
@@ -817,17 +823,14 @@ All Modules
 34. Clock Region Cell Placement per Global Clock: Region X1Y3
 -------------------------------------------------------------
 
-+-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+--------------------------------------------------+
-| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                              |
-+-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+--------------------------------------------------+
-| g0        | n/a   | BUFG/O          | None       |         173 |               0 |  147 |           0 |   24 |   0 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/clk1x         |
-| g1        | n/a   | BUFG/O          | None       |          84 |               0 |   77 |           0 |    7 |   0 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/clk2x         |
-| g2        | n/a   | BUFG/O          | None       |          17 |               0 |   16 |           0 |    1 |   0 |  0 |    0 |   0 |       0 | i_framework/i_clk_m2m/qnice_clk_bufg_0           |
-| g3        | n/a   | BUFGCTRL/O      | None       |        1565 |               0 | 1475 |          86 |    0 |   4 |  0 |    0 |   0 |       0 | i_framework/i_video_out_clock/clko               |
-| g6        | n/a   | BUFG/O          | None       |           2 |               0 |    2 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf_0 |
-| g7        | n/a   | BUFG/O          | None       |        1189 |               0 | 1146 |          32 |    7 |   3 |  0 |    0 |   0 |       0 | i_framework/i_clk_m2m/CLK                        |
-| g9        | n/a   | BUFG/O          | None       |           4 |               0 |    0 |           0 |    2 |   0 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/clk3x         |
-+-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+--------------------------------------------------+
++-----------+-------+-----------------+------------+-------------+-----------------+----+-------------+------+-----+----+------+-----+---------+--------------------------------------------------+
+| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                              |
++-----------+-------+-----------------+------------+-------------+-----------------+----+-------------+------+-----+----+------+-----+---------+--------------------------------------------------+
+| g0        | n/a   | BUFG/O          | None       |          29 |               0 |  0 |           0 |   29 |   0 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/CLK           |
+| g2        | n/a   | BUFG/O          | None       |           3 |               0 |  0 |           0 |    3 |   0 |  0 |    0 |   0 |       0 | i_framework/i_clk_m2m/qnice_clk_bufg_0           |
+| g6        | n/a   | BUFG/O          | None       |           2 |               0 |  2 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf_0 |
+| g7        | n/a   | BUFG/O          | None       |          75 |               0 | 66 |           0 |    8 |   1 |  0 |    0 |   0 |       0 | i_framework/i_clk_m2m/CLK                        |
++-----------+-------+-----------------+------------+-------------+-----------------+----+-------------+------+-----+----+------+-----+---------+--------------------------------------------------+
 * Clock Loads column represents cell count of net connects that connect to a clock pin. Internal cell leaf pins are not considered
 ** Non-Clock Loads column represents cell count of non-clock pin loads
 *** Columns FF, LUTRAM, RAMB through 'Hard IP' represents load cell counts
@@ -836,16 +839,16 @@ All Modules
 35. Clock Region Cell Placement per Global Clock: Region X0Y4
 -------------------------------------------------------------
 
-+-----------+-------+-----------------+------------+-------------+-----------------+-----+-------------+------+-----+----+------+-----+---------+------------------------------------------+
-| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF  | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                      |
-+-----------+-------+-----------------+------------+-------------+-----------------+-----+-------------+------+-----+----+------+-----+---------+------------------------------------------+
-| g0        | n/a   | BUFG/O          | None       |         207 |               0 | 201 |           5 |    1 |   0 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/clk1x |
-| g2        | n/a   | BUFG/O          | None       |           7 |               0 |   0 |           0 |    7 |   0 |  0 |    0 |   0 |       0 | i_framework/i_clk_m2m/qnice_clk_bufg_0   |
-| g7        | n/a   | BUFG/O          | None       |           1 |               1 |   0 |           0 |    1 |   0 |  0 |    0 |   0 |       0 | i_framework/i_clk_m2m/CLK                |
-| g8        | n/a   | BUFG/O          | None       |          42 |               0 |  33 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | i_framework/i_clk_m2m/hr_clk             |
-| g17       | n/a   | BUFG/O          | None       |           1 |               0 |   0 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | i_framework/i_clk_m2m/hr_clk_del         |
-| g18       | n/a   | BUFG/O          | None       |           1 |               0 |   0 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | i_framework/i_clk_m2m/hr_delay_refclk    |
-+-----------+-------+-----------------+------------+-------------+-----------------+-----+-------------+------+-----+----+------+-----+---------+------------------------------------------+
++-----------+-------+-----------------+------------+-------------+-----------------+-----+-------------+------+-----+----+------+-----+---------+----------------------------------------+
+| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF  | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                    |
++-----------+-------+-----------------+------------+-------------+-----------------+-----+-------------+------+-----+----+------+-----+---------+----------------------------------------+
+| g0        | n/a   | BUFG/O          | None       |         216 |               0 | 201 |           5 |   10 |   0 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/CLK |
+| g2        | n/a   | BUFG/O          | None       |           1 |               0 |   0 |           0 |    1 |   0 |  0 |    0 |   0 |       0 | i_framework/i_clk_m2m/qnice_clk_bufg_0 |
+| g7        | n/a   | BUFG/O          | None       |           0 |               1 |   0 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | i_framework/i_clk_m2m/CLK              |
+| g8        | n/a   | BUFG/O          | None       |          47 |               0 |  38 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | i_framework/i_clk_m2m/hr_clk           |
+| g17       | n/a   | BUFG/O          | None       |           1 |               0 |   0 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | i_framework/i_clk_m2m/hr_clk_del       |
+| g18       | n/a   | BUFG/O          | None       |           1 |               0 |   0 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | i_framework/i_clk_m2m/hr_delay_refclk  |
++-----------+-------+-----------------+------------+-------------+-----------------+-----+-------------+------+-----+----+------+-----+---------+----------------------------------------+
 * Clock Loads column represents cell count of net connects that connect to a clock pin. Internal cell leaf pins are not considered
 ** Non-Clock Loads column represents cell count of non-clock pin loads
 *** Columns FF, LUTRAM, RAMB through 'Hard IP' represents load cell counts
@@ -854,11 +857,12 @@ All Modules
 36. Clock Region Cell Placement per Global Clock: Region X1Y4
 -------------------------------------------------------------
 
-+-----------+-------+-----------------+------------+-------------+-----------------+----+-------------+------+-----+----+------+-----+---------+---------------------------+
-| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                       |
-+-----------+-------+-----------------+------------+-------------+-----------------+----+-------------+------+-----+----+------+-----+---------+---------------------------+
-| g7        | n/a   | BUFG/O          | None       |           9 |               0 |  0 |           0 |    9 |   0 |  0 |    0 |   0 |       0 | i_framework/i_clk_m2m/CLK |
-+-----------+-------+-----------------+------------+-------------+-----------------+----+-------------+------+-----+----+------+-----+---------+---------------------------+
++-----------+-------+-----------------+------------+-------------+-----------------+----+-------------+------+-----+----+------+-----+---------+----------------------------------------+
+| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                    |
++-----------+-------+-----------------+------------+-------------+-----------------+----+-------------+------+-----+----+------+-----+---------+----------------------------------------+
+| g0        | n/a   | BUFG/O          | None       |           9 |               0 |  0 |           0 |    9 |   0 |  0 |    0 |   0 |       0 | CORE/u_psx_m2m/gen_clocks.u_clocks/CLK |
+| g7        | n/a   | BUFG/O          | None       |           8 |               0 |  0 |           0 |    8 |   0 |  0 |    0 |   0 |       0 | i_framework/i_clk_m2m/CLK              |
++-----------+-------+-----------------+------------+-------------+-----------------+----+-------------+------+-----+----+------+-----+---------+----------------------------------------+
 * Clock Loads column represents cell count of net connects that connect to a clock pin. Internal cell leaf pins are not considered
 ** Non-Clock Loads column represents cell count of non-clock pin loads
 *** Columns FF, LUTRAM, RAMB through 'Hard IP' represents load cell counts
@@ -866,14 +870,14 @@ All Modules
 
 
 # Location of BUFG Primitives 
-set_property LOC BUFGCTRL_X0Y13 [get_cells CORE/u_psx_m2m/gen_clocks.u_clocks/intermediate_clock]
 set_property LOC BUFGCTRL_X0Y16 [get_cells CORE/u_psx_m2m/gen_clocks.u_clocks/core_clock]
-set_property LOC BUFGCTRL_X0Y17 [get_cells CORE/u_psx_m2m/gen_clocks.u_clocks/gpu_clock]
+set_property LOC BUFGCTRL_X0Y13 [get_cells CORE/u_psx_m2m/gen_clocks.u_clocks/intermediate_clock]
 set_property LOC BUFGCTRL_X0Y18 [get_cells CORE/u_psx_m2m/gen_clocks.u_clocks/fast_clock]
-set_property LOC BUFGCTRL_X0Y2 [get_cells CORE/u_psx_m2m/gen_clocks.u_clocks/video_clock]
+set_property LOC BUFGCTRL_X0Y17 [get_cells CORE/u_psx_m2m/gen_clocks.u_clocks/gpu_clock]
 set_property LOC BUFGCTRL_X0Y11 [get_cells CORE/u_psx_m2m/gen_clocks.u_clocks/feedback_a]
 set_property LOC BUFGCTRL_X0Y19 [get_cells CORE/u_psx_m2m/gen_clocks.u_clocks/feedback_b]
 set_property LOC BUFGCTRL_X0Y12 [get_cells CORE/u_psx_m2m/gen_clocks.u_clocks/feedback_v]
+set_property LOC BUFGCTRL_X0Y2 [get_cells CORE/u_psx_m2m/gen_clocks.u_clocks/video_clock]
 set_property LOC BUFGCTRL_X0Y3 [get_cells CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf]
 set_property LOC BUFGCTRL_X0Y14 [get_cells CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.feedback_buf]
 set_property LOC BUFGCTRL_X0Y7 [get_cells CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.clock_buf]
@@ -894,32 +898,32 @@ set_property LOC IOB_X0Y84 [get_cells vdac_clk_o_OBUF_inst]
 # Location of clock ports
 set_property LOC IOB_X0Y74 [get_ports clk_i]
 
-# Clock net "CORE/u_psx_m2m/gen_clocks.u_clocks/clk1x" driven by instance "CORE/u_psx_m2m/gen_clocks.u_clocks/core_clock" located at site "BUFGCTRL_X0Y16"
+# Clock net "CORE/u_psx_m2m/gen_clocks.u_clocks/CLK" driven by instance "CORE/u_psx_m2m/gen_clocks.u_clocks/core_clock" located at site "BUFGCTRL_X0Y16"
 #startgroup
-create_pblock {CLKAG_CORE/u_psx_m2m/gen_clocks.u_clocks/clk1x}
-add_cells_to_pblock [get_pblocks  {CLKAG_CORE/u_psx_m2m/gen_clocks.u_clocks/clk1x}] [get_cells -filter { PRIMITIVE_GROUP != I/O && IS_PRIMITIVE==1 && PRIMITIVE_LEVEL !=INTERNAL } -of_object [get_pins -filter {DIRECTION==IN} -of_objects [get_nets -hierarchical -filter {PARENT=="CORE/u_psx_m2m/gen_clocks.u_clocks/clk1x"}]]]
-resize_pblock [get_pblocks {CLKAG_CORE/u_psx_m2m/gen_clocks.u_clocks/clk1x}] -add {CLOCKREGION_X0Y0:CLOCKREGION_X0Y0 CLOCKREGION_X0Y1:CLOCKREGION_X0Y1 CLOCKREGION_X0Y2:CLOCKREGION_X0Y2 CLOCKREGION_X0Y3:CLOCKREGION_X0Y3 CLOCKREGION_X0Y4:CLOCKREGION_X0Y4 CLOCKREGION_X1Y0:CLOCKREGION_X1Y0 CLOCKREGION_X1Y1:CLOCKREGION_X1Y1 CLOCKREGION_X1Y2:CLOCKREGION_X1Y2 CLOCKREGION_X1Y3:CLOCKREGION_X1Y3 CLOCKREGION_X1Y4:CLOCKREGION_X1Y4}
+create_pblock {CLKAG_CORE/u_psx_m2m/gen_clocks.u_clocks/CLK}
+add_cells_to_pblock [get_pblocks  {CLKAG_CORE/u_psx_m2m/gen_clocks.u_clocks/CLK}] [get_cells -filter { PRIMITIVE_GROUP != I/O && IS_PRIMITIVE==1 && PRIMITIVE_LEVEL !=INTERNAL } -of_object [get_pins -filter {DIRECTION==IN} -of_objects [get_nets -hierarchical -filter {PARENT=="CORE/u_psx_m2m/gen_clocks.u_clocks/CLK"}]]]
+resize_pblock [get_pblocks {CLKAG_CORE/u_psx_m2m/gen_clocks.u_clocks/CLK}] -add {CLOCKREGION_X0Y0:CLOCKREGION_X0Y0 CLOCKREGION_X0Y1:CLOCKREGION_X0Y1 CLOCKREGION_X0Y2:CLOCKREGION_X0Y2 CLOCKREGION_X0Y3:CLOCKREGION_X0Y3 CLOCKREGION_X0Y4:CLOCKREGION_X0Y4 CLOCKREGION_X1Y0:CLOCKREGION_X1Y0 CLOCKREGION_X1Y1:CLOCKREGION_X1Y1 CLOCKREGION_X1Y2:CLOCKREGION_X1Y2 CLOCKREGION_X1Y3:CLOCKREGION_X1Y3 CLOCKREGION_X1Y4:CLOCKREGION_X1Y4}
 #endgroup
 
-# Clock net "CORE/u_psx_m2m/gen_clocks.u_clocks/clk2x" driven by instance "CORE/u_psx_m2m/gen_clocks.u_clocks/gpu_clock" located at site "BUFGCTRL_X0Y17"
+# Clock net "CORE/u_psx_m2m/gen_clocks.u_clocks/fast_clock_0" driven by instance "CORE/u_psx_m2m/gen_clocks.u_clocks/fast_clock" located at site "BUFGCTRL_X0Y18"
 #startgroup
-create_pblock {CLKAG_CORE/u_psx_m2m/gen_clocks.u_clocks/clk2x}
-add_cells_to_pblock [get_pblocks  {CLKAG_CORE/u_psx_m2m/gen_clocks.u_clocks/clk2x}] [get_cells -filter { PRIMITIVE_GROUP != I/O && IS_PRIMITIVE==1 && PRIMITIVE_LEVEL !=INTERNAL } -of_object [get_pins -filter {DIRECTION==IN} -of_objects [get_nets -hierarchical -filter {PARENT=="CORE/u_psx_m2m/gen_clocks.u_clocks/clk2x"}]]]
-resize_pblock [get_pblocks {CLKAG_CORE/u_psx_m2m/gen_clocks.u_clocks/clk2x}] -add {CLOCKREGION_X0Y0:CLOCKREGION_X0Y0 CLOCKREGION_X0Y1:CLOCKREGION_X0Y1 CLOCKREGION_X0Y2:CLOCKREGION_X0Y2 CLOCKREGION_X0Y3:CLOCKREGION_X0Y3 CLOCKREGION_X0Y4:CLOCKREGION_X0Y4 CLOCKREGION_X1Y0:CLOCKREGION_X1Y0 CLOCKREGION_X1Y1:CLOCKREGION_X1Y1 CLOCKREGION_X1Y2:CLOCKREGION_X1Y2 CLOCKREGION_X1Y3:CLOCKREGION_X1Y3 CLOCKREGION_X1Y4:CLOCKREGION_X1Y4}
+create_pblock {CLKAG_CORE/u_psx_m2m/gen_clocks.u_clocks/fast_clock_0}
+add_cells_to_pblock [get_pblocks  {CLKAG_CORE/u_psx_m2m/gen_clocks.u_clocks/fast_clock_0}] [get_cells -filter { PRIMITIVE_GROUP != I/O && IS_PRIMITIVE==1 && PRIMITIVE_LEVEL !=INTERNAL } -of_object [get_pins -filter {DIRECTION==IN} -of_objects [get_nets -hierarchical -filter {PARENT=="CORE/u_psx_m2m/gen_clocks.u_clocks/fast_clock_0"}]]]
+resize_pblock [get_pblocks {CLKAG_CORE/u_psx_m2m/gen_clocks.u_clocks/fast_clock_0}] -add {CLOCKREGION_X0Y0:CLOCKREGION_X0Y0 CLOCKREGION_X0Y1:CLOCKREGION_X0Y1 CLOCKREGION_X0Y2:CLOCKREGION_X0Y2 CLOCKREGION_X0Y3:CLOCKREGION_X0Y3 CLOCKREGION_X0Y4:CLOCKREGION_X0Y4 CLOCKREGION_X1Y0:CLOCKREGION_X1Y0 CLOCKREGION_X1Y1:CLOCKREGION_X1Y1 CLOCKREGION_X1Y2:CLOCKREGION_X1Y2 CLOCKREGION_X1Y3:CLOCKREGION_X1Y3 CLOCKREGION_X1Y4:CLOCKREGION_X1Y4}
 #endgroup
 
-# Clock net "CORE/u_psx_m2m/gen_clocks.u_clocks/clk3x" driven by instance "CORE/u_psx_m2m/gen_clocks.u_clocks/fast_clock" located at site "BUFGCTRL_X0Y18"
+# Clock net "CORE/u_psx_m2m/gen_clocks.u_clocks/gpu_clock_0" driven by instance "CORE/u_psx_m2m/gen_clocks.u_clocks/gpu_clock" located at site "BUFGCTRL_X0Y17"
 #startgroup
-create_pblock {CLKAG_CORE/u_psx_m2m/gen_clocks.u_clocks/clk3x}
-add_cells_to_pblock [get_pblocks  {CLKAG_CORE/u_psx_m2m/gen_clocks.u_clocks/clk3x}] [get_cells -filter { PRIMITIVE_GROUP != I/O && IS_PRIMITIVE==1 && PRIMITIVE_LEVEL !=INTERNAL } -of_object [get_pins -filter {DIRECTION==IN} -of_objects [get_nets -hierarchical -filter {PARENT=="CORE/u_psx_m2m/gen_clocks.u_clocks/clk3x"}]]]
-resize_pblock [get_pblocks {CLKAG_CORE/u_psx_m2m/gen_clocks.u_clocks/clk3x}] -add {CLOCKREGION_X0Y0:CLOCKREGION_X0Y0 CLOCKREGION_X0Y1:CLOCKREGION_X0Y1 CLOCKREGION_X0Y2:CLOCKREGION_X0Y2 CLOCKREGION_X0Y3:CLOCKREGION_X0Y3 CLOCKREGION_X0Y4:CLOCKREGION_X0Y4 CLOCKREGION_X1Y0:CLOCKREGION_X1Y0 CLOCKREGION_X1Y1:CLOCKREGION_X1Y1 CLOCKREGION_X1Y2:CLOCKREGION_X1Y2 CLOCKREGION_X1Y3:CLOCKREGION_X1Y3 CLOCKREGION_X1Y4:CLOCKREGION_X1Y4}
+create_pblock {CLKAG_CORE/u_psx_m2m/gen_clocks.u_clocks/gpu_clock_0}
+add_cells_to_pblock [get_pblocks  {CLKAG_CORE/u_psx_m2m/gen_clocks.u_clocks/gpu_clock_0}] [get_cells -filter { PRIMITIVE_GROUP != I/O && IS_PRIMITIVE==1 && PRIMITIVE_LEVEL !=INTERNAL } -of_object [get_pins -filter {DIRECTION==IN} -of_objects [get_nets -hierarchical -filter {PARENT=="CORE/u_psx_m2m/gen_clocks.u_clocks/gpu_clock_0"}]]]
+resize_pblock [get_pblocks {CLKAG_CORE/u_psx_m2m/gen_clocks.u_clocks/gpu_clock_0}] -add {CLOCKREGION_X0Y0:CLOCKREGION_X0Y0 CLOCKREGION_X0Y1:CLOCKREGION_X0Y1 CLOCKREGION_X0Y2:CLOCKREGION_X0Y2 CLOCKREGION_X0Y3:CLOCKREGION_X0Y3 CLOCKREGION_X0Y4:CLOCKREGION_X0Y4 CLOCKREGION_X1Y0:CLOCKREGION_X1Y0 CLOCKREGION_X1Y1:CLOCKREGION_X1Y1 CLOCKREGION_X1Y2:CLOCKREGION_X1Y2 CLOCKREGION_X1Y3:CLOCKREGION_X1Y3 CLOCKREGION_X1Y4:CLOCKREGION_X1Y4}
 #endgroup
 
-# Clock net "CORE/u_psx_m2m/gen_clocks.u_clocks/clkvid" driven by instance "CORE/u_psx_m2m/gen_clocks.u_clocks/video_clock" located at site "BUFGCTRL_X0Y2"
+# Clock net "CORE/u_psx_m2m/gen_clocks.u_clocks/video_clock_0" driven by instance "CORE/u_psx_m2m/gen_clocks.u_clocks/video_clock" located at site "BUFGCTRL_X0Y2"
 #startgroup
-create_pblock {CLKAG_CORE/u_psx_m2m/gen_clocks.u_clocks/clkvid}
-add_cells_to_pblock [get_pblocks  {CLKAG_CORE/u_psx_m2m/gen_clocks.u_clocks/clkvid}] [get_cells -filter { PRIMITIVE_GROUP != I/O && IS_PRIMITIVE==1 && PRIMITIVE_LEVEL !=INTERNAL && NAME!=vdac_clk_o_OBUF_inst} -of_object [get_pins -filter {DIRECTION==IN} -of_objects [get_nets -hierarchical -filter {PARENT=="CORE/u_psx_m2m/gen_clocks.u_clocks/clkvid"}]]]
-resize_pblock [get_pblocks {CLKAG_CORE/u_psx_m2m/gen_clocks.u_clocks/clkvid}] -add {CLOCKREGION_X0Y0:CLOCKREGION_X0Y0 CLOCKREGION_X0Y1:CLOCKREGION_X0Y1 CLOCKREGION_X0Y2:CLOCKREGION_X0Y2 CLOCKREGION_X0Y3:CLOCKREGION_X0Y3 CLOCKREGION_X0Y4:CLOCKREGION_X0Y4 CLOCKREGION_X1Y0:CLOCKREGION_X1Y0 CLOCKREGION_X1Y1:CLOCKREGION_X1Y1 CLOCKREGION_X1Y2:CLOCKREGION_X1Y2 CLOCKREGION_X1Y3:CLOCKREGION_X1Y3 CLOCKREGION_X1Y4:CLOCKREGION_X1Y4}
+create_pblock {CLKAG_CORE/u_psx_m2m/gen_clocks.u_clocks/video_clock_0}
+add_cells_to_pblock [get_pblocks  {CLKAG_CORE/u_psx_m2m/gen_clocks.u_clocks/video_clock_0}] [get_cells -filter { PRIMITIVE_GROUP != I/O && IS_PRIMITIVE==1 && PRIMITIVE_LEVEL !=INTERNAL && NAME!=vdac_clk_o_OBUF_inst} -of_object [get_pins -filter {DIRECTION==IN} -of_objects [get_nets -hierarchical -filter {PARENT=="CORE/u_psx_m2m/gen_clocks.u_clocks/video_clock_0"}]]]
+resize_pblock [get_pblocks {CLKAG_CORE/u_psx_m2m/gen_clocks.u_clocks/video_clock_0}] -add {CLOCKREGION_X0Y0:CLOCKREGION_X0Y0 CLOCKREGION_X0Y1:CLOCKREGION_X0Y1 CLOCKREGION_X0Y2:CLOCKREGION_X0Y2 CLOCKREGION_X0Y3:CLOCKREGION_X0Y3 CLOCKREGION_X0Y4:CLOCKREGION_X0Y4 CLOCKREGION_X1Y0:CLOCKREGION_X1Y0 CLOCKREGION_X1Y1:CLOCKREGION_X1Y1 CLOCKREGION_X1Y2:CLOCKREGION_X1Y2 CLOCKREGION_X1Y3:CLOCKREGION_X1Y3 CLOCKREGION_X1Y4:CLOCKREGION_X1Y4}
 #endgroup
 
 # Clock net "CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf_0" driven by instance "CORE/u_psx_m2m/u_sdram_phy/gen_r6_phy.data_buf" located at site "BUFGCTRL_X0Y3"

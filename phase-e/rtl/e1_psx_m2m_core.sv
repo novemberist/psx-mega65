@@ -82,6 +82,7 @@ module e1_psx_m2m_core #(
     input  wire [7:0]  pot1_y_i,
     input  wire [7:0]  pot2_x_i,
     input  wire [7:0]  pot2_y_i,
+    input  wire [1:0]  mouse_speed_i,
 
     // Status LEDs & DB9 power control (clk1x)
     output wire        activity_led_o,
@@ -194,6 +195,7 @@ module e1_psx_m2m_core #(
         .mouse_hw_mode_i  (mouse_hw_mode),
         .mouse_psx_port_i (mouse_psx_port),
         .mouse_db9_port_i (mouse_db9_port),
+        .mouse_speed_i    (mouse_speed_i),
         .joy1_up_n_i      (joy1_up_n_i),
         .joy1_down_n_i    (joy1_down_n_i),
         .joy1_left_n_i    (joy1_left_n_i),
@@ -273,6 +275,7 @@ module e1_psx_m2m_core #(
     wire [8:0]  cd_host_toc_addr;
     wire [31:0] cd_host_toc_data;
 
+    wire        bridge_activity_led;
     wire        mc1_mounted, mc1_available, mc1_host_load_req, mc1_host_save_req;
     wire        mc1_host_save_commit, mc1_host_save_abort, mc1_export_word_valid;
     wire [15:0] mc1_export_word_data;
@@ -425,7 +428,7 @@ module e1_psx_m2m_core #(
         .tap_frame_lines_i       (tap_frame_lines),
         .tap_frame_field_i       (tap_frame_field),
         .tap_frame_pal_i         (tap_frame_pal),
-        .activity_led_o          (activity_led_o)
+        .activity_led_o          (bridge_activity_led)
     );
 
     // -------------------------------------------------------------------------
@@ -662,6 +665,23 @@ module e1_psx_m2m_core #(
         .trackinfo_addr        (trackinfo_addr),
         .trackinfo_data        (trackinfo_data)
     );
+
+    // Pulse-stretch CD sector transfers (~62 ms in clk1x) onto shared drive LED with zero CDC.
+    reg [20:0] cd_act_led_cnt;
+    reg        cd_hps_ack_d;
+    always @(posedge clk1x) begin
+        if (rst1x) begin
+            cd_act_led_cnt <= 21'd0;
+            cd_hps_ack_d   <= 1'b0;
+        end else begin
+            cd_hps_ack_d <= cd_hps_ack;
+            if (cd_hps_ack && !cd_hps_ack_d)
+                cd_act_led_cnt <= 21'h1FFFFF;
+            else if (cd_act_led_cnt != 21'd0)
+                cd_act_led_cnt <= cd_act_led_cnt - 21'd1;
+        end
+    end
+    assign activity_led_o = bridge_activity_led || (cd_act_led_cnt != 21'd0);
 
     d3_memcard_store u_memcard_store (
         .clk2x            (clk2x),

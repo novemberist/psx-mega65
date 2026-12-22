@@ -23,9 +23,11 @@ module e1_mouse_decoder #(
     // mouse_hw_mode_i: 0=Off, 1=1351 (POT), 2=Amiga (Quadrature)
     // mouse_psx_port_i: 0=Off, 1=PSX Port 1, 2=PSX Port 2
     // mouse_db9_port_i: 0=DB9 Port 1, 1=DB9 Port 2 (already flipped by M2M if enabled)
+    // mouse_speed_i:    0=1.0x, 1=1.5x, 2=2.0x
     input  wire [1:0] mouse_hw_mode_i,
     input  wire [1:0] mouse_psx_port_i,
     input  wire       mouse_db9_port_i,
+    input  wire [1:0] mouse_speed_i,
 
     // M2M debounced active-low joystick inputs & synchronized POT inputs
     input  wire       joy1_up_n_i,
@@ -158,11 +160,78 @@ module e1_mouse_decoder #(
     wire signed [8:0] next_acc_x = clamp_acc(acc_x + qstep_x);
     wire signed [8:0] next_acc_y = clamp_acc(acc_y + qstep_y);
 
-    reg [1:0] prev_hw_mode;
-    reg       prev_db9_port;
-    reg [8:0] motion_cnt;
+    reg [1:0]        prev_hw_mode;
+    reg              prev_db9_port;
+    reg [1:0]        prev_mouse_speed;
+    reg [8:0]        motion_cnt;
+    reg signed [1:0] rem_x, rem_y;
 
-    wire cfg_changed = (mouse_hw_mode_i != prev_hw_mode) || (mouse_db9_port_i != prev_db9_port);
+    wire cfg_changed   = (mouse_hw_mode_i != prev_hw_mode) ||
+                         (mouse_db9_port_i != prev_db9_port);
+    wire speed_changed = (mouse_speed_i != prev_mouse_speed);
+
+    // Symmetric signed fixed-point cursor scaling (1.0x / 1.5x / 2.0x) using zero-truncation
+    // half-unit remainder tracking so small positive/negative motions do not drift.
+    function automatic signed [8:0] clamp_mouse9(input signed [10:0] v);
+        if (v > 11'sd255)       clamp_mouse9 = 9'sd255;
+        else if (v < -11'sd255) clamp_mouse9 = -9'sd255;
+        else                    clamp_mouse9 = v[8:0];
+    endfunction
+
+    // Packs {scaled_delta[8:0], rem_next[1:0]} into 11 bits.
+    function automatic [10:0] scale_axis(
+        input signed [8:0] d,
+        input signed [1:0] rem,
+        input        [1:0] spd
+    );
+        reg signed [10:0] d11;
+        reg signed [10:0] rem11;
+        reg signed [10:0] num;
+        reg        [10:0] abs_num;
+        reg signed [10:0] quot;
+        reg signed [8:0]  out_d;
+        reg signed [1:0]  out_r;
+        begin
+            d11 = { {2{d[8]}}, d };
+            case (spd)
+                2'd1: begin
+                    if (d == 9'sd0) begin
+                        out_d = 9'sd0;
+                        out_r = rem;
+                    end else begin
+                        rem11 = { {9{rem[1]}}, rem };
+                        num   = (d11 <<< 1) + d11 + rem11;
+                        if (num >= 11'sd0) begin
+                            quot  = $signed({1'b0, num[10:1]});
+                            out_r = num[0] ? 2'sd1 : 2'sd0;
+                        end else begin
+                            abs_num = $unsigned(-num);
+                            quot    = -$signed({1'b0, abs_num[10:1]});
+                            out_r   = abs_num[0] ? -2'sd1 : 2'sd0;
+                        end
+                        out_d = clamp_mouse9(quot);
+                    end
+                end
+                2'd2: begin
+                    out_d = clamp_mouse9(d11 <<< 1);
+                    out_r = 2'sd0;
+                end
+                default: begin
+                    out_d = d;
+                    out_r = 2'sd0;
+                end
+            endcase
+            scale_axis = {out_d, out_r};
+        end
+    endfunction
+
+    wire signed [1:0] eff_rem_x = speed_changed ? 2'sd0 : rem_x;
+    wire signed [1:0] eff_rem_y = speed_changed ? 2'sd0 : rem_y;
+
+    wire [10:0] sc_1351_x  = scale_axis($signed({dx7_s[7], dx7_s}), eff_rem_x, mouse_speed_i);
+    wire [10:0] sc_1351_y  = scale_axis($signed({dy7_s[7], dy7_s}), eff_rem_y, mouse_speed_i);
+    wire [10:0] sc_amiga_x = scale_axis(next_acc_x, eff_rem_x, mouse_speed_i);
+    wire [10:0] sc_amiga_y = scale_axis(next_acc_y, eff_rem_y, mouse_speed_i);
 
     // Watchdog for 1351 USB-to-DB9 adapters (e.g. mouSTer) whose POT timer can lock low
     // (< POT_STUCK_MAX): once armed by sustained valid 1351 POT readings, briefly power-cycles
@@ -216,9 +285,12 @@ module e1_mouse_decoder #(
             flush_cnt         <= {AMIGA_FLUSH_BITS{1'b0}};
             prev_hw_mode      <= HW_OFF;
             prev_db9_port     <= 1'b0;
+            prev_mouse_speed  <= 2'd0;
             prev_left         <= 1'b0;
             prev_right        <= 1'b0;
             motion_cnt        <= 9'd0;
+            rem_x             <= 2'sd0;
+            rem_y             <= 2'sd0;
             wdt_state         <= WDT_IDLE;
             wdt_armed         <= 1'b0;
             wdt_abort_pending <= 1'b0;
@@ -229,8 +301,9 @@ module e1_mouse_decoder #(
             wdt_healthy_cnt   <= 29'd0;
             db9_5v_disable_o  <= 1'b0;
         end else begin
-            prev_hw_mode  <= mouse_hw_mode_i;
-            prev_db9_port <= mouse_db9_port_i;
+            prev_hw_mode     <= mouse_hw_mode_i;
+            prev_db9_port    <= mouse_db9_port_i;
+            prev_mouse_speed <= mouse_speed_i;
 
             // 1351 DB9 +5V recovery watchdog FSM (WDT_OFF runs to completion unless rst1x)
             case (wdt_state)
@@ -374,6 +447,8 @@ module e1_mouse_decoder #(
                 quad_seeded  <= 1'b0;
                 acc_x        <= 9'sd0;
                 acc_y        <= 9'sd0;
+                rem_x        <= 2'sd0;
+                rem_y        <= 2'sd0;
                 flush_cnt    <= {AMIGA_FLUSH_BITS{1'b0}};
                 prev_left    <= 1'b0;
                 prev_right   <= 1'b0;
@@ -411,9 +486,18 @@ module e1_mouse_decoder #(
                     if (dy_ok || dy_big) base_py7 <= stable_py[6:0];
                 end
 
+                if (speed_changed) begin
+                    rem_x <= 2'sd0;
+                    rem_y <= 2'sd0;
+                end
+
                 if (x_moved || y_moved || btn_chg) begin
-                    mouse_x_o     <= x_moved ? {dx7_s[7], dx7_s} : 9'sd0;
-                    mouse_y_o     <= y_moved ? {dy7_s[7], dy7_s} : 9'sd0;
+                    mouse_x_o     <= x_moved ? sc_1351_x[10:2] : 9'sd0;
+                    mouse_y_o     <= y_moved ? sc_1351_y[10:2] : 9'sd0;
+                    rem_x         <= x_moved ? $signed(sc_1351_x[1:0]) :
+                                               ((mouse_speed_i == 2'd1 && !speed_changed) ? rem_x : 2'sd0);
+                    rem_y         <= y_moved ? $signed(sc_1351_y[1:0]) :
+                                               ((mouse_speed_i == 2'd1 && !speed_changed) ? rem_y : 2'sd0);
                     mouse_left_o  <= btn_left;
                     mouse_right_o <= btn_right;
                     mouse_event_o <= ~mouse_event_o;
@@ -432,6 +516,10 @@ module e1_mouse_decoder #(
                     quad_seeded <= 1'b1;
                     acc_x       <= 9'sd0;
                     acc_y       <= 9'sd0;
+                    if (speed_changed) begin
+                        rem_x <= 2'sd0;
+                        rem_y <= 2'sd0;
+                    end
                     flush_cnt   <= {{(AMIGA_FLUSH_BITS-1){1'b0}}, 1'b1};
                     if (btn_chg) begin
                         mouse_left_o  <= btn_left;
@@ -444,10 +532,18 @@ module e1_mouse_decoder #(
                     end
                 end else begin
                     flush_cnt <= flush_cnt + {{(AMIGA_FLUSH_BITS-1){1'b0}}, 1'b1};
+                    if (speed_changed) begin
+                        rem_x <= 2'sd0;
+                        rem_y <= 2'sd0;
+                    end
                     if (flush_cnt == {AMIGA_FLUSH_BITS{1'b0}}) begin
                         if ((next_acc_x != 9'sd0) || (next_acc_y != 9'sd0) || btn_chg) begin
-                            mouse_x_o     <= next_acc_x;
-                            mouse_y_o     <= next_acc_y;
+                            mouse_x_o     <= (next_acc_x != 9'sd0) ? sc_amiga_x[10:2] : 9'sd0;
+                            mouse_y_o     <= (next_acc_y != 9'sd0) ? sc_amiga_y[10:2] : 9'sd0;
+                            rem_x         <= (next_acc_x != 9'sd0) ? $signed(sc_amiga_x[1:0]) :
+                                                                     ((mouse_speed_i == 2'd1 && !speed_changed) ? rem_x : 2'sd0);
+                            rem_y         <= (next_acc_y != 9'sd0) ? $signed(sc_amiga_y[1:0]) :
+                                                                     ((mouse_speed_i == 2'd1 && !speed_changed) ? rem_y : 2'sd0);
                             mouse_left_o  <= btn_left;
                             mouse_right_o <= btn_right;
                             mouse_event_o <= ~mouse_event_o;

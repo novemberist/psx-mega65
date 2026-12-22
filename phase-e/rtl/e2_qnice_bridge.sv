@@ -882,7 +882,19 @@ module e2_qnice_bridge #(
             lid_open_o       <= ctrl_pay_1x_reg[4];
             is_pal_o         <= ctrl_pay_1x_reg[5];
             biosregion_o     <= ctrl_pay_1x_reg[7:6];
-            cd_region_in_o   <= ctrl_pay_1x_reg[9:8];
+            // .p65 header encodes 0=auto, 1=jp, 2=us, 3=eu; cd_top expects 00=US, 01=JP, 10=EU.
+            case (ctrl_pay_1x_reg[9:8])
+                2'd1: cd_region_in_o <= 2'b01; // .p65 jp -> cd_top NTSC-J
+                2'd2: cd_region_in_o <= 2'b00; // .p65 us -> cd_top NTSC-U
+                2'd3: cd_region_in_o <= 2'b10; // .p65 eu -> cd_top PAL
+                default: begin                 // .p65 auto -> follow active BIOS region
+                    case (ctrl_pay_1x_reg[7:6])
+                        2'b00:   cd_region_in_o <= 2'b01; // BIOS JP -> NTSC-J
+                        2'b01:   cd_region_in_o <= 2'b00; // BIOS US -> NTSC-U
+                        default: cd_region_in_o <= 2'b10; // BIOS EU -> PAL
+                    endcase
+                end
+            endcase
             pad1_enable_o    <= ctrl_pay_1x_reg[10];
             core_reset_req_o <= (rst1x_age != 2'd3) ||
                                 ctrl_pay_1x_reg[2] ||

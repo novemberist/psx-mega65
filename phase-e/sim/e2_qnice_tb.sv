@@ -142,6 +142,7 @@ module e2_qnice_tb;
         .pot1_y_i           (8'hFF),
         .pot2_x_i           (8'hFF),
         .pot2_y_i           (8'hFF),
+        .mouse_speed_i      (2'd0),
         .activity_led_o     (activity_led),
         .ctrl_initialized_o (ctrl_initialized),
         .db9_5v_disable_o   (db9_5v_disable),

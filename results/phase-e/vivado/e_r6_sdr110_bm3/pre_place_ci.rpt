@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.2 (lin64) Build 6713330 Sat Nov 07 07:29:37 UTC 2026
-| Date         : Tue Dec 22 00:57:25 2026
+| Date         : Tue Dec 22 04:43:02 2026
 | Host         : fedora running 64-bit Arch Linux
 | Command      : report_clock_interaction -file /home/alex/Projects/psx-mega65/results/phase-e/vivado/e_r6_sdr110_bm3/pre_place_ci.rpt
 | Design       : mega65_r6
@@ -47,13 +47,13 @@ hr_rwds            hr_clk             fall - rise     0.58     0.00            0
 hr_rwds            hr_rwds            fall - fall     0.65     0.00            0           75             2.00  Clean                Timed                    
 pixel              hdmi_clk                                                    0           27                   Ignored              False Path               
 pixel              hr_clk             rise - rise     5.18     0.00            0           19             6.00  Ignored              Max Delay Datapath Only  
-pixel              pixel              rise - fall     7.92     0.00            0         6539             9.31  Clean                Timed                    
+pixel              pixel              rise - fall     7.92     0.00            0         6537             9.31  Clean                Timed                    
 pixel              psx1               rise - rise     6.30     0.00            0           34             8.00  Ignored              Max Delay Datapath Only  
 pixel              psx2               rise - rise     7.18     0.00            0           21             8.00  Ignored              Max Delay Datapath Only  
 pixel              qnice_clk          rise - fall     5.19     0.00            0          232             6.00  Ignored              Max Delay Datapath Only  
 psx1               audio_clk          rise - rise     5.20     0.00            0           43             6.00  Ignored              Max Delay Datapath Only  
 psx1               pixel              rise - rise     3.12     0.00            0          155             4.00  Ignored              Max Delay Datapath Only  
-psx1               psx1               rise - fall    12.89     0.00            0        52035            14.76  Clean                Partial False Path       
+psx1               psx1               rise - fall    12.89     0.00            0        52125            14.76  Clean                Partial False Path       
 psx1               psx2               rise - rise     5.07     0.00            0        14177             6.00  Clean                Timed                    
 psx1               psx3               rise - rise     5.07     0.00            0          216             6.00  Clean                Timed                    
 psx1               qnice_clk          rise - fall     5.19     0.00            0          114             6.00  Ignored              Max Delay Datapath Only  
@@ -72,9 +72,9 @@ qnice_clk          clk                fall - rise     4.32     0.00            0
 qnice_clk          hdmi_clk                                                    0          164                   Ignored              False Path               
 qnice_clk          hr_clk             rise - rise    18.59     0.00            0           69            20.00  Ignored              Max Delay Datapath Only  
 qnice_clk          pixel              fall - rise     5.20     0.00            0           33             6.00  Ignored              Max Delay Datapath Only  
-qnice_clk          psx1               fall - rise     5.18     0.00            0          164             6.00  Ignored              Max Delay Datapath Only  
+qnice_clk          psx1               fall - rise     5.18     0.00            0          166             6.00  Ignored              Max Delay Datapath Only  
 qnice_clk          psx2               fall - rise     5.18     0.00            0           35             6.00  Ignored              Max Delay Datapath Only  
-qnice_clk          qnice_clk          fall - rise     2.55     0.00            0        16389            10.00  Clean                Partial False Path       
+qnice_clk          qnice_clk          fall - rise     2.55     0.00            0        16391            10.00  Clean                Partial False Path       
 qnice_clk          sdcard_clk         rise - rise     7.12     0.00            0          422            20.00  Clean                Timed                    
 qnice_clk          u44_logic          fall - rise     5.18     0.00            0           89             6.00  Ignored              Max Delay Datapath Only  
 sdcard_clk         qnice_clk          rise - fall     5.78     0.00            0          331            10.00  Clean                Timed                    

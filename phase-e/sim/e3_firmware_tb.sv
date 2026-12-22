@@ -115,12 +115,30 @@ module e3_firmware_tb #(
     // Pulse Space (active-low bit 5) cleanly while Welcome Screen / OSM is active
     // so KEYB$SCAN observes a release ('1') before the press edge ('0').
     reg [15:0] osm_key_cnt = 16'd0;
+    reg [15:0] help_cnt    = 16'd0;
+    reg [1:0]  tb_help_mode = 2'd0; // 0=idle, 1=open(hold HELP low), 2=close(toggle HELP)
     always @(posedge clk50) begin
-        if (!rst_n || !q_csr_osm) begin
+        if (!rst_n) begin
             osm_key_cnt <= 16'd0;
+            help_cnt    <= 16'd0;
+            q_keys_n    <= 16'hFFFF;
+        end else if (tb_help_mode == 2'd1) begin
+            osm_key_cnt <= 16'd0;
+            help_cnt    <= 16'd0;
+            q_keys_n    <= 16'hFFFF;
+            q_keys_n[7] <= 1'b0; // M2M$KEY_HELP = 0x0080 (active low)
+        end else if (tb_help_mode == 2'd2) begin
+            osm_key_cnt <= 16'd0;
+            help_cnt    <= help_cnt + 16'd1;
+            q_keys_n    <= 16'hFFFF;
+            q_keys_n[7] <= (help_cnt[15:14] == 2'b10) ? 1'b0 : 1'b1; // 1 for 0.98ms, 0 for 0.33ms
+        end else if (!q_csr_osm) begin
+            osm_key_cnt <= 16'd0;
+            help_cnt    <= 16'd0;
             q_keys_n    <= 16'hFFFF;
         end else begin
             osm_key_cnt <= osm_key_cnt + 16'd1;
+            help_cnt    <= 16'd0;
             q_keys_n    <= 16'hFFFF;
             q_keys_n[5] <= (osm_key_cnt[15:14] == 2'b10) ? 1'b0 : 1'b1; // Key_SPACE = bit 5 (low active)
         end
@@ -595,6 +613,24 @@ module e3_firmware_tb #(
             $fatal(1, "Live MC1 flush failed: gen=%0d copy=%0b dirty=%0b crc=%08X(exp %08X)",
                    mc1_gen, mc1_active_copy, mc1_dirty, mc1_comm_crc, EXP_MC_MOD_CRC);
         end
+        // Open and close the M2M Options/HELP menu live via M2M$KEY_HELP to prove MENU_HEAP_SIZE fits cleanly
+        tb_help_mode <= 2'd1;
+        tmo = 0;
+        while (!q_csr_osm && tmo < 5_000_000) begin
+            @(posedge clk50);
+            tmo = tmo + 1;
+        end
+        if (!q_csr_osm) $fatal(1, "HELP menu failed to open (MENU_HEAP_SIZE / ERR_FATAL_HEAP?)");
+        tb_help_mode <= 2'd2;
+        tmo = 0;
+        while (q_csr_osm && tmo < 3_000_000) begin
+            @(posedge clk50);
+            tmo = tmo + 1;
+        end
+        if (q_csr_osm) $fatal(1, "HELP menu failed to close on second HELP press");
+        tb_help_mode <= 2'd0;
+        $display("[E3_TB] HELP menu opened and closed cleanly");
+
         $display("PASS_E3_FIRMWARE,bios_crc=%08x,toc=400,lba180_crc=%08x,mc_gen=%0d,mc_crc=%08x",
                  EXP_BIOS_CRC, cd_crc, mc1_gen, mc1_comm_crc);
         $finish;

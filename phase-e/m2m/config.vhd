@@ -46,12 +46,14 @@ constant SCR_WELCOME : string :=
    "  Press Space to continue.\n";
 
 constant HELP_1 : string :=
-   "\n PSX-MEGA65 R6 Integration\n\n" &
-   " U44 64 MiB SDRAM (110 MHz):\n" &
-   "  Bank 0: CPU/BIOS  Bank 1..3: VRAM\n" &
-   "  SPU 448 KiB | MemCard 128 KiB\n" &
-   "  Audio: 44.1->48 kHz Polyphase FIR\n" &
-   "  SD Folder: /psx (BIOS, P65, MC1)\n\n" &
+   "\n PSX-MEGA65 R6 Quick Reference\n\n" &
+   " D-Pad: Arrows / W A S D / Joy 1\n" &
+   " X/O/Sq/Tri: Z/X/C/V or K/L/J/I\n" &
+   " L1/R1: Q/E  L2/R2: 1/3  Fire=X\n" &
+   " Start/Sel: Return / R-Shift\n" &
+   " Menu: HELP | Remap & Mouse:\n" &
+   "   HELP -> Input & Mouse\n" &
+   " SD: /psx/bios.bin & .p65\n\n" &
    " Press Space to close this screen.\n";
 
 constant WHS_DATA : string := SCR_WELCOME & HELP_1;
@@ -86,7 +88,7 @@ constant VD_ANTI_THRASHING_DELAY : natural := 2000;
 constant VD_ITERATION_SIZE       : natural := 100;
 
 constant SEL_CORENAME      : std_logic_vector(15 downto 0) := x"0200";
-constant CORENAME          : string := "PSX-MEGA65 R6 V1.0";
+constant CORENAME          : string := "PSX-MEGA65 R6 beta.3";
 
 constant SEL_OPTM_ITEMS       : std_logic_vector(15 downto 0) := x"0300";
 constant SEL_OPTM_GROUPS      : std_logic_vector(15 downto 0) := x"0301";
@@ -120,7 +122,7 @@ constant OPTM_S_MOUNT      : string := "<Mount>";
 constant OPTM_S_CRTROM     : string := "<Load>";
 constant OPTM_S_SAVING     : string := "<Saving>";
 
-constant OPTM_SIZE         : natural := 55;
+constant OPTM_SIZE         : natural := 59;
 constant OPTM_DX           : natural := 23;
 constant OPTM_DY           : natural := 28;
 
@@ -150,7 +152,7 @@ constant OPTM_ITEMS        : string :=
    " System\n"              &
    "\n"                     &
    " Controls & Help\n"     &
-   " PAL Video Mode\n"      &
+   " HDMI: Sharp Scaling\n" &
    "\n"                     &
    " PSX Control\n"         &
    "\n"                     &
@@ -177,6 +179,10 @@ constant OPTM_ITEMS        : string :=
    " Remap Controls...\n"   &
    " Reset Default Keys\n"  &
    "\n"                     &
+   " Mouse Speed: 1.0x\n"   &
+   " Mouse Speed: 1.5x\n"   &
+   " Mouse Speed: 2.0x\n"   &
+   "\n"                     &
    " Back to main menu\n"   &
    "\n"                     &
    " Close Menu\n";
@@ -187,7 +193,7 @@ constant OPTM_G_Zoom       : integer := 3;
 constant OPTM_G_Audio      : integer := 4;
 constant OPTM_G_FlipJoy    : integer := 5;
 constant OPTM_G_HelpMenu   : integer := 6;
-constant OPTM_G_PAL        : integer := 7;
+constant OPTM_G_HDMI_SHARP : integer := 7;
 constant OPTM_G_PSX_LOAD   : integer := 8;
 constant OPTM_G_PSX_EJECT  : integer := 9;
 constant OPTM_G_PSX_SAVE   : integer := 10;
@@ -198,6 +204,7 @@ constant OPTM_G_MOUSE_TYPE : integer := 14;
 constant OPTM_G_MOUSE_DB9  : integer := 15;
 constant OPTM_G_REMAP      : integer := 16;
 constant OPTM_G_RESET_KEYS : integer := 17;
+constant OPTM_G_MOUSE_SPD  : integer := 18;
 
 type OPTM_GTYPE is array (0 to OPTM_SIZE - 1) of integer range 0 to 2**OPTM_GTC - 1;
 
@@ -226,8 +233,8 @@ constant OPTM_GROUPS       : OPTM_GTYPE := (
    OPTM_G_LINE,                            -- 21
    OPTM_G_TEXT + OPTM_G_HEADLINE,          -- 22: System
    OPTM_G_LINE,                            -- 23
-   OPTM_G_HelpMenu + OPTM_G_HELP,          -- 24: Controls & Help
-   OPTM_G_PAL     + OPTM_G_SINGLESEL,      -- 25: PAL Video Mode
+   OPTM_G_HelpMenu + OPTM_G_HELP,                          -- 24: Controls & Help
+   OPTM_G_HDMI_SHARP + OPTM_G_SINGLESEL + OPTM_G_STDSEL,   -- 25: HDMI: Sharp Scaling
    OPTM_G_LINE,                            -- 26
    OPTM_G_TEXT + OPTM_G_HEADLINE,          -- 27: PSX Control
    OPTM_G_LINE,                            -- 28
@@ -254,9 +261,13 @@ constant OPTM_GROUPS       : OPTM_GTYPE := (
    OPTM_G_REMAP      + OPTM_G_SINGLESEL,   -- 49: Remap Controls...
    OPTM_G_RESET_KEYS + OPTM_G_SINGLESEL,   -- 50: Reset Default Keys
    OPTM_G_LINE,                            -- 51
-   OPTM_G_CLOSE + OPTM_G_SUBMENU,          -- 52: Back
-   OPTM_G_LINE,                            -- 53
-   OPTM_G_CLOSE                            -- 54: Close Menu
+   OPTM_G_MOUSE_SPD  + OPTM_G_STDSEL,      -- 52: Mouse Speed: 1.0x
+   OPTM_G_MOUSE_SPD,                       -- 53: Mouse Speed: 1.5x
+   OPTM_G_MOUSE_SPD,                       -- 54: Mouse Speed: 2.0x
+   OPTM_G_LINE,                            -- 55
+   OPTM_G_CLOSE + OPTM_G_SUBMENU,          -- 56: Back
+   OPTM_G_LINE,                            -- 57
+   OPTM_G_CLOSE                            -- 58: Close Menu
 );
 
 begin

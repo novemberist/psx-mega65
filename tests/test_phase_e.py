@@ -84,7 +84,7 @@ class PhaseESimulationLogsTest(unittest.TestCase):
     def test_rtl_fixes_log(self):
         txt = (SIM / "rtl_fixes.log").read_text()
         self.assertEqual(re.findall(r"(?m)^(FAIL:|ERROR:|Fatal:)", txt), [])
-        for tag in ("T1a", "T1b/T1d", "T1c", "T2", "T3", "T3b", "T4", "T5", "T6a", "T6b", "T6c"):
+        for tag in ("T1a", "T1b/T1d", "T1c", "T2", "T3", "T3b", "T4", "T5", "T6a", "T6b", "T6c", "T6d"):
             self.assertRegex(txt, rf"(?m)^PASS {re.escape(tag)}:")
         self.assertIn("ALL_RTL_FIXES_PASSED", txt)
 
@@ -110,6 +110,7 @@ class PhaseESimulationLogsTest(unittest.TestCase):
         self.assertEqual(kv["amiga_quad"], "ok")
         self.assertEqual(kv["lock"], "ok")
         self.assertEqual(kv["wdt"], "ok")
+        self.assertEqual(kv["speed"], "ok")
         self.assertIn("ALL_E1_MOUSE_PASSED", txt)
         summary = json.loads((RES / "summary.json").read_text())
         self.assertTrue(summary["e1_mouse"]["all_passed"])
@@ -155,8 +156,12 @@ class PhaseESimulationLogsTest(unittest.TestCase):
 
     def test_e3_firmware_log_and_sources(self):
         cfg_txt = (PHASE / "m2m" / "config.vhd").read_text()
-        self.assertIn("OPTM_SIZE         : natural := 55;", cfg_txt)
+        self.assertIn("OPTM_SIZE         : natural := 59;", cfg_txt)
         self.assertIn("WELCOME_ACTIVE    : boolean := false;", cfg_txt)
+        self.assertIn("HDMI: Sharp Scaling", cfg_txt)
+        self.assertIn("Mouse Speed: 1.5x", cfg_txt)
+        mega_txt = (PHASE / "m2m" / "mega65.vhd").read_text()
+        self.assertIn("mouse_speed_i", mega_txt)
         m2m_rom_txt = (PHASE / "m2m" / "m2m-rom" / "m2m-rom.asm").read_text()
         self.assertIn("PSX_PREP_START", m2m_rom_txt)
         self.assertIn("PSX_OSM_SEL_POST", m2m_rom_txt)
@@ -165,7 +170,7 @@ class PhaseESimulationLogsTest(unittest.TestCase):
             "PSX_F32_RD_BLK", "PSX_F32_WR_BLK", "PSX_LOAD_BIOS", "PSX_INIT_MC",
             "PSX_FLUSH_MC", "PSX_OPEN_CD", "PSX_SERVICE_TICK",
             "PSX_SYNC_MOUSE", "PSX_REMAP_UI", "PSX_RM_STATUS",
-            "PSX_LOAD_KEYS", "PSX_SAVE_KEYS", "_PSX_PS_WARM",
+            "PSX_LOAD_KEYS", "PSX_SAVE_KEYS", "_PSX_PS_WARM", "PSX_VERBOSE_CD",
         ):
             self.assertIn(sym, fw_txt)
 
@@ -182,6 +187,7 @@ class PhaseESimulationLogsTest(unittest.TestCase):
         self.assertIn("Missing /psx/bios.bin", txt)
         self.assertIn("E101", txt)
         self.assertIn("PASS_E3_NEG_NO_BIOS,reset_kept=1,uart_err=1", txt)
+        self.assertIn("[E3_TB] HELP menu opened and closed cleanly", txt)
         self.assertIn("ALL_E3_FIRMWARE_PASSED", txt)
 
         for tb_name in ("e3_firmware_tb.sv", "e4_boot_tb.sv"):

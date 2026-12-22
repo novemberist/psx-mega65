@@ -1198,6 +1198,34 @@ module rtl_fixes_tb;
             $display("PASS T6c: R-H1/R-H2 isolated rst1x recovery & rst_sdr phantom-ACK guard passed");
         end
 
+        // ---------------------------------------------------------------------
+        // Test 6d: E2 QNICE CD-region translation (.p65 0/1/2/3 -> cd_top 00/01/10 + auto)
+        // ---------------------------------------------------------------------
+        begin : p_t6d
+            integer prev_err;
+            prev_err = err_cnt;
+            q_write(28'h0000002, 16'h0180); // cd_region=1 (jp), biosregion=10 (eu)
+            repeat (16) @(posedge clk1x_sync);
+            if (e2_cd_reg_in !== 2'b01) fail($sformatf("T6d jp expected 01 got %b", e2_cd_reg_in));
+            q_write(28'h0000002, 16'h0280); // cd_region=2 (us)
+            repeat (16) @(posedge clk1x_sync);
+            if (e2_cd_reg_in !== 2'b00) fail($sformatf("T6d us expected 00 got %b", e2_cd_reg_in));
+            q_write(28'h0000002, 16'h0300); // cd_region=3 (eu), biosregion=00 (jp)
+            repeat (16) @(posedge clk1x_sync);
+            if (e2_cd_reg_in !== 2'b10) fail($sformatf("T6d eu expected 10 got %b", e2_cd_reg_in));
+            q_write(28'h0000002, 16'h0000); // auto + biosregion=00 (jp) -> 01
+            repeat (16) @(posedge clk1x_sync);
+            if (e2_cd_reg_in !== 2'b01) fail($sformatf("T6d auto+jp expected 01 got %b", e2_cd_reg_in));
+            q_write(28'h0000002, 16'h0040); // auto + biosregion=01 (us) -> 00
+            repeat (16) @(posedge clk1x_sync);
+            if (e2_cd_reg_in !== 2'b00) fail($sformatf("T6d auto+us expected 00 got %b", e2_cd_reg_in));
+            q_write(28'h0000002, 16'h0080); // auto + biosregion=10 (eu) -> 10
+            repeat (16) @(posedge clk1x_sync);
+            if (e2_cd_reg_in !== 2'b10) fail($sformatf("T6d auto+eu expected 10 got %b", e2_cd_reg_in));
+            if (err_cnt == prev_err)
+                $display("PASS T6d: E2 CD region mapping (jp->01 us->00 eu->10 auto->bios) passed");
+        end
+
         if (err_cnt == 0) begin
             $display("ALL_RTL_FIXES_PASSED");
         end else begin

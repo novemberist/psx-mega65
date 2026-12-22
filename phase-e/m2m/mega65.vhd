@@ -214,7 +214,9 @@ architecture synthesis of MEGA65_Core is
    constant C_MENU_HDMI_ZOOM      : natural := 18;
    constant C_MENU_IMPROVE_AUDIO  : natural := 19;
    constant C_MENU_FLIP_JOYPORTS  : natural := 20;
-   constant C_MENU_PAL_VIDEO_MODE : natural := 25;
+   constant C_MENU_HDMI_SHARP     : natural := 25;
+   constant C_MENU_MOUSE_SPD_15   : natural := 53;
+   constant C_MENU_MOUSE_SPD_20   : natural := 54;
 
    component e1_psx_m2m_core is
       generic (
@@ -281,6 +283,7 @@ architecture synthesis of MEGA65_Core is
          pot1_y_i           : in    std_logic_vector(7 downto 0);
          pot2_x_i           : in    std_logic_vector(7 downto 0);
          pot2_y_i           : in    std_logic_vector(7 downto 0);
+         mouse_speed_i      : in    std_logic_vector(1 downto 0);
          activity_led_o     : out   std_logic;
          ctrl_initialized_o : out   std_logic;
          db9_5v_disable_o   : out   std_logic;
@@ -314,6 +317,7 @@ architecture synthesis of MEGA65_Core is
    signal video_rst_s      : std_logic;
    signal video_ce_ovl_r   : std_logic := '0';
    signal activity_led     : std_logic;
+   signal mouse_speed_s    : std_logic_vector(1 downto 0);
    signal ctrl_init_unused : std_logic;
    signal aud_l_slv        : std_logic_vector(15 downto 0);
    signal aud_r_slv        : std_logic_vector(15 downto 0);
@@ -384,6 +388,10 @@ begin
 
    kb_num_slv           <= std_logic_vector(to_unsigned(main_kb_key_num_i, 7));
 
+   mouse_speed_s <= "10" when main_osm_control_i(C_MENU_MOUSE_SPD_20) = '1' else
+                    "01" when main_osm_control_i(C_MENU_MOUSE_SPD_15) = '1' else
+                    "00";
+
    u_psx_m2m : e1_psx_m2m_core
       generic map (
          PAL             => 0,
@@ -450,6 +458,7 @@ begin
          pot1_y_i           => main_pot1_y_i,
          pot2_x_i           => main_pot2_x_i,
          pot2_y_i           => main_pot2_y_i,
+         mouse_speed_i      => mouse_speed_s,
          activity_led_o     => activity_led,
          ctrl_initialized_o => ctrl_init_unused,
          db9_5v_disable_o   => db9_5v_disable_o,
@@ -522,7 +531,7 @@ begin
    qnice_retro15kHz_o      <= '0';
    qnice_csync_o           <= '0';
    qnice_osm_cfg_scaling_o <= (others => '1');
-   qnice_ascal_mode_o      <= "00";
+   qnice_ascal_mode_o      <= "10" when qnice_osm_control_i(C_MENU_HDMI_SHARP) = '1' else "00";
    qnice_ascal_polyphase_o <= qnice_osm_control_i(C_MENU_CRT_EMULATION);
    qnice_ascal_triplebuf_o <= '0';
    qnice_flip_joyports_o   <= qnice_osm_control_i(C_MENU_FLIP_JOYPORTS);

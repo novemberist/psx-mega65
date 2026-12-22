@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Reference writer and verifier for the proposed P65CD v1 format.
+"""Reference writer, inspector, and SD helper for P65CD v1 images (PSX-MEGA65).
 
 Accepts a strict CUE subset with raw BINARY files. No third-party dependencies.
 Payload is indexed by absolute MSF frames, including a virtualized first pregap.
 """
 
 import argparse
-import re
 from dataclasses import dataclass
 from pathlib import Path
+import re
 import struct
+import sys
 import zlib
 
 SECTOR = 2352
@@ -23,8 +24,33 @@ EXT_BASE = 0x800
 HEADER_CRC = 0x14
 TOC_LENGTH = 100 * WORD_ROW.size
 MODES = {"AUDIO": 0, "MODE1/2352": 1, "MODE2/2352": 2}
+MODE_NAMES = {0: "AUDIO", 1: "MODE1/2352", 2: "MODE2/2352"}
 REGIONS = {"auto": 0, "jp": 1, "us": 2, "eu": 3}
+REGION_NAMES = {v: k for k, v in REGIONS.items()}
 CHUNK = 128 * SECTOR
+MEMCARD_BYTES = 128 * 1024
+KEYCFG_BYTES = 32
+PSXCFG_BYTES = 59
+
+# LibCrypt magic sector pairs checked against (lastReadSector + 2) in cd_top.vhd, bits 15..0.
+LIBCRYPT_PAIRS = (
+    (14105, 14110),
+    (14231, 14236),
+    (14485, 14490),
+    (14579, 14584),
+    (14649, 14654),
+    (14899, 14904),
+    (15056, 15061),
+    (15130, 15135),
+    (15242, 15247),
+    (15312, 15317),
+    (15378, 15383),
+    (15628, 15633),
+    (15919, 15924),
+    (16031, 16036),
+    (16101, 16106),
+    (16167, 16172),
+)
 
 
 def require(condition, message):
@@ -35,6 +61,12 @@ def require(condition, message):
 def bcd(value):
     require(0 <= value < 100, "BCD value out of range")
     return (value // 10) * 16 + value % 10
+
+
+def from_bcd(byte_val):
+    hi, lo = byte_val >> 4, byte_val & 0x0F
+    require(hi <= 9 and lo <= 9, f"Invalid BCD byte: 0x{byte_val:02x}")
+    return hi * 10 + lo
 
 
 def mmss(frame):
@@ -71,6 +103,37 @@ class Span:
     file_start: int
     count: int
     prepend: int  # frames of silence / zeroes
+
+
+def parse_sbi(sbi_path):
+    """Parse a PS1 LibCrypt .sbi file into a 16-bit cd_top.vhd libcryptKey mask."""
+    raw = sbi_path.read_bytes()
+    require(len(raw) >= 4 and raw[:4] == b"SBI\x00", f"{sbi_path.name}: missing SBI header")
+    frames = set()
+    pos = 4
+    while pos < len(raw):
+        require(pos + 4 <= len(raw), f"{sbi_path.name}: truncated SBI record")
+        mm = from_bcd(raw[pos])
+        ss = from_bcd(raw[pos + 1])
+        ff = from_bcd(raw[pos + 2])
+        require(ss < 60 and ff < 75, f"{sbi_path.name}: invalid MSF in SBI record")
+        rec_type = raw[pos + 3]
+        pos += 4
+        if rec_type == 1:
+            payload_len = 10
+        elif rec_type in (2, 3):
+            payload_len = 3
+        else:
+            raise ValueError(f"{sbi_path.name}: unsupported SBI record type {rec_type}")
+        require(pos + payload_len <= len(raw), f"{sbi_path.name}: truncated SBI payload")
+        pos += payload_len
+        frames.add((mm * 60 + ss) * 75 + ff)
+
+    key = 0
+    for idx, (sec_a, sec_b) in enumerate(LIBCRYPT_PAIRS):
+        if sec_a in frames or sec_b in frames:
+            key |= 1 << (15 - idx)
+    return key
 
 
 def parse_cue(cue):
@@ -155,9 +218,95 @@ def parse_cue(cue):
     return tracks, spans
 
 
-def make_header(tracks, region, payload_crc):
+def _read_frame_from_spans(spans, frame):
+    cursor = 0
+    for span in spans:
+        span_end = cursor + span.prepend + span.count
+        if frame < span_end:
+            if frame < cursor + span.prepend:
+                return bytes(SECTOR)
+            offset = frame - (cursor + span.prepend)
+            with span.path.open("rb") as source:
+                source.seek((span.file_start + offset) * SECTOR)
+                return source.read(SECTOR)
+        cursor = span_end
+    return b""
+
+
+def _extract_iso_user_data(raw, track_mode):
+    if len(raw) != SECTOR:
+        return b""
+    offset = 24 if track_mode == 2 else 16
+    return raw[offset : offset + 2048]
+
+
+def _region_from_system_cnf(text):
+    match = re.search(r"BOOT\s*=\s*cdrom[0-9]*\s*:\s*([^\r\n;]+)", text, re.I)
+    if not match:
+        return 0
+    serial = match.group(1).strip().replace("\\", "/").split("/")[-1].upper()
+    if serial.startswith(("SCES", "SLES", "SCED", "SLED")):
+        return REGIONS["eu"]
+    if serial.startswith(("SCUS", "SLUS")):
+        return REGIONS["us"]
+    if serial.startswith(("SCPS", "SLPS", "SLPM", "PAPX", "PCPX")):
+        return REGIONS["jp"]
+    return 0
+
+
+def detect_region_from_spans(spans, track1_mode):
+    """Best-effort region detection via Track 1 ISO-9660 SYSTEM.CNF. Returns 0 if unknown."""
+    if track1_mode not in (1, 2):
+        return 0
+    pvd = _extract_iso_user_data(_read_frame_from_spans(spans, 166), track1_mode)
+    if len(pvd) != 2048 or pvd[:7] != b"\x01CD001\x01":
+        return 0
+    root_lba = int.from_bytes(pvd[158:162], "little")
+    root_len = min(int.from_bytes(pvd[166:170], "little"), 64 * 2048)
+    sys_lba = None
+    sys_len = 0
+    n_dir_secs = max(1, (root_len + 2047) // 2048)
+    for sec in range(n_dir_secs):
+        blk = _extract_iso_user_data(_read_frame_from_spans(spans, 150 + root_lba + sec), track1_mode)
+        if len(blk) != 2048:
+            break
+        pos = 0
+        while pos < 2048:
+            rec_len = blk[pos]
+            if rec_len == 0:
+                break
+            if pos + rec_len > 2048 or rec_len < 34:
+                break
+            name_len = blk[pos + 32]
+            if pos + 33 + name_len <= pos + rec_len:
+                name = blk[pos + 33 : pos + 33 + name_len].decode("ascii", errors="ignore")
+                if name.split(";")[0].upper() == "SYSTEM.CNF":
+                    sys_lba = int.from_bytes(blk[pos + 2 : pos + 6], "little")
+                    sys_len = min(int.from_bytes(blk[pos + 10 : pos + 14], "little"), 16 * 2048)
+                    break
+            pos += rec_len
+        if sys_lba is not None:
+            break
+    if sys_lba is None or sys_len == 0:
+        return 0
+    chunks = []
+    remaining = sys_len
+    sec = 0
+    while remaining > 0:
+        blk = _extract_iso_user_data(_read_frame_from_spans(spans, 150 + sys_lba + sec), track1_mode)
+        if not blk:
+            break
+        take = min(remaining, len(blk))
+        chunks.append(blk[:take])
+        remaining -= take
+        sec += 1
+    return _region_from_system_cnf(b"".join(chunks).decode("ascii", errors="ignore"))
+
+
+def make_header(tracks, region, payload_crc, libcrypt_key=0):
     """Generate an exact 1600-byte disk_t block and a lossless INDEX 01 extension."""
     require(1 <= len(tracks) <= 99 and 0 <= region <= 3, "Bad track count or region")
+    require(0 <= libcrypt_key <= 0xFFFF, "LibCrypt key out of 16-bit range")
     require(tracks[0].index01 == 150 and tracks[0].mode in (1, 2), "Invalid first data track")
     leadout = tracks[-1].end + 1
     require(150 < leadout <= MAX_LEADOUT, "Invalid lead-out")
@@ -167,7 +316,12 @@ def make_header(tracks, region, payload_crc):
         data, 0, MAGIC, 1, HEADER, SECTOR, len(tracks), leadout, 0, payload_crc, flags
     )
     WORD_ROW.pack_into(
-        data, TOC_BASE, len(tracks) | (bcd(len(tracks)) << 8), leadout, mmss(leadout), region << 16
+        data,
+        TOC_BASE,
+        len(tracks) | (bcd(len(tracks)) << 8),
+        leadout,
+        mmss(leadout),
+        (region << 16) | libcrypt_key,
     )
     cursor = 0
     for i, track in enumerate(tracks):
@@ -189,7 +343,7 @@ def make_header(tracks, region, payload_crc):
     return bytes(data)
 
 
-def decode_header(raw):
+def decode_header_ext(raw):
     require(len(raw) == HEADER, "Truncated header")
     magic, version, header_size, sector_size, count, leadout, crc, payload_crc, flags = (
         PREAMBLE.unpack_from(raw)
@@ -202,16 +356,24 @@ def decode_header(raw):
     data = bytearray(raw)
     struct.pack_into("<I", data, HEADER_CRC, 0)
     require(zlib.crc32(data) == crc, "Bad header CRC")
-    region = WORD_ROW.unpack_from(raw, TOC_BASE)[3] >> 16
+    word3 = WORD_ROW.unpack_from(raw, TOC_BASE)[3]
+    require((word3 >> 18) == 0, "Header region/reserved bits out of range")
+    region = (word3 >> 16) & 0x3
+    libcrypt_key = word3 & 0xFFFF
     tracks = []
     for i in range(count):
         start, end, _, _ = WORD_ROW.unpack_from(raw, TOC_BASE + 16 * (i + 1))
         index01, mode, _, _ = WORD_ROW.unpack_from(raw, EXT_BASE + 16 * i)
         tracks.append(Track(start, index01, end, mode))
     require(
-        make_header(tracks, region, payload_crc) == raw,
+        make_header(tracks, region, payload_crc, libcrypt_key) == raw,
         "Inconsistent TOC, flags or reserved fields",
     )
+    return tracks, region, libcrypt_key, payload_crc, flags
+
+
+def decode_header(raw):
+    tracks, region, _, payload_crc, flags = decode_header_ext(raw)
     return tracks, region, payload_crc, flags
 
 
@@ -232,36 +394,76 @@ def payload(spans):
                 n -= len(block)
 
 
-def pack(cue, output, region=0):
+def _progress_update(label, done, total, enabled):
+    if not enabled or total <= 0:
+        return
+    pct = min(100, (done * 100) // total)
+    sys.stderr.write(f"\r{label}: {pct:3d}% ({done // (1024 * 1024)}/{total // (1024 * 1024)} MiB)")
+    sys.stderr.flush()
+
+
+def pack(
+    cue,
+    output,
+    region=0,
+    *,
+    libcrypt_key=0,
+    force=False,
+    auto_detect_region=False,
+    strict=False,
+    show_progress=False,
+    protected_paths=(),
+):
     tracks, spans = parse_cue(cue)
-    # Exclusive creation protects existing files and works on FAT volumes.
-    # The all-zero placeholder cannot pass verification if conversion stops.
-    target = output.open("xb")
+    protected = {cue.resolve(), *(s.path.resolve() for s in spans), *(Path(p).resolve() for p in protected_paths)}
+    if output.resolve() in protected:
+        raise ValueError(f"Refusing to overwrite input file: {output}")
+    if region == 0 and auto_detect_region:
+        region = detect_region_from_spans(spans, tracks[0].mode)
+    if strict:
+        flags = int(any(t.index01 - t.start != 150 for t in tracks))
+        require(flags == 0, "Strict mode rejected non-150-frame track pregap")
+        require(not any(t.mode == 1 for t in tracks), "Strict mode rejected Mode 1 track")
+        require(tracks[0].mode == 2 and tracks[0].end >= 166, "Strict mode requires Mode 2 track with frame 166")
+        pvd = _extract_iso_user_data(_read_frame_from_spans(spans, 166), tracks[0].mode)
+        require(pvd[:7] == b"\x01CD001\x01", "Strict mode requires valid ISO-9660 primary volume marker at frame 166")
+
+    total_bytes = (tracks[-1].end + 1) * SECTOR
+    tmp_target = (
+        output.with_name(f".{output.name}.tmp") if force else output
+    )
+    target = tmp_target.open("wb" if force else "xb")
     try:
         with target as stream:
             stream.write(bytes(HEADER))
             crc = 0
+            written = 0
             for block in payload(spans):
                 crc = zlib.crc32(block, crc)
                 stream.write(block)
-            require(
-                stream.tell() == HEADER + (tracks[-1].end + 1) * SECTOR, "Unexpected image length"
-            )
+                written += len(block)
+                _progress_update("Packing", written, total_bytes, show_progress)
+            require(stream.tell() == HEADER + total_bytes, "Unexpected image length")
             stream.seek(0)
-            stream.write(make_header(tracks, region, crc))
-        verify(output)
+            stream.write(make_header(tracks, region, crc, libcrypt_key=libcrypt_key))
+        if show_progress:
+            sys.stderr.write("\n")
+        verify(tmp_target, show_progress=show_progress)
+        if force:
+            tmp_target.replace(output)
     except BaseException:
-        output.unlink(missing_ok=True)
+        tmp_target.unlink(missing_ok=True)
         raise
     return tracks
 
 
-def verify(image):
+def verify(image, *, show_progress=False):
     with image.open("rb") as stream:
         header = stream.read(HEADER)
-        tracks, region, payload_crc, flags = decode_header(header)
+        tracks, region, _, payload_crc, flags = decode_header_ext(header)
+        total_bytes = (tracks[-1].end + 1) * SECTOR
         require(
-            image.stat().st_size == HEADER + (tracks[-1].end + 1) * SECTOR,
+            image.stat().st_size == HEADER + total_bytes,
             "Unexpected image length",
         )
         crc = 0
@@ -271,6 +473,9 @@ def verify(image):
                 require(not any(block[: 150 * SECTOR - start]), "Bad first pregap")
             crc = zlib.crc32(block, crc)
             start += len(block)
+            _progress_update("Verifying", start, total_bytes, show_progress)
+        if show_progress:
+            sys.stderr.write("\n")
         require(crc == payload_crc, "Bad payload CRC")
     return tracks, region, flags
 
@@ -283,8 +488,8 @@ def sector_window(frame, leadout):
 
 
 def check_boot_layout(image, tracks):
-    """Check selected layout markers for M6, after verify() has checked both CRCs."""
-    require(len(tracks) == 1 and tracks[0].mode == 2, "M6 expects one MODE2/2352 data track")
+    """Check selected PSX-MEGA65 boot markers, after verify() has checked both CRCs."""
+    require(len(tracks) == 1 and tracks[0].mode == 2, "PSX-MEGA65 expects one MODE2/2352 data track")
     require(tracks[0].end >= 166, "Missing ISO volume descriptor at frame 166")
     with image.open("rb") as stream:
         for frame in (150, 166):
@@ -299,26 +504,148 @@ def check_boot_layout(image, tracks):
                 require(raw[24:31] == b"\x01CD001\x01", "Invalid ISO primary volume marker")
 
 
+def inspect_image(image):
+    """Return decoded header metadata plus optional ISO volume label."""
+    with image.open("rb") as stream:
+        header = stream.read(HEADER)
+        tracks, region, libcrypt_key, payload_crc, flags = decode_header_ext(header)
+        header_crc = int.from_bytes(header[HEADER_CRC : HEADER_CRC + 4], "little")
+        volume_id = ""
+        if tracks[0].mode in (1, 2) and tracks[0].end >= 166:
+            stream.seek(HEADER + 166 * SECTOR)
+            pvd = _extract_iso_user_data(stream.read(SECTOR), tracks[0].mode)
+            if len(pvd) == 2048 and pvd[:7] == b"\x01CD001\x01":
+                volume_id = pvd[40:72].decode("ascii", errors="ignore").strip()
+    return {
+        "tracks": tracks,
+        "region": region,
+        "region_name": REGION_NAMES.get(region, f"unknown({region})"),
+        "libcrypt_key": libcrypt_key,
+        "header_crc": header_crc,
+        "payload_crc": payload_crc,
+        "flags": flags,
+        "leadout": tracks[-1].end + 1,
+        "volume_id": volume_id,
+    }
+
+
+def init_sd(target_dir):
+    """Prepare /psx SD directory skeleton without overwriting existing files."""
+    require(target_dir.exists() and target_dir.is_dir(), f"Target directory does not exist: {target_dir}")
+    psx_dir = target_dir / "psx"
+    saves_dir = psx_dir / "saves"
+    psx_dir.mkdir(exist_ok=True)
+    saves_dir.mkdir(exist_ok=True)
+    results = {}
+
+    mcd_dest = target_dir / "psx/saves/card1.mcd"
+    legacy_mcd = target_dir / "psx/card1.mcd"
+    if mcd_dest.exists():
+        results["psx/saves/card1.mcd"] = "kept (already exists)"
+    elif legacy_mcd.exists():
+        results["psx/saves/card1.mcd"] = "skipped (legacy psx/card1.mcd exists; kept unsilenced)"
+    else:
+        mcd_dest.write_bytes(bytes(MEMCARD_BYTES))
+        results["psx/saves/card1.mcd"] = f"created ({MEMCARD_BYTES} bytes)"
+
+    keys_dest = target_dir / "psx/keys.cfg"
+    if keys_dest.exists():
+        results["psx/keys.cfg"] = "kept (already exists)"
+    else:
+        keys_dest.write_bytes(bytes(KEYCFG_BYTES))
+        results["psx/keys.cfg"] = f"created ({KEYCFG_BYTES} bytes)"
+
+    cfg_dest = target_dir / "psx/psxcfg"
+    if cfg_dest.exists():
+        sz = cfg_dest.stat().st_size
+        if sz != PSXCFG_BYTES:
+            results["psx/psxcfg"] = (
+                f"warning: existing file is {sz} bytes (expected {PSXCFG_BYTES} for beta.3; "
+                "delete it to re-enable saving settings)"
+            )
+        else:
+            results["psx/psxcfg"] = "kept (already exists)"
+    else:
+        cfg_dest.write_bytes(bytes([0xFF] * PSXCFG_BYTES))
+        results["psx/psxcfg"] = f"created ({PSXCFG_BYTES} bytes, defaults)"
+    return results
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
+
     writer = commands.add_parser("pack", help="Convert a raw BINARY CUE sheet")
     writer.add_argument("cue", type=Path)
     writer.add_argument("output", type=Path)
     writer.add_argument("--region", choices=REGIONS, default="auto")
+    writer.add_argument("--sbi", type=Path, help="Optional Redump .sbi file for LibCrypt protection")
+    writer.add_argument("--force", action="store_true", help="Overwrite existing output image safely")
+    writer.add_argument("--strict", action="store_true", help="Fail if warnings or unsupported modes are present")
+    writer.add_argument("--progress", action="store_true", help="Print progress on stderr")
+
     checker = commands.add_parser("check", help="Check all CRCs and the TOC")
     checker.add_argument("image", type=Path)
-    checker.add_argument("--boot-layout", action="store_true", help="Also test M6 layout markers")
+    checker.add_argument("--boot-layout", action="store_true", help="Also test PSX-MEGA65 layout markers")
+    checker.add_argument("--progress", action="store_true", help="Print progress on stderr")
+
+    inspector = commands.add_parser("info", help="Print .p65 header metadata and track table")
+    inspector.add_argument("image", type=Path)
+
+    sd_init = commands.add_parser("init-sd", help="Create /psx folders, empty card1.mcd and keys.cfg")
+    sd_init.add_argument("target_dir", type=Path)
+
     args = parser.parse_args()
     try:
+        if args.action == "init-sd":
+            res = init_sd(args.target_dir)
+            for rel, status in res.items():
+                print(f"{rel}: {status}")
+            print("Place your 512 KiB PlayStation BIOS at <target>/psx/bios.bin")
+            return
+        if args.action == "info":
+            meta = inspect_image(args.image)
+            print(
+                f"{args.image.name}: {len(meta['tracks'])} track(s), lead-out {meta['leadout']}, "
+                f"region {meta['region_name']} ({meta['region']}), libcrypt 0x{meta['libcrypt_key']:04X}, "
+                f"flags {meta['flags']}"
+            )
+            print(f"header_crc=0x{meta['header_crc']:08X} payload_crc=0x{meta['payload_crc']:08X}")
+            if meta["volume_id"]:
+                print(f"volume_id={meta['volume_id']}")
+            for i, t in enumerate(meta["tracks"], 1):
+                print(f"{i:02} type={MODE_NAMES[t.mode]} start={t.start} index01={t.index01} end={t.end}")
+            return
+
+        show_progress = bool(getattr(args, "progress", False) or sys.stderr.isatty())
         if args.action == "pack":
-            tracks = pack(args.cue, args.output, REGIONS[args.region])
+            libcrypt_key = 0
+            if args.sbi is not None:
+                libcrypt_key = parse_sbi(args.sbi)
+                if libcrypt_key == 0:
+                    if args.strict:
+                        require(False, f"{args.sbi.name}: matched zero LibCrypt sector pairs")
+                    print(
+                        f"Warning: {args.sbi.name} matched zero LibCrypt sector pairs; packing key=0x0000",
+                        file=sys.stderr,
+                    )
+            tracks = pack(
+                args.cue,
+                args.output,
+                REGIONS[args.region],
+                libcrypt_key=libcrypt_key,
+                force=args.force,
+                auto_detect_region=(args.region == "auto"),
+                strict=args.strict,
+                show_progress=show_progress,
+                protected_paths=(args.sbi,) if args.sbi is not None else (),
+            )
             flags = int(any(t.index01 - t.start != 150 for t in tracks))
         else:
-            tracks, _, flags = verify(args.image)
+            tracks, _, flags = verify(args.image, show_progress=show_progress)
             if args.boot_layout:
                 check_boot_layout(args.image, tracks)
-                print("M6 layout markers found. Bootability has not been tested.")
+                print("PSX-MEGA65 layout markers found. Bootability has not been tested.")
         print(f"{len(tracks)} track(s), lead-out {tracks[-1].end+1}, flags {flags}")
         if flags:
             print("Requires variable-gap RTL support. Reject on the unmodified cd_top.")

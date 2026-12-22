@@ -32,7 +32,7 @@ PREP_LOAD_IMAGE XOR     R8, R8
 ; Core boot hook: loads BIOS, MC1, optional /psx/boot.p65 and releases reset
 PREP_START      RBRA    PSX_PREP_START, 1
 
-; Options menu post-selection hook (groups 8..12)
+; Options menu post-selection hook (groups 8..17)
 OSM_SEL_POST    RBRA    PSX_OSM_SEL_POST, 1
 
 OSM_SEL_PRE     INCRB
@@ -60,13 +60,13 @@ END_OF_ROM      .DW 0
 
 #include "../../M2M/rom/shell_vars.asm"
 
-MENU_HEAP_SIZE  .EQU 1024
+MENU_HEAP_SIZE  .EQU 1280
 
 #ifndef RELEASE
 HEAP_SIZE       .EQU 6144
 HEAP            .BLOCK 1
 #else
-HEAP_SIZE       .EQU 28672
+HEAP_SIZE       .EQU 28416
 HEAP            .BLOCK 1
                 .ORG    0xFEE0
 #endif

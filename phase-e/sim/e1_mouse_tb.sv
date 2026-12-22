@@ -13,6 +13,7 @@ module e1_mouse_tb;
     reg  [1:0] mouse_hw_mode = 2'd0;
     reg  [1:0] mouse_psx_port = 2'd0;
     reg        mouse_db9_port = 1'b0;
+    reg  [1:0] mouse_speed = 2'd0;
 
     reg        joy1_up_n = 1'b1, joy1_down_n = 1'b1, joy1_left_n = 1'b1, joy1_right_n = 1'b1, joy1_fire_n = 1'b1;
     reg        joy2_up_n = 1'b1, joy2_down_n = 1'b1, joy2_left_n = 1'b1, joy2_right_n = 1'b1, joy2_fire_n = 1'b1;
@@ -40,6 +41,7 @@ module e1_mouse_tb;
         .mouse_hw_mode_i  (mouse_hw_mode),
         .mouse_psx_port_i (mouse_psx_port),
         .mouse_db9_port_i (mouse_db9_port),
+        .mouse_speed_i    (mouse_speed),
         .joy1_up_n_i      (joy1_up_n),
         .joy1_down_n_i    (joy1_down_n),
         .joy1_left_n_i    (joy1_left_n),
@@ -418,14 +420,128 @@ module e1_mouse_tb;
                 wait_cyc = wait_cyc + 1;
             end
             if (!db9_5v_disable) $fatal(1, "M1: healthy interval did not reset trip cap");
+            // Wait recovery, then prove toggling mouse_speed while armed & during WDT_OFF does NOT disarm/cut short WDT
+            set_raw_pot1(8'h80, 8'h80);
+            repeat (140) @(posedge clk1x);
+            @(negedge clk1x);
+            mouse_speed <= 2'd2; // switch speed while armed & healthy (must stay armed!)
+            @(posedge clk1x);
+            set_raw_pot1(8'h07, 8'h00);
+            wait_cyc = 0;
+            while (!db9_5v_disable && wait_cyc < 140) begin
+                @(posedge clk1x);
+                wait_cyc = wait_cyc + 1;
+            end
+            if (!db9_5v_disable) $fatal(1, "M2: mouse_speed change disarmed watchdog");
+            repeat (5) @(posedge clk1x);
+            @(negedge clk1x);
+            mouse_speed <= 2'd1; // switch speed mid-WDT_OFF (must complete full WDT_OFF_CYCLES!)
+            wait_cyc = 0;
+            while (db9_5v_disable && wait_cyc < 60) begin
+                @(posedge clk1x);
+                wait_cyc = wait_cyc + 1;
+            end
+            if (db9_5v_disable || wait_cyc < 24 || wait_cyc > 30)
+                $fatal(1, "M2: WDT_OFF cut short on mouse_speed change: rem=%0d still=%b", wait_cyc, db9_5v_disable);
             // Abort back to HW_OFF cleanly
             @(negedge clk1x);
+            mouse_speed   <= 2'd0;
             mouse_hw_mode <= 2'd0;
             repeat (50) @(posedge clk1x);
             if (db9_5v_disable) $fatal(1, "Watchdog failed to finish cleanly on HW_OFF");
         end
 
-        $display("PASS e1_mouse pot1351=ok cdc_glitch=ok wrap=ok jitter=ok amiga_quad=ok btns=ok dbg=ok lock=ok wdt=ok");
+        // 5. Cursor speed scaling (1.0x / 1.5x symmetric remainder / 2.0x)
+        // 5a. 1351 mode at 1.5x: +3 -> +4, +3 -> +5; -3 -> -4, -3 -> -5; +3/-3 zero-drift
+        @(negedge clk1x);
+        chk_no_wdt     <= 1'b1;
+        mouse_hw_mode  <= 2'd1;
+        mouse_psx_port <= 2'd1;
+        mouse_db9_port <= 1'b0;
+        mouse_speed    <= 2'd1;
+        set_raw_pot1(8'h80, 8'h80);
+
+        base_evt = evt_cnt;
+        set_raw_pot1(8'h83, 8'h80);
+        if (evt_cnt != base_evt + 1 || $signed(mouse_x) !== 9'sd4)
+            $fatal(1, "1351 1.5x step1 (+3) failed evt=%0d x=%0d", evt_cnt - base_evt, $signed(mouse_x));
+        base_evt = evt_cnt;
+        set_raw_pot1(8'h86, 8'h80);
+        if (evt_cnt != base_evt + 1 || $signed(mouse_x) !== 9'sd5)
+            $fatal(1, "1351 1.5x step2 (+3) failed evt=%0d x=%0d", evt_cnt - base_evt, $signed(mouse_x));
+        base_evt = evt_cnt;
+        set_raw_pot1(8'h83, 8'h80);
+        if (evt_cnt != base_evt + 1 || $signed(mouse_x) !== -9'sd4)
+            $fatal(1, "1351 1.5x step3 (-3) failed evt=%0d x=%0d", evt_cnt - base_evt, $signed(mouse_x));
+        base_evt = evt_cnt;
+        set_raw_pot1(8'h80, 8'h80);
+        if (evt_cnt != base_evt + 1 || $signed(mouse_x) !== -9'sd5)
+            $fatal(1, "1351 1.5x step4 (-3) failed evt=%0d x=%0d", evt_cnt - base_evt, $signed(mouse_x));
+        // Oscillate +3 then -3 -> exact +4 then -4 (zero drift)
+        set_raw_pot1(8'h83, 8'h80);
+        if ($signed(mouse_x) !== 9'sd4) $fatal(1, "1351 1.5x osc +3 failed x=%0d", $signed(mouse_x));
+        set_raw_pot1(8'h80, 8'h80);
+        if ($signed(mouse_x) !== -9'sd4) $fatal(1, "1351 1.5x osc -3 drift x=%0d", $signed(mouse_x));
+
+        // 5b. 1351 mode at 2.0x: (+5, -4) -> (+10, -8)
+        @(negedge clk1x);
+        mouse_speed <= 2'd2;
+        set_raw_pot1(8'h80, 8'h80);
+        base_evt = evt_cnt;
+        set_raw_pot1(8'h85, 8'h7C);
+        if (evt_cnt != base_evt + 1 || $signed(mouse_x) !== 9'sd10 || $signed(mouse_y) !== -9'sd8)
+            $fatal(1, "1351 2.0x failed evt=%0d x=%0d y=%0d", evt_cnt - base_evt, $signed(mouse_x), $signed(mouse_y));
+
+        // 5c. Amiga quadrature at 1.5x (+1 -> +1, +1 -> +2, -1 -> -1, -1 -> -2) and 2.0x (+2 -> +4)
+        @(negedge clk1x);
+        mouse_hw_mode  <= 2'd2;
+        mouse_psx_port <= 2'd2;
+        mouse_db9_port <= 1'b1;
+        mouse_speed    <= 2'd1;
+        joy2_up_n <= 1'b1; joy2_down_n <= 1'b1; joy2_left_n <= 1'b1; joy2_right_n <= 1'b1; joy2_fire_n <= 1'b1;
+        set_raw_pot2(8'h80, 8'h80);
+        repeat (4) @(posedge clk1x);
+
+        @(negedge clk1x); joy2_right_n <= 1'b1; joy2_down_n <= 1'b0; // +1x
+        base_evt = evt_cnt;
+        repeat (80) @(posedge clk1x);
+        if (evt_cnt != base_evt + 1 || $signed(mouse_x) !== 9'sd1)
+            $fatal(1, "Amiga 1.5x +1a failed evt=%0d x=%0d", evt_cnt - base_evt, $signed(mouse_x));
+
+        @(negedge clk1x); joy2_right_n <= 1'b0; joy2_down_n <= 1'b0; // +1x
+        base_evt = evt_cnt;
+        repeat (80) @(posedge clk1x);
+        if (evt_cnt != base_evt + 1 || $signed(mouse_x) !== 9'sd2)
+            $fatal(1, "Amiga 1.5x +1b failed evt=%0d x=%0d", evt_cnt - base_evt, $signed(mouse_x));
+
+        @(negedge clk1x); joy2_right_n <= 1'b1; joy2_down_n <= 1'b0; // -1x
+        base_evt = evt_cnt;
+        repeat (80) @(posedge clk1x);
+        if (evt_cnt != base_evt + 1 || $signed(mouse_x) !== -9'sd1)
+            $fatal(1, "Amiga 1.5x -1a failed evt=%0d x=%0d", evt_cnt - base_evt, $signed(mouse_x));
+
+        @(negedge clk1x); joy2_right_n <= 1'b1; joy2_down_n <= 1'b1; // -1x
+        base_evt = evt_cnt;
+        repeat (80) @(posedge clk1x);
+        if (evt_cnt != base_evt + 1 || $signed(mouse_x) !== -9'sd2)
+            $fatal(1, "Amiga 1.5x -1b failed evt=%0d x=%0d", evt_cnt - base_evt, $signed(mouse_x));
+
+        @(negedge clk1x);
+        mouse_speed <= 2'd2;
+        repeat (4) @(posedge clk1x);
+        @(negedge clk1x); joy2_right_n <= 1'b1; joy2_down_n <= 1'b0; // +1x
+        @(negedge clk1x); joy2_right_n <= 1'b0; joy2_down_n <= 1'b0; // +1x
+        base_evt = evt_cnt;
+        repeat (80) @(posedge clk1x);
+        if (evt_cnt != base_evt + 1 || $signed(mouse_x) !== 9'sd4)
+            $fatal(1, "Amiga 2.0x +2 failed evt=%0d x=%0d", evt_cnt - base_evt, $signed(mouse_x));
+
+        @(negedge clk1x);
+        mouse_hw_mode <= 2'd0;
+        mouse_speed   <= 2'd0;
+        repeat (4) @(posedge clk1x);
+
+        $display("PASS e1_mouse pot1351=ok cdc_glitch=ok wrap=ok jitter=ok amiga_quad=ok btns=ok dbg=ok lock=ok wdt=ok speed=ok");
         $display("ALL_E1_MOUSE_PASSED");
         $finish;
     end

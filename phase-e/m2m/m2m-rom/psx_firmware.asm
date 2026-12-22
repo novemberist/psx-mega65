@@ -94,7 +94,7 @@ PSX$CD_BYT_SEC  .EQU    2352
 PSX$CD_HDR_LEN  .EQU    4096
 PSX$MC_DEBOUNCE .EQU    0x05F6          ; ~2 seconds @ 50 MHz IO$CYC_MID
 PSX$EXT_MAX     .EQU    128             ; max cached FAT32 cluster runs for O(1) CD seek
-PSX$PF_AHEAD    .EQU    16              ; continuous read-ahead window (sectors)
+PSX$PF_AHEAD    .EQU    24              ; continuous read-ahead window (sectors)
 PSX$SLOW_TICKS  .EQU    38              ; ~50 ms @ 1.31 ms/tick IO$CYC_MID
 
 ; Select Win0 of DEV_ID=0x0110 cleanly
@@ -989,7 +989,7 @@ _PSX_IM_NOMETA  ; Without card1.meta, close B and use A in Single mode so reboot
 
 _PSX_IM_METAOK  MOVE    PSX_MC_META_FDH, R8
                 MOVE    PSX_MC_META_BUF, R9
-                MOVE    4, R10
+                MOVE    8, R10
                 RSUB    PSX_F32_RD_BLK, 1
                 CMP     0, R10
                 RBRA    _PSX_IM_DUALSET, !Z
@@ -998,7 +998,13 @@ _PSX_IM_METAOK  MOVE    PSX_MC_META_FDH, R8
                 RBRA    _PSX_IM_DUALSET, !Z
                 CMP     0x4D35, @R0++           ; "5M"
                 RBRA    _PSX_IM_DUALSET, !Z
-                MOVE    @R0, R1
+                MOVE    @R0++, R1               ; copy 0 (A) or 1 (B)
+                CMP     0, @R0++                ; reserved high word must be 0
+                RBRA    _PSX_IM_DUALSET, !Z
+                MOVE    @R0++, R2               ; gen_lo
+                OR      @R0++, R2               ; gen_hi (must be nonzero)
+                CMP     0, R2
+                RBRA    _PSX_IM_DUALSET, Z
                 CMP     0, R1                   ; only 0 (A) or 1 (B) allowed (H04)
                 RBRA    _PSX_IM_DUALSET, Z
                 CMP     1, R1
@@ -1786,10 +1792,12 @@ _PSX_SE_RD      MOVE    0, @R5                  ; PSX_CD_SD_VALID = 0
                 MOVE    0, @R6
                 MOVE    R8, R3                  ; save sd_lba_lo
                 MOVE    R9, R4                  ; save sd_lba_hi
+#ifdef PSX_VERBOSE_CD
                 MOVE    IO$CYC_MID, R6
                 MOVE    @R6, R6
                 MOVE    PSX_CD_SD_T0, R7
                 MOVE    R6, @R7
+#endif
                 MOVE    HANDLE_DEV, R6
                 ADD     FAT32$DEV_BLOCK_READ, R6
                 ASUB    @R6, 1
@@ -1798,7 +1806,9 @@ _PSX_SE_RD      MOVE    0, @R5                  ; PSX_CD_SD_VALID = 0
                 MOVE    R8, R10
                 RBRA    _PSX_SE_WIN0ER, 1
 
-_PSX_SE_RDOK    MOVE    IO$CYC_MID, R6
+_PSX_SE_RDOK
+#ifdef PSX_VERBOSE_CD
+                MOVE    IO$CYC_MID, R6
                 MOVE    @R6, R6
                 MOVE    PSX_CD_SD_T0, R7
                 SUB     @R7, R6                 ; R6 = dt_sd (mod 65536)
@@ -1810,7 +1820,9 @@ _PSX_SE_SD1     MOVE    PSX_CD_SD_MAX, R7
                 CMP     R6, @R7
                 RBRA    _PSX_SE_SD2, !N
                 MOVE    R6, @R7
-_PSX_SE_SD2     MOVE    PSX_CD_SD_LBA_L, R6
+_PSX_SE_SD2
+#endif
+                MOVE    PSX_CD_SD_LBA_L, R6
                 MOVE    R3, @R6
                 MOVE    PSX_CD_SD_LBA_H, R6
                 MOVE    R4, @R6
@@ -1868,12 +1880,14 @@ PSX_LOAD_SECTOR INCRB
                 MOVE    R11, @--SP
                 MOVE    R12, @--SP
 
+#ifdef PSX_VERBOSE_CD
                 MOVE    IO$CYC_MID, R2
                 MOVE    @R2, R2
                 MOVE    PSX_CD_SEC_T0, R3
                 MOVE    R2, @R3
                 MOVE    PSX_CD_SEC_SDMX, R3
                 MOVE    0, @R3
+#endif
 
                 MOVE    R8, R0                  ; lba_lo
                 MOVE    R9, R1                  ; lba_hi
@@ -2009,6 +2023,7 @@ _PSX_LS_DOCMT   ; Verify SD stability before committing CD sector to ring (C01)
                 ADD     1, @R2
                 AND     0x001F, @R2
 
+#ifdef PSX_VERBOSE_CD
                 ; Live hardware telemetry (suppressed under simulation M2M$GENERAL[0]=1)
                 MOVE    M2M$GENERAL, R2
                 MOVE    @R2, R2
@@ -2080,6 +2095,7 @@ _PSX_LS_C256    MOVE    PSX_CD_STAT_CNT, R3
                 SYSCALL(puthex, 1)
                 MOVE    PSX_MSG_NL, R8
                 SYSCALL(puts, 1)
+#endif
 
 _PSX_LS_OKDONE  XOR     R8, R8
                 RBRA    _PSX_LS_RET, 1
@@ -2285,6 +2301,11 @@ _PSX_OC_SZCHK   MOVE    PSX_TMP_FDH, R2
                 CMP     0, @R0
                 RBRA    _PSX_OC_CPFDH, Z
                 MOVE    0, @R0
+                ; Replacing an already-mounted disc: pulse lid open briefly (1-step swap)
+                MOVE    PSX_CTRL_SHADOW, R1
+                OR      PSX$CTRL_LID, @R1
+                RSUB    PSX_WRITE_CTRL, 1
+                RSUB    WAIT333MS, 1            ; skipped in sim (M2M$GENERAL[0]=1)
                 MOVE    PSX_CD_FDH, R8
                 SYSCALL(f32_fclose, 1)
 
@@ -2408,9 +2429,31 @@ _PSX_OC_PREGO   MOVE    R11, R8
 
 _PSX_OC_PREDN   MOVE    PSX_CD_OPEN, R0
                 MOVE    1, @R0
-                MOVE    PSX_CD_PF_REM, R0
+                MOVE    PSX_CD_ANCH_LO, R0
+                MOVE    150, @R0
+                MOVE    PSX_CD_ANCH_HI, R0
                 MOVE    0, @R0
-                MOVE    PSX_CTRL_SHADOW, R0
+                MOVE    PSX_CD_PF_LO, R0
+                MOVE    R11, @R0
+                MOVE    PSX_CD_PF_HI, R0
+                MOVE    0, @R0
+                RSUB    PSX_SEL_WIN0, 1
+                MOVE    PSX$CD_CONSUME, R0
+                MOVE    @R0, R1
+                MOVE    PSX_CD_LAST_CON, R0
+                MOVE    R1, @R0
+                ; Keep sim initial state PF_REM=0 (M2M$GENERAL[0]=1) for Frame 166 coverage;
+                ; arm continuous read-ahead immediately on real hardware.
+                MOVE    M2M$GENERAL, R0
+                MOVE    @R0, R1
+                AND     1, R1
+                RBRA    _PSX_OC_PFSIM, !Z
+                MOVE    PSX_CD_PF_REM, R0
+                MOVE    1, @R0
+                RBRA    _PSX_OC_CTRL, 1
+_PSX_OC_PFSIM   MOVE    PSX_CD_PF_REM, R0
+                MOVE    0, @R0
+_PSX_OC_CTRL    MOVE    PSX_CTRL_SHADOW, R0
                 OR      PSX$CTRL_HASCD, @R0
                 MOVE    PSX$CTRL_LID, R1
                 NOT     R1, R1
@@ -2517,6 +2560,7 @@ PSX_PREP_START  INCRB
                 MOVE    0, @R0
                 MOVE    PSX_CD_LAST_CON, R0
                 MOVE    0, @R0
+#ifdef PSX_VERBOSE_CD
                 MOVE    PSX_CD_STAT_CNT, R0
                 MOVE    0, @R0
                 MOVE    PSX_CD_STAT_SUM, R0
@@ -2525,6 +2569,7 @@ PSX_PREP_START  INCRB
                 MOVE    0, @R0
                 MOVE    PSX_CD_SD_MAX, R0
                 MOVE    0, @R0
+#endif
                 MOVE    PSX_MC_MODE, R0
                 MOVE    0, @R0
                 MOVE    PSX_MC_ACTIVE, R0
@@ -2561,11 +2606,21 @@ PSX_PREP_START  INCRB
                 RBRA    _PSX_PS_RET, 1
 
 _PSX_PS_WST     MOVE    PSX$STAT, R0
+                MOVE    32, R4
+_PSX_PS_WSTO    MOVE    0xFFFF, R3
 _PSX_PS_WSTL    MOVE    @R0, R1
                 MOVE    0x8001, R2              ; b1_locked | ctrl_initialized
                 AND     R2, R1
                 CMP     R2, R1
+                RBRA    _PSX_PS_WSTOK, Z
+                SUB     1, R3
                 RBRA    _PSX_PS_WSTL, !Z
+                SUB     1, R4
+                RBRA    _PSX_PS_WSTO, !Z
+                MOVE    PSX_ERR_BRIDGE, R8
+                MOVE    0xE0F1, R9
+                RBRA    _PSX_PS_RET, 1
+_PSX_PS_WSTOK
 
                 ; Ensure HANDLE_DEV SD card FAT32 is mounted (unless already mounted)
                 MOVE    HANDLE_DEV, R8
@@ -2791,7 +2846,7 @@ _PSX_TK_CHKPF   MOVE    PSX_CD_PF_LO, R6
                 RBRA    _PSX_TK_PFBEH, C
                 CMP     0, R4
                 RBRA    _PSX_TK_MC, !Z
-                CMP     PSX$PF_AHEAD, R2        ; N=1 iff ahead < 16
+                CMP     PSX$PF_AHEAD, R2        ; N=1 iff ahead < PSX$PF_AHEAD (24)
                 RBRA    _PSX_TK_MC, !N
                 RBRA    _PSX_TK_PFLEAD, 1
 
@@ -2915,7 +2970,7 @@ _PSX_FF_RET     DECRB
                 RET
 
 ; ----------------------------------------------------------------------------
-; PSX_OSM_SEL_POST: Runtime OSD action handler for groups 8..12.
+; PSX_OSM_SEL_POST: Runtime OSD action handler for groups 8..17.
 ; Input:  R8 = group ID, R9 = item index / flag
 ; Output: R8 = 0 OK, R9 = 0 OK
 ; ----------------------------------------------------------------------------
@@ -3769,6 +3824,7 @@ PSX_MSG_INIT    .ASCII_W "PSX: Initializing host firmware...\n"
 PSX_MSG_BOOT    .ASCII_W "PSX: BIOS/MC/CD ready; boot released\n"
 PSX_MSG_CDEXT   .ASCII_W "PSX: CD extents=0x"
 PSX_MSG_MCFL    .ASCII_W "PSX: MC flush\n"
+#ifdef PSX_VERBOSE_CD
 PSX_MSG_SLOW    .ASCII_W "PSX: SLOW dt=0x"
 PSX_MSG_SD      .ASCII_W " sd=0x"
 PSX_MSG_LBA     .ASCII_W " lba=0x"
@@ -3776,6 +3832,7 @@ PSX_MSG_CD256   .ASCII_W "PSX: CD256 sum=0x"
 PSX_MSG_MAX     .ASCII_W " max=0x"
 PSX_MSG_SDMX    .ASCII_W " sdmx=0x"
 PSX_MSG_MISS    .ASCII_W " miss=0x"
+#endif
 PSX_MSG_UR      .ASCII_W " ur=0x"
 PSX_MSG_DBG     .ASCII_W "PSX: DBG st=0x"
 PSX_MSG_FR      .ASCII_W " fr=0x"
@@ -3823,6 +3880,7 @@ PSX_CD_SD_LBA_L .BLOCK  1
 PSX_CD_SD_LBA_H .BLOCK  1
 PSX_CD_FSEC_CUR_L .BLOCK 1
 PSX_CD_FSEC_CUR_H .BLOCK 1
+#ifdef PSX_VERBOSE_CD
 PSX_CD_SEC_T0   .BLOCK  1
 PSX_CD_SD_T0    .BLOCK  1
 PSX_CD_SEC_SDMX .BLOCK  1
@@ -3830,6 +3888,7 @@ PSX_CD_STAT_CNT .BLOCK  1
 PSX_CD_STAT_SUM .BLOCK  1
 PSX_CD_STAT_MAX .BLOCK  1
 PSX_CD_SD_MAX   .BLOCK  1
+#endif
 PSX_CD_EXT_CNT  .BLOCK  1
 PSX_CD_SPC_SH   .BLOCK  1
 PSX_CD_SPC_MSK  .BLOCK  1

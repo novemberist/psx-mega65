@@ -3,7 +3,7 @@
   **** SW Build 6713330 on Sat Nov 07 07:29:37 UTC 2026
   **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
   **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
-  **** Start of session at: Mon Dec 21 17:36:37 2026
+  **** Start of session at: Tue Dec 22 03:38:20 2026
     ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
     ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 
@@ -15,7 +15,7 @@ run -all
 [QNICE_UART] MiSTer2MEGA65 Firmware and Shell, done by sy2002 & MJoergen in 2022 & 2023
 [QNICE_UART] https://github.com/sy2002/MiSTer2MEGA65
 [QNICE_UART] Press 'Run/Stop' + 'Cursor Up' and then while holding these press 'Help' to enter the debug mode.
-[QNICE_UART] Core: PSX-MEGA65 R6 V1.0
+[QNICE_UART] Core: PSX-MEGA65 R6 beta.3
 [QNICE_UART] Configuration: Remember settings: ON  Config file not found: /psx/psxcfg  Using factory defaults.
 [QNICE_UART] PSX: Initializing host firmware...
 [QNICE_UART] PSX: CD extents=0x0001
@@ -23,24 +23,38 @@ run -all
 [QNICE_UART] PSX: BIOS/MC/CD ready; boot released
 [E3_TB] Live CD miss refill LBA 180 verified: words=1176 crc=bf5a27e7
 Note: E3_SD_WRITE lba=1067 w0=22136 wr_cnt=1
-Time: 180608200 ns  Iteration: 0  Process: /e3_firmware_tb(EXP_BIOS_CRC=32'b01010011100101010100011100110100,EXP_BIOS_W0=64'b011010000010101000000000000000000110100000101110000000000000000,EXP_BIOS_WLAST=64'b0,EXP_LBA180_W0=16'b1111111100000000,EXP_LBA180_CRC=32'b10111111010110100010011111100111,EXP_MC_INIT_CRC=32'b01110100000011010001000001000,EXP_MC_MOD_CRC=32'b01011000010101110110010011010110)/dut_qnice/sd_card/reg_proc  File: /home/alex/Projects/psx-mega65/phase-e/sim/e3_sdcard_sim.vhd
+Time: 180689800 ns  Iteration: 0  Process: /e3_firmware_tb(EXP_BIOS_CRC=32'b01010011100101010100011100110100,EXP_BIOS_W0=64'b011010000010101000000000000000000110100000101110000000000000000,EXP_BIOS_WLAST=64'b0,EXP_LBA180_W0=16'b1111111100000000,EXP_LBA180_CRC=32'b10111111010110100010011111100111,EXP_MC_INIT_CRC=32'b01110100000011010001000001000,EXP_MC_MOD_CRC=32'b01011000010101110110010011010110)/dut_qnice/sd_card/reg_proc  File: /home/alex/Projects/psx-mega65/phase-e/sim/e3_sdcard_sim.vhd
 Note: E3_SD_WRITE lba=1322 w0=32708 wr_cnt=256
-Time: 284812800 ns  Iteration: 0  Process: /e3_firmware_tb(EXP_BIOS_CRC=32'b01010011100101010100011100110100,EXP_BIOS_W0=64'b011010000010101000000000000000000110100000101110000000000000000,EXP_BIOS_WLAST=64'b0,EXP_LBA180_W0=16'b1111111100000000,EXP_LBA180_CRC=32'b10111111010110100010011111100111,EXP_MC_INIT_CRC=32'b01110100000011010001000001000,EXP_MC_MOD_CRC=32'b01011000010101110110010011010110)/dut_qnice/sd_card/reg_proc  File: /home/alex/Projects/psx-mega65/phase-e/sim/e3_sdcard_sim.vhd
+Time: 284894400 ns  Iteration: 0  Process: /e3_firmware_tb(EXP_BIOS_CRC=32'b01010011100101010100011100110100,EXP_BIOS_W0=64'b011010000010101000000000000000000110100000101110000000000000000,EXP_BIOS_WLAST=64'b0,EXP_LBA180_W0=16'b1111111100000000,EXP_LBA180_CRC=32'b10111111010110100010011111100111,EXP_MC_INIT_CRC=32'b01110100000011010001000001000,EXP_MC_MOD_CRC=32'b01011000010101110110010011010110)/dut_qnice/sd_card/reg_proc  File: /home/alex/Projects/psx-mega65/phase-e/sim/e3_sdcard_sim.vhd
 Note: E3_SD_WRITE_CRC wr_cnt=256 lba=1067 crc=585764d6
-Time: 284812800 ns  Iteration: 0  Process: /e3_firmware_tb(EXP_BIOS_CRC=32'b01010011100101010100011100110100,EXP_BIOS_W0=64'b011010000010101000000000000000000110100000101110000000000000000,EXP_BIOS_WLAST=64'b0,EXP_LBA180_W0=16'b1111111100000000,EXP_LBA180_CRC=32'b10111111010110100010011111100111,EXP_MC_INIT_CRC=32'b01110100000011010001000001000,EXP_MC_MOD_CRC=32'b01011000010101110110010011010110)/dut_qnice/sd_card/reg_proc  File: /home/alex/Projects/psx-mega65/phase-e/sim/e3_sdcard_sim.vhd
+Time: 284894400 ns  Iteration: 0  Process: /e3_firmware_tb(EXP_BIOS_CRC=32'b01010011100101010100011100110100,EXP_BIOS_W0=64'b011010000010101000000000000000000110100000101110000000000000000,EXP_BIOS_WLAST=64'b0,EXP_LBA180_W0=16'b1111111100000000,EXP_LBA180_CRC=32'b10111111010110100010011111100111,EXP_MC_INIT_CRC=32'b01110100000011010001000001000,EXP_MC_MOD_CRC=32'b01011000010101110110010011010110)/dut_qnice/sd_card/reg_proc  File: /home/alex/Projects/psx-mega65/phase-e/sim/e3_sdcard_sim.vhd
+[QNICE_UART] Maximum available QNICE memory: 31359
+[QNICE_UART]   Used as general heap:         28416
+[QNICE_UART]   Used as menu heap:            1280
+[QNICE_UART]   Used as stack:                1536
+[QNICE_UART]     Used as general stack:      768
+[QNICE_UART]     Used as browser stack:      768
+[QNICE_UART]   Free QNICE memory:            127
+[QNICE_UART] Free space in QNICE ROM:        237
+[QNICE_UART] OSM heap utilization:
+[QNICE_UART]   MENU_HEAP_SIZE:               1280
+[QNICE_UART]   Free menu heap space:         287
+[QNICE_UART]   OPTM_HEAP_SIZE:               287
+[QNICE_UART]   Free OPTM heap space:         212
+[E3_TB] HELP menu opened and closed cleanly
 PASS_E3_FIRMWARE,bios_crc=53954734,toc=400,lba180_crc=bf5a27e7,mc_gen=1,mc_crc=585764d6
-$finish called at time : 284820370 ns : File "/home/alex/Projects/psx-mega65/phase-e/sim/e3_firmware_tb.sv" Line 600
-run: Time (s): cpu = 00:00:00.03 ; elapsed = 00:04:26 . Memory (MB): peak = 1162.047 ; gain = 0.000 ; free physical = 3478 ; free virtual = 24704
+$finish called at time : 340435250 ns : File "/home/alex/Projects/psx-mega65/phase-e/sim/e3_firmware_tb.sv" Line 636
+run: Time (s): cpu = 00:00:00.04 ; elapsed = 00:05:03 . Memory (MB): peak = 1162.043 ; gain = 0.000 ; free physical = 5895 ; free virtual = 30487
 exit
-INFO: Simulation Memory Usage: 410216 KB (Peak: 444008 KB)
-INFO: Simulation CPU Usage: 265140 ms
-INFO: [Common 17-206] Exiting xsim at Mon Dec 21 17:41:05 2026...
+INFO: Simulation Memory Usage: 410208 KB (Peak: 444000 KB)
+INFO: Simulation CPU Usage: 302130 ms
+INFO: [Common 17-206] Exiting xsim at Tue Dec 22 03:43:24 2026...
 
 ****** xsim v2026.2 (64-bit)
   **** SW Build 6713330 on Sat Nov 07 07:29:37 UTC 2026
   **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
   **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
-  **** Start of session at: Mon Dec 21 17:41:06 2026
+  **** Start of session at: Tue Dec 22 03:43:25 2026
     ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
     ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 
@@ -52,16 +66,16 @@ run -all
 [QNICE_UART] MiSTer2MEGA65 Firmware and Shell, done by sy2002 & MJoergen in 2022 & 2023
 [QNICE_UART] https://github.com/sy2002/MiSTer2MEGA65
 [QNICE_UART] Press 'Run/Stop' + 'Cursor Up' and then while holding these press 'Help' to enter the debug mode.
-[QNICE_UART] Core: PSX-MEGA65 R6 V1.0
+[QNICE_UART] Core: PSX-MEGA65 R6 beta.3
 [QNICE_UART] Configuration: Remember settings: ON  Config file not found: /psx/psxcfg  Using factory defaults.
 [QNICE_UART] PSX: Initializing host firmware...
 [QNICE_UART] FATAL ERROR:
 [QNICE_UART] Missing /psx/bios.binError code: E101
 PASS_E3_NEG_NO_BIOS,reset_kept=1,uart_err=1
-$finish called at time : 51045170 ns : File "/home/alex/Projects/psx-mega65/phase-e/sim/e3_firmware_tb.sv" Line 514
-run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:44 . Memory (MB): peak = 1162.047 ; gain = 0.000 ; free physical = 3472 ; free virtual = 24642
+$finish called at time : 51238890 ns : File "/home/alex/Projects/psx-mega65/phase-e/sim/e3_firmware_tb.sv" Line 532
+run: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:44 . Memory (MB): peak = 1162.043 ; gain = 0.000 ; free physical = 5800 ; free virtual = 30105
 exit
-INFO: Simulation Memory Usage: 312936 KB (Peak: 361560 KB)
-INFO: Simulation CPU Usage: 45090 ms
-INFO: [Common 17-206] Exiting xsim at Mon Dec 21 17:41:52 2026...
+INFO: Simulation Memory Usage: 312928 KB (Peak: 361552 KB)
+INFO: Simulation CPU Usage: 44450 ms
+INFO: [Common 17-206] Exiting xsim at Tue Dec 22 03:44:11 2026...
 ALL_E3_FIRMWARE_PASSED
