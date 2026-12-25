@@ -557,7 +557,11 @@ class DeliverableTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as work:
             generated = Path(work) / "copy.xlsx"
             command(PHASE / "status.py", generated)
-            self.assertEqual(sha(generated), sha(BASE / "status.xlsx"))
+            # Compare the members, not the container: the compressed bytes depend on the zlib version
+            with ZipFile(generated) as new, ZipFile(BASE / "status.xlsx") as ref:
+                self.assertEqual(new.namelist(), ref.namelist())
+                for name in ref.namelist():
+                    self.assertEqual(new.read(name), ref.read(name), name)
             self.assertEqual(sha(generated.with_suffix(".runs.json")),
                              sha(ROOT / "results/phase-a/status.runs.json"))
         with ZipFile(ROOT / "results/phase-a/status.xlsx") as a, ZipFile(BASE / "status.xlsx") as b:

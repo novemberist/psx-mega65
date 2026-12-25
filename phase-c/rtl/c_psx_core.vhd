@@ -183,7 +183,7 @@ begin
         vCrop                 => (others => '0'),
         hCrop                 => '0',
         SPUon                 => '1',
-        SPUIRQTrigger         => '1',
+        SPUIRQTrigger         => '0', -- MiSTer OSD debug button (status[2]), idle low
         SPUSDRAM              => '1',
         REVERBOFF             => '0',
         REPRODUCIBLESPUDMA    => '0',

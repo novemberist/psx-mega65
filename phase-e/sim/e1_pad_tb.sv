@@ -92,6 +92,18 @@ module e1_pad_tb;
         press_key(12, 16'h4000); // Z -> Cross
         press_key(20, 16'h8000); // C -> Square
 
+        // Verify the secondary key of every button that has one
+        press_key(9,  16'h0010); // W -> Up
+        press_key(13, 16'h0040); // S -> Down
+        press_key(10, 16'h0080); // A -> Left
+        press_key(18, 16'h0020); // D -> Right
+        press_key(37, 16'h4000); // K -> Cross
+        press_key(42, 16'h2000); // L -> Circle
+        press_key(34, 16'h8000); // J -> Square
+        press_key(33, 16'h1000); // I -> Triangle
+        press_key(60, 16'h0008); // Space -> Start
+        press_key(65, 16'h0001); // Tab -> Select
+
         // Verify Joystick 1 mapping (Cross + Right + Down)
         @(negedge clk1x);
         joy1_right_n <= 1'b0;
@@ -160,6 +172,20 @@ module e1_pad_tb;
         @(negedge clk1x);
         kb_key_pressed_n <= 1'b1;
         repeat (2) @(posedge clk1x);
+
+        // Remapping only the secondary key: Cross on key 26 (G) while the primary slot is empty
+        @(negedge clk1x);
+        kb_key_num <= 7'd12; kb_key_pressed_n <= 1'b1; // Z is still held from the check above
+        @(negedge clk1x);
+        keymap_idx <= 4'd4;
+        keymap_pri <= 7'd127;
+        keymap_sec <= 7'd26;
+        keymap_we  <= 1'b1;
+        @(posedge clk1x);
+        @(negedge clk1x);
+        keymap_we  <= 1'b0;
+        repeat (2) @(posedge clk1x);
+        press_key(26, 16'h4000);
 
         // Reset keymap back to defaults and verify Z triggers Cross again
         @(negedge clk1x);

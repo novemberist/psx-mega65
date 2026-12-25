@@ -1,4 +1,4 @@
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/e3_firmware_xsim/cycle_counter.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'cycle_counter'
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/m2m-stage/M2M/QNICE/vhdl/EAE.vhd" into library work
@@ -37,7 +37,7 @@ INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/ph
 INFO: [VRFC 10-3107] analyzing entity 'mmio_mux'
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/m2m-stage/M2M/vhdl/QNICE/qnice.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'QNICE'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-b2/rtl/b2_async_fifo.sv" into library work
 INFO: [VRFC 10-311] analyzing module b2_async_fifo
 INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-c/rtl/c2_cpu_bridge.sv" into library work
@@ -50,11 +50,11 @@ INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega6
 INFO: [VRFC 10-311] analyzing module e2_qnice_bridge
 INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-e/sim/e3_firmware_tb.sv" into library work
 INFO: [VRFC 10-311] analyzing module e3_firmware_tb
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 Vivado Simulator v2026.2
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
-Running: /home/alex/Downloads/AMD/2026.2/Vivado/bin/unwrapped/lnx64.o/xelab -relax work.e3_firmware_tb -s e3_fw_sim --debug off -generic_top EXP_BIOS_CRC=32'h53954734 -generic_top EXP_BIOS_W0=64'h3415000034170000 -generic_top EXP_BIOS_WLAST=64'h0000000000000000 -generic_top EXP_LBA180_W0=16'hff00 -generic_top EXP_LBA180_CRC=32'hbf5a27e7 -generic_top EXP_MC_INIT_CRC=32'h0e81a208 -generic_top EXP_MC_MOD_CRC=32'h585764d6 
+Running: /home/alex/Downloads/AMD/2026.2/Vivado/bin/unwrapped/lnx64.o/xelab -relax work.e3_firmware_tb -s e3_fw_sim --debug off -generic_top EXP_BIOS_CRC=32'h53954734 -generic_top EXP_BIOS_W0=64'h3415000034170000 -generic_top EXP_BIOS_WLAST=64'h0000000000000000 -generic_top EXP_LBA180_W0=16'hff00 -generic_top EXP_LBA180_CRC=32'hbf5a27e7 -generic_top EXP_MC_INIT_CRC=32'h0e81a208 -generic_top EXP_MC_MOD_CRC=32'h585764d6 -generic_top EXP_INDEX01_T1=32'h00012345 
 Multi-threading is on. Using 14 slave threads.
 Starting static elaboration
 Pass Through NonSizing Optimizer
@@ -95,5 +95,4 @@ Compiling module work.c2_cpu_bridge_default
 Compiling module work.d2_cd_ring_default
 Compiling module work.d3_memcard_store
 Compiling module work.e3_firmware_tb(EXP_BIOS_CRC=32'b...
-/home/alex/Downloads/AMD/2026.2/Vivado/lib/lnx64.o/../../tps/lnx64/gcc-12.2.0/bin/../../binutils-2.44/bin/ld: error in /lib/../lib64/crt1.o(.sframe); no .sframe will be created
 Built simulation snapshot e3_fw_sim

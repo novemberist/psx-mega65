@@ -40,8 +40,10 @@ savestate_cdc = _c_stage.savestate_cdc
 memcard_retry_fix = _d_stage.memcard_retry_fix
 memorymux_reset_fix = _d_stage.memorymux_reset_fix
 cd_top_abort_fix = _d_stage.cd_top_abort_fix
+cd_top_track_index01 = _d_stage.cd_top_track_index01
 
 M2M_SRC = ROOT / "build" / "phase-a" / "demo" / "m2m"
+M2M_DIGEST_FILE = ROOT / "phase-e" / "flow" / "m2m_source.sha256"
 PSX_SRC = ROOT / "build" / "phase-b1" / "psx"
 
 STAGE_ROOT = ROOT / "build" / "phase-e"
@@ -51,6 +53,20 @@ PSX_STAGE = STAGE_ROOT / "psx-stage"
 
 def digest(path: Path) -> str:
     return sha256(path.read_bytes()).hexdigest()
+
+
+def m2m_source_digest(root: Path) -> str:
+    """Digest over every M2M file that can influence the build (path and content)."""
+    acc = sha256()
+    skip = (".runs", ".cache", ".ip_user_files", ".sim", ".hw")
+    for p in sorted(root.rglob("*")):
+        rel = p.relative_to(root)
+        if p.suffix not in {".vhd", ".vhdl", ".v", ".sv", ".asm", ".def", ".xdc", ".xpr", ".sh", ".c", ".h"}:
+            continue
+        if not p.is_file() or any(part.endswith(skip) for part in rel.parts):
+            continue
+        acc.update(f"{digest(p)}  {rel.as_posix()}\n".encode())
+    return acc.hexdigest()
 
 
 def replace_once(text: str, old: str, new: str, label: str) -> str:
@@ -113,6 +129,19 @@ def stage_psx_core() -> dict:
                 "dma descending single word",
             )
             changes["dma_desc_read"] = "Restrict directionNeg=1 DMA reads to 1-word requests so c2_cpu_bridge preserves descending order"
+            data = replace_once(
+                data,
+                "            dmaState       <= OFF;\n"
+                "            gpuDrawMeta    <= '0';\n",
+                "            dmaState       <= OFF;\n"
+                "            ram_ena        <= '0';\n"
+                "            gpuDrawMeta    <= '0';\n",
+                "dma clear ram_ena under reset",
+            )
+            changes["dma_reset_ram_ena"] = (
+                "Clear ram_ena when the delayed internal reset reaches dma.vhd; e1_psx_m2m_core masks ram_ena "
+                "for the 3 clk1x cycles before that"
+            )
         if name == "psx_top.vhd":
             data = replace_once(
                 data,
@@ -124,6 +153,45 @@ def stage_psx_core() -> dict:
             data = memcard_retry_fix(data, changes)
         if name == "cd_top.vhd":
             data = cd_top_abort_fix(data, changes)
+            data = cd_top_track_index01(data, changes)
+            data = replace_once(
+                data,
+                "            -- reset cached sector on CD switch\n"
+                "            if (newCD = '1' and newCD_1 = '0') then\n"
+                "               cd_hps_lba <= (others => '1');\n"
+                "            end if;",
+                "            -- reset cached sector on CD switch or whenever hasCD drops\n"
+                "            if ((newCD = '1' and newCD_1 = '0') or hasCD = '0') then\n"
+                "               cd_hps_lba <= (others => '1');\n"
+                "            end if;",
+                "cd_top clear cached lba when hasCD=0",
+            )
+            changes["cd_top_clear_lba_hascd0"] = (
+                "Clear cd_hps_lba whenever hasCD='0' in cd_top.vhd so lid close never relies on a newCD edge"
+            )
+            data = replace_once(
+                data,
+                "            newCD <= '0';\n"
+                "            if (ce = '1') then\n"
+                "               if (newCDCounter > 0) then\n"
+                "                  newCDCounter <= newCDCounter - 1;\n"
+                "                  newCD        <= '1';\n"
+                "               end if;\n"
+                "            end if;\n",
+                "            newCD <= '0';\n"
+                "            if (ce = '1') then\n"
+                "               if (hasCD = '1') then\n"
+                "                  newCDCounter <= (others => '0');\n"
+                "               elsif (newCDCounter > 0) then\n"
+                "                  newCDCounter <= newCDCounter - 1;\n"
+                "                  newCD        <= '1';\n"
+                "               end if;\n"
+                "            end if;\n",
+                "cd_top rearm newCDCounter on hasCD=1",
+            )
+            changes["cd_top_rearm_newcd_on_hascd"] = (
+                "Clear newCDCounter once hasCD='1' so rapid subsequent disc swaps (<1.98s) always trigger a fresh newCD rising edge"
+            )
         if name in gpu_files:
             data = port_protect(name, data, changes)
         (rtl_dir / name).write_text(data)
@@ -676,6 +744,72 @@ def patch_interlace_video(m2m_root: Path) -> None:
         "         video_ce_o    <= video_ce_i;\n         video_field_o <= video_field_i;\n",
         "crop field reg",
     )
+    # The C64 constants would cut 30 lines at the top, 2 at the bottom and only the left edge of a PSX picture.
+    const_start = crop.index("   -- These constants are properties of the input stream\n")
+    const_end = crop.index("   signal video_hblank_d : std_logic;\n")
+    if "constant Y_MAX" not in crop[const_start:const_end]:
+        raise ValueError("crop.vhd: C64 constant block not found")
+    crop = (
+        crop[:const_start]
+        + "   -- PSX modes differ in size: measure the picture and trim 1/16 on each side (keeps the aspect ratio)\n"
+        + "   signal x_total : natural range 0 to 2047 := 0;\n"
+        + "   signal y_total : natural range 0 to 1023 := 0;\n"
+        + "   signal x_min   : natural range 0 to 2047 := 0;\n"
+        + "   signal x_end   : natural range 0 to 2047 := 2047;\n"
+        + "   signal y_min   : natural range 0 to 1023 := 0;\n"
+        + "   signal y_end   : natural range 0 to 1023 := 1023;\n\n"
+        + crop[const_end:]
+    )
+    crop = replace_once(
+        crop,
+        "   signal x_count : natural range 0 to 2047;\n   signal y_count : natural range 0 to 1023;\n",
+        "   signal x_count : natural range 0 to 2047 := 0;\n   signal y_count : natural range 0 to 1023 := 0;\n",
+        "crop counter init",
+    )
+    crop = replace_once(
+        crop,
+        "            x_count <= x_count + 1;\n"
+        "            if video_hblank_d = '1' and video_hblank_i = '0' then\n"
+        "               x_count <= 0;\n"
+        "               y_count <= y_count + 1;\n"
+        "            end if;\n"
+        "\n"
+        "            if video_vblank_d = '1' and video_vblank_i = '0' then\n"
+        "               y_count <= 0;\n"
+        "            end if;\n",
+        "            -- x_count/y_count index the pixel held in video_*_d\n"
+        "            if video_hblank_d = '1' and video_hblank_i = '0' then\n"
+        "               x_count <= 0;\n"
+        "            elsif x_count < 2047 then\n"
+        "               x_count <= x_count + 1;\n"
+        "            end if;\n"
+        "\n"
+        "            if video_hblank_d = '0' and video_hblank_i = '1' and video_vblank_d = '0' then\n"
+        "               x_total <= x_count + 1;\n"
+        "               if y_count < 1023 then\n"
+        "                  y_count <= y_count + 1;\n"
+        "               end if;\n"
+        "            elsif video_vblank_i = '1' and y_count /= 0 then\n"
+        "               y_total <= y_count;\n"
+        "               y_count <= 0;\n"
+        "            end if;\n"
+        "\n"
+        "            if x_total /= 0 and y_total /= 0 then\n"
+        "               x_min <= x_total / 16;\n"
+        "               x_end <= x_total - x_total / 16;\n"
+        "               y_min <= y_total / 16;\n"
+        "               y_end <= y_total - y_total / 16;\n"
+        "            end if;\n",
+        "crop measured counters",
+    )
+    crop = replace_once(
+        crop,
+        "   crop_active <= video_crop_mode_i when x_count < X_MIN or x_count > X_MAX or\n"
+        "                                         y_count < Y_MIN or y_count > Y_MAX else '0';\n",
+        "   crop_active <= video_crop_mode_i when x_count < x_min or x_count >= x_end or\n"
+        "                                         y_count < y_min or y_count >= y_end else '0';\n",
+        "crop measured window",
+    )
     crop_p.write_text(crop)
 
     dig_p = m2m_root / "vhdl" / "av_pipeline" / "digital_pipeline.vhd"
@@ -1023,6 +1157,16 @@ def patch_m2m_rom_sources(m2m_stage: Path) -> None:
     )
     shell_p.write_text(shell)
 
+    # Closing the menu must not stop CD streaming for a third of a second
+    options_p = m2m_stage / "M2M" / "rom" / "options.asm"
+    options = replace_once(
+        options_p.read_text(),
+        "_HLP_RET        RSUB    WAIT333MS, 1\n",
+        "_HLP_RET        RSUB    PSX_SETTLE, 1\n",
+        "options menu close non-blocking wait",
+    )
+    options_p.write_text(options)
+
     # Fast simulation bypass in M2M/rom/tools.asm when M2M$GENERAL bit 0 == 1
     tools_p = m2m_stage / "M2M" / "rom" / "tools.asm"
     tools = tools_p.read_text()
@@ -1065,6 +1209,22 @@ def patch_m2m_rom_sources(m2m_stage: Path) -> None:
         "tools WAIT_FOR_SD sim fastpath",
     )
     tools_p.write_text(tools)
+
+
+def _parse_optm_items_len(cfg_txt: str) -> int:
+    """Measure concatenated VHDL OPTM_ITEMS string length without tripping on semicolons inside quotes."""
+    m_it = re.search(
+        r'\bOPTM_ITEMS\s*:\s*string\s*:=\s*((?:"(?:""|[^"])*"|--[^\n]*|[^";])*);',
+        cfg_txt,
+    )
+    if not m_it:
+        raise RuntimeError("Failed to parse OPTM_ITEMS in config.vhd")
+    items_str = "".join(
+        m.group(1).replace('""', '"')
+        for m in re.finditer(r'--[^\n]*|"((?:""|[^"])*)"', m_it.group(1))
+        if m.group(1) is not None
+    )
+    return len(items_str)
 
 
 def rebuild_m2m_rom(rom_dir: Path) -> str:
@@ -1114,14 +1274,13 @@ def rebuild_m2m_rom(rom_dir: Path) -> str:
     cfg_txt = cfg_path.read_text()
     m_sz = re.search(r"\bOPTM_SIZE\s*:\s*natural\s*:=\s*(\d+)", cfg_txt)
     m_dx = re.search(r"\bOPTM_DX\s*:\s*natural\s*:=\s*(\d+)", cfg_txt)
-    m_it = re.search(r"\bOPTM_ITEMS\s*:\s*string\s*:=(.*?);", cfg_txt, re.S)
     m_gr = re.search(r"\bOPTM_GROUPS\s*:\s*OPTM_GTYPE\s*:=\s*\((.*?)\);", cfg_txt, re.S)
-    if not (m_sz and m_dx and m_it and m_gr):
+    if not (m_sz and m_dx and m_gr):
         raise RuntimeError(f"Failed to parse OPTM_* constants in {cfg_path}")
     optm_size = int(m_sz.group(1))
     optm_dx = int(m_dx.group(1))
-    items_str = "".join(re.findall(r'"([^"]*)"', m_it.group(1)))
-    used_heap = 19 + (len(items_str) + 1) + (3 * optm_size) + 1
+    items_len = _parse_optm_items_len(cfg_txt)
+    used_heap = 19 + (items_len + 1) + (3 * optm_size) + 1
     if used_heap > menu_heap_sz:
         raise RuntimeError(
             f"MENU_HEAP_SIZE overflow (HEAP1): used={used_heap} > MENU_HEAP_SIZE={menu_heap_sz}"
@@ -1269,6 +1428,13 @@ def stage_m2m() -> None:
     if not M2M_SRC.is_dir():
         raise FileNotFoundError(f"Missing archived M2M demo tree at {M2M_SRC}")
 
+    m2m_digest = m2m_source_digest(M2M_SRC)
+    expected = M2M_DIGEST_FILE.read_text().split()[0]
+    if m2m_digest != expected:
+        raise RuntimeError(
+            f"M2M source tree {M2M_SRC} does not match {M2M_DIGEST_FILE.name}: {m2m_digest} != {expected}"
+        )
+
     psx_info = stage_psx_core()
 
     if M2M_STAGE.exists():
@@ -1306,6 +1472,7 @@ def stage_m2m() -> None:
         "phase": "phase-e",
         "revision": REV,
         "psx": psx_info,
+        "m2m_source_sha256": m2m_digest,
         "m2m_rom_sha256": rom_sha256,
         "m2m_rom_bytes": rom_size,
         **tcl_info,

@@ -85,6 +85,7 @@ RAMB36E1	READ_FIRST	WRITE_FIRST	CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icd_t
 RAMB36E1	READ_FIRST	WRITE_FIRST	CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icd_top/iramSectorBuffers/ram_reg_5
 RAMB36E1	READ_FIRST	WRITE_FIRST	CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icd_top/iramSectorBuffers/ram_reg_6
 RAMB36E1	READ_FIRST	WRITE_FIRST	CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icd_top/iramSectorBuffers/ram_reg_7
+RAMB18E1	WRITE_FIRST	WRITE_FIRST	CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icd_top/iramTrackIndex/ram_reg
 RAMB36E1	WRITE_FIRST	WRITE_FIRST	CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icd_top/iramTrackInfos/ram_reg_0
 RAMB36E1	WRITE_FIRST	WRITE_FIRST	CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icd_top/iramTrackInfos/ram_reg_1
 RAMB18E1	WRITE_FIRST	WRITE_FIRST	CORE/u_psx_m2m/u_psx/u_psx_mister/ipsx_top/icpu/gcache[0].icache/ram_reg

@@ -5,7 +5,10 @@
 // strict DMA-write-FIFO -> read RaW ordering, 1..4 word DMA reads, and reset-time BIOS/RAM loader.
 module c2_cpu_bridge #(
     parameter integer CMD_DEPTH_LOG2 = 4,
-    parameter integer RSP_DEPTH_LOG2 = 5
+    parameter integer RSP_DEPTH_LOG2 = 5,
+    // 4-word DMA read bursts in flight. The round trip is ~11 clk1x, so 3 bursts sustain ~1 word/clk1x.
+    // Upper bound 4: dma_fifo (16 words) and meta_fifo (3 beats per burst) must hold all of them.
+    parameter integer DMA_MAX_INFLIGHT = 3
 ) (
     // PSX clocks & synchronous reset
     input  wire        clk1x,
@@ -369,6 +372,19 @@ module c2_cpu_bridge #(
     reg        dmafifo_pop_pulse;
     assign     ram_dmafifo_read = dmafifo_pop_pulse;
 
+    // DMA write combining: one 32-bit word is held until its 64-bit partner arrives, so ascending and
+    // descending DMA streams need one SDRAM burst per two words. The held word is always written before
+    // any later read is issued (strict RaW) and is flushed alone when no partner shows up in time.
+    reg        dma_hold_valid;
+    reg [20:2] dma_hold_adr;
+    reg [31:0] dma_hold_data;
+    reg [2:0]  dma_hold_timer;
+    wire       dma_head_valid = !ram_dmafifo_empty && !dmafifo_cooldown;
+    wire       dma_head_pairs = dma_hold_valid && (ram_dmafifo_adr[20:3] == dma_hold_adr[20:3]) &&
+                                (ram_dmafifo_adr[2] != dma_hold_adr[2]);
+    wire       dma_hold_flush = dma_hold_valid && ram_dmafifo_empty && !dmafifo_cooldown &&
+                                (pend_valid || (dma_hold_timer == 3'd0));
+
     // Cross-FSM handshakes to clk1x pulse generator
     reg        wr_done_pend;
     reg [3:0]  dma_ack_pend_cnt;
@@ -385,8 +401,8 @@ module c2_cpu_bridge #(
     wire [2:0] dma_b0_consumed   = pend_adr[2] ? 3'd1 : ((pend_dma_nw >= 3'd2) ? 3'd2 : 3'd1);
     wire       dma_b1_need_hi    = (act_dma_rem >= 3'd2);
     wire       dma_b1_more       = (act_dma_rem > 3'd2);
-    wire       dma_rd_blocked    = pend_rnw && pend_dma && (dma_inflight_bursts >= 3'd2);
-    wire       accept_new_pend   = (iss_state == ISS_IDLE) && ram_dmafifo_empty && !dmafifo_cooldown &&
+    wire       dma_rd_blocked    = pend_rnw && pend_dma && (dma_inflight_bursts >= 3'(DMA_MAX_INFLIGHT));
+    wire       accept_new_pend   = (iss_state == ISS_IDLE) && ram_dmafifo_empty && !dmafifo_cooldown && !dma_hold_valid &&
                                    pend_valid && !cmd_w_almost_full && !meta_almost_full && !dma_rd_blocked;
 
     wire _unused_sig = &{1'b0, ram_Adr[24], ram_Adr[22:21], ram_Adr[1:0],
@@ -404,14 +420,16 @@ module c2_cpu_bridge #(
         if (!rst_psx) begin
             case (iss_state)
                 ISS_IDLE: begin
-                    if (!ram_dmafifo_empty && !dmafifo_cooldown && !cmd_w_almost_full) begin
-                        dmafifo_pop_pulse = 1'b1;
-                        cmd_push  = 1'b1;
+                    if ((dma_head_valid || dma_hold_flush) && !cmd_w_almost_full) begin
+                        dmafifo_pop_pulse = dma_head_valid;
+                        cmd_push  = dma_hold_valid;
                         cmd_wdata = {
                             1'b1, 1'b1,
-                            {3'b000, ram_dmafifo_adr[20:3]},
-                            {ram_dmafifo_data, ram_dmafifo_data},
-                            (ram_dmafifo_adr[2] ? 8'hF0 : 8'h0F)
+                            {3'b000, dma_hold_adr[20:3]},
+                            (dma_hold_adr[2] ? dma_hold_data : ram_dmafifo_data),
+                            (dma_hold_adr[2] ? ram_dmafifo_data : dma_hold_data),
+                            {{4{dma_hold_adr[2]  || (dma_head_valid && dma_head_pairs)}},
+                             {4{!dma_hold_adr[2] || (dma_head_valid && dma_head_pairs)}}}
                         };
                     end else if (accept_new_pend) begin
                         if (!pend_rnw) begin
@@ -525,8 +543,23 @@ module c2_cpu_bridge #(
             act_ic_addr      <= 8'd0;
             act_ic_w0        <= 2'd0;
             dmafifo_cooldown <= 1'b0;
+            dma_hold_valid   <= 1'b0;
+            dma_hold_adr     <= 19'd0;
+            dma_hold_data    <= 32'd0;
+            dma_hold_timer   <= 3'd0;
         end else begin
             dmafifo_cooldown <= dmafifo_pop_pulse;
+
+            if (dma_hold_timer != 3'd0) dma_hold_timer <= dma_hold_timer - 3'd1;
+            if (dmafifo_pop_pulse && !dma_head_pairs) begin
+                // Start a new pair; a previous unpaired word is pushed in this same cycle
+                dma_hold_valid <= 1'b1;
+                dma_hold_adr   <= ram_dmafifo_adr[20:2];
+                dma_hold_data  <= ram_dmafifo_data;
+                dma_hold_timer <= 3'd7;
+            end else if (cmd_push && dma_hold_valid) begin
+                dma_hold_valid <= 1'b0;
+            end
 
             if (accept_new_pend) begin
                 pend_valid <= 1'b0;
@@ -793,5 +826,5 @@ module c2_cpu_bridge #(
                          dma_fifo_empty && !wr_done_pend && !cpu32_done_pend &&
                          (dma_ack_pend_cnt == 4'd0) && (dma_emit_tokens == 5'd0) &&
                          (dma_burst_ready_cnt == 5'd0) && (dma_inflight_bursts == 3'd0) &&
-                         !dma_wr && !ram_done && ram_dmafifo_empty && sdr_idle_s2_reg;
+                         !dma_wr && !ram_done && ram_dmafifo_empty && !dma_hold_valid && sdr_idle_s2_reg;
 endmodule

@@ -70,8 +70,11 @@ module d2_cd_ring (
     reg [23:0] tag_lba [0:SECTORS-1];
     reg [3:0]  cur_gen_1x;
 
-    // Host slot-fill lock (prevents reading stale tag while host overwrites same slot)
+    // Host slot-fill lock (prevents reading stale tag while host overwrites same slot).
+    // Armed as soon as the host selects a slot, i.e. several QNICE instructions before the first word is
+    // written, so the clk1x side has dropped the old tag before its data changes.
     reg        fill_busy_host;
+    reg [4:0]  slot_sel_prev;
     (* DONT_TOUCH = "TRUE" *) reg       fill_tog_host;
     (* DONT_TOUCH = "TRUE" *) reg [4:0] fill_slot_host;
     (* ASYNC_REG = "TRUE", SHREG_EXTRACT = "NO" *) reg fill_tog_s1, fill_tog_s2;
@@ -203,10 +206,12 @@ module d2_cd_ring (
             fill_busy_host      <= 1'b0;
             fill_tog_host       <= 1'b0;
             fill_slot_host      <= 5'd0;
+            slot_sel_prev       <= 5'd0;
         end else begin
+            slot_sel_prev <= dma_wr_slot;
             if (host_commit_req && !commit_busy_host) begin
                 fill_busy_host <= 1'b0;
-            end else if (dma_wr_en && (dma_wr_idx < 11'(SECTOR_WORDS)) &&
+            end else if (((dma_wr_en && (dma_wr_idx < 11'(SECTOR_WORDS))) || (slot_sel_prev != dma_wr_slot)) &&
                          (!fill_busy_host || (fill_slot_host != dma_wr_slot))) begin
                 fill_busy_host <= 1'b1;
                 fill_tog_host  <= ~fill_tog_host;
@@ -355,7 +360,9 @@ module d2_cd_ring (
                 end
                 miss_latched_1x   <= 1'b0;
                 commit_ack_tog_1x <= ~commit_ack_tog_1x;
-                fill_active_1x    <= 1'b0;
+                if (commit_pay_1x[33] || (commit_pay_1x[28:24] == fill_slot_1x)) begin
+                    fill_active_1x <= 1'b0;
+                end
             end else if (!cd_hps_req) begin
                 miss_latched_1x <= 1'b0;
             end

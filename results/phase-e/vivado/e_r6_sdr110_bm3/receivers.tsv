@@ -71,6 +71,7 @@ q_3x_idle	1	1	cdc
 q_sdr_act	1	1	cdc
 q_sdr_req	1	1	cdc
 q_sdr_ack	1	1	cdc
+q_sdr_perr	1	1	cdc
 q_sdr_sack	1	1	cdc
 q_sdr_stat	1	1	cdc
 q_2x_ctrl	1	1	cdc
@@ -82,6 +83,7 @@ q_2x_xfer	1	1	cdc
 q_2x_dir	1	1	cdc
 q_2x_ddone	1	1	cdc
 q_2x_xack	1	1	cdc
+q_2x_xerr	1	1	cdc
 q_2x_sack	1	1	cdc
 q_2x_stat	1	1	cdc
 q_aud_sack	1	1	cdc

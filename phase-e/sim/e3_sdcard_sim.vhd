@@ -8,7 +8,8 @@ use STD.TEXTIO.ALL;
 
 entity sdcard is
 generic (
-   HEX_FILE : string := "e3_sd.hex"
+   HEX_FILE   : string := "e3_sd.hex";
+   FAULT_FILE : string := "e3_fault.txt"     -- optional: "<LBA whose first read fails> <n-th write to fail>", 0 = none
 );
 port (
    clk      : in  std_logic;
@@ -38,6 +39,10 @@ architecture sim of sdcard is
    signal reg_data_pos : std_logic_vector(15 downto 0) := (others => '0');
    signal busy_cnt     : integer range 0 to 7 := 0;
    signal wr_cnt       : integer := 0;
+   -- Optional fault injection (FAULT_FILE). The error stays set and blocks every command until a
+   -- controller reset, like M2M/QNICE/vhdl/sdcard.vhd.
+   signal err_flag     : std_logic := '0';
+   signal wr_total     : integer := 0;
    signal first_wr_lba : integer := 0;
 
    function to_hex8(v : std_logic_vector(31 downto 0)) return string is
@@ -85,8 +90,8 @@ begin
             when "001"  => data_out <= reg_addr_hi;
             when "010"  => data_out <= reg_data_pos;
             when "011"  => data_out <= x"00" & sec_buf(pos_i);
-            when "100"  => data_out <= x"0000";
-            when "101"  => data_out <= is_b & '0' & "11" & x"000";
+            when "100"  => data_out <= x"000" & '0' & '0' & err_flag & '0';
+            when "101"  => data_out <= is_b & err_flag & "11" & x"000";
             when others => data_out <= (others => '0');
          end case;
       else
@@ -106,6 +111,8 @@ begin
       variable lba_i    : integer;
       variable start_l  : integer;
       variable sd_crc   : std_logic_vector(31 downto 0);
+      variable rd_fault : integer := 0;
+      variable wr_fault : integer := 0;
    begin
       if not loaded then
          disk_mem := (others => (others => '0'));
@@ -122,6 +129,13 @@ begin
             sec := sec + 1;
          end loop;
          file_close(f);
+         file_open(fstatus, f, FAULT_FILE, read_mode);
+         if fstatus = open_ok then
+            readline(f, ln);
+            read(ln, rd_fault);
+            read(ln, wr_fault);
+            file_close(f);
+         end if;
          loaded := true;
       end if;
 
@@ -146,6 +160,21 @@ begin
                   when "101" =>
                      if data_in = x"0000" then
                         busy_cnt <= 2;
+                        if err_flag = '1' then
+                           report "E3_SD_RECOVERED";
+                        end if;
+                        err_flag <= '0';
+                     elsif err_flag = '1' then
+                        null;
+                     elsif data_in = x"0001" and rd_fault /= 0 and
+                           unsigned(reg_addr_hi) & unsigned(reg_addr_lo) = to_unsigned(rd_fault, 32) then
+                        err_flag <= '1';
+                        report "E3_SD_FAULT read_lba=" & integer'image(rd_fault);
+                        rd_fault := 0;
+                     elsif data_in = x"0002" and wr_total + 1 = wr_fault then
+                        wr_total <= wr_total + 1;
+                        err_flag <= '1';
+                        report "E3_SD_FAULT write=" & integer'image(wr_fault);
                      elsif data_in = x"0001" then
                         lba_i := to_integer(unsigned(reg_addr_hi(3 downto 0))) * 65536 + to_integer(unsigned(reg_addr_lo));
                         if lba_i < C_SECTORS then
@@ -155,6 +184,7 @@ begin
                         end if;
                         busy_cnt <= 3;
                      elsif data_in = x"0002" then
+                        wr_total <= wr_total + 1;
                         lba_i := to_integer(unsigned(reg_addr_hi(3 downto 0))) * 65536 + to_integer(unsigned(reg_addr_lo));
                         if lba_i < C_SECTORS then
                            for b in 0 to 511 loop

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-STAGE_IN="$ROOT/build/phase-c/core-stage/inputs"
+STAGE_IN="$ROOT/build/phase-d/core-stage/inputs"
 XSIM_DIR="$ROOT/build/phase-d/cd_top_xsim"
 
 source "$ROOT/phase-b1/flow/environment.sh"

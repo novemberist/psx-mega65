@@ -11,7 +11,8 @@ module e3_firmware_tb #(
     parameter [15:0] EXP_LBA180_W0   = 16'h0000,
     parameter [31:0] EXP_LBA180_CRC  = 32'h00000000,
     parameter [31:0] EXP_MC_INIT_CRC = 32'h00000000,
-    parameter [31:0] EXP_MC_MOD_CRC  = 32'h00000000
+    parameter [31:0] EXP_MC_MOD_CRC  = 32'h00000000,
+    parameter [31:0] EXP_INDEX01_T1  = 32'h00000000
 );
     // Clocks: qnice = 50 MHz, sdr = 110 MHz, clk1x/2x/3x synchronous 33.33 / 66.67 / 100 MHz
     reg clk50  = 1'b0;
@@ -224,6 +225,9 @@ module e3_firmware_tb #(
     wire        mc_dir_we, mc_dir_done, mc_dir_copy;
     wire [13:0] mc_dir_addr;
     wire [63:0] mc_dir_din;
+    localparam [2:0] MC_IDLE = 3'd0, MC_LD_REQ = 3'd1, MC_LD_PUSH = 3'd2, MC_SV_REQ = 3'd3;
+    reg  [2:0]  mc_fsm = MC_IDLE;
+    wire        mc_saving_active = (mc_fsm == MC_SV_REQ);
     reg         mc1_rd = 1'b0, mc1_wr = 1'b0, mc1_saving = 1'b0;
     reg  [6:0]  mc1_lba = 7'd0;
     wire        mc1_ack, mc1_write;
@@ -288,7 +292,7 @@ module e3_firmware_tb #(
         .mc1_dirty_i(mc1_dirty), .mc1_active_copy_i(mc1_active_copy),
         .mc1_generation_i(mc1_gen), .mc1_committed_crc_i(mc1_comm_crc),
         .mc1_export_crc_i(mc1_exp_crc), .mc1_export_word_cnt_i(mc1_exp_cnt),
-        .mc1_saving_i(mc1_save_in_prog),
+        .mc1_saving_i(mc1_save_in_prog || mc_saving_active), // as in e1_psx_m2m_core
         .clk_aud(clk_aud), .rst_aud(rst_hi), .aud_active_i(1'b0), .aud_fifo_level_i(7'd0),
         .aud_underrun_cnt_i(32'd0), .aud_overrun_cnt_i(32'd0),
         .clkvid(clkvid), .rst_vid(rst_hi), .tap_frame_valid_i(1'b0), .tap_frame_count_i(16'd0),
@@ -350,10 +354,12 @@ module e3_firmware_tb #(
     wire [8:0]  tb_ti_addr;
     wire [31:0] tb_ti_data;
     integer     toc_wr_cnt = 0;
+    reg  [31:0] index01_t1 = 32'd0;
 
     always @(posedge clk1x) begin
         if (rst_hi) toc_wr_cnt <= 0;
         else if (tb_ti_wr) toc_wr_cnt <= toc_wr_cnt + 1;
+        if (tb_ti_wr && (tb_ti_addr == 9'd7)) index01_t1 <= tb_ti_data;
     end
 
     d2_cd_ring dut_d2 (
@@ -372,10 +378,7 @@ module e3_firmware_tb #(
     );
 
     // D3 MemCard 1 store + behavioral core memcard responder
-    localparam [2:0] MC_IDLE = 3'd0, MC_LD_REQ = 3'd1, MC_LD_PUSH = 3'd2, MC_SV_REQ = 3'd3;
-    reg  [2:0]  mc_fsm = MC_IDLE;
     reg  [13:0] mc_push_qaddr = 14'd0;
-    wire        mc_saving_active = (mc_fsm == MC_SV_REQ);
 
     reg         tb_mc_we = 1'b0, tb_mc_changed = 1'b0;
     reg  [16:3] tb_mc_addr = 14'd0;
@@ -555,7 +558,9 @@ module e3_firmware_tb #(
             $fatal(1, "BIOS SDRAM EU slot (0x120000) mismatch: w0=%016X(exp %016X) w511=%016X(exp %016X) crc=%08X(exp %08X)",
                    bios_sdram[0], EXP_BIOS_W0, bios_sdram[511], EXP_BIOS_WLAST, bios_crc_got, EXP_BIOS_CRC);
         end
-        if (toc_wr_cnt != 400) $fatal(1, "Expected 400 TOC writes, got %0d", toc_wr_cnt);
+        // 400 table words plus 99 INDEX 01 words
+        if (toc_wr_cnt != 499) $fatal(1, "Expected 499 TOC writes, got %0d", toc_wr_cnt);
+        if (index01_t1 !== EXP_INDEX01_T1) $fatal(1, "INDEX 01 of track 1: got %0d expected %0d", index01_t1, EXP_INDEX01_T1);
         if (!has_cd || !mc_mounted || !mc_avail || mc1_dirty) begin
             $fatal(1, "Unexpected post-boot status has_cd=%0b mc_mnt=%0b mc_avl=%0b dirty=%0b",
                    has_cd, mc_mounted, mc_avail, mc1_dirty);
@@ -631,7 +636,7 @@ module e3_firmware_tb #(
         tb_help_mode <= 2'd0;
         $display("[E3_TB] HELP menu opened and closed cleanly");
 
-        $display("PASS_E3_FIRMWARE,bios_crc=%08x,toc=400,lba180_crc=%08x,mc_gen=%0d,mc_crc=%08x",
+        $display("PASS_E3_FIRMWARE,bios_crc=%08x,toc=499,lba180_crc=%08x,mc_gen=%0d,mc_crc=%08x",
                  EXP_BIOS_CRC, cd_crc, mc1_gen, mc1_comm_crc);
         $finish;
     end

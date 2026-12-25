@@ -506,6 +506,53 @@ int main(int argc, char** argv) {
     }
     dma_burst_test(stress_bursts);
 
+    // Case 6: DMA write combining. Random runs (ascending, descending, repeated address, odd starts) with
+    // random producer gaps; an immediately following CPU read of the last word must see it (strict RaW).
+    for (int run = 0; run < 400; ++run) {
+        uint32_t base = 0x6000U + (static_cast<uint32_t>(rng() & 0xffU) << 2);
+        int len = 1 + static_cast<int>(rng() % 12);
+        int dir = static_cast<int>(rng() % 3) - 1; // -1, 0, +1 word per step
+        uint32_t adr = base;
+        for (int i = 0; i < len; ++i) {
+            push_dmafifo(adr, static_cast<uint32_t>(rng()));
+            int gap = ((rng() & 3U) == 0) ? static_cast<int>(rng() % 6) : 0;
+            for (int g = 0; g < gap; ++g) step_1x();
+            if (i + 1 < len) adr = static_cast<uint32_t>(static_cast<int64_t>(adr) + 4 * dir);
+        }
+        if ((run & 1) == 0) cpu_tx(true, false, adr, 0, 0);
+        else                dma_burst_test({{adr & ~0xfU, 3}});
+    }
+    for (uint32_t off = 0; off < 0x400U; off += 4) cpu_tx(true, false, 0x6000U + off, 0, 0);
+
+    // Case 7: throughput floor without VRAM traffic, so a lost optimisation is noticed.
+    vram_bg_enable = false;
+    for (int i = 0; i < 400; ++i) step_1x();
+    auto wait_idle = [&]() {
+        int n = 0;
+        while (!dut.bridge_idle) {
+            step_1x();
+            if (++n > 20000) throw std::runtime_error("bridge_idle timeout");
+        }
+        return n;
+    };
+    wait_idle();
+    int dma_wr_clks = 0;
+    for (uint32_t i = 0; i < 512; ++i) {
+        push_dmafifo(0x8000U + i * 4U, static_cast<uint32_t>(rng()));
+        step_1x();
+        ++dma_wr_clks;
+    }
+    dma_wr_clks += wait_idle();
+    int64_t t0 = next_3x;
+    std::vector<std::pair<uint32_t, uint8_t>> seq_bursts;
+    for (uint32_t i = 0; i < 128; ++i) seq_bursts.push_back({0x8000U + i * 16U, 3});
+    dma_burst_test(seq_bursts);
+    int dma_rd_clks = static_cast<int>((next_3x - t0) / (6 * half_3x));
+    std::printf("THROUGHPUT dma_write=%d clk1x/512w dma_read=%d clk1x/512w\n", dma_wr_clks, dma_rd_clks);
+    if (dma_wr_clks > 560) throw std::runtime_error("DMA write throughput below 0.91 word/clk1x");
+    if (dma_rd_clks > 640) throw std::runtime_error("DMA read throughput below 0.80 word/clk1x");
+    vram_bg_enable = true;
+
     // Drain everything cleanly
     vram_bg_enable = false;
     int drain_guard = 0;

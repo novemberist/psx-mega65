@@ -232,6 +232,7 @@ foreach {label dst_pat} {
     q_sdr_act    {CORE/u_psx_m2m/u_qnice_bridge/q2_sdr_act_s1_reg*}
     q_sdr_req    {CORE/u_psx_m2m/u_qnice_bridge/q2_sdr_req_s1_reg*}
     q_sdr_ack    {CORE/u_psx_m2m/u_qnice_bridge/sdr2q_ack_s1_reg*}
+    q_sdr_perr   {CORE/u_psx_m2m/u_qnice_bridge/sdr2q_perr_s1_reg*}
     q_sdr_sack   {CORE/u_psx_m2m/u_qnice_bridge/q2_sdr_stat_ack_s1_reg*}
     q_sdr_stat   {CORE/u_psx_m2m/u_qnice_bridge/sdr2q_stat_s1_reg*}
     q_2x_ctrl    {CORE/u_psx_m2m/u_qnice_bridge/q2_2x_ctrl_s1_reg*}
@@ -243,6 +244,7 @@ foreach {label dst_pat} {
     q_2x_dir     {CORE/u_psx_m2m/u_qnice_bridge/q2_2x_dir_s1_reg*}
     q_2x_ddone   {CORE/u_psx_m2m/u_qnice_bridge/q2_2x_ddone_s1_reg*}
     q_2x_xack    {CORE/u_psx_m2m/u_qnice_bridge/c2x2q_xfer_s1_reg*}
+    q_2x_xerr    {CORE/u_psx_m2m/u_qnice_bridge/c2x2q_xerr_s1_reg*}
     q_2x_sack    {CORE/u_psx_m2m/u_qnice_bridge/q2_2x_stat_ack_s1_reg*}
     q_2x_stat    {CORE/u_psx_m2m/u_qnice_bridge/c2x2q_stat_s1_reg*}
     q_aud_sack   {CORE/u_psx_m2m/u_qnice_bridge/q2_aud_stat_ack_s1_reg*}

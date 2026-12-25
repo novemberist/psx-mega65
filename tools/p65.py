@@ -7,10 +7,13 @@ Payload is indexed by absolute MSF frames, including a virtualized first pregap.
 
 import argparse
 from dataclasses import dataclass
+import os
 from pathlib import Path
 import re
+import signal
 import struct
 import sys
+import tempfile
 import zlib
 
 SECTOR = 2352
@@ -445,10 +448,24 @@ def pack(
         require(pvd[:7] == b"\x01CD001\x01", "Strict mode requires valid ISO-9660 primary volume marker at frame 166")
 
     total_bytes = (tracks[-1].end + 1) * SECTOR
-    tmp_target = (
-        output.with_name(f".{output.name}.tmp") if force else output
-    )
-    target = tmp_target.open("wb" if force else "xb")
+    if force:
+        fd, tmp_name = tempfile.mkstemp(dir=output.parent, prefix=".p65tmp.", suffix=".tmp")
+        tmp_target = Path(tmp_name)
+        # mkstemp creates 0600; keep the mode of a replaced file, else follow the umask like open() does
+        if output.exists():
+            mode = output.stat().st_mode & 0o777
+        else:
+            umask = os.umask(0)
+            os.umask(umask)
+            mode = 0o666 & ~umask
+        try:
+            os.chmod(tmp_target, mode)
+        except OSError:
+            pass  # e.g. FAT-formatted SD cards
+        target = os.fdopen(fd, "wb")
+    else:
+        tmp_target = output
+        target = tmp_target.open("xb")
     try:
         with target as stream:
             stream.write(bytes(HEADER))
@@ -545,7 +562,33 @@ def inspect_image(image):
     }
 
 
-def init_sd(target_dir):
+def make_card_meta(card, copy=0, generation=1):
+    """16-byte card1.meta record: magic, active copy, generation and CRC-32 of that copy."""
+    return struct.pack("<4sIII", b"P65M", copy, generation, zlib.crc32(card))
+
+
+def _init_dual_card(target_dir, results):
+    """Create card1_a/card1_b/card1.meta; an existing single card becomes copy A and is kept."""
+    saves = target_dir / "psx/saves"
+    names = ("card1_a.mcd", "card1_b.mcd", "card1.meta")
+    present = [name for name in names if (saves / name).exists()]
+    if present:
+        state = "kept (already exists)" if len(present) == 3 else f"warning: incomplete set, only {present}; not changed"
+        results["psx/saves/card1_a|b"] = state
+        return
+    card, origin = bytes(MEMCARD_BYTES), "empty"
+    for rel in ("psx/saves/card1.mcd", "psx/card1.mcd"):
+        source = target_dir / rel
+        if source.exists() and source.stat().st_size == MEMCARD_BYTES:
+            card, origin = source.read_bytes(), f"copied from {rel}"
+            break
+    (saves / "card1_a.mcd").write_bytes(card)
+    (saves / "card1_b.mcd").write_bytes(card)
+    (saves / "card1.meta").write_bytes(make_card_meta(card))
+    results["psx/saves/card1_a|b"] = f"created ({origin}); card1.mcd is no longer used"
+
+
+def init_sd(target_dir, *, dual=False):
     """Prepare /psx SD directory skeleton without overwriting existing files."""
     require(target_dir.exists() and target_dir.is_dir(), f"Target directory does not exist: {target_dir}")
     psx_dir = target_dir / "psx"
@@ -576,9 +619,19 @@ def init_sd(target_dir):
         mcd_dest.write_bytes(bytes(MEMCARD_BYTES))
         results["psx/saves/card1.mcd"] = f"created ({MEMCARD_BYTES} bytes)"
 
+    if dual:
+        _init_dual_card(target_dir, results)
+
     keys_dest = target_dir / "psx/keys.cfg"
     if keys_dest.exists():
-        results["psx/keys.cfg"] = "kept (already exists)"
+        sz = keys_dest.stat().st_size
+        if sz < KEYCFG_BYTES:
+            results["psx/keys.cfg"] = (
+                f"warning: existing file is {sz} bytes (needs {KEYCFG_BYTES}; key bindings cannot be saved, "
+                "delete it and re-run 'p65.py init-sd')"
+            )
+        else:
+            results["psx/keys.cfg"] = "kept (already exists)"
     else:
         keys_dest.write_bytes(bytes(KEYCFG_BYTES))
         results["psx/keys.cfg"] = f"created ({KEYCFG_BYTES} bytes)"
@@ -589,7 +642,7 @@ def init_sd(target_dir):
         if sz != PSXCFG_BYTES:
             results["psx/psxcfg"] = (
                 f"warning: existing file is {sz} bytes (expected {PSXCFG_BYTES} for beta.3; "
-                "delete it to re-enable saving settings)"
+                "delete it and re-run 'p65.py init-sd' to recreate a 59-byte file for saving settings)"
             )
         else:
             results["psx/psxcfg"] = "kept (already exists)"
@@ -622,11 +675,16 @@ def main():
 
     sd_init = commands.add_parser("init-sd", help="Create /psx folders, empty card1.mcd and keys.cfg")
     sd_init.add_argument("target_dir", type=Path)
+    sd_init.add_argument(
+        "--dual-card", action="store_true", help="Also create the crash-safe card1_a/card1_b/card1.meta set"
+    )
 
     args = parser.parse_args()
+    # Turn SIGTERM into an exception so an unfinished image is removed
+    signal.signal(signal.SIGTERM, lambda signum, frame: sys.exit(128 + signum))
     try:
         if args.action == "init-sd":
-            res = init_sd(args.target_dir)
+            res = init_sd(args.target_dir, dual=args.dual_card)
             for rel, status in res.items():
                 print(f"{rel}: {status}")
             print("Place your 512 KiB PlayStation BIOS at <target>/psx/bios.bin")
@@ -676,11 +734,17 @@ def main():
                 print("PSX-MEGA65 layout markers found. Bootability has not been tested.")
         print(f"{len(tracks)} track(s), lead-out {tracks[-1].end+1}, flags {flags}")
         if flags:
-            print("Requires variable-gap RTL support. Reject on the unmodified cd_top.")
+            print(
+                "Note: pregap other than 150 frames; needs a core with INDEX 01 support "
+                "(older releases report wrong track-relative positions).",
+                file=sys.stderr,
+            )
         if any(t.mode == 1 for t in tracks):
-            print("Mode 1 is not supported by the current cd_top 2048-byte read path.")
+            print("Warning: Mode 1 is not supported by the current cd_top 2048-byte read path.", file=sys.stderr)
         for i, t in enumerate(tracks, 1):
             print(f"{i:02} type={t.mode} start={t.start} index01={t.index01} end={t.end}")
+    except FileNotFoundError as exc:
+        parser.error(f"File not found: {exc.filename}")
     except (ValueError, OSError) as exc:
         parser.error(str(exc))
 

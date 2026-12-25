@@ -44,7 +44,7 @@ foreach mode {max min} {
 
     foreach c {clk qnice_clk hr_clk audio_clk hdmi_clk bridge80 psx1 psx2 psx3 pixel u44_logic u44_forward} {
         set clks [get_clocks -quiet $c]
-        if {![llength $clks]} continue
+        if {![llength $clks]} {error "Missing clock $c: its paths would go unchecked"}
         set cregs [all_registers -clock $clks]
         if {[llength $cregs]} {
             paths reg_$c $mode 1 1 -from $cregs -to $cregs
@@ -56,4 +56,28 @@ foreach mode {max min} {
 }
 
 close $fd
+
+# Sign-off gates beyond setup/hold
+proc report_text {args} {return [{*}$args -return_string]}
+
+set route_txt [report_text report_route_status]
+if {![regexp {# of nets with routing errors[ .]*:\s*0\s*:} $route_txt]} {
+    error "Route status is not clean:\n$route_txt"
+}
+
+set drc_txt [report_text report_drc]
+if {![regexp {Checks found:\s*\d+} $drc_txt]} {error "Failed to parse the DRC report"}
+if {[regexp -line {^\|\s*\S+\s*\|\s*(Error|Critical Warning)\s*\|.*$} $drc_txt hit]} {
+    error "DRC violation: $hit"
+}
+
+set skew_txt [report_text report_bus_skew]
+set skew_met [regexp -all {Slack \(MET\)} $skew_txt]
+if {[regexp {Slack \(VIOLATED\)} $skew_txt]} {error "Bus skew constraint violated"}
+if {!$skew_met} {error "No bus skew constraint was checked"}
+
+source [file join [file dirname [file normalize [info script]]] cdc_gate.tcl]
+check_core_cdc
+
+puts "SIGNOFF bus_skew_met=$skew_met drc=clean route=clean core_cdc_critical=0"
 puts "PASS,review_phase_e,$routed_dcp"

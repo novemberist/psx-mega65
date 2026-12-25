@@ -76,6 +76,11 @@ module d1_audio_path #(
 
     wire strobe_44k = sample_strobe_en ? sample_strobe_ext : (div44k_cnt == 10'd767);
 
+    // The SPU sample counter stops while the core is paused, the divider does not. Re-centre the strobe
+    // half a sample after each output change so it never drifts into the L/R update window.
+    reg  [31:0] sound_prev;
+    wire        sound_changed = ({sound_left, sound_right} != sound_prev);
+
     always @(posedge clk1x) begin
         push_en <= 1'b0;
         if (rst_1x) begin
@@ -90,13 +95,16 @@ module d1_audio_path #(
 
         if (w_local_rst) begin
             div44k_cnt     <= 10'd0;
+            sound_prev     <= 32'd0;
             push_data      <= 32'd0;
             push_tog_1x    <= 1'b0;
             overrun_tog_1x <= 1'b0;
             paused_1x      <= 1'b0;
         end else begin
             paused_1x  <= core_paused;
-            div44k_cnt <= (div44k_cnt == 10'd767) ? 10'd0 : (div44k_cnt + 10'd1);
+            sound_prev <= {sound_left, sound_right};
+            div44k_cnt <= sound_changed ? 10'd384 :
+                          (div44k_cnt == 10'd767) ? 10'd0 : (div44k_cnt + 10'd1);
             if (strobe_44k && !core_paused) begin
                 if (!fifo_w_full && !fifo_w_almost_full) begin
                     push_en     <= 1'b1;
@@ -240,8 +248,7 @@ module d1_audio_path #(
                 aud_right <= fir_pcm_out[15:0];
                 aud_valid <= 1'b1;
             end else if (tick_48k && !prefill_done) begin
-                aud_left  <= paused_s2 ? 16'd0 : aud_left;
-                aud_right <= paused_s2 ? 16'd0 : aud_right;
+                // Hold the last level (as the SPU output itself does); jumping to 0 would click on every pause.
                 aud_valid <= 1'b1;
             end
         end

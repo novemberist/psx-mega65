@@ -4,7 +4,17 @@ This document tracks the current feature set and planned milestones for **PSX-ME
 
 ---
 
-## Current Milestone: `v0.1.0-beta.3` (Shell, UX & Tooling Polish)
+## Current Milestone: `v0.1.0-beta.4` (Core Fixes & Save Safety)
+
+Tested on a MEGA65 R6 with Broken Sword 1: boot, disc loading, in-game saving, and loading the save after a restart.
+
+- **Core:** SPU IRQ fix, `INDEX 01` / variable pregap support for `Play <track>`, and a faster CPU/DMA bridge.
+- **SD Card & Memory Card 1:** Recovery from SD read/write errors, safer card swaps, unsaved Memory Card data survives a reset, and save errors are shown in the menu.
+- **Build Sign-off:** Route status, DRC, bus skew, missing clocks, and critical CDC paths in the core stop the build; each routed checkpoint is tied to its sources by SHA-256.
+
+---
+
+## Included from `v0.1.0-beta.3` (Shell, UX & Tooling Polish, not released separately)
 
 Focused quality-of-life, compatibility, and tooling improvements without modifying `d_psx_core` timing closure:
 
@@ -25,7 +35,10 @@ Focused quality-of-life, compatibility, and tooling improvements without modifyi
 
 ---
 
-## Next Milestone: `v0.1.0-beta.4` (Consolidated `d_psx_core` Respin)
+## Next Milestone: `v0.1.0-beta.5`
+
+- **Mouse Detection & Smoothness:** Find out why Broken Sword 1 shows no cursor until `Reset PSX`, and why the mouse is slow and jerky in its main menu.
+- **Dual Memory Card Copies:** Test `init-sd --dual-card` on hardware and in simulation.
 
 Planned updates requiring a coordinated `d_psx_core` OOC re-synthesis:
 

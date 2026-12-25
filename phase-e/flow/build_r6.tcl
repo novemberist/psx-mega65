@@ -76,6 +76,8 @@ write_checkpoint -force [file join $out_vdo mega65_r6_post_synth.dcp]
 
 source [file join $repo_root phase-e flow crossings.tcl]
 write_checkpoint -force [file join $out_vdo mega65_r6_constrained.dcp]
+source [file join $repo_root phase-e flow cdc_gate.tcl]
+check_core_cdc
 
 opt_design -directive Explore
 report_clock_interaction -file [file join $reports_dir pre_place_ci.rpt]
@@ -164,7 +166,8 @@ if {$wns_val < 0.0 || $whs_val < 0.0 || $wpws_val < 0.0 || $tns_fail != 0 || $th
     error "Post-route timing summary failed: WNS=$wns_val ($tns_fail) WHS=$whs_val ($ths_fail) WPWS=$wpws_val ($tpws_fail)"
 }
 
-set done_file [open [file join $reports_dir done.txt] w]
+# run_r6_build.sh turns this into done.txt once review.tcl has passed
+set done_file [open [file join $out_vdo build_ok.txt] w]
 puts $done_file "mega65_r6 mhz=110 bank_mode=3 part=$part io_valid=$io_valid"
 close $done_file
 puts "BUILD_R6_PHASE_E_DONE"

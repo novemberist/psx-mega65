@@ -1,4 +1,5 @@
 """Independent regression checks for Phase E RTL/flow safety, E1/E2 simulations, Vivado full-chip closure, and CDC audit."""
+import ast
 import csv
 import json
 from pathlib import Path
@@ -70,8 +71,19 @@ class PhaseEFlowAndHygieneTest(unittest.TestCase):
         run_txt = (PHASE / "flow" / "run_r6_build.sh").read_text()
         self.assertIn("d_psx_core_ooc.sha256", run_txt)
         self.assertIn("CUR_OOC_HASH", run_txt)
+        self.assertIn("flock -n", run_txt)
+        self.assertIn("mega65_r6_routed.previous.dcp", run_txt)
+        # done.txt may only appear after the review and the source re-check
+        self.assertLess(run_txt.index("review.tcl"), run_txt.index("sources changed while the build"))
+        self.assertLess(run_txt.index("sources changed while the build"), run_txt.index('"$REPORTS_DIR/done.txt"\n\necho'))
+        for gate in ("report_route_status", "report_drc", "report_bus_skew", "check_core_cdc", "Missing clock"):
+            self.assertIn(gate, rev_txt)
+        self.assertIn("report_cdc -details", (PHASE / "flow" / "cdc_gate.tcl").read_text())
 
         bld_txt = (PHASE / "flow" / "build_r6.tcl").read_text()
+        # Critical CDC paths have to stop the build before place & route
+        self.assertLess(bld_txt.index("crossings.tcl"), bld_txt.index("check_core_cdc"))
+        self.assertLess(bld_txt.index("check_core_cdc"), bld_txt.index("place_design"))
         self.assertIn("Post-route timing summary failed", bld_txt)
         self.assertIn("tns_fail != 0", bld_txt)
         self.assertIn("file delete -force [file join $reports_dir done.txt] [file join $reports_dir endpoints.tsv]", bld_txt)
@@ -79,12 +91,31 @@ class PhaseEFlowAndHygieneTest(unittest.TestCase):
         st_txt = (PHASE / "flow" / "stage_m2m.py").read_text()
         self.assertIn("joystick_5v_disable_o <= core_db9_5v_disable", st_txt)
 
+        tree = ast.parse(st_txt)
+        fn_node = next(
+            n for n in tree.body
+            if isinstance(n, ast.FunctionDef) and n.name == "_parse_optm_items_len"
+        )
+        ns = {"re": re}
+        exec(compile(ast.Module(body=[fn_node], type_ignores=[]), str(PHASE / "flow" / "stage_m2m.py"), "exec"), ns)
+        sample_cfg = (
+            'constant OPTM_ITEMS : string := -- lead;comment "x;y"\n'
+            '  "a;b" & -- "skip;me"\n'
+            '  "c""d;e";\n'
+        )
+        self.assertEqual(ns["_parse_optm_items_len"](sample_cfg), len('a;bc"d;e'))
+
+    def test_spu_irq_trigger_debug_input_is_off(self):
+        # MiSTer debug button: a constant '1' would keep forcing the SPU IRQ flag
+        for path in (ROOT / "phase-c/rtl/c_psx_core.vhd", ROOT / "phase-d/rtl/d_psx_core.vhd"):
+            self.assertRegex(path.read_text(), r"(?i)SPUIRQTrigger\s*=>\s*'0'", msg=path.name)
+
 
 class PhaseESimulationLogsTest(unittest.TestCase):
     def test_rtl_fixes_log(self):
         txt = (SIM / "rtl_fixes.log").read_text()
         self.assertEqual(re.findall(r"(?m)^(FAIL:|ERROR:|Fatal:)", txt), [])
-        for tag in ("T1a", "T1b/T1d", "T1c", "T2", "T3", "T3b", "T4", "T5", "T6a", "T6b", "T6c", "T6d"):
+        for tag in ("T1a", "T1b/T1d", "T1c", "T2", "T3", "T3b", "T4", "T5", "T6a", "T6b", "T6c", "T6d", "T6e"):
             self.assertRegex(txt, rf"(?m)^PASS {re.escape(tag)}:")
         self.assertIn("ALL_RTL_FIXES_PASSED", txt)
 
@@ -93,11 +124,12 @@ class PhaseESimulationLogsTest(unittest.TestCase):
         m = re.search(r"(?m)^PASS e1_pad (.*)$", txt)
         self.assertIsNotNone(m)
         kv = dict(item.split("=", 1) for item in m.group(1).split())
-        self.assertEqual(kv["keys"], "14")
+        self.assertEqual(kv["keys"], "25")
         self.assertEqual(kv["joy1"], "ok")
         self.assertEqual(kv["osd_lock"], "ok")
         self.assertEqual(kv["combo"], "4028")
         self.assertEqual(kv["remap"], "ok")
+        self.assertEqual(kv["lock_keys"], "ok")
         self.assertIn("ALL_E1_PAD_PASSED", txt)
 
     def test_e1_mouse_log_and_source(self):
@@ -178,7 +210,7 @@ class PhaseESimulationLogsTest(unittest.TestCase):
         self.assertEqual(re.findall(r"(?m)^(ERROR:|Fatal:)", txt), [])
         kv = parse_kv_line(txt, "PASS_E3_FIRMWARE")
         self.assertEqual(kv["bios_crc"], "53954734")
-        self.assertEqual(kv["toc"], "400")
+        self.assertEqual(kv["toc"], "499")
         self.assertEqual(kv["lba180_crc"], "bf5a27e7")
         self.assertEqual(kv["mc_gen"], "1")
         self.assertEqual(kv["mc_crc"], "585764d6")
@@ -189,6 +221,10 @@ class PhaseESimulationLogsTest(unittest.TestCase):
         self.assertIn("PASS_E3_NEG_NO_BIOS,reset_kept=1,uart_err=1", txt)
         self.assertIn("[E3_TB] HELP menu opened and closed cleanly", txt)
         self.assertIn("ALL_E3_FIRMWARE_PASSED", txt)
+        fault_txt = (SIM / "e3_sd_fault.log").read_text()
+        self.assertIn("E3_SD_FAULT read_lba=", fault_txt)
+        self.assertIn("E3_SD_FAULT write=", fault_txt)
+        self.assertIn("E3_SD_RECOVERED", fault_txt)
 
         for tb_name in ("e3_firmware_tb.sv", "e4_boot_tb.sv"):
             tb_txt = (PHASE / "sim" / tb_name).read_text()

@@ -189,6 +189,31 @@ module d2_cd_top_tb;
         end
     end
 
+    // Silent audio sector for the Play <track> test
+    task automatic dma_write_silence(input [4:0] slot, input [23:0] lba);
+        integer w;
+    begin
+        for (w = 0; w < 1176; w = w + 1) begin
+            @(posedge dma_clk);
+            dma_wr_en   <= 1'b1;
+            dma_wr_slot <= slot;
+            dma_wr_idx  <= w[10:0];
+            dma_wr_data <= 16'd0;
+        end
+        @(posedge dma_clk);
+        dma_wr_en <= 1'b0;
+        while (host_commit_busy) @(posedge dma_clk);
+        host_commit_req        <= 1'b1;
+        host_commit_slot       <= slot;
+        host_commit_lba        <= lba;
+        host_commit_gen        <= 4'd1;
+        host_commit_invalidate <= 1'b0;
+        @(posedge dma_clk);
+        host_commit_req <= 1'b0;
+        while (host_commit_busy) @(posedge dma_clk);
+    end
+    endtask
+
     task automatic dma_write_sector(input [4:0] slot, input [23:0] lba, input [3:0] gen);
         integer w;
         integer idx_off;
@@ -253,6 +278,7 @@ module d2_cd_top_tb;
 
     task automatic cd_wait_irq(input [4:0] exp_irq);
         reg [7:0] flg;
+        reg [7:0] flg2;
         reg [7:0] resp;
     begin
         cd_store(4'd0, 8'd1);
@@ -262,7 +288,10 @@ module d2_cd_top_tb;
             cd_load(4'd3, flg);
         end
         if ((flg & 8'h1F) !== {3'd0, exp_irq}) begin
-            $display("ERROR: unexpected CD IRQ=%0d expected=%0d", flg & 8'h1F, exp_irq);
+            cd_load(4'd1, resp);
+            cd_load(4'd1, flg2);
+            $display("ERROR: unexpected CD IRQ=%0d expected=%0d stat=%02x reason=%02x",
+                     flg & 8'h1F, exp_irq, resp, flg2);
             $finish;
         end
         cd_load(4'd1, resp);
@@ -305,6 +334,56 @@ module d2_cd_top_tb;
     end
     endtask
 
+    // Extra audio tracks for the Play <track> test: {word address, data}. Word 3 goes in last, as the firmware does.
+    localparam integer IDX_WORDS = 10;
+    localparam [23:0] T2_INDEX01 = 24'd1023; // 23-frame pregap
+    localparam [23:0] T3_START   = 24'd2000; // no INDEX 01 word: falls back to start + 150
+    wire [40:0] idx_toc [0:IDX_WORDS-1];
+    assign idx_toc[0] = {9'd0,  32'h0000_0303};
+    assign idx_toc[1] = {9'd1,  32'd3000};
+    assign idx_toc[2] = {9'd8,  32'd1000};
+    assign idx_toc[3] = {9'd9,  32'd1999};
+    assign idx_toc[4] = {9'd10, 32'h0001_0013};
+    assign idx_toc[5] = {9'd12, {8'd0, T3_START}};
+    assign idx_toc[6] = {9'd13, 32'd2999};
+    assign idx_toc[7] = {9'd14, 32'h0001_0028};
+    assign idx_toc[8] = {9'd11, {8'd0, T2_INDEX01}};
+    assign idx_toc[9] = {9'd15, 32'd0};
+    reg silence_done = 1'b0;
+
+    // First sector requested after a Play command. The drive fetches it when the seek starts, which can be
+    // before the command is acknowledged, so it has to be recorded in parallel.
+    reg        play_arm = 1'b0;
+    reg        play_seen = 1'b0;
+    reg        cd_hps_req_d = 1'b0;
+    reg [31:0] play_first_lba = 32'd0;
+    always @(posedge clk1x) begin
+        cd_hps_req_d <= cd_hps_req;
+        if (!play_arm) begin
+            play_seen <= 1'b0;
+        end else if (cd_hps_req && !cd_hps_req_d) begin
+            $display("[D2_CD] request LBA %0d", cd_hps_lba);
+            if (!play_seen) play_first_lba <= cd_hps_lba;
+            play_seen <= 1'b1;
+        end
+    end
+
+    task automatic check_play_track(input [7:0] track_bcd, input [23:0] exp_lba);
+    begin
+        cd_cmd(8'h09);
+        cd_wait_irq(5'd2);
+        cd_store(4'd2, track_bcd);
+        play_arm = 1'b1;
+        cd_cmd(8'h03);
+        while (!play_seen) @(posedge clk1x);
+        if (play_first_lba !== {8'd0, exp_lba}) begin
+            $display("ERROR: Play track %02x starts at LBA %0d, expected %0d", track_bcd, play_first_lba, exp_lba);
+            $finish;
+        end
+        $display("[D2_CD] Play track %02x requests LBA %0d first", track_bcd, play_first_lba);
+    end
+    endtask
+
     integer hi;
     integer ci;
     integer total_sectors = 0;
@@ -325,6 +404,16 @@ module d2_cd_top_tb;
             while (host_toc_busy) @(posedge dma_clk);
             host_toc_addr <= hi[8:0];
             host_toc_data <= toc_rom[hi];
+            host_toc_req  <= 1'b1;
+            @(posedge dma_clk);
+            host_toc_req  <= 1'b0;
+            while (host_toc_busy) @(posedge dma_clk);
+        end
+        // Part of the initial load: any later TOC write counts as a disc change
+        for (hi = 0; hi < IDX_WORDS; hi = hi + 1) begin
+            @(posedge dma_clk);
+            while (host_toc_busy) @(posedge dma_clk);
+            {host_toc_addr, host_toc_data} <= idx_toc[hi];
             host_toc_req  <= 1'b1;
             @(posedge dma_clk);
             host_toc_req  <= 1'b0;
@@ -371,6 +460,9 @@ module d2_cd_top_tb;
                 host_next_slot  <= host_next_slot + 5'd1;
             end
         end
+
+        for (hi = 0; hi < 24; hi = hi + 1) dma_write_silence(hi[4:0], T2_INDEX01 + hi[23:0]);
+        silence_done = 1'b1;
     end
 
     initial begin
@@ -448,13 +540,23 @@ module d2_cd_top_tb;
             $finish;
         end
 
+        wait (silence_done);
+        wait_1x(64);
+        check_play_track(8'h02, T2_INDEX01);
+        // Pause is refused with INT5 while the drive still seeks: let a few sectors play first
+        while (!(cd_hps_req && (cd_hps_lba >= {8'd0, T2_INDEX01 + 24'd4}))) @(posedge clk1x);
+        play_arm = 1'b0;
+        check_play_track(8'h03, T3_START + 24'd150);
+        $display("[D2_CD] Play track starts at INDEX 01 (track 2: %0d, fallback track 3: %0d)",
+                 T2_INDEX01, T3_START + 24'd150);
+
         $display("PASS_D2_CD_TOP,toc=400,region=EU,sectors=%0d,bytes=%0d,errors=%0d,slow=%0d",
                  total_sectors, total_sectors * 2048, err_cnt, slow_cnt);
         $finish;
     end
 
     initial begin
-        #300000000; // 300 ms safety timeout
+        repeat (10) #300000000; // 3 s safety timeout (a single delay literal is limited to 31 bits)
         $display("ERROR: D2 cd_top timeout");
         $finish;
     end

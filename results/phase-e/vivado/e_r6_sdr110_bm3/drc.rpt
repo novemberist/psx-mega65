@@ -1,8 +1,8 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.2 (lin64) Build 6713330 Sat Nov 07 07:29:37 UTC 2026
-| Date         : Tue Dec 22 20:11:10 2026
-| Host         : fedora running 64-bit Arch Linux
+| Date         : Fri Dec 25 07:49:11 2026
+| Host         : fedora running 64-bit Fedora Linux 45 (Workstation Edition)
 | Command      : report_drc -file /home/alex/Projects/psx-mega65/results/phase-e/vivado/e_r6_sdr110_bm3/drc.rpt
 | Design       : mega65_r6
 | Device       : xc7a200tfbg484-2

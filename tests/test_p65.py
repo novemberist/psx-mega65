@@ -1,5 +1,6 @@
 """Reference vectors use synthetic data only. Run at the repository root."""
 
+import os
 import struct
 import subprocess
 import sys
@@ -364,6 +365,52 @@ class ImageTest(unittest.TestCase):
         p65.pack(latin1_cue, self.image)
         tracks, _, _ = p65.verify(self.image)
         self.assertEqual(tracks, [p65.Track(0, 150, 153, 2)])
+
+    def test_force_pack_never_clobbers_temp_named_input(self):
+        raw = self.data.read_bytes()
+        tmp_named_bin = self.base / f".{self.image.name}.tmp"
+        tmp_named_bin.write_bytes(raw)
+        cue = self.base / "collide.cue"
+        cue.write_text(f'FILE "{tmp_named_bin.name}" BINARY\n  TRACK 01 MODE2/2352\n    INDEX 01 00:00:00\n')
+        p65.pack(cue, self.image, force=True)
+        self.assertEqual(tmp_named_bin.read_bytes(), raw)
+        tracks, region, _ = p65.verify(self.image)
+        self.assertEqual((tracks, region), ([p65.Track(0, 150, 153, 2)], 0))
+
+    def test_force_pack_long_output_filename(self):
+        long_out = self.base / ("a" * 238 + ".p65")
+        self.assertEqual(len(long_out.name), 242)
+        p65.pack(self.cue, long_out, force=True)
+        tracks, region, _ = p65.verify(long_out)
+        self.assertEqual((tracks, region), ([p65.Track(0, 150, 153, 2)], 0))
+        self.assertEqual(list(self.base.glob(".p65tmp.*.tmp")), [])
+
+    def test_forced_output_follows_umask_and_keeps_mode(self):
+        old = os.umask(0o022)
+        try:
+            p65.pack(self.cue, self.image, force=True)
+            self.assertEqual(self.image.stat().st_mode & 0o777, 0o644)
+            self.image.chmod(0o640)
+            p65.pack(self.cue, self.image, force=True)
+            self.assertEqual(self.image.stat().st_mode & 0o777, 0o640)
+        finally:
+            os.umask(old)
+
+    def test_init_sd_dual_card_and_short_keys_warning(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            p65.init_sd(root)
+            card = bytes(range(256)) * 512
+            (root / "psx/saves/card1.mcd").write_bytes(card)
+            (root / "psx/keys.cfg").write_bytes(b"P65K")
+            res = p65.init_sd(root, dual=True)
+            self.assertIn("warning", res["psx/keys.cfg"])
+            self.assertEqual((root / "psx/saves/card1_a.mcd").read_bytes(), card)
+            meta = (root / "psx/saves/card1.meta").read_bytes()
+            self.assertEqual(meta, struct.pack("<4sIII", b"P65M", 0, 1, zlib.crc32(card)))
+            (root / "psx/saves/card1_a.mcd").write_bytes(bytes(131072))
+            p65.init_sd(root, dual=True)
+            self.assertEqual((root / "psx/saves/card1_a.mcd").read_bytes(), bytes(131072))
 
 
 if __name__ == "__main__":

@@ -92,6 +92,7 @@ module b2_arbiter #(
                 if (vram_rd && cpu_rd) sel_is_cpu = (cpu_credits != 4'd0);
                 else                   sel_is_cpu = cpu_rd;
             end else if (wr_wait == 4'd0 && last_was_write && wr_streak < 4'd8 && any_wr &&
+                       !(cpu_rd && (cpu_credits != 4'd0)) && // batching never outranks a credited CPU/DMA read
                        (vram_wr || !vram_rd || (cpu_credits != 4'd0))) begin
                 sel_valid = 1'b1;
                 if (vram_wr && cpu_wr) sel_is_cpu = (cpu_credits != 4'd0);

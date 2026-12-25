@@ -825,7 +825,10 @@ module e1_psx_m2m_core #(
     wire syn_ce = (syn_hcnt[2:0] == 3'd0);
 
     wire vid_blank_mask = vid_hb_out_q || video_vblank_w;
-    assign video_ce_o     = vid_use_syn ? syn_ce : video_ce_w;
+    // The widened HBlank window must not add samples: drop pixel enables in the pad between the two edges.
+    // VBlank lines keep all enables because their HBlank is purely synthetic.
+    wire vid_pad_ce = video_hblank_w && !vid_hb_out_q && !video_vblank_w;
+    assign video_ce_o     = vid_use_syn ? syn_ce : (video_ce_w && !vid_pad_ce);
     assign video_hsync_o  = vid_use_syn ? syn_hs : video_hsync_w;
     assign video_vsync_o  = vid_use_syn ? syn_vs : video_vsync_w;
     assign video_hblank_o = vid_use_syn ? syn_hb : vid_hb_out_q;
@@ -877,11 +880,19 @@ module e1_psx_m2m_core #(
         else         loader_active_sdr_q <= loader_active;
     end
 
+    // psx_top re-times the external reset: reset_intern reaches dma.vhd/memorymux only 3 clk1x cycles after
+    // core_rst_1x is released. Until then a ram_ena frozen by the reset (ce=0) must not reach the bridge.
+    reg [1:0] ram_ena_mask_cnt;
+    always @(posedge clk1x) begin
+        if (core_rst_1x)                   ram_ena_mask_cnt <= 2'd3;
+        else if (ram_ena_mask_cnt != 2'd0) ram_ena_mask_cnt <= ram_ena_mask_cnt - 2'd1;
+    end
+
     c2_cpu_bridge u_cpu_bridge (
         .clk1x            (clk1x),
         .clk3x            (clk3x),
         .rst_psx          (bridge_rst_3x),
-        .ram_ena          (ram_ena && !core_rst_1x),
+        .ram_ena          (ram_ena && !core_rst_1x && (ram_ena_mask_cnt == 2'd0)),
         .ram_rnw          (ram_rnw),
         .ram_dma          (ram_dma),
         .ram_cache        (ram_cache),

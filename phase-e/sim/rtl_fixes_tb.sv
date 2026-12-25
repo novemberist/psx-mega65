@@ -342,6 +342,7 @@ module rtl_fixes_tb;
     reg         d3_h_load = 1'b0;
     reg         d3_h_save = 1'b0;
     reg         d3_h_commit = 1'b0;
+    reg         d3_h_abort = 1'b0;
     reg         d3_exp_val = 1'b0;
     reg  [15:0] d3_exp_data = 16'd0;
     wire        d3_dirty, d3_active_copy, d3_save_in_prog;
@@ -364,7 +365,7 @@ module rtl_fixes_tb;
         .host_load_req(d3_h_load),
         .host_save_req(d3_h_save),
         .host_save_commit(d3_h_commit),
-        .host_save_abort(1'b0),
+        .host_save_abort(d3_h_abort),
         .export_word_valid(d3_exp_val),
         .export_word_data(d3_exp_data),
         .core_memcard_load(d3_core_load),
@@ -383,6 +384,7 @@ module rtl_fixes_tb;
     // =========================================================================
     reg         q_rst = 1'b1;
     reg         e2_rst_1x_iso = 1'b0;
+    reg         e2_rst_q_iso = 1'b0;
     reg         e2_rst_sdr_iso = 1'b0;
     reg  [27:0] q_addr = 28'd0;
     reg  [15:0] q_wdata = 16'd0;
@@ -433,7 +435,7 @@ module rtl_fixes_tb;
 
     e2_qnice_bridge dut_e2 (
         .qnice_clk(qnice_clk),
-        .qnice_rst(q_rst),
+        .qnice_rst(q_rst || e2_rst_q_iso),
         .dev_id_i(16'h0110),
         .addr_i(q_addr),
         .data_i(q_wdata),
@@ -584,6 +586,52 @@ module rtl_fixes_tb;
         end
     endtask
 
+    // Independent CRC-32 reference (reflected 0xEDB88320, inverted output), one 16-bit word at a time
+    function automatic [31:0] ref_crc16(input [31:0] crc, input [15:0] w);
+        reg [31:0] c;
+        integer b;
+        begin
+            c = crc ^ {16'd0, w};
+            for (b = 0; b < 16; b = b + 1) c = c[0] ? ((c >> 1) ^ 32'hEDB88320) : (c >> 1);
+            ref_crc16 = c;
+        end
+    endfunction
+
+    // One complete loader write: command, SDRAM accept, SDRAM done
+    task automatic ldr_write_go;
+        integer n;
+        begin
+            q_write(28'h0000016, 16'h0001);
+            n = 0;
+            while (!e2_ldr_req_val && n < 60) begin
+                @(posedge clk_sdr);
+                n = n + 1;
+            end
+            if (!e2_ldr_req_val) fail("loader request never reached clk_sdr");
+            e2_ldr_req_rdy <= 1'b1;
+            @(posedge clk_sdr);
+            e2_ldr_req_rdy <= 1'b0;
+            @(posedge clk_sdr);
+            e2_ldr_wr_done <= 1'b1;
+            @(posedge clk_sdr);
+            e2_ldr_wr_done <= 1'b0;
+            repeat (12) @(posedge qnice_clk);
+        end
+    endtask
+
+    // Commands leaving the bridge while the test expects silence
+    reg     phantom_arm = 1'b0;
+    integer phantom_2x, phantom_sdr;
+    always @(posedge clk2x_sync) begin
+        if (!phantom_arm) phantom_2x <= 0;
+        else if (e2_mc_load_req || e2_mc_save_req || e2_mc_comm_req || e2_mc_abrt_req || e2_mc_dir_done)
+            phantom_2x <= phantom_2x + 1;
+    end
+    always @(posedge clk_sdr) begin
+        if (!phantom_arm) phantom_sdr <= 0;
+        else if (e2_ldr_req_val) phantom_sdr <= phantom_sdr + 1;
+    end
+
     // =========================================================================
     // Main test sequence
     // =========================================================================
@@ -597,6 +645,7 @@ module rtl_fixes_tb;
     reg [15:0] rtmp;
     /* verilator lint_on UNUSEDSIGNAL */
     reg [15:0] rlo, rhi, rlo2, rhi2;
+    reg [31:0] crc_ref;
     integer    cache_wr_cnt, start_cache_wr_cnt;
     reg [3:0]  seen_cache_wr;
     reg [31:0] seen_cache_data;
@@ -857,6 +906,42 @@ module rtl_fixes_tb;
             $display("PASS T1c: R01 dma_fifo_will_full zero-drop 40-word back-to-back DMA");
         end
 
+        // Test 1e: with SDRAM responses withheld the bridge must stop after DMA_MAX_INFLIGHT bursts. More than
+        // 4 bursts would overrun the 16-word output FIFO, fewer than 3 cannot sustain 1 word/clk1x.
+        begin : p_t1e
+            integer beats, acks, n;
+            beats = 0;
+            acks  = 0;
+            fork
+                begin : p_t1e_issue
+                    for (n = 0; n < 300; n = n + 1) begin
+                        @(posedge clk1x_sync);
+                        c2_ram_ena    <= (n == 0) || c2_dma_reqproc;
+                        c2_ram_rnw    <= 1'b1;
+                        c2_ram_dma    <= 1'b1;
+                        c2_ram_cntDMA <= 2'd3;
+                        c2_ram_Adr    <= 25'h000_2000;
+                        if (c2_dma_reqproc) acks = acks + 1;
+                    end
+                    c2_ram_ena <= 1'b0;
+                    c2_ram_dma <= 1'b0;
+                end
+                begin : p_t1e_count
+                    repeat (900) begin
+                        @(posedge clk_sdr);
+                        if (c2_cpu_req_valid && c2_cpu_req_ready) beats = beats + 1;
+                    end
+                end
+            join
+            if (beats != 6 || acks != 3)
+                fail($sformatf("T1e expected 3 bursts (6 beats) in flight, got %0d acks / %0d beats", acks, beats));
+            else
+                $display("PASS T1e: DMA read window stops at 3 bursts in flight");
+            c2_rst_psx <= 1'b1; c2_rst_sdr <= 1'b1;
+            repeat (8) @(posedge clk1x_sync);
+            c2_rst_psx <= 1'b0; c2_rst_sdr <= 1'b0;
+        end
+
         // ---------------------------------------------------------------------
         // Test 2: F07 b2_arbiter fairness under cmd_wait gaps
         // ---------------------------------------------------------------------
@@ -881,6 +966,46 @@ module rtl_fixes_tb;
             fail($sformatf("T2 F07 arbiter starvation (vram_wr+cpu_rd): cpu=%0d vram=%0d", cpu_acc, vram_acc));
         end else begin
             $display("PASS T2: F07 arbiter fairness (cpu=%0d, vram=%0d under cmd_wait gaps)", cpu_acc, vram_acc);
+        end
+
+        // Test 2b: inside a VRAM write batch a CPU/DMA read with credits left is served next, not after 8 writes
+        begin : p_t2b
+            integer run, lead, worst;
+            worst       = 0;
+            b2_ctrl_rdy = 1'b1;
+            for (run = 0; run < 8; run = run + 1) begin
+                b2_vram_val = 1'b1;
+                b2_vram_wr  = 1'b1;
+                // One read restarts the write streak, then the next read arrives inside a young batch
+                b2_cpu_val = 1'b1;
+                b2_cpu_wr  = 1'b0;
+                #1;
+                while (!b2_cpu_rdy) begin
+                    @(negedge clk_sdr); #1;
+                end
+                @(negedge clk_sdr);
+                b2_cpu_val = 1'b0;
+                lead = 0;
+                while (lead < 1 + (run % 4)) begin
+                    #1;
+                    if (b2_vram_rdy) lead = lead + 1;
+                    @(negedge clk_sdr);
+                end
+                b2_cpu_val = 1'b1;
+                lead = 0;
+                #1;
+                while (!b2_cpu_rdy && lead < 20) begin
+                    if (b2_vram_rdy) lead = lead + 1;
+                    @(negedge clk_sdr); #1;
+                end
+                if (lead > worst) worst = lead;
+                @(negedge clk_sdr);
+                b2_cpu_val = 1'b0;
+                repeat (20) @(negedge clk_sdr);
+            end
+            b2_vram_val = 1'b0;
+            if (worst > 1) fail($sformatf("T2b %0d VRAM writes overtook a credited CPU read", worst));
+            else $display("PASS T2b: credited CPU read breaks into a VRAM write batch (overtaken by %0d)", worst);
         end
 
         // ---------------------------------------------------------------------
@@ -925,6 +1050,10 @@ module rtl_fixes_tb;
         repeat (10) @(posedge clk_aud);
         d1_rst_aud <= 1'b0;
         repeat (40) @(posedge clk1x_sync);
+        // fifo_level is a clk_aud counter that clears on its own; the pointers are what must agree again
+        if (!dut_d1.fifo_r_empty) begin
+            fail("T3b isolated rst_aud left the FIFO write pointer ahead of the read pointer");
+        end
         if (d1_active || (d1_level != 7'd0)) begin
             fail($sformatf("T3b isolated rst_aud failed to reset FIFO level (active=%0b level=%0d)", d1_active, d1_level));
         end else begin
@@ -1033,6 +1162,15 @@ module rtl_fixes_tb;
             i = i + 1;
         end
         if (d2_hps_write) fail("T4c hps_write stuck after slot 0");
+        // T4d: selecting a slot already locks it, before the first word changes. Slot 1 still holds LBA 1.
+        @(posedge qnice_clk);
+        d2_wr_slot <= 5'd1;
+        repeat (8) @(posedge clk1x_sync);
+        d2_hps_req <= 1'b1; d2_hps_lba <= 32'd1;
+        repeat (6) @(posedge clk1x_sync);
+        if (d2_hps_ack) fail("T4d slot 1 was replayed although the host had selected it for refill");
+        d2_hps_req <= 1'b0;
+        repeat (8) @(posedge clk1x_sync);
         $display("PASS T4: D2 CD Ring idx>=1176 guard & toggle slot-fill lock");
 
         // ---------------------------------------------------------------------
@@ -1070,11 +1208,14 @@ module rtl_fixes_tb;
         d3_h_save  <= 1'b1;
         @(posedge clk2x_sync);
         d3_h_save <= 1'b0;
+        crc_ref = 32'hFFFFFFFF;
         for (i = 0; i < 65535; i = i + 1) begin
             @(posedge clk2x_sync);
             d3_exp_val  <= 1'b1;
             d3_exp_data <= i[15:0];
+            crc_ref = ref_crc16(crc_ref, i[15:0]);
         end
+        crc_ref = ~ref_crc16(crc_ref, 16'hFFFF);
         // 65,536th word AND host_save_commit in SAME cycle!
         @(posedge clk2x_sync);
         d3_exp_val  <= 1'b1;
@@ -1084,11 +1225,48 @@ module rtl_fixes_tb;
         d3_exp_val  <= 1'b0;
         d3_h_commit <= 1'b0;
         @(posedge clk2x_sync);
-        if (d3_gen !== 32'd1 || !d3_active_copy || d3_dirty || (d3_comm_crc == 32'd0)) begin
-            fail($sformatf("T5b same-cycle 65536th commit failed (gen=%0d copy=%0b dirty=%0b crc=%08X)",
-                 d3_gen, d3_active_copy, d3_dirty, d3_comm_crc));
+        if (d3_gen !== 32'd1 || !d3_active_copy || d3_dirty || (d3_comm_crc !== crc_ref)) begin
+            fail($sformatf("T5b same-cycle 65536th commit failed (gen=%0d copy=%0b dirty=%0b crc=%08X exp=%08X)",
+                 d3_gen, d3_active_copy, d3_dirty, d3_comm_crc, crc_ref));
         end else begin
             $display("PASS T5: D3 MemCard deferred dirty clear & same-cycle 65536th commit");
+        end
+
+        // Test 5c: a short export must not commit, an abort must keep the card dirty, and a reset must not
+        // discard the only hint that the BRAM is newer than the SD card.
+        begin : p_t5c
+            integer prev_err;
+            prev_err = err_cnt;
+            @(posedge clk2x_sync); d3_changed <= 1'b1;
+            @(posedge clk2x_sync); d3_changed <= 1'b0; d3_h_save <= 1'b1;
+            @(posedge clk2x_sync); d3_h_save  <= 1'b0;
+            repeat (100) begin
+                @(posedge clk2x_sync); d3_exp_val <= 1'b1;
+            end
+            @(posedge clk2x_sync); d3_exp_val <= 1'b0; d3_h_commit <= 1'b1;
+            @(posedge clk2x_sync); d3_h_commit <= 1'b0;
+            @(posedge clk2x_sync);
+            if (d3_gen !== 32'd1 || !d3_dirty || !d3_save_in_prog) fail("T5c commit accepted after a 100-word export");
+            d3_h_abort <= 1'b1;
+            @(posedge clk2x_sync); d3_h_abort <= 1'b0;
+            @(posedge clk2x_sync);
+            if (d3_save_in_prog || !d3_dirty || d3_gen !== 32'd1) fail("T5c abort did not end the save with dirty kept");
+            // Full export, game writes in the commit cycle: generation advances but the card stays dirty
+            d3_h_save <= 1'b1;
+            @(posedge clk2x_sync); d3_h_save <= 1'b0;
+            repeat (65536) begin
+                @(posedge clk2x_sync); d3_exp_val <= 1'b1;
+            end
+            @(posedge clk2x_sync); d3_exp_val <= 1'b0; d3_h_commit <= 1'b1; d3_changed <= 1'b1;
+            @(posedge clk2x_sync); d3_h_commit <= 1'b0; d3_changed <= 1'b0;
+            @(posedge clk2x_sync);
+            if (d3_gen !== 32'd2 || !d3_dirty) fail("T5c game write during commit lost its dirty flag");
+            d3_rst <= 1'b1;
+            repeat (4) @(posedge clk2x_sync);
+            d3_rst <= 1'b0;
+            @(posedge clk2x_sync);
+            if (!d3_dirty) fail("T5c reset dropped dirty_latched");
+            if (err_cnt == prev_err) $display("PASS T5c: short commit, abort, write-during-commit and reset keep dirty");
         end
 
         // ---------------------------------------------------------------------
@@ -1104,6 +1282,16 @@ module rtl_fixes_tb;
         q_write(28'h0000013, 16'hBABE);
         q_write(28'h0000014, 16'hDEAD);
         q_write(28'h0000015, 16'hBEEF);
+        // First word completes, so the accumulator no longer holds the value a CRC reset would load
+        ldr_write_go();
+        crc_ref = 32'hFFFFFFFF;
+        repeat (2) begin
+            crc_ref = ref_crc16(crc_ref, 16'hCAFE);
+            crc_ref = ref_crc16(crc_ref, 16'hBABE);
+            crc_ref = ref_crc16(crc_ref, 16'hDEAD);
+            crc_ref = ref_crc16(crc_ref, 16'hBEEF);
+        end
+        crc_ref = ~crc_ref;
         q_write(28'h0000016, 16'h0001);
         // While ldr_busy_q==1 (SDRAM hasn't acked), attempt CRC reset via 0x0004! Must be ignored!
         q_write(28'h0000016, 16'h0004);
@@ -1125,8 +1313,8 @@ module rtl_fixes_tb;
         repeat (12) @(posedge qnice_clk);
         q_read(28'h0000017, rlo);
         q_read(28'h0000018, rhi);
-        if ({rhi, rlo} == 32'h00000000) begin
-            fail("T6a CRC was unexpectedly zeroed mid-flight!");
+        if ({rhi, rlo} !== crc_ref) begin
+            fail($sformatf("T6a CRC over both words expected %08X got %08X", crc_ref, {rhi, rlo}));
         end else begin
             $display("PASS T6a: E2 QNICE CRC-reset blocked while ldr_busy_q==1 (crc=%08X)", {rhi, rlo});
         end
@@ -1196,6 +1384,60 @@ module rtl_fixes_tb;
                            rtmp[0], rtmp[2], {rhi2, rlo2}, {rhi, rlo}));
         end else begin
             $display("PASS T6c: R-H1/R-H2 isolated rst1x recovery & rst_sdr phantom-ACK guard passed");
+        end
+
+        // ---------------------------------------------------------------------
+        // Test 6e: resets never look like commands; aborted requests and empty transfers report an error
+        // ---------------------------------------------------------------------
+        begin : p_t6e
+            integer prev_err, n;
+            prev_err = err_cnt;
+            q_write(28'h0000002, 16'h0F82);
+            // Bring every command toggle to an odd level once
+            if (dut_e2.mc_load_tog_q == 1'b0)        q_write(28'h0000030, 16'h0001);
+            if (dut_e2.mc_save_tog_q == 1'b0)        q_write(28'h0000030, 16'h0002);
+            if (dut_e2.mc_commit_tog_q == 1'b0)      q_write(28'h0000030, 16'h0004);
+            if (dut_e2.mc_abort_tog_q == 1'b0)       q_write(28'h0000030, 16'h0008);
+            if (dut_e2.mc_direct_done_tog_q == 1'b0) q_write(28'h0000030, 16'h0040);
+            if (dut_e2.ldr_req_tog_q == 1'b0)        ldr_write_go();
+            repeat (40) @(posedge qnice_clk);
+            phantom_arm = 1'b1;
+            @(posedge qnice_clk); e2_rst_q_iso <= 1'b1;
+            repeat (8) @(posedge qnice_clk);
+            e2_rst_q_iso <= 1'b0;
+            repeat (60) @(posedge qnice_clk);
+            if (phantom_2x != 0 || phantom_sdr != 0)
+                fail($sformatf("T6e qnice-only reset produced phantom commands (clk2x=%0d clk_sdr=%0d)", phantom_2x, phantom_sdr));
+            phantom_arm = 1'b0;
+            if (e2_core_rst !== 1'b1) fail("T6e core reset request did not follow the reg_ctrl default");
+
+            // Loader request dropped because loader_active falls before SDRAM accepts it
+            q_write(28'h0000002, 16'h0782);
+            repeat (20) @(posedge qnice_clk);
+            q_write(28'h0000016, 16'h0004);
+            q_write(28'h0000016, 16'h0001);
+            repeat (6) @(posedge clk_sdr);
+            q_write(28'h0000002, 16'h0780);
+            repeat (30) @(posedge qnice_clk);
+            q_read(28'h0000016, rtmp);
+            if (rtmp[3:0] !== 4'b1000) fail($sformatf("T6e aborted loader request status %b, expected 1000", rtmp[3:0]));
+            q_write(28'h0000002, 16'h0782);
+            repeat (20) @(posedge qnice_clk);
+            q_write(28'h0000016, 16'h0004);
+            ldr_write_go();
+            q_read(28'h0000016, rtmp);
+            if (rtmp[3:0] !== 4'b0100) fail($sformatf("T6e loader status after recovery %b, expected 0100", rtmp[3:0]));
+
+            // Sector transfer without a pending core request must not pass as a sector
+            e2_mc_wr <= 1'b0;
+            q_write(28'h0000030, 16'h0010);
+            n = 0; rtmp = 16'h0004;
+            while (rtmp[2] && n < 200) begin
+                q_read(28'h0000030, rtmp);
+                n = n + 1;
+            end
+            if (rtmp[3:2] !== 2'b10) fail($sformatf("T6e empty transfer status %b, expected err=1 busy=0", rtmp[3:2]));
+            if (err_cnt == prev_err) $display("PASS T6e: no phantom commands, aborted and empty transfers report an error");
         end
 
         // ---------------------------------------------------------------------

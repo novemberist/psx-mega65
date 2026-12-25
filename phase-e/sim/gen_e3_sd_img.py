@@ -17,6 +17,7 @@ PART_START = 16
 RSVD_SECS = 16
 NUM_FATS = 2
 FAT_SECS = 16
+INDEX01_T1 = 0x00012345  # distinct test value, both 16-bit halves nonzero
 CLUSTER_START = PART_START + RSVD_SECS + NUM_FATS * FAT_SECS  # LBA 64
 
 
@@ -58,7 +59,9 @@ def build_boot_p65_bytes() -> tuple[bytes, int, int]:
         )
         p65_files = list(Path(td).glob("*.p65"))
         assert len(p65_files) == 1, f"Expected 1 .p65 in {td}, got {p65_files}"
-        raw = p65_files[0].read_bytes()
+        raw = bytearray(p65_files[0].read_bytes())
+        struct.pack_into("<I", raw, 0x800, INDEX01_T1)  # EXT table, track 1: absolute INDEX 01 frame
+        raw = bytes(raw)
         sec180_off = 4096 + 180 * 2352
         sec180 = raw[sec180_off : sec180_off + 2352]
         w0 = struct.unpack_from("<H", sec180, 0)[0]
@@ -180,6 +183,8 @@ def build_fat32_image(no_bios: bool = False, mc_pattern: str = "e3") -> tuple[by
 
     info = {
         "total_sectors": TOTAL_SECTORS,
+        "index01_t1": f"{INDEX01_T1:08x}",
+        "lba180_sd_lba": CLUSTER_START + (p65_clus - 2) + (4096 + 180 * 2352) // SECTOR_SIZE,
         "mc_start_lba": CLUSTER_START + (mc_clus - 2),
         "mc_sectors": len(mc_bytes) // SECTOR_SIZE,
         "bios_crc": f"{bios_crc:08x}",

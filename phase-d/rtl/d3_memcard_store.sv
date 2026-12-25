@@ -141,11 +141,15 @@ module d3_memcard_store (
                               : export_word_cnt;
     wire load_done_pulse = load_in_progress && !host_direct_we && mem_we_en && (mem_rw_addr == 14'h3FFF);
 
+    initial dirty_latched = 1'b0;
+
     always @(posedge clk2x) begin
         core_memcard_load <= 1'b0;
         core_memcard_save <= 1'b0;
         if (rst_2x) begin
-            dirty_latched    <= 1'b0;
+            // dirty_latched is deliberately kept: the BRAM survives a warm reset, so the firmware can
+            // still persist blocks the game wrote shortly before the reset button was pressed.
+            if (memcard_changed) dirty_latched <= 1'b1;
             active_copy      <= 1'b0;
             generation       <= 32'd0;
             committed_crc    <= 32'd0;

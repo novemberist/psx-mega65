@@ -1,176 +1,176 @@
 === Compiling full Phase D VHDL + d_psx_core ===
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/memories.vhd" into library mem
 INFO: [VRFC 10-3107] analyzing entity 'dpram'
 INFO: [VRFC 10-3107] analyzing entity 'b1_wide_ram'
 INFO: [VRFC 10-3107] analyzing entity 'dpram_dif'
 INFO: [VRFC 10-3107] analyzing entity 'RamMLAB'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/fifos.vhd" into library mem
 INFO: [VRFC 10-3107] analyzing entity 'b1_queue'
 INFO: [VRFC 10-3107] analyzing entity 'SyncFifo'
 INFO: [VRFC 10-3107] analyzing entity 'SyncFifoFallThrough'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/SyncFifoFallThroughMLAB.vhd" into library mem
 INFO: [VRFC 10-3107] analyzing entity 'SyncFifoFallThroughMLAB'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/export.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'export'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/divider.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'divider'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/pGPU.vhd" into library work
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/mul32u.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'mul32u'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/mul9s.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'mul9s'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/cheats.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'cheats'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/gpu_fillVram.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'gpu_fillVram'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/gpu_cpu2vram.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'gpu_cpu2vram'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/gpu_vram2vram.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'gpu_vram2vram'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/gpu_vram2cpu.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'gpu_vram2cpu'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/gpu_line.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'gpu_line'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/gpu_rect.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'gpu_rect'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/gpu_poly.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'gpu_poly'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/gpu_pixelpipeline.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'gpu_pixelpipeline'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/gpu_overlay.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'gpu_overlay'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/gpu_dither.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'gpu_dither'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/gpu_videoout_async.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'gpu_videoout_async'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/gpu_videoout_sync.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'gpu_videoout_sync'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/gpu_crosshair.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'gpu_crosshair'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/justifier_sensor.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'justifier_sensor'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/gpu_videoout.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'gpu_videoout'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/gpu.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'gpu'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/irq.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'irq'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/pJoypad.vhd" into library work
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/joypad_pad.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'joypad_pad'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/joypad_mem.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'joypad_mem'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/joypad.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'joypad'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/timer.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'timer'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/dma.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'dma'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/exp2.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'exp2'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/pGTE.vhd" into library work
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/gte_mac0.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'gte_mac0'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/gte_mac123.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'gte_mac123'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/gte_UNRDivide.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'gte_UNRDivide'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/gte.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'gte'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/mdec.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'mdec'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/cd_xa_zigzag.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'cd_xa_zigzag'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/cd_xa.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'cd_xa'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/cd_top.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'cd_top'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/memctrl.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'memctrl'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/sio.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'sio'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/spu_ram.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'spu_ram'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/spu_gauss.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'spu_gauss'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/spu.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'spu'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/datacache.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'datacache'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/cpu.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'cpu'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/memorymux.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'memorymux'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/memcard.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'memcard'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/statemanager.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'statemanager'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/savestates.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'savestates'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/psx_top.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'psx_top'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/psx-stage/inputs/rtl/psx_mister.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'psx_mister'
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/phase-d/rtl/d_psx_core.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'd_psx_core'
 === Compiling QNICE SoC + config.vhd + e3_sdcard_sim ===
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/e4_boot_xsim/cycle_counter.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'cycle_counter'
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/m2m-stage/M2M/QNICE/vhdl/EAE.vhd" into library work
@@ -210,7 +210,7 @@ INFO: [VRFC 10-3107] analyzing entity 'mmio_mux'
 INFO: [VRFC 10-163] Analyzing VHDL file "/home/alex/Projects/psx-mega65/build/phase-e/m2m-stage/M2M/vhdl/QNICE/qnice.vhd" into library work
 INFO: [VRFC 10-3107] analyzing entity 'QNICE'
 === Compiling Phase E SV subsystem & Joint E4 TB ===
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-a/rtl/u44_controller.sv" into library work
 INFO: [VRFC 10-311] analyzing module u44_controller
 INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-b1/rtl/clocks.sv" into library work
@@ -252,11 +252,11 @@ INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega6
 INFO: [VRFC 10-311] analyzing module e1_psx_m2m_core
 INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/alex/Projects/psx-mega65/phase-e/sim/e4_boot_tb.sv" into library work
 INFO: [VRFC 10-311] analyzing module e4_boot_tb
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 INFO: [VRFC 10-2263] Analyzing Verilog file "/home/alex/Downloads/AMD/2026.2/data/verilog/src/glbl.v" into library work
 INFO: [VRFC 10-311] analyzing module glbl
 === Elaborating e4_boot_tb ===
-Warning: OS 'arch' is not a recognized/supported host OS.
+Warning: Fedora () is not a supported host OS.
 Vivado Simulator v2026.2
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
@@ -334,6 +334,7 @@ Compiling architecture arch of entity work.cd_xa_zigzag [cd_xa_zigzag_default]
 Compiling architecture rtl of entity mem.b1_queue [\b1_queue(depth=1024,bits=32,hig...]
 Compiling architecture rtl of entity mem.SyncFifoFallThrough [\SyncFifoFallThrough(size=1024,d...]
 Compiling architecture arch of entity work.cd_xa [cd_xa_default]
+Compiling architecture rtl of entity mem.dpram [\dpram(addr_width=7,data_width=1...]
 Compiling architecture rtl of entity mem.dpram [\dpram(addr_width=7,data_width=5...]
 Compiling architecture arch of entity work.cd_top [cd_top_default]
 Compiling architecture arch of entity work.divider [\divider(44,0)(24,0)(44,0)(24,0)...]
@@ -455,5 +456,4 @@ Compiling module work.e1_psx_m2m_core(IS_SIMU=1,PHY_SI...
 Compiling module work.c_sdram_model
 Compiling module work.e4_boot_tb(EXP_BIOS_CRC=32'b0101...
 Compiling module work.glbl
-/home/alex/Downloads/AMD/2026.2/Vivado/lib/lnx64.o/../../tps/lnx64/gcc-12.2.0/bin/../../binutils-2.44/bin/ld: error in /lib/../lib64/crt1.o(.sframe); no .sframe will be created
 Built simulation snapshot e4_boot_sim
